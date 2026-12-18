@@ -4,13 +4,12 @@ const categories = [
     title: "Certifications",
     baseFolder: "Certifications",
     items: [
-      { title: "Foundational C# with Microsoft", folder: "1_Foundational C# with Microsoft" },
-      { title: "Responsive Web Design", folder: "2_Responsive Web Design" },
-      { title: "JavaScript", folder: "3_JavaScript" },
-      { title: "Front-End Development Libraries", folder: "4_Front-End Development Libraries" },
-      { title: "Python", folder: "5_Python" },
-      { title: "Relational Database", folder: "6_Relational Database" },
-      { title: "Back-End Development and APIs", folder: "7_Back-End Development and APIs" }
+      { title: "Responsive Web Design", folder: "1_Responsive Web Design" },
+      { title: "JavaScript", folder: "2_JavaScript" },
+      { title: "Front-End Development Libraries", folder: "3_Front-End Development Libraries" },
+      { title: "Python", folder: "4_Python" },
+      { title: "Relational Database", folder: "5_Relational Database" },
+      { title: "Back-End Development and APIs", folder: "6_Back-End Development and APIs" }
     ]
   },
   {
