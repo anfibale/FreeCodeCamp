@@ -1,3 +1,6 @@
+/* ==========================================================================
+   VARIÁVEIS E BASE
+   ========================================================================== */
 :root {
   --bg-color: #f4f6f9;
   --card-bg: #ffffff;
@@ -42,6 +45,9 @@ body {
   transition: background-color 0.25s ease, color 0.25s ease;
 }
 
+/* ==========================================================================
+   HEADER
+   ========================================================================== */
 .header {
   background-color: var(--card-bg);
   border-bottom: 1px solid var(--border-color);
@@ -90,7 +96,7 @@ body {
   white-space: nowrap;
 }
 
-/* === BOTÕES VOLTAR & TEMA (UNIFICADO) === */
+/* Botões Voltar & Tema (unificado) */
 .header-actions {
   display: inline-flex;
   align-items: center;
@@ -128,8 +134,10 @@ body {
 .theme-btn:hover {
   border-color: var(--accent, #3b82f6);
 }
-/* === FIM BOTÕES VOLTAR & TEMA === */
 
+/* ==========================================================================
+   BODY
+   ========================================================================== */
 .container {
   max-width: 1150px;
   width: 100%;
@@ -157,6 +165,9 @@ body {
   font-size: 1.05rem;
 }
 
+/* ==========================================================================
+   FOOTER
+   ========================================================================== */
 .footer {
   text-align: center;
   padding: 1.5rem;
@@ -214,11 +225,9 @@ body {
   color: var(--accent);
 }
 
-.footer h2,
-
-
-
-
+/* ==========================================================================
+   RESPONSIVO
+   ========================================================================== */
 @media (max-width: 720px) {
   .header-context {
     display: none;
