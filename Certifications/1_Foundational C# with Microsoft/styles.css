@@ -1,4 +1,3 @@
-/* Variáveis CSS globais para o tema claro */
 :root {
   --bg-color: #f4f6f9;
   --card-bg: #ffffff;
@@ -7,14 +6,12 @@
   --text-heading: #0f172a;
   --text-muted: #64748b;
   --accent: #2563eb;
-  --accent-hover: #1d4ed8;
   --border-color: #e2e8f0;
   --badge-bg: #e0e7ff;
   --badge-text: #1e40af;
   --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.08), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
 }
 
-/* Sobrescrita das variáveis CSS quando o modo escuro está ativo no body */
 body.dark-mode {
   --bg-color: #0f172a;
   --card-bg: #1e293b;
@@ -23,21 +20,18 @@ body.dark-mode {
   --text-heading: #f8fafc;
   --text-muted: #94a3b8;
   --accent: #3b82f6;
-  --accent-hover: #60a5fa;
   --border-color: #334155;
   --badge-bg: #1e3a8a;
   --badge-text: #dbeafe;
   --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.4);
 }
 
-/* Reset global de box-sizing, margens e preenchimentos */
-* {
+*, *::before, *::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
 
-/* Estilos base da página */
 body {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   background-color: var(--bg-color);
@@ -48,7 +42,6 @@ body {
   transition: background-color 0.25s ease, color 0.25s ease;
 }
 
-/* Cabeçalho superior */
 .header {
   background-color: var(--card-bg);
   border-bottom: 1px solid var(--border-color);
@@ -61,7 +54,6 @@ body {
   box-shadow: var(--shadow);
 }
 
-/* Logótipo freeCodeCamp */
 .fcc-logo {
   display: flex;
   align-items: center;
@@ -79,31 +71,23 @@ body {
   color: var(--text-heading);
 }
 
-/* Botão de alternância de tema */
-.theme-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.4rem;
-  width: 150px;
-  height: 40px;
-  padding: 0 0.75rem;
+
+.header-context {
+  margin-left: 16px;
+  padding-left: 16px;
+  border-left: 1px solid var(--border-color);
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: var(--text-muted);
   white-space: nowrap;
-  background-color: var(--bg-color);
-  color: var(--text-main);
-  border: 1px solid var(--border-color);
-  border-radius: 8px;
-  cursor: pointer;
-  font-size: 0.9rem;
-  font-weight: 500;
-  transition: all 0.2s ease;
 }
 
-.theme-btn:hover {
-  border-color: var(--accent);
+@media (max-width: 720px) {
+  .header-context {
+    display: none;
+  }
 }
 
-/* Contentor principal centrado */
 .container {
   max-width: 1150px;
   width: 100%;
@@ -112,7 +96,6 @@ body {
   flex: 1;
 }
 
-/* Barra de pesquisa e navegação */
 .controls {
   display: flex;
   flex-wrap: wrap;
@@ -122,7 +105,6 @@ body {
   margin-bottom: 2rem;
 }
 
-/* Campo de pesquisa */
 #search-input {
   flex: 1;
   min-width: 240px;
@@ -134,51 +116,69 @@ body {
   background-color: var(--card-bg);
   color: var(--text-main);
   outline: none;
-  transition: border-color 0.2s ease;
 }
 
 #search-input:focus {
   border-color: var(--accent);
 }
 
-/* Ligação para voltar ao dashboard principal */
-.back-link {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  text-decoration: none;
+.filter-tabs {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.tab-btn {
   background-color: var(--card-bg);
   color: var(--text-main);
   border: 1px solid var(--border-color);
-  padding: 0.65rem 1.05rem;
+  padding: 0.6rem 1rem;
   border-radius: 8px;
+  cursor: pointer;
   font-size: 0.9rem;
   font-weight: 500;
-  transition: all 0.2s ease;
 }
 
-.back-link:hover {
+.tab-btn.active {
+  background-color: var(--accent);
+  color: #ffffff;
   border-color: var(--accent);
-  color: var(--accent);
 }
 
-/* Espaçamento entre secções */
 .category-section {
   margin-bottom: 2.5rem;
 }
 
-/* Título da secção com linha inferior */
 .category-title {
   font-size: 1.35rem;
   margin-bottom: 1rem;
   padding-bottom: 0.5rem;
   border-bottom: 2px solid var(--border-color);
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
 }
 
-/* Contador circular de itens */
+.collapse-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: transparent;
+  border: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  padding: 0.15rem 0.25rem;
+  border-radius: 6px;
+}
+
+.collapse-arrow {
+  display: inline-block;
+  font-size: 0.95rem;
+  transition: transform 0.2s ease;
+}
+
+.collapse-btn[aria-expanded="false"] .collapse-arrow {
+  transform: rotate(-90deg);
+}
+
 .count-badge {
   font-size: 0.8rem;
   background-color: var(--badge-bg);
@@ -188,14 +188,16 @@ body {
   font-weight: 600;
 }
 
-/* Grelha responsiva de cartões */
 .projects-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
   gap: 1.25rem;
 }
 
-/* Cartão clicável inteiro (<a>), limpo e sem ícones */
+.projects-grid.collapsed {
+  display: none;
+}
+
 .project-card {
   display: flex;
   align-items: center;
@@ -217,14 +219,12 @@ body {
   border-color: var(--accent);
 }
 
-/* Texto do título dentro do cartão */
 .project-title {
   font-size: 1.02rem;
   font-weight: 600;
   line-height: 1.35;
 }
 
-/* Mensagem de pesquisa sem resultados */
 .no-results {
   text-align: center;
   color: var(--text-muted);
@@ -232,25 +232,16 @@ body {
   font-size: 1.05rem;
 }
 
-/* Utilitário para esconder elementos */
 .hidden {
   display: none;
 }
 
-/* Rodapé da página */
 .footer {
   text-align: center;
   padding: 1.5rem;
   color: var(--text-muted);
-  font-size: 0.85rem;
   border-top: 1px solid var(--border-color);
   background-color: var(--card-bg);
-}
-
-/* Secção de contacto no rodapé */
-#contact {
-  padding: 1rem 2rem;
-  text-align: center;
 }
 
 #contact h2 {
@@ -258,21 +249,17 @@ body {
   margin-bottom: 0.5rem;
 }
 
-/* Contentor dos botões sociais */
 .social-links {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   gap: 0.9rem;
   margin-top: 1.25rem;
-  width: 100%;
 }
 
-/* Botão individual de rede social */
 .social-link {
   display: inline-flex;
   align-items: center;
-  gap: 0.55rem;
   padding: 0.65rem 1.05rem;
   border-radius: 8px;
   background-color: var(--bg-sidebar);
@@ -281,36 +268,77 @@ body {
   text-decoration: none;
   font-size: 0.95rem;
   font-weight: 500;
-  transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
-}
-
-.social-link svg {
-  width: 20px;
-  height: 20px;
-  flex-shrink: 0;
-  color: var(--accent);
 }
 
 .social-link:hover {
-  transform: translateY(-2px);
   border-color: var(--accent);
-  background-color: rgba(56, 189, 248, 0.08);
-  color: var(--accent);
 }
 
-/* Adaptação para ecrãs pequenos (telemóveis) */
+.submodules-container {
+  margin-top: 1rem;
+  padding-left: 1rem;
+}
+
+.submodule-section {
+  margin-bottom: 1.5rem;
+}
+
+.submodule-title {
+  font-size: 1.12rem;
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid var(--border-color);
+}
+
+/* === BOTÕES VOLTAR & TEMA (UNIFICADO) === */
+.header-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-left: auto;
+}
+
+.back-btn,
+.back-link,
+.theme-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  width: 150px;
+  height: 40px;
+  padding: 0 0.75rem;
+  white-space: nowrap;
+  text-decoration: none;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 500;
+  line-height: 1;
+  transition: all 0.2s ease;
+}
+
+.back-btn:hover,
+.back-link:hover,
+.theme-btn:hover {
+  border-color: var(--accent, #3b82f6);
+}
+
 @media (max-width: 600px) {
-  .header {
-    padding: 1rem 1.25rem;
-  }
-
-  .container {
-    margin: 1.25rem auto;
-    padding: 0 1rem;
-  }
-
-  .theme-btn,
-  .back-link {
+  .header-actions {
     width: 100%;
+    justify-content: space-between;
+  }
+
+  .header-actions .back-btn,
+  .header-actions .back-link,
+  .header-actions .theme-btn {
+    flex: 1;
+    width: auto;
   }
 }
+/* === FIM BOTÕES VOLTAR & TEMA === */
