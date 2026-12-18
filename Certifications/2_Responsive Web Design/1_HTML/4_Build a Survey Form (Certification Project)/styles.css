@@ -1,0 +1,95 @@
+/* Project in development */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 2rem;
+  font-family: system-ui, -apple-system, sans-serif;
+  line-height: 1.5;
+}
+
+.project-wip {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+/* === BOTÕES VOLTAR & TEMA (UNIFICADO) === */
+:root {
+  --btn-bg: #f8fafc;
+  --btn-hover: #e2e8f0;
+  --btn-text: #0f172a;
+  --btn-border: rgba(15, 23, 42, 0.16);
+}
+body.dark-mode {
+  --btn-bg: #0d1520;
+  --btn-hover: #162233;
+  --btn-text: #e6edf3;
+  --btn-border: rgba(255, 255, 255, 0.14);
+}
+.header-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-left: auto;
+}
+.back-btn,
+.back-link,
+.theme-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: auto;
+  height: auto;
+  padding: 10px 18px;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  background-color: var(--btn-bg);
+  color: var(--btn-text);
+  border: 1px solid var(--btn-border);
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+.back-btn:hover,
+.back-link:hover,
+.theme-btn:hover {
+  background-color: var(--btn-hover);
+  border-color: var(--accent, #3b82f6);
+}
+@media (max-width: 600px) {
+  .header-actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .header-actions .back-btn,
+  .header-actions .back-link,
+  .header-actions .theme-btn {
+    flex: 1;
+  }
+}
+/* === FIM BOTÕES VOLTAR & TEMA === */
+
+.fcc-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  font-size: 1.35rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--text-heading);
+}
+
+/* Ícone da chama */
+.fcc-flame {
+  flex-shrink: 0;
+  color: var(--text-heading);
+}
