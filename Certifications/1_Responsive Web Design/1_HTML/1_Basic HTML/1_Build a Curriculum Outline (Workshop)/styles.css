@@ -1,3 +1,6 @@
+/* ==========================================================================
+   VARIÁVEIS E BASE
+   ========================================================================== */
 :root {
   --bg-color: #f4f6f9;
   --card-bg: #ffffff;
@@ -7,8 +10,8 @@
   --text-muted: #64748b;
   --accent: #2563eb;
   --border-color: #e2e8f0;
-  --badge-bg: #e0e7ff;
-  --badge-text: #1e40af;
+  --badge-bg: #fef3c7;
+  --badge-text: #92400e;
   --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.08), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
 }
 
@@ -21,8 +24,8 @@ body.dark-mode {
   --text-muted: #94a3b8;
   --accent: #3b82f6;
   --border-color: #334155;
-  --badge-bg: #1e3a8a;
-  --badge-text: #dbeafe;
+  --badge-bg: rgba(245, 158, 11, 0.16);
+  --badge-text: #fbbf24;
   --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.4);
 }
 
@@ -42,6 +45,9 @@ body {
   transition: background-color 0.25s ease, color 0.25s ease;
 }
 
+/* ==========================================================================
+   HEADER
+   ========================================================================== */
 .header {
   background-color: var(--card-bg);
   border-bottom: 1px solid var(--border-color);
@@ -63,19 +69,15 @@ body {
 .fcc-logo {
   display: flex;
   align-items: center;
-  justify-content: center;
   gap: 0.35rem;
   font-size: 1.35rem;
   font-weight: 500;
-  letter-spacing: 0.02em;
   color: var(--text-heading);
   white-space: nowrap;
 }
 
-/* Ícone da chama */
 .fcc-flame {
   flex-shrink: 0;
-  color: var(--text-heading);
 }
 
 .header-context {
@@ -90,17 +92,14 @@ body {
   white-space: nowrap;
 }
 
-/* === BOTÕES VOLTAR & TEMA (UNIFICADO) === */
 .header-actions {
   display: inline-flex;
   align-items: center;
   gap: 0.65rem;
   margin-left: auto;
-  flex-shrink: 0;
 }
 
 .back-btn,
-.back-link,
 .theme-btn {
   display: inline-flex;
   align-items: center;
@@ -111,7 +110,6 @@ body {
   padding: 0 0.75rem;
   white-space: nowrap;
   text-decoration: none;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   background-color: var(--bg-color);
   color: var(--text-main);
   border: 1px solid var(--border-color);
@@ -119,53 +117,78 @@ body {
   cursor: pointer;
   font-size: 0.9rem;
   font-weight: 500;
-  line-height: 1;
   transition: all 0.2s ease;
 }
 
 .back-btn:hover,
-.back-link:hover,
 .theme-btn:hover {
-  border-color: var(--accent, #3b82f6);
+  border-color: var(--accent);
 }
-/* === FIM BOTÕES VOLTAR & TEMA === */
 
+/* ==========================================================================
+   BODY
+   ========================================================================== */
 .container {
-  max-width: 1150px;
+  max-width: 900px;
   width: 100%;
-  margin: 2rem auto;
+  margin: 3rem auto;
   padding: 0 1.5rem;
   flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
-.dev-card {
+.wip-card {
+  width: 100%;
   background-color: var(--card-bg);
   border: 1px solid var(--border-color);
-  border-radius: 12px;
-  padding: 2rem;
+  border-radius: 14px;
+  padding: 2.5rem 2rem;
+  text-align: center;
   box-shadow: var(--shadow);
 }
 
-.dev-card h1 {
+.wip-badge {
+  display: inline-block;
+  background-color: var(--badge-bg);
+  color: var(--badge-text);
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  margin-bottom: 1rem;
+}
+
+.wip-title {
   color: var(--text-heading);
-  font-size: 1.75rem;
+  font-size: 1.65rem;
   margin-bottom: 0.75rem;
 }
 
-.dev-card p {
+.wip-text {
   color: var(--text-muted);
-  font-size: 1.05rem;
+  font-size: 1rem;
+  line-height: 1.6;
 }
 
+/* ==========================================================================
+   FOOTER
+   ========================================================================== */
 .footer {
   text-align: center;
   padding: 1.5rem;
   color: var(--text-muted);
+  font-size: 0.85rem;
   border-top: 1px solid var(--border-color);
   background-color: var(--card-bg);
 }
 
-.footer h2,
+#contact {
+  padding: 1rem 2rem;
+  text-align: center;
+}
+
 #contact h2 {
   color: var(--text-heading);
   margin-bottom: 0.5rem;
@@ -177,11 +200,13 @@ body {
   justify-content: center;
   gap: 0.9rem;
   margin-top: 1.25rem;
+  width: 100%;
 }
 
 .social-link {
   display: inline-flex;
   align-items: center;
+  gap: 0.55rem;
   padding: 0.65rem 1.05rem;
   border-radius: 8px;
   background-color: var(--bg-sidebar);
@@ -190,12 +215,26 @@ body {
   text-decoration: none;
   font-size: 0.95rem;
   font-weight: 500;
+  transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.social-link svg {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  color: var(--accent);
 }
 
 .social-link:hover {
+  transform: translateY(-2px);
   border-color: var(--accent);
+  background-color: rgba(56, 189, 248, 0.08);
+  color: var(--accent);
 }
 
+/* ==========================================================================
+   RESPONSIVO
+   ========================================================================== */
 @media (max-width: 720px) {
   .header-context {
     display: none;

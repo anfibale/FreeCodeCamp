@@ -1,6 +1,10 @@
+/* ==========================================================================
+   VARIÁVEIS E BASE
+   ========================================================================== */
 :root {
   --bg-color: #f4f6f9;
   --card-bg: #ffffff;
+  --bg-sidebar: #f8fafc;
   --text-main: #1e293b;
   --text-heading: #0f172a;
   --text-muted: #64748b;
@@ -14,6 +18,7 @@
 body.dark-mode {
   --bg-color: #0f172a;
   --card-bg: #1e293b;
+  --bg-sidebar: #0f172a;
   --text-main: #f1f5f9;
   --text-heading: #f8fafc;
   --text-muted: #94a3b8;
@@ -40,6 +45,9 @@ body {
   transition: background-color 0.25s ease, color 0.25s ease;
 }
 
+/* ==========================================================================
+   HEADER
+   ========================================================================== */
 .header {
   background-color: var(--card-bg);
   border-bottom: 1px solid var(--border-color);
@@ -117,6 +125,9 @@ body {
   border-color: var(--accent);
 }
 
+/* ==========================================================================
+   BODY
+   ========================================================================== */
 .container {
   max-width: 900px;
   width: 100%;
@@ -161,15 +172,69 @@ body {
   line-height: 1.6;
 }
 
+/* ==========================================================================
+   FOOTER
+   ========================================================================== */
 .footer {
   text-align: center;
-  padding: 1.25rem;
+  padding: 1.5rem;
   color: var(--text-muted);
   font-size: 0.85rem;
   border-top: 1px solid var(--border-color);
   background-color: var(--card-bg);
 }
 
+#contact {
+  padding: 1rem 2rem;
+  text-align: center;
+}
+
+#contact h2 {
+  color: var(--text-heading);
+  margin-bottom: 0.5rem;
+}
+
+.social-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.9rem;
+  margin-top: 1.25rem;
+  width: 100%;
+}
+
+.social-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.65rem 1.05rem;
+  border-radius: 8px;
+  background-color: var(--bg-sidebar);
+  border: 1px solid var(--border-color);
+  color: var(--text-heading);
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.social-link svg {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  color: var(--accent);
+}
+
+.social-link:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+  background-color: rgba(56, 189, 248, 0.08);
+  color: var(--accent);
+}
+
+/* ==========================================================================
+   RESPONSIVO
+   ========================================================================== */
 @media (max-width: 720px) {
   .header-context {
     display: none;
@@ -179,10 +244,12 @@ body {
 @media (max-width: 600px) {
   .header-actions {
     width: 100%;
+    justify-content: space-between;
   }
 
-  .back-btn,
-  .theme-btn {
+  .header-actions .back-btn,
+  .header-actions .back-link,
+  .header-actions .theme-btn {
     flex: 1;
     width: auto;
   }

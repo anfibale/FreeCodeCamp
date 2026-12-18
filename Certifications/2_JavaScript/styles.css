@@ -239,8 +239,14 @@ body {
   text-align: center;
   padding: 1.5rem;
   color: var(--text-muted);
+  font-size: 0.85rem;
   border-top: 1px solid var(--border-color);
   background-color: var(--card-bg);
+}
+
+#contact {
+  padding: 1rem 2rem;
+  text-align: center;
 }
 
 #contact h2 {
@@ -254,11 +260,13 @@ body {
   justify-content: center;
   gap: 0.9rem;
   margin-top: 1.25rem;
+  width: 100%;
 }
 
 .social-link {
   display: inline-flex;
   align-items: center;
+  gap: 0.55rem;
   padding: 0.65rem 1.05rem;
   border-radius: 8px;
   background-color: var(--bg-sidebar);
@@ -267,11 +275,26 @@ body {
   text-decoration: none;
   font-size: 0.95rem;
   font-weight: 500;
+  transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.social-link svg {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  color: var(--accent);
 }
 
 .social-link:hover {
+  transform: translateY(-2px);
   border-color: var(--accent);
+  background-color: rgba(56, 189, 248, 0.08);
+  color: var(--accent);
 }
+
+
+
+
 
 .submodules-container {
   margin-top: 1rem;
