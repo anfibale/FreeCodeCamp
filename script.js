@@ -1,4 +1,3 @@
-// Lista principal de categorias e respetivas certificações / pastas locais
 const categories = [
   {
     id: "certifications",
@@ -19,52 +18,56 @@ const categories = [
     title: "Legacy Certifications",
     baseFolder: "Legacy Certifications",
     items: [
-      { title: "Full-Stack", folder: "1_Full-Stack" },
-      { title: "Responsive Web Design V8", folder: "2_Responsive Web Design V8" },
-      { title: "JavaScript Algorithms and Data Structures V7", folder: "3_JavaScript Algorithms and Data Strutures V7" },
-      { title: "Front-End Development Libraries V8", folder: "4_Front-End Development Libraries V8" },
-      { title: "Data Visualisation V8", folder: "5_Data Visualisation V8" },
-      { title: "Back-End Development and APIs", folder: "6_Back-End Development and APIs" },
-      { title: "Information Security and Quality Assurance", folder: "7_Information Security and Quality Assurance" },
-      { title: "Front-End", folder: "8_Front-End" },
-      { title: "JavaScript Algorithms and Data Structures V8", folder: "9_ JavaScript Algorithms and Data Structures V8" },
-      { title: "Back-End", folder: "10_Back-End" },
-      { title: "Legacy Data Visualization", folder: "11_Legacy Data Visualization" },
-      { title: "Relational Database V8", folder: "12_Relational Database V8" },
-      { title: "Quality Assurance", folder: "13_Quality Assurance" },
-      { title: "Scientific Computing with Python", folder: "14_Scientific Computing with Python" }
+      { title: "Responsive Web Design V8", folder: "1_Responsive Web Design V8" },
+      { title: "JavaScript Algorithms and Data Structures V7", folder: "2_JavaScript Algorithms and Data Structures V7" },
+      { title: "Front-End Development Libraries V8", folder: "3_Front-End Development Libraries V8" },
+      { title: "Data Visualisation V8", folder: "4_Data Visualisation V8" },
+      { title: "Back-End Development and APIs", folder: "5_Back-End Development and APIs" },
+      { title: "Information Security and Quality Assurance", folder: "6_Information Security and Quality Assurance" },
+      { title: "Front-End", folder: "7_Front-End" },
+      { title: "JavaScript Algorithms and Data Structures V8", folder: "8_JavaScript Algorithms and Data Structures V8" },
+      { title: "Back-End", folder: "9_Back-End" },
+      { title: "Legacy Data Visualization", folder: "10_Legacy Data Visualization" },
+      { title: "Relational Database V8", folder: "11_Relational Database V8" },
+      { title: "Quality Assurance", folder: "12_Quality Assurance" },
+      { title: "Scientific Computing with Python", folder: "13_Scientific Computing with Python" },
+      { title: "Data Analysis with Python", folder: "14_Data Analysis with Python" },
+      { title: "Information Security", folder: "15_Information Security" },
+      { title: "Machine Learning with Python", folder: "16_Machine Learning with Python" },
+      { title: "College Algebra with Python", folder: "17_College Algebra with Python" }
     ]
   }
 ];
 
-// Referências para elementos do DOM
 const sectionsContainer = document.getElementById("sections-container");
 const searchInput = document.getElementById("search-input");
 const noResults = document.getElementById("no-results");
 const themeToggle = document.getElementById("theme-toggle");
 const tabButtons = document.querySelectorAll(".tab-btn");
 
-// Filtro de categoria ativo
 let activeFilter = "all";
 
-// Chave para guardar o estado recolhido/expandido das secções no localStorage
-const COLLAPSED_STORAGE_KEY = "fcc-collapsed-v2";
+const COLLAPSED_STORAGE_KEY = "fcc-collapsed-v3";
 const savedCollapsed = localStorage.getItem(COLLAPSED_STORAGE_KEY);
 const collapsedState = savedCollapsed
   ? JSON.parse(savedCollapsed)
   : Object.fromEntries(categories.map((cat) => [cat.id, true]));
 
-// Guarda o estado inicial (todas fechadas) se ainda não existir no localStorage
 if (!savedCollapsed) {
   localStorage.setItem(COLLAPSED_STORAGE_KEY, JSON.stringify(collapsedState));
 }
 
-// Constrói o caminho relativo codificado para o index.html de cada projeto
-function encodePath(baseFolder, folder) {
-  return `${encodeURIComponent(baseFolder)}/${encodeURIComponent(folder)}/index.html`;
+function formatDisplayLabel(label) {
+  return String(label || "").replace(/^\d+_\s*/, "");
 }
 
-// Renderiza as secções e cartões visíveis conforme filtro e pesquisa
+function encodePath(baseFolder, folder) {
+  return `${baseFolder}/${folder}/index.html`
+    .split("/")
+    .map((segment) => encodeURIComponent(segment))
+    .join("/");
+}
+
 function render() {
   const query = searchInput.value.toLowerCase().trim();
   const isSearching = query.length > 0;
@@ -72,12 +75,10 @@ function render() {
   let totalVisible = 0;
 
   categories.forEach((category) => {
-    // Ignora categorias que não correspondem ao separador selecionado
     if (activeFilter !== "all" && activeFilter !== category.id) {
       return;
     }
 
-    // Filtra pelo título ou pelo nome da pasta
     const filteredItems = category.items.filter(
       (item) =>
         item.title.toLowerCase().includes(query) ||
@@ -89,19 +90,14 @@ function render() {
     }
 
     totalVisible += filteredItems.length;
-
-    // Expande automaticamente durante uma pesquisa; caso contrário respeita o estado guardado
     const isCollapsed = isSearching ? false : Boolean(collapsedState[category.id]);
 
-    // Cria a secção da categoria
     const section = document.createElement("section");
     section.className = "category-section";
 
-    // Cria o cabeçalho da categoria
     const heading = document.createElement("h2");
     heading.className = "category-title";
 
-    // Botão para recolher/expandir a secção
     const toggleBtn = document.createElement("button");
     toggleBtn.type = "button";
     toggleBtn.className = "collapse-btn";
@@ -112,11 +108,9 @@ function render() {
       <span class="count-badge">${filteredItems.length}</span>
     `;
 
-    // Grelha de cartões da categoria
     const grid = document.createElement("div");
     grid.className = isCollapsed ? "projects-grid collapsed" : "projects-grid";
 
-    // Evento de clique para abrir/fechar a secção e persistir o estado
     toggleBtn.addEventListener("click", () => {
       const currentlyCollapsed = grid.classList.toggle("collapsed");
       toggleBtn.setAttribute("aria-expanded", String(!currentlyCollapsed));
@@ -124,12 +118,11 @@ function render() {
       localStorage.setItem(COLLAPSED_STORAGE_KEY, JSON.stringify(collapsedState));
     });
 
-    // Cria um cartão inteiro clicável (<a>) para cada certificação
     filteredItems.forEach((item) => {
       const card = document.createElement("a");
       card.className = "project-card";
       card.href = encodePath(category.baseFolder, item.folder);
-      card.innerHTML = `<span class="project-title">${item.title}</span>`;
+      card.innerHTML = `<span class="project-title">${formatDisplayLabel(item.title)}</span>`;
       grid.appendChild(card);
     });
 
@@ -139,18 +132,11 @@ function render() {
     sectionsContainer.appendChild(section);
   });
 
-  // Mostra ou esconde a mensagem de "sem resultados"
-  if (totalVisible === 0) {
-    noResults.classList.remove("hidden");
-  } else {
-    noResults.classList.add("hidden");
-  }
+  noResults.classList.toggle("hidden", totalVisible > 0);
 }
 
-// Pesquisa em tempo real
 searchInput.addEventListener("input", render);
 
-// Filtros por categoria
 tabButtons.forEach((btn) => {
   btn.addEventListener("click", () => {
     tabButtons.forEach((b) => b.classList.remove("active"));
@@ -160,13 +146,11 @@ tabButtons.forEach((btn) => {
   });
 });
 
-// Atualiza o texto do botão de tema
 function updateThemeButton() {
   const isDark = document.body.classList.contains("dark-mode");
   themeToggle.textContent = isDark ? "☀️ Modo Claro" : "🌙 Modo Escuro";
 }
 
-// Aplica o tema guardado (modo escuro por defeito na primeira visita)
 const savedTheme = localStorage.getItem("fcc-theme");
 if (savedTheme === "light") {
   document.body.classList.remove("dark-mode");
@@ -177,7 +161,6 @@ if (savedTheme === "light") {
   }
 }
 
-// Alternar e guardar tema ao clicar no botão
 themeToggle.addEventListener("click", () => {
   document.body.classList.toggle("dark-mode");
   localStorage.setItem(
@@ -187,6 +170,5 @@ themeToggle.addEventListener("click", () => {
   updateThemeButton();
 });
 
-// Inicializa o botão de tema e renderiza a interface
 updateThemeButton();
 render();

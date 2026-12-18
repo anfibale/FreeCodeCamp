@@ -4,10 +4,10 @@ const noResults = document.getElementById("no-results");
 const themeToggle = document.getElementById("theme-toggle");
 const tabButtons = document.querySelectorAll(".tab-btn");
 
-const rawProjects = Array.isArray(window.FCC_RWD_PROJECTS) ? window.FCC_RWD_PROJECTS : [];
+const rawProjects = Array.isArray(window.FCC_RDB_PROJECTS) ? window.FCC_RDB_PROJECTS : [];
 let activeFilter = "all";
 
-const COLLAPSED_STORAGE_KEY = "fcc-rwd-nested-collapsed-v3";
+const COLLAPSED_STORAGE_KEY = "fcc-rdb-nested-collapsed-v1";
 const savedCollapsed = localStorage.getItem(COLLAPSED_STORAGE_KEY);
 const collapsedState = savedCollapsed ? JSON.parse(savedCollapsed) : {};
 
@@ -24,15 +24,6 @@ function leadingOrder(label) {
   return match ? Number(match[1]) : Number.POSITIVE_INFINITY;
 }
 
-function moduleOrderKey(moduleName, items) {
-  const modNum = leadingOrder(moduleName);
-  if (Number.isFinite(modNum)) return [0, modNum, moduleName];
-  const firstTitle = (items && items[0] && items[0].title) || "";
-  const itemNum = leadingOrder(firstTitle);
-  if (Number.isFinite(itemNum)) return [0, itemNum, firstTitle];
-  return [1, Number.POSITIVE_INFINITY, moduleName];
-}
-
 function buildHref(relPath) {
   return `${relPath}/index.html`
     .split("/")
@@ -44,12 +35,8 @@ function saveCollapsed() {
   localStorage.setItem(COLLAPSED_STORAGE_KEY, JSON.stringify(collapsedState));
 }
 
-function isCertificationProject(project) {
-  const hay = `${project.title || ""} ${project.module || ""} ${project.path || ""}`.toLowerCase();
-  return (
-    hay.includes("certification") ||
-    /\b(survey form|tribute page|technical documentation|product landing|personal portfolio)\b/.test(hay)
-  );
+function isLabOrBonusProject(project) {
+  return (project.title || "").toLowerCase().includes("bonus project");
 }
 
 function createToggleButton(label, count, isCollapsed, onToggle) {
@@ -72,41 +59,47 @@ function render() {
   sectionsContainer.innerHTML = "";
   let totalVisible = 0;
 
-  const tracks = [
-    {
-      id: "html",
-      key: "1_HTML",
-      title: "HTML",
-      items: rawProjects.filter((p) => p.track === "1_HTML")
-    },
-    {
-      id: "css",
-      key: "2_CSS",
-      title: "CSS",
-      items: rawProjects.filter((p) => p.track === "2_CSS")
-    }
-  ];
+  const filtered = rawProjects.filter((p) => {
+    const isLab = isLabOrBonusProject(p);
+    if (activeFilter === "lab" && !isLab) return false;
+    if (activeFilter === "workshop" && isLab) return false;
+    if (!query) return true;
+    return (
+      p.title.toLowerCase().includes(query) ||
+      (p.module || "").toLowerCase().includes(query) ||
+      p.path.toLowerCase().includes(query)
+    );
+  });
 
-  tracks.forEach((track) => {
-    if (activeFilter === "html" && track.id !== "html") return;
-    if (activeFilter === "css" && track.id !== "css") return;
+  const moduleMap = new Map();
+  for (const item of filtered) {
+    const modName = item.module || "Projetos";
+    if (!moduleMap.has(modName)) moduleMap.set(modName, []);
+    moduleMap.get(modName).push(item);
+  }
 
-    const trackItems = track.items.filter((p) => {
-      if (activeFilter === "cert" && !isCertificationProject(p)) return false;
-      if (!query) return true;
-      return (
-        p.title.toLowerCase().includes(query) ||
-        (p.module || "").toLowerCase().includes(query) ||
-        p.path.toLowerCase().includes(query)
-      );
-    });
+  const modules = Array.from(moduleMap.entries())
+    .sort((a, b) => {
+      const oa = leadingOrder(a[0]);
+      const ob = leadingOrder(b[0]);
+      if (oa !== ob) return oa - ob;
+      return naturalCompare(a[0], b[0]);
+    })
+    .map(([moduleName, items]) => ({
+      moduleName,
+      items: items.slice().sort((a, b) => {
+        const oa = leadingOrder(a.title);
+        const ob = leadingOrder(b.title);
+        if (oa !== ob) return oa - ob;
+        return naturalCompare(a.title, b.title);
+      })
+    }));
 
-    if (trackItems.length === 0) return;
-    totalVisible += trackItems.length;
-
-    const trackKey = `track:${track.key}`;
-    if (!(trackKey in collapsedState)) collapsedState[trackKey] = true;
-    const isTrackCollapsed = isSearching || activeFilter === "cert" ? false : Boolean(collapsedState[trackKey]);
+  modules.forEach((mod) => {
+    totalVisible += mod.items.length;
+    const modKey = `mod:${mod.moduleName}`;
+    if (!(modKey in collapsedState)) collapsedState[modKey] = true;
+    const isModCollapsed = isSearching ? false : Boolean(collapsedState[modKey]);
 
     const section = document.createElement("section");
     section.className = "category-section";
@@ -114,88 +107,32 @@ function render() {
     const heading = document.createElement("h2");
     heading.className = "category-title";
 
-    const trackBtn = createToggleButton(track.title, trackItems.length, isTrackCollapsed, () => {
-      collapsedState[trackKey] = !collapsedState[trackKey];
-      saveCollapsed();
-      render();
+    const grid = document.createElement("div");
+    grid.className = isModCollapsed ? "projects-grid collapsed" : "projects-grid";
+
+    const modBtn = createToggleButton(
+      formatDisplayLabel(mod.moduleName),
+      mod.items.length,
+      isModCollapsed,
+      () => {
+        const currentlyCollapsed = grid.classList.toggle("collapsed");
+        modBtn.setAttribute("aria-expanded", String(!currentlyCollapsed));
+        collapsedState[modKey] = currentlyCollapsed;
+        saveCollapsed();
+      }
+    );
+
+    mod.items.forEach((item) => {
+      const card = document.createElement("a");
+      card.className = "project-card";
+      card.href = buildHref(item.path);
+      card.innerHTML = `<span class="project-title">${formatDisplayLabel(item.title)}</span>`;
+      grid.appendChild(card);
     });
 
-    heading.appendChild(trackBtn);
+    heading.appendChild(modBtn);
     section.appendChild(heading);
-
-    const moduleMap = new Map();
-    for (const item of trackItems) {
-      const modName = item.module || "Projetos";
-      if (!moduleMap.has(modName)) moduleMap.set(modName, []);
-      moduleMap.get(modName).push(item);
-    }
-
-    const modules = Array.from(moduleMap.entries())
-      .flatMap(([moduleName, items]) => {
-        if (moduleName === "Certification Projects") {
-          return items.map((item) => ({ moduleName: item.title, items: [item], isCert: true }));
-        }
-        return [{ moduleName, items, isCert: false }];
-      })
-      .sort((a, b) => {
-        const ka = moduleOrderKey(a.moduleName, a.items);
-        const kb = moduleOrderKey(b.moduleName, b.items);
-        if (ka[0] !== kb[0]) return ka[0] - kb[0];
-        if (ka[1] !== kb[1]) return ka[1] - kb[1];
-        return naturalCompare(ka[2], kb[2]);
-      })
-      .map((mod) => ({
-        ...mod,
-        items: mod.items.slice().sort((a, b) => naturalCompare(a.title, b.title))
-      }));
-
-    const submodulesWrap = document.createElement("div");
-    submodulesWrap.className = isTrackCollapsed
-      ? "submodules-container collapsed"
-      : "submodules-container";
-    if (isTrackCollapsed) submodulesWrap.style.display = "none";
-
-    modules.forEach((mod) => {
-      const modKey = `mod:${track.key}/${mod.moduleName}`;
-      if (!(modKey in collapsedState)) collapsedState[modKey] = true;
-      const isModCollapsed = isSearching || activeFilter === "cert" ? false : Boolean(collapsedState[modKey]);
-
-      const subSection = document.createElement("div");
-      subSection.className = "submodule-section";
-
-      const subHeading = document.createElement("h3");
-      subHeading.className = "submodule-title";
-
-      const grid = document.createElement("div");
-      grid.className = isModCollapsed ? "projects-grid collapsed" : "projects-grid";
-
-      const modBtn = createToggleButton(
-        formatDisplayLabel(mod.moduleName),
-        mod.items.length,
-        isModCollapsed,
-        () => {
-          const currentlyCollapsed = grid.classList.toggle("collapsed");
-          modBtn.setAttribute("aria-expanded", String(!currentlyCollapsed));
-          collapsedState[modKey] = currentlyCollapsed;
-          saveCollapsed();
-        }
-      );
-
-      mod.items.forEach((item) => {
-        const card = document.createElement("a");
-        card.className = "project-card";
-        card.href = buildHref(item.path);
-        card.innerHTML = `<span class="project-title">${formatDisplayLabel(item.title)}</span>`;
-        grid.appendChild(card);
-      });
-
-      subHeading.appendChild(modBtn);
-      subSection.appendChild(subHeading);
-      subSection.appendChild(grid);
-      submodulesWrap.appendChild(subSection);
-    });
-
-    section.appendChild(submodulesWrap);
+    section.appendChild(grid);
     sectionsContainer.appendChild(section);
   });
 
