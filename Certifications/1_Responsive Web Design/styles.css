@@ -63,7 +63,7 @@
 .project-card {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start;
   gap: 0.75rem;
   width: 100%;
   padding: 1.05rem 1.35rem;
@@ -95,4 +95,37 @@
   border-color: rgba(34, 197, 94, 0.55);
   background: rgba(21, 128, 61, 0.28);
   color: #86efac;
+}
+
+/* Espaço mínimo entre separadores de módulos e faixas */
+.track-section {
+  margin-top: 0.35rem !important;
+}
+
+.track-section > .category-title {
+  padding-bottom: 0.25rem !important;
+  margin-bottom: 0.2rem !important;
+}
+
+.track-section > .modules-list {
+  gap: 0.1rem !important;
+  margin-top: 0 !important;
+  padding-top: 0.1rem !important;
+}
+
+.module-section {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.module-section > .category-title {
+  padding-top: 0.2rem !important;
+  padding-bottom: 0.25rem !important;
+  margin: 0 !important;
+}
+
+.module-section > .projects-grid {
+  gap: 0.35rem !important;
+  margin-top: 0.25rem !important;
+  margin-bottom: 0.35rem !important;
 }
