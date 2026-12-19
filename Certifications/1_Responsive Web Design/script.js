@@ -31,10 +31,11 @@
       const hay = `${item.title || ""} ${item.module || ""} ${item.track || ""} ${item.folder || ""} ${item.path || ""}`.toLowerCase();
       return hay.includes(q);
     });
-    const counts = { all: baseList.length, workshop: 0, lab: 0 };
+    const counts = { all: baseList.length, workshop: 0, lab: 0, done: 0, wip: 0 };
     for (const item of baseList) {
       const k = getKindSafe(item);
       if (k === "workshop") counts.workshop += 1; else counts.lab += 1;
+      if (item.wip) counts.wip += 1; else counts.done += 1;
     }
     tabButtons.forEach((btn) => {
       const filter = btn.dataset.filter || "all";
@@ -48,7 +49,7 @@
   const STORAGE_KEY = "fcc-rwd-collapsed-v9";
   let collapsedState = {};
   try {
-    collapsedState = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+    collapsedState = {};
   } catch {
     collapsedState = {};
   }
@@ -187,7 +188,7 @@
         count: items.length,
         wipCount: items.filter((i) => Boolean(i.wip)).length,
         doneCount: items.filter((i) => !i.wip).length,
-        defaultCollapsed: !shouldExpand,
+        defaultCollapsed: true,
         levelClass: "track-section",
         bodyClass: "modules-list",
         buildContent: (trackBody) => {
@@ -198,7 +199,7 @@
               count: mod.items.length,
               wipCount: mod.items.filter((i) => Boolean(i.wip)).length,
               doneCount: mod.items.filter((i) => !i.wip).length,
-              defaultCollapsed: !shouldExpand,
+              defaultCollapsed: true,
               levelClass: "module-section",
               bodyClass: "projects-grid",
               buildContent: (modBody) => {
@@ -213,7 +214,7 @@
                   const card = document.createElement("a");
                   card.className = "project-card";
                   card.href = encodePath(item.path || item.folder || "");
-                  card.innerHTML = `<span class="project-title">${formatDisplayLabel(item.title)}</span><span class="project-badges"><span class="project-badge project-badge--${kind}">${label}</span>${item.wip ? `<span class="project-badge project-badge--wip">Em desenvolvimento</span>` : ``}</span>`;
+                  card.innerHTML = `<span class="project-title">${formatDisplayLabel(item.title)}</span><span class="project-badges"><span class="project-badge project-badge--${kind}">${label}</span>${item.wip ? `<span class="project-badge project-badge--wip">Em desenvolvimento</span>` : `<span class="project-badge project-badge--done">Concluído</span>`}</span>`;
                   modBody.appendChild(card);
                 });
               }
