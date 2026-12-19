@@ -261,3 +261,4 @@
   updateThemeButton();
   render();
 })();
+

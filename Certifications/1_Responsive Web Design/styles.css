@@ -217,3 +217,225 @@ body:not(.dark-mode) .stat-badge--done {
   color: #4ade80;
   border: 1px solid rgba(74, 222, 128, 0.35);
 }
+
+
+
+
+.cert-left-title {
+  margin: 0 0 8px;
+  font-size: 1rem;
+}
+
+.cert-left-text {
+  margin: 0 0 10px;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  opacity: 0.9;
+}
+
+@media (max-width: 980px) {
+  .dashboard-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+
+
+@media (max-width: 980px) {
+  .dashboard-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .cert-left-panel {
+    width: 100%;
+    position: static;
+  }
+}
+
+
+.cert-left-panel {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  box-sizing: border-box;
+  position: sticky;
+  top: 20px;
+}
+
+.dashboard-main {
+  min-width: 0;
+  width: 100%;
+}
+
+@media (max-width: 980px) {
+  .dashboard-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .cert-left-panel {
+    position: static;
+  }
+}
+
+/* Encostar o painel lateral à margem esquerda do viewport */
+
+.cert-left-panel {
+  margin-left: 0 !important;
+  padding-left: 20px;
+}
+
+/* Encostar o painel lateral à margem esquerda do viewport */
+
+.cert-left-panel {
+  margin-left: 0 !important;
+  padding-left: 20px;
+}
+
+.dashboard-layout {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr) 260px;
+  gap: 24px;
+  align-items: start;
+  width: 100%;
+  max-width: none;
+  margin-left: 0;
+  margin-right: 0;
+}
+
+.cert-right-panel {
+  width: 100%;
+  box-sizing: border-box;
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  border-radius: 12px;
+  padding: 16px;
+  position: sticky;
+  top: 20px;
+}
+
+.cert-qr-label {
+  margin: 0 0 12px;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.qr-placeholder {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 10px;
+  border: 1.5px dashed rgba(148, 163, 184, 0.45);
+  background: rgba(2, 6, 23, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.qr-placeholder-text {
+  font-size: 0.85rem;
+  opacity: 0.7;
+}
+
+@media (max-width: 1220px) {
+  .dashboard-layout {
+    grid-template-columns: 240px minmax(0, 1fr);
+  }
+
+  .cert-right-panel {
+    grid-column: 1 / -1;
+    position: static;
+    max-width: 280px;
+  }
+}
+
+@media (max-width: 980px) {
+  .dashboard-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .cert-right-panel {
+    max-width: none;
+  }
+}
+
+/* Alargar a coluna central mantendo a largura das laterais */
+.dashboard-layout {
+  grid-template-columns: 260px minmax(0, 1fr) 260px !important;
+  gap: 24px !important;
+  width: calc(100vw - 32px) !important;
+  max-width: none !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+
+.dashboard-main {
+  min-width: 0 !important;
+  width: 100% !important;
+}
+
+.cert-left-panel,
+.cert-right-panel {
+  width: 260px !important;
+  max-width: 260px !important;
+  flex-shrink: 0 !important;
+}
+
+/* Ajuste final: sem overflow horizontal e com margem mínima à esquerda */
+html,
+body {
+  overflow-x: hidden;
+}
+
+.dashboard-layout {
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+  grid-template-columns: 240px minmax(0, 1fr) 240px !important;
+  gap: 20px !important;
+  padding-left: 16px !important;
+  padding-right: 16px !important;
+}
+
+.cert-left-panel,
+.cert-right-panel {
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
+/* Contentor principal e body encostados à esquerda */
+html,
+body {
+  margin: 0 !important;
+  padding: 0 !important;
+  width: 100% !important;
+  max-width: none !important;
+  overflow-x: hidden;
+}
+
+body > .container,
+body > .wrapper,
+body > .page,
+body > main,
+body > .app,
+body > div {
+  margin-left: 0 !important;
+  max-width: none !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+.dashboard-layout {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 16px 16px 16px 0 !important;
+  box-sizing: border-box !important;
+  grid-template-columns: 240px minmax(0, 1fr) 240px !important;
+  gap: 20px !important;
+}
+
+.cert-left-panel {
+  margin-left: 0 !important;
+  padding-left: 16px !important;
+  border-radius: 0 12px 12px 0 !important;
+}
