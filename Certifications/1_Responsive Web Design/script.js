@@ -43,7 +43,7 @@
   const tabButtons = Array.from(document.querySelectorAll(".tab-btn"));
   let activeFilter = "all";
 
-  const COLLAPSED_STORAGE_KEY = "fcc-rwd-collapsed-v7";
+  const COLLAPSED_STORAGE_KEY = "fcc-rwd-collapsed-v8";
   let collapsedState = {};
   try {
     collapsedState = JSON.parse(localStorage.getItem(COLLAPSED_STORAGE_KEY) || "{}");
@@ -76,8 +76,7 @@
   const getProjectKind = (item) => {
     if (item && (item.kind === "workshop" || item.kind === "lab")) return item.kind;
     const text = `${item.module || ""} ${item.title || ""} ${item.folder || ""} ${item.path || ""}`.toLowerCase();
-    if (text.includes("workshop")) return "workshop";
-    return "lab";
+    return text.includes("workshop") ? "workshop" : "lab";
   };
 
   const matchesFilter = (item, filter) => {

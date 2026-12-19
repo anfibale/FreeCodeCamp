@@ -1,348 +1,187 @@
-/* FCC_NUMERIC_SORT_PATCH */
-function fccModuleOrder(mod) {
-  if (typeof mod.order === "number" && Number.isFinite(mod.order) && mod.order !== 999999) {
-    return mod.order;
-  }
-  const first = (mod.items && mod.items[0]) || {};
-  if (typeof first.moduleOrder === "number" && Number.isFinite(first.moduleOrder)) {
-    return first.moduleOrder;
-  }
-  const seg = String(first.path || first.folder || "").split("/")[0] || "";
-  const m = seg.match(/^(\d+)/);
-  return m ? parseInt(m[1], 10) : 999999;
-}
-function fccItemOrder(item) {
-  const seg = String((item && (item.path || item.folder)) || "").split("/").pop() || "";
-  const m = seg.match(/^(\d+)/);
-  return m ? parseInt(m[1], 10) : 999999;
-}
+(() => {
+  const rawProjects =
+    (Array.isArray(window.PROJECTS_DATA) && window.PROJECTS_DATA) ||
+    (Array.isArray(window.JS_PROJECTS_DATA) && window.JS_PROJECTS_DATA) ||
+    [];
 
-const rawProjects = Array.isArray(window.CERT_5_PROJECTS_DATA)
-  ? window.CERT_5_PROJECTS_DATA
-  : Array.isArray(window.PROJECTS_DATA)
-    ? window.PROJECTS_DATA
-    : Array.isArray(window.FCC_PROJECTS)
-      ? window.FCC_PROJECTS
-      : [];
-
-const CERT_ID = "5";
-const sectionsContainer = document.getElementById("sections-container");
-const searchInput = document.getElementById("search-input");
-const noResults = document.getElementById("no-results");
-const themeToggle = document.getElementById("theme-toggle");
-
-function ensureFilterButtons() {
-  const container =
-    document.querySelector(".tabs, .filters, .filter-tabs") ||
-    document.querySelector(".tab-btn")?.parentElement;
-
-  const desired = [
-    { filter: "all", label: "Todas" },
-    { filter: "workshop", label: "Workshops" },
-    { filter: "lab", label: "Labs" },
-    { filter: "bonus", label: "Bonus Projects" }
-  ];
-
-  let buttons = Array.from(document.querySelectorAll(".tab-btn"));
-
-  if (container && buttons.length !== desired.length) {
-    container.innerHTML = "";
-    buttons = desired.map((cfg, idx) => {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = idx === 0 ? "tab-btn active" : "tab-btn";
-      btn.dataset.filter = cfg.filter;
-      btn.textContent = cfg.label;
-      container.appendChild(btn);
-      return btn;
-    });
-  } else {
-    buttons.forEach((btn, idx) => {
-      const cfg = desired[idx];
-      if (!cfg) return;
-      btn.dataset.filter = cfg.filter;
-      btn.textContent = cfg.label;
-      btn.classList.toggle("active", idx === 0);
-    });
-  }
-
-  return buttons;
-}
-
-const tabButtons = ensureFilterButtons();
-let activeFilter = "all";
-
-const COLLAPSED_STORAGE_KEY = `fcc-cert-${CERT_ID}-collapsed-v3`;
-let collapsedState = {};
-try {
-  const savedCollapsed = localStorage.getItem(COLLAPSED_STORAGE_KEY);
-  collapsedState = savedCollapsed ? JSON.parse(savedCollapsed) : {};
-} catch {
-  collapsedState = {};
-}
-
-function saveCollapsedState() {
-  try {
-    localStorage.setItem(COLLAPSED_STORAGE_KEY, JSON.stringify(collapsedState));
-  } catch {}
-}
-
-function formatDisplayLabel(label) {
-  return String(label || "").replace(/^\d+[_.-]?\s*/, "");
-}
-
-function leadingOrderNum(text) {
-  const match = String(text || "").match(/^\s*(\d+)/);
-  return match ? Number(match[1]) : Number.POSITIVE_INFINITY;
-}
-
-function normalizeName(text) {
-  return formatDisplayLabel(text).toLowerCase().replace(/\s+/g, " ").trim();
-}
-
-function encodePath(relPath) {
-  const clean = String(relPath || "").replace(/^\/+|\/+$/g, "");
-  if (!clean) return "#";
-  return `${clean}/index.html`
-    .split("/")
-    .map((segment) => encodeURIComponent(segment))
-    .join("/");
-}
-
-function getProjectCategory(item) {
-  if (item && (item.kind === "workshop" || item.kind === "lab" || item.kind === "bonus")) return item.kind;
-  const text = `${item.module || ""} ${item.title || ""} ${item.folder || ""} ${item.path || ""}`.toLowerCase();
-  if (/\(bonus project\)|\(certification project\)/.test(text) || (text.includes("bonus") && /\(lab\)/.test(text))) return "bonus";
-  if (/\(lab\)|\blabs?\b/.test(text)) return "lab";
-  if (/\(workshop\)|\bworkshops?\b/.test(text)) return "workshop";
-  if (text.includes("bonus")) return "bonus";
-  return "other";
-}
-
-function matchesFilter(item, filter) {
-  if (filter === "all") return true;
-  return getProjectCategory(item) === filter;
-}
-
-function sortItems(items) {
-  return items.slice().sort((a, b) => {
-    const oa = leadingOrderNum((a.path || a.folder || "").split("/").pop() || a.title);
-    const ob = leadingOrderNum((b.path || b.folder || "").split("/").pop() || b.title);
-    if (oa !== ob) return oa - ob;
-    return String(a.title || "").localeCompare(String(b.title || ""), "en", { numeric: true });
-  });
-}
-
-function buildCardsGrid(items) {
-  const grid = document.createElement("div");
-  grid.className = "projects-grid";
-  sortItems(items).forEach((item) => {
-    const card = document.createElement("a");
-    card.className = "project-card";
-    card.href = encodePath(item.path || item.folder || "");
-    card.innerHTML = `<span class="project-title">${formatDisplayLabel(item.title)}</span>`;
-    grid.appendChild(card);
-  });
-  return grid;
-}
-
-function createCollapsibleSection({ key, title, count, defaultCollapsed, levelClass, bodyClass, buildContent }) {
-  if (!(key in collapsedState)) {
-    collapsedState[key] = defaultCollapsed;
-  }
-  const isCollapsed = Boolean(collapsedState[key]);
-
-  const section = document.createElement("section");
-  section.className = `category-section ${levelClass}`;
-
-  const heading = document.createElement("h2");
-  heading.className = "category-title";
-
-  const toggleBtn = document.createElement("button");
-  toggleBtn.type = "button";
-  toggleBtn.className = "collapse-btn";
-  toggleBtn.setAttribute("aria-expanded", String(!isCollapsed));
-  toggleBtn.innerHTML = `
-    <span class="collapse-arrow" aria-hidden="true">▾</span>
-    <span>${formatDisplayLabel(title)}</span>
-    <span class="count-badge">${count}</span>
-  `;
-
-  const body = document.createElement("div");
-  body.className = isCollapsed ? `${bodyClass} collapsed` : bodyClass;
-
-  toggleBtn.addEventListener("click", () => {
-    const currentlyCollapsed = body.classList.toggle("collapsed");
-    toggleBtn.setAttribute("aria-expanded", String(!currentlyCollapsed));
-    collapsedState[key] = currentlyCollapsed;
-    saveCollapsedState();
-
-    if (!currentlyCollapsed && body.childElementCount === 0 && typeof buildContent === "function") {
-      buildContent(body);
-    }
-  });
-
-  if (!isCollapsed && typeof buildContent === "function") {
-    buildContent(body);
-  }
-
-  heading.appendChild(toggleBtn);
-  section.appendChild(heading);
-  section.appendChild(body);
-  return section;
-}
-
-function buildTracks() {
-  const map = new Map();
-  rawProjects.forEach((p) => {
-    const trackKey = String(p.track || "0_Geral");
-    if (!map.has(trackKey)) {
-      map.set(trackKey, {
-        key: trackKey,
-        title: formatDisplayLabel(trackKey) || trackKey,
-        order: leadingOrderNum(trackKey),
-        items: []
-      });
-    }
-    map.get(trackKey).items.push(p);
-  });
-  return Array.from(map.values()).sort((a, b) => {
-    if (a.order !== b.order) return a.order - b.order;
-    return a.title.localeCompare(b.title, "en", { numeric: true });
-  });
-}
-
-const tracks = buildTracks();
-
-function render() {
+  const sectionsContainer = document.getElementById("sections-container");
+  const searchInput = document.getElementById("search-input");
+  const noResults = document.getElementById("no-results");
+  const themeToggle = document.getElementById("theme-toggle");
   if (!sectionsContainer) return;
 
-  const query = (searchInput ? searchInput.value : "").toLowerCase().trim();
-  const isSearching = query.length > 0;
-  const shouldExpand = isSearching || activeFilter !== "all";
-  sectionsContainer.innerHTML = "";
-  let totalVisible = 0;
+  const tabButtons = Array.from(document.querySelectorAll(".tab-btn"));
+  let activeFilter = "all";
 
-  tracks.forEach((track) => {
-    const filteredItems = track.items.filter((item) => {
-      if (!matchesFilter(item, activeFilter)) return false;
-      if (!query) return true;
-      const hay = `${item.title || ""} ${item.module || ""} ${item.folder || ""} ${item.path || ""}`.toLowerCase();
-      return hay.includes(query);
+  const STORAGE_KEY = `fcc-cert-collapsed:${location.pathname}`;
+  let collapsedState = {};
+  try {
+    collapsedState = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+  } catch {
+    collapsedState = {};
+  }
+
+  const saveCollapsed = () => {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(collapsedState));
+    } catch {}
+  };
+
+  const formatLabel = (text) => String(text || "").replace(/^\d+[_.-]?\s*/, "");
+  const leadingOrder = (text) => {
+    const m = String(text || "").match(/^\s*(\d+)/);
+    return m ? Number(m[1]) : Number.POSITIVE_INFINITY;
+  };
+
+  const getKind = (item) => {
+    if (item && (item.kind === "workshop" || item.kind === "lab")) return item.kind;
+    const hay = `${item.title || ""} ${item.folder || ""} ${item.path || ""}`.toLowerCase();
+    return hay.includes("workshop") ? "workshop" : "lab";
+  };
+
+  const encodePath = (relPath) => {
+    const clean = String(relPath || "").replace(/^\/+|\/+$/g, "");
+    if (!clean) return "#";
+    return `${clean}/index.html`
+      .split("/")
+      .map((seg) => encodeURIComponent(seg))
+      .join("/");
+  };
+
+  const createSection = ({ key, title, count, defaultCollapsed, levelClass, bodyClass, buildContent }) => {
+    if (!(key in collapsedState)) collapsedState[key] = defaultCollapsed;
+    const isCollapsed = Boolean(collapsedState[key]);
+
+    const section = document.createElement("section");
+    section.className = `category-section ${levelClass}`;
+
+    const heading = document.createElement("h2");
+    heading.className = "category-title";
+
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "collapse-btn";
+    btn.setAttribute("aria-expanded", String(!isCollapsed));
+    btn.innerHTML = `
+      <span class="collapse-arrow" aria-hidden="true">▾</span>
+      <span>${formatLabel(title)}</span>
+      <span class="count-badge">${count}</span>
+    `;
+
+    const body = document.createElement("div");
+    body.className = isCollapsed ? `${bodyClass} collapsed` : bodyClass;
+    body.hidden = isCollapsed;
+
+    btn.addEventListener("click", () => {
+      const nowCollapsed = body.classList.toggle("collapsed");
+      body.hidden = nowCollapsed;
+      btn.setAttribute("aria-expanded", String(!nowCollapsed));
+      collapsedState[key] = nowCollapsed;
+      saveCollapsed();
+      if (!nowCollapsed && body.childElementCount === 0 && typeof buildContent === "function") {
+        buildContent(body);
+      }
     });
 
-    if (filteredItems.length === 0) return;
-    totalVisible += filteredItems.length;
+    if (!isCollapsed && typeof buildContent === "function") buildContent(body);
 
-    const moduleMap = new Map();
-    filteredItems.forEach((item) => {
-      const modTitle = formatDisplayLabel(item.module || "") || track.title;
-      const key = normalizeName(modTitle);
-      if (!moduleMap.has(key)) {
-        moduleMap.set(key, {
-          title: modTitle,
-          order: typeof item.moduleOrder === "number" ? item.moduleOrder : leadingOrderNum(item.module || ""),
+    heading.appendChild(btn);
+    section.append(heading, body);
+    return section;
+  };
+
+  const render = () => {
+    const q = (searchInput?.value || "").toLowerCase().trim();
+    const shouldExpand = q.length > 0 || activeFilter !== "all";
+
+    const filtered = rawProjects.filter((item) => {
+      const kind = getKind(item);
+      if (activeFilter !== "all" && kind !== activeFilter) return false;
+      if (!q) return true;
+      const hay = `${item.title || ""} ${item.module || ""} ${item.folder || ""} ${item.path || ""}`.toLowerCase();
+      return hay.includes(q);
+    });
+
+    sectionsContainer.innerHTML = "";
+    if (!filtered.length) {
+      noResults?.classList.remove("hidden");
+      return;
+    }
+    noResults?.classList.add("hidden");
+
+    const groups = new Map();
+    for (const item of filtered) {
+      const mod = item.module || "Projetos";
+      if (!groups.has(mod)) {
+        groups.set(mod, {
+          title: mod,
+          order: typeof item.moduleOrder === "number" ? item.moduleOrder : leadingOrder(mod),
           items: []
         });
       }
-      moduleMap.get(key).items.push(item);
-    });
+      groups.get(mod).items.push(item);
+    }
 
-    const modules = Array.from(moduleMap.values()).sort((a, b) => {
-      const diff = fccModuleOrder(a) - fccModuleOrder(b);
-      if (diff !== 0) return diff;
-      return String(a.title || "").localeCompare(String(b.title || ""));
-    });
+    const modules = Array.from(groups.values()).sort((a, b) =>
+      a.order !== b.order ? a.order - b.order : a.title.localeCompare(b.title, "en", { numeric: true })
+    );
 
-    const isSingleSameModule =
-      modules.length === 1 && normalizeName(modules[0].title) === normalizeName(track.title);
+    for (const mod of modules) {
+      const sorted = mod.items.slice().sort((a, b) => {
+        const oa = a.order ?? leadingOrder(a.folder || a.title);
+        const ob = b.order ?? leadingOrder(b.folder || b.title);
+        return oa !== ob ? oa - ob : String(a.title || "").localeCompare(String(b.title || ""), "en", { numeric: true });
+      });
 
-    const trackSection = createCollapsibleSection({
-      key: `track:${track.key}`,
-      title: track.title,
-      count: filteredItems.length,
-      defaultCollapsed: !shouldExpand,
-      levelClass: "track-section",
-      bodyClass: isSingleSameModule ? "projects-grid" : "modules-list",
-      buildContent: (trackBody) => {
-        if (isSingleSameModule) {
-          const grid = buildCardsGrid(modules[0].items);
-          while (grid.firstChild) {
-            trackBody.appendChild(grid.firstChild);
+      const sec = createSection({
+        key: `mod:${mod.title}`,
+        title: mod.title,
+        count: sorted.length,
+        defaultCollapsed: !shouldExpand,
+        levelClass: "module-section",
+        bodyClass: "projects-grid",
+        buildContent: (body) => {
+          for (const item of sorted) {
+            const kind = getKind(item);
+            const label = kind === "workshop" ? "Workshop" : "Lab";
+            const a = document.createElement("a");
+            a.className = "project-card";
+            a.href = encodePath(item.path || item.folder || "");
+            a.innerHTML = `<span class="project-title">${formatLabel(item.title)}</span><span class="project-badge project-badge--${kind}">${label}</span>`;
+            body.appendChild(a);
           }
-          return;
         }
+      });
+      sectionsContainer.appendChild(sec);
+    }
+  };
 
-        modules.forEach((mod) => {
-          const modSection = createCollapsibleSection({
-            key: `mod:${track.key}:${normalizeName(mod.title)}`,
-            title: mod.title,
-            count: mod.items.length,
-            defaultCollapsed: !shouldExpand,
-            levelClass: "module-section",
-            bodyClass: "projects-grid",
-            buildContent: (modBody) => {
-              const grid = buildCardsGrid(mod.items);
-              while (grid.firstChild) {
-                modBody.appendChild(grid.firstChild);
-              }
-            }
-          });
-          trackBody.appendChild(modSection);
-        });
-      }
+  searchInput?.addEventListener("input", render);
+  tabButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      tabButtons.forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      activeFilter = btn.dataset.filter || "all";
+      render();
     });
-
-    sectionsContainer.appendChild(trackSection);
   });
 
-  if (noResults) {
-    noResults.classList.toggle("hidden", totalVisible > 0);
-  }
-}
+  const updateTheme = () => {
+    if (!themeToggle) return;
+    themeToggle.textContent = document.body.classList.contains("dark-mode") ? "☀️ Modo Claro" : "🌙 Modo Escuro";
+  };
 
-if (searchInput) {
-  searchInput.addEventListener("input", render);
-}
+  let savedTheme = null;
+  try { savedTheme = localStorage.getItem("fcc-theme"); } catch {}
+  if (savedTheme === "light") document.body.classList.remove("dark-mode");
+  else document.body.classList.add("dark-mode");
 
-tabButtons.forEach((btn) => {
-  btn.addEventListener("click", () => {
-    tabButtons.forEach((b) => b.classList.remove("active"));
-    btn.classList.add("active");
-    activeFilter = btn.dataset.filter || "all";
-    render();
-  });
-});
-
-function updateThemeButton() {
-  if (!themeToggle) return;
-  const isDark = document.body.classList.contains("dark-mode");
-  themeToggle.textContent = isDark ? "☀️ Modo Claro" : "🌙 Modo Escuro";
-}
-
-let savedTheme = null;
-try {
-  savedTheme = localStorage.getItem("fcc-theme");
-} catch {}
-
-if (savedTheme === "light") {
-  document.body.classList.remove("dark-mode");
-} else {
-  document.body.classList.add("dark-mode");
-  if (!savedTheme) {
-    try { localStorage.setItem("fcc-theme", "dark"); } catch {}
-  }
-}
-
-if (themeToggle) {
-  themeToggle.addEventListener("click", () => {
+  themeToggle?.addEventListener("click", () => {
     document.body.classList.toggle("dark-mode");
-    try {
-      localStorage.setItem("fcc-theme", document.body.classList.contains("dark-mode") ? "dark" : "light");
-    } catch {}
-    updateThemeButton();
+    try { localStorage.setItem("fcc-theme", document.body.classList.contains("dark-mode") ? "dark" : "light"); } catch {}
+    updateTheme();
   });
-}
 
-updateThemeButton();
-render();
+  updateTheme();
+  render();
+})();
