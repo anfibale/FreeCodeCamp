@@ -30,10 +30,11 @@
       const hay = `${item.title || ""} ${item.module || ""} ${item.track || ""} ${item.folder || ""} ${item.path || ""}`.toLowerCase();
       return hay.includes(q);
     });
-    const counts = { all: baseList.length, workshop: 0, lab: 0 };
+    const counts = { all: baseList.length, workshop: 0, lab: 0, done: 0, wip: 0 };
     for (const item of baseList) {
       const k = getKindSafe(item);
       if (k === "workshop") counts.workshop += 1; else counts.lab += 1;
+      if (item.wip) counts.wip += 1; else counts.done += 1;
     }
     tabButtons.forEach((btn) => {
       const filter = btn.dataset.filter || "all";
@@ -104,7 +105,9 @@
     if (typeof updateFilterCounts === "function") updateFilterCounts();
     const q = (searchInput?.value || "").toLowerCase().trim();
     const items = rawProjects.filter((item) => {
-      if (activeFilter !== "all" && getKind(item) !== activeFilter) return false;
+      if (activeFilter === "done" && item.wip) return false;
+      if (activeFilter === "wip" && !item.wip) return false;
+      if (activeFilter !== "all" && activeFilter !== "done" && activeFilter !== "wip" && getKind(item) !== activeFilter) return false;
       if (!q) return true;
       return `${item.title || ""} ${item.module || ""} ${item.track || ""} ${item.folder || ""}`.toLowerCase().includes(q);
     });
@@ -138,7 +141,7 @@
           const a = document.createElement("a");
           a.className = "project-card";
           a.href = encodePath(item.path || item.folder || "");
-          a.innerHTML = `<span class="project-title">${formatDisplayLabel(item.title)}</span><span class="project-badges"><span class="project-badge project-badge--${kind}">${label}</span>${item.wip ? `<span class="project-badge project-badge--wip">Em desenvolvimento</span>` : ``}</span>`;
+          a.innerHTML = `<span class="project-title">${formatDisplayLabel(item.title)}</span><span class="project-badges"><span class="project-badge project-badge--${kind}">${label}</span>${item.wip ? `<span class="project-badge project-badge--wip">Em desenvolvimento</span>` : `<span class="project-badge project-badge--done">Concluído</span>`}</span>`;
           body.appendChild(a);
         }
       });
