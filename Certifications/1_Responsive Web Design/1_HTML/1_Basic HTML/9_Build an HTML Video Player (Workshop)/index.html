@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Build an HTML Video Player (Workshop) - freeCodeCamp</title>
+  <title>Build an HTML Video Player (Workshop) - Em desenvolvimento</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body class="dark-mode">
@@ -15,42 +15,19 @@
           <path d="M13.5.67s.74 2.65.74 4.8c0 2.06-1.35 3.73-3.41 3.73-2.07 0-3.63-1.67-3.63-3.73l.03-.36C5.21 7.51 4 10.62 4 14c0 4.42 3.58 8 8 8s8-3.58 8-8C20 8.61 17.41 3.8 13.5.67zM11.71 19c-1.78 0-3.22-1.4-3.22-3.14 0-1.62 1.05-2.76 2.81-3.12 1.77-.36 3.6-1.21 4.62-2.58.39 1.29.59 2.65.59 4.04 0 2.65-2.15 4.8-4.8 4.8z"/>
         </svg>
       </div>
-      <nav class="header-context" aria-label="Caminho do projeto">Responsive Web Design / HTML / Basic HTML / Build an HTML Video Player (Workshop)</nav>
+      <nav class="header-context">Responsive Web Design / HTML / Basic HTML / Build an HTML Video Player (Workshop)</nav>
     </div>
-
     <div class="header-actions">
       <a class="back-btn" href="../../../index.html">Voltar</a>
-      <button id="theme-toggle" class="theme-btn" type="button" aria-label="Alternar tema">☀️ Modo Claro</button>
+      <button id="theme-toggle" class="theme-btn" type="button">☀️ Modo Claro</button>
     </div>
   </header>
 
   <main class="container">
-    <section class="dev-card">
-      <h1>Working with the HTML Video Element</h1>
-      <video
-        width="640"
-        loop
-        controls
-        muted
-        poster="https://cdn.freecodecamp.org/curriculum/labs/past-event2.jpg"
-      >
-        <source
-          src="https://cdn.freecodecamp.org/curriculum/labs/what-is-the-map-method-and-how-does-it-work.mp4"
-          type="video/mp4"
-        >
-        <source
-          src="https://cdn.freecodecamp.org/curriculum/labs/mapmethod.webm"
-          type="video/webm"
-        >
-        <source
-          src="https://cdn.freecodecamp.org/curriculum/labs/mapmethod.ogg"
-          type="video/ogg"
-        >
-        <source
-          src="https://cdn.freecodecamp.org/curriculum/labs/mapmethod.mov"
-          type="video/quicktime"
-        >
-      </video>
+    <section class="wip-card">
+      <span class="wip-badge">Em desenvolvimento</span>
+      <h1 class="wip-title">Build an HTML Video Player (Workshop)</h1>
+      <p class="wip-text">Este projeto encontra-se em desenvolvimento.</p>
     </section>
   </main>
 
@@ -79,25 +56,6 @@
       </div>
     </section>
   </footer>
-
-  <script>
-    const themeToggle = document.getElementById("theme-toggle");
-    function updateThemeButton() {
-      const isDark = document.body.classList.contains("dark-mode");
-      themeToggle.textContent = isDark ? "☀️ Modo Claro" : "🌙 Modo Escuro";
-    }
-    const savedTheme = localStorage.getItem("fcc-theme");
-    if (savedTheme === "light") {
-      document.body.classList.remove("dark-mode");
-    } else {
-      document.body.classList.add("dark-mode");
-    }
-    themeToggle.addEventListener("click", () => {
-      document.body.classList.toggle("dark-mode");
-      localStorage.setItem("fcc-theme", document.body.classList.contains("dark-mode") ? "dark" : "light");
-      updateThemeButton();
-    });
-    updateThemeButton();
-  </script>
+  <script src="script.js"></script>
 </body>
 </html>

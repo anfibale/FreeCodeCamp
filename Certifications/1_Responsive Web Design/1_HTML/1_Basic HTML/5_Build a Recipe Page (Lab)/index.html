@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Build a Recipe Page (Lab) - freeCodeCamp</title>
+  <title>Build a Recipe Page (Lab) - Em desenvolvimento</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body class="dark-mode">
@@ -15,50 +15,19 @@
           <path d="M13.5.67s.74 2.65.74 4.8c0 2.06-1.35 3.73-3.41 3.73-2.07 0-3.63-1.67-3.63-3.73l.03-.36C5.21 7.51 4 10.62 4 14c0 4.42 3.58 8 8 8s8-3.58 8-8C20 8.61 17.41 3.8 13.5.67zM11.71 19c-1.78 0-3.22-1.4-3.22-3.14 0-1.62 1.05-2.76 2.81-3.12 1.77-.36 3.6-1.21 4.62-2.58.39 1.29.59 2.65.59 4.04 0 2.65-2.15 4.8-4.8 4.8z"/>
         </svg>
       </div>
-      <nav class="header-context" aria-label="Caminho do projeto">Responsive Web Design / HTML / Basic HTML / Build a Recipe Page (Lab)</nav>
+      <nav class="header-context">Responsive Web Design / HTML / Basic HTML / Build a Recipe Page (Lab)</nav>
     </div>
-
     <div class="header-actions">
       <a class="back-btn" href="../../../index.html">Voltar</a>
-      <button id="theme-toggle" class="theme-btn" type="button" aria-label="Alternar tema">☀️ Modo Claro</button>
+      <button id="theme-toggle" class="theme-btn" type="button">☀️ Modo Claro</button>
     </div>
   </header>
 
   <main class="container">
-    <section class="dev-card">
-      <span class="eyebrow">Weeknight Kitchen</span>
-    <h1>Lemon Garlic Herb Pasta</h1>
-    <p>A bright, silky weeknight pasta tossed with toasted garlic, fresh lemon zest, olive oil, and fragrant garden herbs.</p>
-
-    <div class="meta" aria-label="Recipe overview">
-      <span><strong>Prep:</strong> 10 mins</span>
-      <span><strong>Cook:</strong> 15 mins</span>
-      <span><strong>Servings:</strong> 4</span>
-    </div>
-
-    <figure>
-      <img src="https://cdn.freecodecamp.org/curriculum/labs/recipe.jpg" alt="A bowl of freshly cooked pasta garnished with herbs and lemon">
-      <figcaption>Finish with grated Parmesan and cracked black pepper right before serving.</figcaption>
-    </figure>
-
-    <h2>Ingredients</h2>
-    <ul>
-      <li>340 g (12 oz) spaghetti or linguine</li>
-      <li>4 tbsp extra-virgin olive oil, plus extra for drizzling</li>
-      <li>5 cloves garlic, thinly sliced</li>
-      <li>1 large lemon, zested and juiced</li>
-      <li>1/2 cup freshly grated Parmesan cheese</li>
-      <li>1/3 cup fresh flat-leaf parsley and basil, finely chopped</li>
-      <li>1/2 tsp fine sea salt and 1/4 tsp crushed red pepper flakes</li>
-    </ul>
-
-    <h2>Instructions</h2>
-    <ol>
-      <li>Bring a large pot of salted water to a boil and cook the pasta until al dente; reserve 1/2 cup of starchy pasta water before draining.</li>
-      <li>Warm the olive oil in a wide skillet over medium-low heat, then add the garlic and red pepper flakes and cook for 1 to 2 minutes until fragrant without browning.</li>
-      <li>Add the lemon zest, lemon juice, and 1/3 cup of reserved pasta water to the skillet, swirling to form a light emulsion.</li>
-      <li>Transfer the drained pasta and Parmesan into the skillet, toss vigorously (adding more pasta water if needed), and finish with fresh herbs and sea salt.</li>
-    </ol>
+    <section class="wip-card">
+      <span class="wip-badge">Em desenvolvimento</span>
+      <h1 class="wip-title">Build a Recipe Page (Lab)</h1>
+      <p class="wip-text">Este projeto encontra-se em desenvolvimento.</p>
     </section>
   </main>
 
@@ -87,25 +56,6 @@
       </div>
     </section>
   </footer>
-
-  <script>
-    const themeToggle = document.getElementById("theme-toggle");
-    function updateThemeButton() {
-      const isDark = document.body.classList.contains("dark-mode");
-      themeToggle.textContent = isDark ? "☀️ Modo Claro" : "🌙 Modo Escuro";
-    }
-    const savedTheme = localStorage.getItem("fcc-theme");
-    if (savedTheme === "light") {
-      document.body.classList.remove("dark-mode");
-    } else {
-      document.body.classList.add("dark-mode");
-    }
-    themeToggle.addEventListener("click", () => {
-      document.body.classList.toggle("dark-mode");
-      localStorage.setItem("fcc-theme", document.body.classList.contains("dark-mode") ? "dark" : "light");
-      updateThemeButton();
-    });
-    updateThemeButton();
-  </script>
+  <script src="script.js"></script>
 </body>
 </html>

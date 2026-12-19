@@ -1,0 +1,1224 @@
+window.CERT_2_PROJECTS_DATA = [
+  {
+    "title": "Build a Greeting Bot",
+    "module": "Variables and Strings",
+    "moduleOrder": 1,
+    "track": "Variables and Strings",
+    "kind": "workshop",
+    "folder": "1_Variables and Strings/1_Build a Greeting Bot (Workshop)",
+    "path": "1_Variables and Strings/1_Build a Greeting Bot (Workshop)"
+  }
+,
+  {
+    "title": "Build a JavaScript Trivia Bot",
+    "module": "Variables and Strings",
+    "moduleOrder": 1,
+    "track": "Variables and Strings",
+    "kind": "bonus",
+    "folder": "1_Variables and Strings/2_Build a JavaScript Trivia Bot (Bonus Projects)",
+    "path": "1_Variables and Strings/2_Build a JavaScript Trivia Bot (Bonus Projects)"
+  }
+,
+  {
+    "title": "Build a Sentence Maker",
+    "module": "Variables and Strings",
+    "moduleOrder": 1,
+    "track": "Variables and Strings",
+    "kind": "bonus",
+    "folder": "1_Variables and Strings/3_Build a Sentence Maker (Bonus Projects)",
+    "path": "1_Variables and Strings/3_Build a Sentence Maker (Bonus Projects)"
+  }
+,
+  {
+    "title": "Build a String Inspector",
+    "module": "Variables and Strings",
+    "moduleOrder": 1,
+    "track": "Variables and Strings",
+    "kind": "workshop",
+    "folder": "1_Variables and Strings/4_Build a String Inspector (Workshop)",
+    "path": "1_Variables and Strings/4_Build a String Inspector (Workshop)"
+  }
+,
+  {
+    "title": "Build a String Formatter",
+    "module": "Variables and Strings",
+    "moduleOrder": 1,
+    "track": "Variables and Strings",
+    "kind": "workshop",
+    "folder": "1_Variables and Strings/5_Build a String Formatter (Workshop)",
+    "path": "1_Variables and Strings/5_Build a String Formatter (Workshop)"
+  }
+,
+  {
+    "title": "Build a String Transformer",
+    "module": "Variables and Strings",
+    "moduleOrder": 1,
+    "track": "Variables and Strings",
+    "kind": "workshop",
+    "folder": "1_Variables and Strings/6_Build a String Transformer (Workshop)",
+    "path": "1_Variables and Strings/6_Build a String Transformer (Workshop)"
+  }
+,
+  {
+    "title": "Build a Planets Tablist",
+    "module": "JavaScript and Accessibility",
+    "moduleOrder": 10,
+    "track": "JavaScript and Accessibility",
+    "kind": "workshop",
+    "folder": "10_JavaScript and Accessibility/1_Build a Planets Tablist (Workshop)",
+    "path": "10_JavaScript and Accessibility/1_Build a Planets Tablist (Workshop)"
+  }
+,
+  {
+    "title": "Build a Theme Switcher",
+    "module": "JavaScript and Accessibility",
+    "moduleOrder": 10,
+    "track": "JavaScript and Accessibility",
+    "kind": "bonus",
+    "folder": "10_JavaScript and Accessibility/2_Build a Theme Switcher (Bonus Projects)",
+    "path": "10_JavaScript and Accessibility/2_Build a Theme Switcher (Bonus Projects)"
+  }
+,
+  {
+    "title": "Build a Library Book Search",
+    "module": "Debugging",
+    "moduleOrder": 11,
+    "track": "Debugging",
+    "kind": "workshop",
+    "folder": "11_Debugging/1_Build a Library Book Search (Workshop)",
+    "path": "11_Debugging/1_Build a Library Book Search (Workshop)"
+  }
+,
+  {
+    "title": "Debugging a Registration Form",
+    "module": "Debugging",
+    "moduleOrder": 11,
+    "track": "Debugging",
+    "kind": "workshop",
+    "folder": "11_Debugging/2_Debugging a Registration Form (Workshop)",
+    "path": "11_Debugging/2_Debugging a Registration Form (Workshop)"
+  }
+,
+  {
+    "title": "Debug a Random Background Color Changer",
+    "module": "Debugging",
+    "moduleOrder": 11,
+    "track": "Debugging",
+    "kind": "bonus",
+    "folder": "11_Debugging/3_Debug a Random Background Color Changer (Bonus Projects)",
+    "path": "11_Debugging/3_Debug a Random Background Color Changer (Bonus Projects)"
+  }
+,
+  {
+    "title": "Build a Spam Filter",
+    "module": "Basic Regex",
+    "moduleOrder": 12,
+    "track": "Basic Regex",
+    "kind": "workshop",
+    "folder": "12_Basic Regex/1_Build a Spam Filter (Workshop)",
+    "path": "12_Basic Regex/1_Build a Spam Filter (Workshop)"
+  }
+,
+  {
+    "title": "Build a Palindrome Checker",
+    "module": "Basic Regex",
+    "moduleOrder": 12,
+    "track": "Basic Regex",
+    "kind": "bonus",
+    "folder": "12_Basic Regex/2_Build a Palindrome Checker (Bonus Projects)",
+    "path": "12_Basic Regex/2_Build a Palindrome Checker (Bonus Projects)"
+  }
+,
+  {
+    "title": "Build a RegEx Sandbox",
+    "module": "Basic Regex",
+    "moduleOrder": 12,
+    "track": "Basic Regex",
+    "kind": "bonus",
+    "folder": "12_Basic Regex/3_Build a RegEx Sandbox (Bonus Projects)",
+    "path": "12_Basic Regex/3_Build a RegEx Sandbox (Bonus Projects)"
+  }
+,
+  {
+    "title": "Implement a Pig Latin Translator",
+    "module": "Basic Regex",
+    "moduleOrder": 12,
+    "track": "Basic Regex",
+    "kind": "bonus",
+    "folder": "12_Basic Regex/4_Implement a Pig Latin Translator (Bonus Projects)",
+    "path": "12_Basic Regex/4_Implement a Pig Latin Translator (Bonus Projects)"
+  }
+,
+  {
+    "title": "Build a Smart Word Replacement Function",
+    "module": "Basic Regex",
+    "moduleOrder": 12,
+    "track": "Basic Regex",
+    "kind": "bonus",
+    "folder": "12_Basic Regex/5_Build a Smart Word Replacement Function (Bonus Projects)",
+    "path": "12_Basic Regex/5_Build a Smart Word Replacement Function (Bonus Projects)"
+  }
+,
+  {
+    "title": "Build a Markdown to HTML Converter",
+    "module": "Basic Regex",
+    "moduleOrder": 12,
+    "track": "Basic Regex",
+    "kind": "bonus",
+    "folder": "12_Basic Regex/6_Build a Markdown to HTML Converter (Bonus Projects)",
+    "path": "12_Basic Regex/6_Build a Markdown to HTML Converter (Bonus Projects)"
+  }
+,
+  {
+    "title": "Build a Customer Complaint Form",
+    "module": "Form Validation",
+    "moduleOrder": 13,
+    "track": "Form Validation",
+    "kind": "bonus",
+    "folder": "13_Form Validation/1_Build a Customer Complaint Form (Bonus Projects)",
+    "path": "13_Form Validation/1_Build a Customer Complaint Form (Bonus Projects)"
+  }
+,
+  {
+    "title": "Build a Date Conversion Program",
+    "module": "Dates",
+    "moduleOrder": 14,
+    "track": "Dates",
+    "kind": "bonus",
+    "folder": "14_Dates/1_Build a Date Conversion Program (Bonus Projects)",
+    "path": "14_Dates/1_Build a Date Conversion Program (Bonus Projects)"
+  }
+,
+  {
+    "title": "Build a Music Player",
+    "module": "Audio and Video Events",
+    "moduleOrder": 15,
+    "track": "Audio and Video Events",
+    "kind": "workshop",
+    "folder": "15_Audio and Video Events/1_Build a Music Player (Workshop)",
+    "path": "15_Audio and Video Events/1_Build a Music Player (Workshop)"
+  }
+,
+  {
+    "title": "Build a Drum Machine",
+    "module": "Audio and Video Events",
+    "moduleOrder": 15,
+    "track": "Audio and Video Events",
+    "kind": "bonus",
+    "folder": "15_Audio and Video Events/2_Build a Drum Machine (Bonus Projects)",
+    "path": "15_Audio and Video Events/2_Build a Drum Machine (Bonus Projects)"
+  }
+,
+  {
+    "title": "Build a Plant Nursery Catalog",
+    "module": "Maps and Sets",
+    "moduleOrder": 16,
+    "track": "Maps and Sets",
+    "kind": "workshop",
+    "folder": "16_Maps and Sets/1_Build a Plant Nursery Catalog (Workshop)",
+    "path": "16_Maps and Sets/1_Build a Plant Nursery Catalog (Workshop)"
+  }
+,
+  {
+    "title": "Build a Voting System",
+    "module": "Maps and Sets",
+    "moduleOrder": 16,
+    "track": "Maps and Sets",
+    "kind": "bonus",
+    "folder": "16_Maps and Sets/2_Build a Voting System (Bonus Projects)",
+    "path": "16_Maps and Sets/2_Build a Voting System (Bonus Projects)"
+  }
+,
+  {
+    "title": "Build a Todo App using Local Storage",
+    "module": "localStorage and CRUD Operations",
+    "moduleOrder": 17,
+    "track": "localStorage and CRUD Operations",
+    "kind": "workshop",
+    "folder": "17_localStorage and CRUD Operations/1_Build a Todo App using Local Storage (Workshop)",
+    "path": "17_localStorage and CRUD Operations/1_Build a Todo App using Local Storage (Workshop)"
+  }
+,
+  {
+    "title": "Build a Shopping Cart",
+    "module": "Classes",
+    "moduleOrder": 18,
+    "track": "Classes",
+    "kind": "workshop",
+    "folder": "18_Classes/1_Build a Shopping Cart (Workshop)",
+    "path": "18_Classes/1_Build a Shopping Cart (Workshop)"
+  }
+,
+  {
+    "title": "Build a Project Idea Board",
+    "module": "Classes",
+    "moduleOrder": 18,
+    "track": "Classes",
+    "kind": "bonus",
+    "folder": "18_Classes/2_Build a Project Idea Board (Bonus Projects)",
+    "path": "18_Classes/2_Build a Project Idea Board (Bonus Projects)"
+  }
+,
+  {
+    "title": "Build a Bank Account Management Program",
+    "module": "Classes",
+    "moduleOrder": 18,
+    "track": "Classes",
+    "kind": "bonus",
+    "folder": "18_Classes/3_Build a Bank Account Management Program (Bonus Projects)",
+    "path": "18_Classes/3_Build a Bank Account Management Program (Bonus Projects)"
+  }
+,
+  {
+    "title": "Build a Countup",
+    "module": "Recursion",
+    "moduleOrder": 19,
+    "track": "Recursion",
+    "kind": "workshop",
+    "folder": "19_Recursion/1_Build a Countup (Workshop)",
+    "path": "19_Recursion/1_Build a Countup (Workshop)"
+  }
+,
+  {
+    "title": "Build a Countdown",
+    "module": "Recursion",
+    "moduleOrder": 19,
+    "track": "Recursion",
+    "kind": "bonus",
+    "folder": "19_Recursion/2_Build a Countdown (Bonus Projects)",
+    "path": "19_Recursion/2_Build a Countdown (Bonus Projects)"
+  }
+,
+  {
+    "title": "Build a Range of Numbers Generator",
+    "module": "Recursion",
+    "moduleOrder": 19,
+    "track": "Recursion",
+    "kind": "bonus",
+    "folder": "19_Recursion/3_Build a Range of Numbers Generator (Bonus Projects)",
+    "path": "19_Recursion/3_Build a Range of Numbers Generator (Bonus Projects)"
+  }
+,
+  {
+    "title": "Build a Permutation Generator",
+    "module": "Recursion",
+    "moduleOrder": 19,
+    "track": "Recursion",
+    "kind": "bonus",
+    "folder": "19_Recursion/4_Build a Permutation Generator (Bonus Projects)",
+    "path": "19_Recursion/4_Build a Permutation Generator (Bonus Projects)"
+  }
+,
+  {
+    "title": "Debug Type Coercion Errors in a Buggy App",
+    "module": "Booleans and Numbers",
+    "moduleOrder": 2,
+    "track": "Booleans and Numbers",
+    "kind": "bonus",
+    "folder": "2_Booleans and Numbers/1_Debug Type Coercion Errors in a Buggy App (Bonus Projects)",
+    "path": "2_Booleans and Numbers/1_Debug Type Coercion Errors in a Buggy App (Bonus Projects)"
+  }
+,
+  {
+    "title": "Debug Increment and Decrement Operator Errors in a Buggy App",
+    "module": "Booleans and Numbers",
+    "moduleOrder": 2,
+    "track": "Booleans and Numbers",
+    "kind": "bonus",
+    "folder": "2_Booleans and Numbers/2_Debug Increment and Decrement Operator Errors in a Buggy App (Bonus Projects)",
+    "path": "2_Booleans and Numbers/2_Debug Increment and Decrement Operator Errors in a Buggy App (Bonus Projects)"
+  }
+,
+  {
+    "title": "Build a Logic Checker App",
+    "module": "Booleans and Numbers",
+    "moduleOrder": 2,
+    "track": "Booleans and Numbers",
+    "kind": "workshop",
+    "folder": "2_Booleans and Numbers/3_Build a Logic Checker App (Workshop)",
+    "path": "2_Booleans and Numbers/3_Build a Logic Checker App (Workshop)"
+  }
+,
+  {
+    "title": "Build a Mathbot",
+    "module": "Booleans and Numbers",
+    "moduleOrder": 2,
+    "track": "Booleans and Numbers",
+    "kind": "workshop",
+    "folder": "2_Booleans and Numbers/4_Build a Mathbot (Workshop)",
+    "path": "2_Booleans and Numbers/4_Build a Mathbot (Workshop)"
+  }
+,
+  {
+    "title": "Build a Fortune Teller",
+    "module": "Booleans and Numbers",
+    "moduleOrder": 2,
+    "track": "Booleans and Numbers",
+    "kind": "bonus",
+    "folder": "2_Booleans and Numbers/5_Build a Fortune Teller (Bonus Projects)",
+    "path": "2_Booleans and Numbers/5_Build a Fortune Teller (Bonus Projects)"
+  }
+,
+  {
+    "title": "Build a Linked List",
+    "module": "Data Structures",
+    "moduleOrder": 20,
+    "track": "Data Structures",
+    "kind": "workshop",
+    "folder": "20_Data Structures/1_Build a Linked List (Workshop)",
+    "path": "20_Data Structures/1_Build a Linked List (Workshop)"
+  }
+,
+  {
+    "title": "Implement Linked List Operations",
+    "module": "Data Structures",
+    "moduleOrder": 20,
+    "track": "Data Structures",
+    "kind": "bonus",
+    "folder": "20_Data Structures/2_Implement Linked List Operations (Bonus Projects)",
+    "path": "20_Data Structures/2_Implement Linked List Operations (Bonus Projects)"
+  }
+,
+  {
+    "title": "Implement a Stack",
+    "module": "Data Structures",
+    "moduleOrder": 20,
+    "track": "Data Structures",
+    "kind": "bonus",
+    "folder": "20_Data Structures/3_Implement a Stack (Bonus Projects)",
+    "path": "20_Data Structures/3_Implement a Stack (Bonus Projects)"
+  }
+,
+  {
+    "title": "Implement a Queue",
+    "module": "Data Structures",
+    "moduleOrder": 20,
+    "track": "Data Structures",
+    "kind": "bonus",
+    "folder": "20_Data Structures/4_Implement a Queue (Bonus Projects)",
+    "path": "20_Data Structures/4_Implement a Queue (Bonus Projects)"
+  }
+,
+  {
+    "title": "Implement the Binary Search Algorithm",
+    "module": "Algorithms",
+    "moduleOrder": 21,
+    "track": "Algorithms",
+    "kind": "workshop",
+    "folder": "21_Algorithms/1_Implement the Binary Search Algorithm (Workshop)",
+    "path": "21_Algorithms/1_Implement the Binary Search Algorithm (Workshop)"
+  }
+,
+  {
+    "title": "Implement the Merge Sort Algorithm",
+    "module": "Algorithms",
+    "moduleOrder": 21,
+    "track": "Algorithms",
+    "kind": "workshop",
+    "folder": "21_Algorithms/2_Implement the Merge Sort Algorithm (Workshop)",
+    "path": "21_Algorithms/2_Implement the Merge Sort Algorithm (Workshop)"
+  }
+,
+  {
+    "title": "Implement the Selection Sort Algorithm",
+    "module": "Algorithms",
+    "moduleOrder": 21,
+    "track": "Algorithms",
+    "kind": "bonus",
+    "folder": "21_Algorithms/3_Implement the Selection Sort Algorithm (Bonus Projects)",
+    "path": "21_Algorithms/3_Implement the Selection Sort Algorithm (Bonus Projects)"
+  }
+,
+  {
+    "title": "Implement the Quicksort Algorithm",
+    "module": "Algorithms",
+    "moduleOrder": 21,
+    "track": "Algorithms",
+    "kind": "bonus",
+    "folder": "21_Algorithms/4_Implement the Quicksort Algorithm (Bonus Projects)",
+    "path": "21_Algorithms/4_Implement the Quicksort Algorithm (Bonus Projects)"
+  }
+,
+  {
+    "title": "Implement the Insertion Sort Algorithm",
+    "module": "Algorithms",
+    "moduleOrder": 21,
+    "track": "Algorithms",
+    "kind": "bonus",
+    "folder": "21_Algorithms/5_Implement the Insertion Sort Algorithm (Bonus Projects)",
+    "path": "21_Algorithms/5_Implement the Insertion Sort Algorithm (Bonus Projects)"
+  }
+,
+  {
+    "title": "Implement the Shortest Path Algorithm",
+    "module": "Graphs and Trees",
+    "moduleOrder": 22,
+    "track": "Graphs and Trees",
+    "kind": "workshop",
+    "folder": "22_Graphs and Trees/1_Implement the Shortest Path Algorithm (Workshop)",
+    "path": "22_Graphs and Trees/1_Implement the Shortest Path Algorithm (Workshop)"
+  }
+,
+  {
+    "title": "Build an Adjacency List to Matrix Converter",
+    "module": "Graphs and Trees",
+    "moduleOrder": 22,
+    "track": "Graphs and Trees",
+    "kind": "bonus",
+    "folder": "22_Graphs and Trees/2_Build an Adjacency List to Matrix Converter (Bonus Projects)",
+    "path": "22_Graphs and Trees/2_Build an Adjacency List to Matrix Converter (Bonus Projects)"
+  }
+,
+  {
+    "title": "Implement the Breadth-First Search Algorithm",
+    "module": "Graphs and Trees",
+    "moduleOrder": 22,
+    "track": "Graphs and Trees",
+    "kind": "workshop",
+    "folder": "22_Graphs and Trees/3_Implement the Breadth-First Search Algorithm (Workshop)",
+    "path": "22_Graphs and Trees/3_Implement the Breadth-First Search Algorithm (Workshop)"
+  }
+,
+  {
+    "title": "Implement the Depth-First Search Algorithm",
+    "module": "Graphs and Trees",
+    "moduleOrder": 22,
+    "track": "Graphs and Trees",
+    "kind": "bonus",
+    "folder": "22_Graphs and Trees/4_Implement the Depth-First Search Algorithm (Bonus Projects)",
+    "path": "22_Graphs and Trees/4_Implement the Depth-First Search Algorithm (Bonus Projects)"
+  }
+,
+  {
+    "title": "Implement the N-Queens Algorithm",
+    "module": "Graphs and Trees",
+    "moduleOrder": 22,
+    "track": "Graphs and Trees",
+    "kind": "bonus",
+    "folder": "22_Graphs and Trees/5_Implement the N-Queens Algorithm (Bonus Projects)",
+    "path": "22_Graphs and Trees/5_Implement the N-Queens Algorithm (Bonus Projects)"
+  }
+,
+  {
+    "title": "Build an Nth Fibonacci Number Calculator",
+    "module": "Dynamic Programming",
+    "moduleOrder": 23,
+    "track": "Dynamic Programming",
+    "kind": "bonus",
+    "folder": "23_Dynamic Programming/1_Build an Nth Fibonacci Number Calculator (Bonus Projects)",
+    "path": "23_Dynamic Programming/1_Build an Nth Fibonacci Number Calculator (Bonus Projects)"
+  }
+,
+  {
+    "title": "Build a Prime Number Sum Calculator",
+    "module": "Dynamic Programming",
+    "moduleOrder": 23,
+    "track": "Dynamic Programming",
+    "kind": "bonus",
+    "folder": "23_Dynamic Programming/2_Build a Prime Number Sum Calculator (Bonus Projects)",
+    "path": "23_Dynamic Programming/2_Build a Prime Number Sum Calculator (Bonus Projects)"
+  }
+,
+  {
+    "title": "Build a Recipe Ingredient Converter",
+    "module": "Functional Programming",
+    "moduleOrder": 24,
+    "track": "Functional Programming",
+    "kind": "workshop",
+    "folder": "24_Functional Programming/1_Build a Recipe Ingredient Converter (Workshop)",
+    "path": "24_Functional Programming/1_Build a Recipe Ingredient Converter (Workshop)"
+  }
+,
+  {
+    "title": "Build an Optional Arguments Sum Function",
+    "module": "Functional Programming",
+    "moduleOrder": 24,
+    "track": "Functional Programming",
+    "kind": "bonus",
+    "folder": "24_Functional Programming/2_Build an Optional Arguments Sum Function (Bonus Projects)",
+    "path": "24_Functional Programming/2_Build an Optional Arguments Sum Function (Bonus Projects)"
+  }
+,
+  {
+    "title": "Build a Sorting Visualizer",
+    "module": "Functional Programming",
+    "moduleOrder": 24,
+    "track": "Functional Programming",
+    "kind": "bonus",
+    "folder": "24_Functional Programming/3_Build a Sorting Visualizer (Bonus Projects)",
+    "path": "24_Functional Programming/3_Build a Sorting Visualizer (Bonus Projects)"
+  }
+,
+  {
+    "title": "Build an fCC Forum Leaderboard",
+    "module": "Asynchronous JavaScript",
+    "moduleOrder": 25,
+    "track": "Asynchronous JavaScript",
+    "kind": "bonus",
+    "folder": "25_Asynchronous JavaScript/1_Build an fCC Forum Leaderboard (Bonus Projects)",
+    "path": "25_Asynchronous JavaScript/1_Build an fCC Forum Leaderboard (Bonus Projects)"
+  }
+,
+  {
+    "title": "Build a Weather App",
+    "module": "Asynchronous JavaScript",
+    "moduleOrder": 25,
+    "track": "Asynchronous JavaScript",
+    "kind": "bonus",
+    "folder": "25_Asynchronous JavaScript/2_Build a Weather App (Bonus Projects)",
+    "path": "25_Asynchronous JavaScript/2_Build a Weather App (Bonus Projects)"
+  }
+,
+  {
+    "title": "Build a Calculator",
+    "module": "Functions",
+    "moduleOrder": 3,
+    "track": "Functions",
+    "kind": "workshop",
+    "folder": "3_Functions/1_Build a Calculator (Workshop)",
+    "path": "3_Functions/1_Build a Calculator (Workshop)"
+  }
+,
+  {
+    "title": "Build a Boolean Check Function",
+    "module": "Functions",
+    "moduleOrder": 3,
+    "track": "Functions",
+    "kind": "bonus",
+    "folder": "3_Functions/2_Build a Boolean Check Function (Bonus Projects)",
+    "path": "3_Functions/2_Build a Boolean Check Function (Bonus Projects)"
+  }
+,
+  {
+    "title": "Build a Loan Qualification Checker",
+    "module": "Functions",
+    "moduleOrder": 3,
+    "track": "Functions",
+    "kind": "workshop",
+    "folder": "3_Functions/3_Build a Loan Qualification Checker (Workshop)",
+    "path": "3_Functions/3_Build a Loan Qualification Checker (Workshop)"
+  }
+,
+  {
+    "title": "Build a Celsius to Fahrenheit Converter",
+    "module": "Functions",
+    "moduleOrder": 3,
+    "track": "Functions",
+    "kind": "bonus",
+    "folder": "3_Functions/4_Build a Celsius to Fahrenheit Converter (Bonus Projects)",
+    "path": "3_Functions/4_Build a Celsius to Fahrenheit Converter (Bonus Projects)"
+  }
+,
+  {
+    "title": "Build a Card Counting Assistant",
+    "module": "Functions",
+    "moduleOrder": 3,
+    "track": "Functions",
+    "kind": "bonus",
+    "folder": "3_Functions/5_Build a Card Counting Assistant (Bonus Projects)",
+    "path": "3_Functions/5_Build a Card Counting Assistant (Bonus Projects)"
+  }
+,
+  {
+    "title": "Build a Leap Year Calculator",
+    "module": "Functions",
+    "moduleOrder": 3,
+    "track": "Functions",
+    "kind": "bonus",
+    "folder": "3_Functions/6_Build a Leap Year Calculator (Bonus Projects)",
+    "path": "3_Functions/6_Build a Leap Year Calculator (Bonus Projects)"
+  }
+,
+  {
+    "title": "Implement the Truncate String Algorithm",
+    "module": "Functions",
+    "moduleOrder": 3,
+    "track": "Functions",
+    "kind": "bonus",
+    "folder": "3_Functions/7_Implement the Truncate String Algorithm (Bonus Projects)",
+    "path": "3_Functions/7_Implement the Truncate String Algorithm (Bonus Projects)"
+  }
+,
+  {
+    "title": "Build a Confirm the Ending Tool",
+    "module": "Functions",
+    "moduleOrder": 3,
+    "track": "Functions",
+    "kind": "bonus",
+    "folder": "3_Functions/8_Build a Confirm the Ending Tool (Bonus Projects)",
+    "path": "3_Functions/8_Build a Confirm the Ending Tool (Bonus Projects)"
+  }
+,
+  {
+    "title": "Build a Shopping List",
+    "module": "Arrays",
+    "moduleOrder": 4,
+    "track": "Arrays",
+    "kind": "workshop",
+    "folder": "4_Arrays/1_Build a Shopping List (Workshop)",
+    "path": "4_Arrays/1_Build a Shopping List (Workshop)"
+  }
+,
+  {
+    "title": "Build a Lunch Picker Program",
+    "module": "Arrays",
+    "moduleOrder": 4,
+    "track": "Arrays",
+    "kind": "bonus",
+    "folder": "4_Arrays/2_Build a Lunch Picker Program (Bonus Projects)",
+    "path": "4_Arrays/2_Build a Lunch Picker Program (Bonus Projects)"
+  }
+,
+  {
+    "title": "Build a Golf Score Translator",
+    "module": "Arrays",
+    "moduleOrder": 4,
+    "track": "Arrays",
+    "kind": "bonus",
+    "folder": "4_Arrays/3_Build a Golf Score Translator (Bonus Projects)",
+    "path": "4_Arrays/3_Build a Golf Score Translator (Bonus Projects)"
+  }
+,
+  {
+    "title": "Build a Wildlife Tracker",
+    "module": "Objects",
+    "moduleOrder": 5,
+    "track": "Objects",
+    "kind": "workshop",
+    "folder": "5_Objects/1_Build a Wildlife Tracker (Workshop)",
+    "path": "5_Objects/1_Build a Wildlife Tracker (Workshop)"
+  }
+,
+  {
+    "title": "Build a Cargo Manifest Validator",
+    "module": "Objects",
+    "moduleOrder": 5,
+    "track": "Objects",
+    "kind": "bonus",
+    "folder": "5_Objects/2_Build a Cargo Manifest Validator (Bonus Projects)",
+    "path": "5_Objects/2_Build a Cargo Manifest Validator (Bonus Projects)"
+  }
+,
+  {
+    "title": "Build a Recipe Tracker",
+    "module": "Objects",
+    "moduleOrder": 5,
+    "track": "Objects",
+    "kind": "workshop",
+    "folder": "5_Objects/3_Build a Recipe Tracker (Workshop)",
+    "path": "5_Objects/3_Build a Recipe Tracker (Workshop)"
+  }
+,
+  {
+    "title": "Build a Quiz Game",
+    "module": "Objects",
+    "moduleOrder": 5,
+    "track": "Objects",
+    "kind": "bonus",
+    "folder": "5_Objects/4_Build a Quiz Game (Bonus Projects)",
+    "path": "5_Objects/4_Build a Quiz Game (Bonus Projects)"
+  }
+,
+  {
+    "title": "Build a Record Collection",
+    "module": "Objects",
+    "moduleOrder": 5,
+    "track": "Objects",
+    "kind": "bonus",
+    "folder": "5_Objects/5_Build a Record Collection (Bonus Projects)",
+    "path": "5_Objects/5_Build a Record Collection (Bonus Projects)"
+  }
+,
+  {
+    "title": "Build a Factorial Calculator",
+    "module": "Loops",
+    "moduleOrder": 6,
+    "track": "Loops",
+    "kind": "bonus",
+    "folder": "6_Loops/1_Build a Factorial Calculator (Bonus Projects)",
+    "path": "6_Loops/1_Build a Factorial Calculator (Bonus Projects)"
+  }
+,
+  {
+    "title": "Implement the Chunky Monkey Algorithm",
+    "module": "Loops",
+    "moduleOrder": 6,
+    "track": "Loops",
+    "kind": "bonus",
+    "folder": "6_Loops/10_Implement the Chunky Monkey Algorithm (Bonus Projects)",
+    "path": "6_Loops/10_Implement the Chunky Monkey Algorithm (Bonus Projects)"
+  }
+,
+  {
+    "title": "Build a Device Loan Ledger",
+    "module": "Loops",
+    "moduleOrder": 6,
+    "track": "Loops",
+    "kind": "bonus",
+    "folder": "6_Loops/11_Build a Device Loan Ledger (Bonus Projects)",
+    "path": "6_Loops/11_Build a Device Loan Ledger (Bonus Projects)"
+  }
+,
+  {
+    "title": "Build a Heritage Library Catalog",
+    "module": "Loops",
+    "moduleOrder": 6,
+    "track": "Loops",
+    "kind": "workshop",
+    "folder": "6_Loops/12_Build a Heritage Library Catalog (Workshop)",
+    "path": "6_Loops/12_Build a Heritage Library Catalog (Workshop)"
+  }
+,
+  {
+    "title": "Build a Smart Pantry Restocker",
+    "module": "Loops",
+    "moduleOrder": 6,
+    "track": "Loops",
+    "kind": "bonus",
+    "folder": "6_Loops/13_Build a Smart Pantry Restocker (Bonus Projects)",
+    "path": "6_Loops/13_Build a Smart Pantry Restocker (Bonus Projects)"
+  }
+,
+  {
+    "title": "Build a Festival Crowd Flow Simulator",
+    "module": "Loops",
+    "moduleOrder": 6,
+    "track": "Loops",
+    "kind": "workshop",
+    "folder": "6_Loops/14_Build a Festival Crowd Flow Simulator (Workshop)",
+    "path": "6_Loops/14_Build a Festival Crowd Flow Simulator (Workshop)"
+  }
+,
+  {
+    "title": "Build a Campus Directory Normalizer",
+    "module": "Loops",
+    "moduleOrder": 6,
+    "track": "Loops",
+    "kind": "workshop",
+    "folder": "6_Loops/15_Build a Campus Directory Normalizer (Workshop)",
+    "path": "6_Loops/15_Build a Campus Directory Normalizer (Workshop)"
+  }
+,
+  {
+    "title": "Build a Proofreading Tool",
+    "module": "Loops",
+    "moduleOrder": 6,
+    "track": "Loops",
+    "kind": "bonus",
+    "folder": "6_Loops/16_Build a Proofreading Tool (Bonus Projects)",
+    "path": "6_Loops/16_Build a Proofreading Tool (Bonus Projects)"
+  }
+,
+  {
+    "title": "Build a String Repeating Function",
+    "module": "Loops",
+    "moduleOrder": 6,
+    "track": "Loops",
+    "kind": "bonus",
+    "folder": "6_Loops/2_Build a String Repeating Function (Bonus Projects)",
+    "path": "6_Loops/2_Build a String Repeating Function (Bonus Projects)"
+  }
+,
+  {
+    "title": "Build a Sentence Analyzer",
+    "module": "Loops",
+    "moduleOrder": 6,
+    "track": "Loops",
+    "kind": "workshop",
+    "folder": "6_Loops/3_Build a Sentence Analyzer (Workshop)",
+    "path": "6_Loops/3_Build a Sentence Analyzer (Workshop)"
+  }
+,
+  {
+    "title": "Build a Longest Word Finder App",
+    "module": "Loops",
+    "moduleOrder": 6,
+    "track": "Loops",
+    "kind": "bonus",
+    "folder": "6_Loops/4_Build a Longest Word Finder App (Bonus Projects)",
+    "path": "6_Loops/4_Build a Longest Word Finder App (Bonus Projects)"
+  }
+,
+  {
+    "title": "Implement the Mutations Algorithm",
+    "module": "Loops",
+    "moduleOrder": 6,
+    "track": "Loops",
+    "kind": "bonus",
+    "folder": "6_Loops/5_Implement the Mutations Algorithm (Bonus Projects)",
+    "path": "6_Loops/5_Implement the Mutations Algorithm (Bonus Projects)"
+  }
+,
+  {
+    "title": "Build a Missing Letter Detector",
+    "module": "Loops",
+    "moduleOrder": 6,
+    "track": "Loops",
+    "kind": "bonus",
+    "folder": "6_Loops/6_Build a Missing Letter Detector (Bonus Projects)",
+    "path": "6_Loops/6_Build a Missing Letter Detector (Bonus Projects)"
+  }
+,
+  {
+    "title": "Build a Profile Lookup",
+    "module": "Loops",
+    "moduleOrder": 6,
+    "track": "Loops",
+    "kind": "bonus",
+    "folder": "6_Loops/7_Build a Profile Lookup (Bonus Projects)",
+    "path": "6_Loops/7_Build a Profile Lookup (Bonus Projects)"
+  }
+,
+  {
+    "title": "Implement the Data Sanitizer Sweep Process",
+    "module": "Loops",
+    "moduleOrder": 6,
+    "track": "Loops",
+    "kind": "bonus",
+    "folder": "6_Loops/8_Implement the Data Sanitizer Sweep Process (Bonus Projects)",
+    "path": "6_Loops/8_Implement the Data Sanitizer Sweep Process (Bonus Projects)"
+  }
+,
+  {
+    "title": "Build a Space Mission Roster",
+    "module": "Loops",
+    "moduleOrder": 6,
+    "track": "Loops",
+    "kind": "workshop",
+    "folder": "6_Loops/9_Build a Space Mission Roster (Workshop)",
+    "path": "6_Loops/9_Build a Space Mission Roster (Workshop)"
+  }
+,
+  {
+    "title": "Build a String Inverter",
+    "module": "JavaScript Fundamentals Review",
+    "moduleOrder": 7,
+    "track": "JavaScript Fundamentals Review",
+    "kind": "bonus",
+    "folder": "7_JavaScript Fundamentals Review/1_Build a String Inverter (Bonus Projects)",
+    "path": "7_JavaScript Fundamentals Review/1_Build a String Inverter (Bonus Projects)"
+  }
+,
+  {
+    "title": "Build an Inventory Management Program",
+    "module": "JavaScript Fundamentals Review",
+    "moduleOrder": 7,
+    "track": "JavaScript Fundamentals Review",
+    "kind": "bonus",
+    "folder": "7_JavaScript Fundamentals Review/10_Build an Inventory Management Program (Bonus Projects)",
+    "path": "7_JavaScript Fundamentals Review/10_Build an Inventory Management Program (Bonus Projects)"
+  }
+,
+  {
+    "title": "Implement a Unique Sorted Union",
+    "module": "JavaScript Fundamentals Review",
+    "moduleOrder": 7,
+    "track": "JavaScript Fundamentals Review",
+    "kind": "bonus",
+    "folder": "7_JavaScript Fundamentals Review/11_Implement a Unique Sorted Union (Bonus Projects)",
+    "path": "7_JavaScript Fundamentals Review/11_Implement a Unique Sorted Union (Bonus Projects)"
+  }
+,
+  {
+    "title": "Build a Password Generator App",
+    "module": "JavaScript Fundamentals Review",
+    "moduleOrder": 7,
+    "track": "JavaScript Fundamentals Review",
+    "kind": "bonus",
+    "folder": "7_JavaScript Fundamentals Review/12_Build a Password Generator App (Bonus Projects)",
+    "path": "7_JavaScript Fundamentals Review/12_Build a Password Generator App (Bonus Projects)"
+  }
+,
+  {
+    "title": "Design a Sum All Numbers Algorithm",
+    "module": "JavaScript Fundamentals Review",
+    "moduleOrder": 7,
+    "track": "JavaScript Fundamentals Review",
+    "kind": "bonus",
+    "folder": "7_JavaScript Fundamentals Review/13_Design a Sum All Numbers Algorithm (Bonus Projects)",
+    "path": "7_JavaScript Fundamentals Review/13_Design a Sum All Numbers Algorithm (Bonus Projects)"
+  }
+,
+  {
+    "title": "Implement a DNA Pair Generator",
+    "module": "JavaScript Fundamentals Review",
+    "moduleOrder": 7,
+    "track": "JavaScript Fundamentals Review",
+    "kind": "bonus",
+    "folder": "7_JavaScript Fundamentals Review/14_Implement a DNA Pair Generator (Bonus Projects)",
+    "path": "7_JavaScript Fundamentals Review/14_Implement a DNA Pair Generator (Bonus Projects)"
+  }
+,
+  {
+    "title": "Implement an HTML Entity Converter",
+    "module": "JavaScript Fundamentals Review",
+    "moduleOrder": 7,
+    "track": "JavaScript Fundamentals Review",
+    "kind": "bonus",
+    "folder": "7_JavaScript Fundamentals Review/15_Implement an HTML Entity Converter (Bonus Projects)",
+    "path": "7_JavaScript Fundamentals Review/15_Implement an HTML Entity Converter (Bonus Projects)"
+  }
+,
+  {
+    "title": "Build an Odd Fibonacci Sum Calculator",
+    "module": "JavaScript Fundamentals Review",
+    "moduleOrder": 7,
+    "track": "JavaScript Fundamentals Review",
+    "kind": "bonus",
+    "folder": "7_JavaScript Fundamentals Review/16_Build an Odd Fibonacci Sum Calculator (Bonus Projects)",
+    "path": "7_JavaScript Fundamentals Review/16_Build an Odd Fibonacci Sum Calculator (Bonus Projects)"
+  }
+,
+  {
+    "title": "Implement an Element Skipper",
+    "module": "JavaScript Fundamentals Review",
+    "moduleOrder": 7,
+    "track": "JavaScript Fundamentals Review",
+    "kind": "bonus",
+    "folder": "7_JavaScript Fundamentals Review/17_Implement an Element Skipper (Bonus Projects)",
+    "path": "7_JavaScript Fundamentals Review/17_Implement an Element Skipper (Bonus Projects)"
+  }
+,
+  {
+    "title": "Build a Playlist Remix Engine",
+    "module": "JavaScript Fundamentals Review",
+    "moduleOrder": 7,
+    "track": "JavaScript Fundamentals Review",
+    "kind": "bonus",
+    "folder": "7_JavaScript Fundamentals Review/18_Build a Playlist Remix Engine (Bonus Projects)",
+    "path": "7_JavaScript Fundamentals Review/18_Build a Playlist Remix Engine (Bonus Projects)"
+  }
+,
+  {
+    "title": "Build the Largest Number Finder",
+    "module": "JavaScript Fundamentals Review",
+    "moduleOrder": 7,
+    "track": "JavaScript Fundamentals Review",
+    "kind": "bonus",
+    "folder": "7_JavaScript Fundamentals Review/2_Build the Largest Number Finder (Bonus Projects)",
+    "path": "7_JavaScript Fundamentals Review/2_Build the Largest Number Finder (Bonus Projects)"
+  }
+,
+  {
+    "title": "Build a First Element Finder",
+    "module": "JavaScript Fundamentals Review",
+    "moduleOrder": 7,
+    "track": "JavaScript Fundamentals Review",
+    "kind": "bonus",
+    "folder": "7_JavaScript Fundamentals Review/3_Build a First Element Finder (Bonus Projects)",
+    "path": "7_JavaScript Fundamentals Review/3_Build a First Element Finder (Bonus Projects)"
+  }
+,
+  {
+    "title": "Implement the Slice and Splice Algorithm",
+    "module": "JavaScript Fundamentals Review",
+    "moduleOrder": 7,
+    "track": "JavaScript Fundamentals Review",
+    "kind": "bonus",
+    "folder": "7_JavaScript Fundamentals Review/4_Implement the Slice and Splice Algorithm (Bonus Projects)",
+    "path": "7_JavaScript Fundamentals Review/4_Implement the Slice and Splice Algorithm (Bonus Projects)"
+  }
+,
+  {
+    "title": "Build a Pyramid Generator",
+    "module": "JavaScript Fundamentals Review",
+    "moduleOrder": 7,
+    "track": "JavaScript Fundamentals Review",
+    "kind": "bonus",
+    "folder": "7_JavaScript Fundamentals Review/5_Build a Pyramid Generator (Bonus Projects)",
+    "path": "7_JavaScript Fundamentals Review/5_Build a Pyramid Generator (Bonus Projects)"
+  }
+,
+  {
+    "title": "Build a Gradebook App",
+    "module": "JavaScript Fundamentals Review",
+    "moduleOrder": 7,
+    "track": "JavaScript Fundamentals Review",
+    "kind": "bonus",
+    "folder": "7_JavaScript Fundamentals Review/6_Build a Gradebook App (Bonus Projects)",
+    "path": "7_JavaScript Fundamentals Review/6_Build a Gradebook App (Bonus Projects)"
+  }
+,
+  {
+    "title": "Restore a Coherent Narrative from an Array of Story Fragments",
+    "module": "JavaScript Fundamentals Review",
+    "moduleOrder": 7,
+    "track": "JavaScript Fundamentals Review",
+    "kind": "bonus",
+    "folder": "7_JavaScript Fundamentals Review/7_Restore a Coherent Narrative from an Array of Story Fragments (Bonus Projects)",
+    "path": "7_JavaScript Fundamentals Review/7_Restore a Coherent Narrative from an Array of Story Fragments (Bonus Projects)"
+  }
+,
+  {
+    "title": "Build a Title Case Converter",
+    "module": "JavaScript Fundamentals Review",
+    "moduleOrder": 7,
+    "track": "JavaScript Fundamentals Review",
+    "kind": "bonus",
+    "folder": "7_JavaScript Fundamentals Review/8_Build a Title Case Converter (Bonus Projects)",
+    "path": "7_JavaScript Fundamentals Review/8_Build a Title Case Converter (Bonus Projects)"
+  }
+,
+  {
+    "title": "Implement a Falsy Remover",
+    "module": "JavaScript Fundamentals Review",
+    "moduleOrder": 7,
+    "track": "JavaScript Fundamentals Review",
+    "kind": "bonus",
+    "folder": "7_JavaScript Fundamentals Review/9_Implement a Falsy Remover (Bonus Projects)",
+    "path": "7_JavaScript Fundamentals Review/9_Implement a Falsy Remover (Bonus Projects)"
+  }
+,
+  {
+    "title": "Build a Library Manager",
+    "module": "Higher Order Functions and Callbacks",
+    "moduleOrder": 8,
+    "track": "Higher Order Functions and Callbacks",
+    "kind": "workshop",
+    "folder": "8_Higher Order Functions and Callbacks/1_Build a Library Manager (Workshop)",
+    "path": "8_Higher Order Functions and Callbacks/1_Build a Library Manager (Workshop)"
+  }
+,
+  {
+    "title": "Build a Book Organizer",
+    "module": "Higher Order Functions and Callbacks",
+    "moduleOrder": 8,
+    "track": "Higher Order Functions and Callbacks",
+    "kind": "bonus",
+    "folder": "8_Higher Order Functions and Callbacks/2_Build a Book Organizer (Bonus Projects)",
+    "path": "8_Higher Order Functions and Callbacks/2_Build a Book Organizer (Bonus Projects)"
+  }
+,
+  {
+    "title": "Implement a Sorted Index Finder",
+    "module": "Higher Order Functions and Callbacks",
+    "moduleOrder": 8,
+    "track": "Higher Order Functions and Callbacks",
+    "kind": "bonus",
+    "folder": "8_Higher Order Functions and Callbacks/3_Implement a Sorted Index Finder (Bonus Projects)",
+    "path": "8_Higher Order Functions and Callbacks/3_Implement a Sorted Index Finder (Bonus Projects)"
+  }
+,
+  {
+    "title": "Build a Symmetric Difference Function",
+    "module": "Higher Order Functions and Callbacks",
+    "moduleOrder": 8,
+    "track": "Higher Order Functions and Callbacks",
+    "kind": "bonus",
+    "folder": "8_Higher Order Functions and Callbacks/4_Build a Symmetric Difference Function (Bonus Projects)",
+    "path": "8_Higher Order Functions and Callbacks/4_Build a Symmetric Difference Function (Bonus Projects)"
+  }
+,
+  {
+    "title": "Implement a Value Remover Function",
+    "module": "Higher Order Functions and Callbacks",
+    "moduleOrder": 8,
+    "track": "Higher Order Functions and Callbacks",
+    "kind": "bonus",
+    "folder": "8_Higher Order Functions and Callbacks/5_Implement a Value Remover Function (Bonus Projects)",
+    "path": "8_Higher Order Functions and Callbacks/5_Implement a Value Remover Function (Bonus Projects)"
+  }
+,
+  {
+    "title": "Implement a Matching Object Filter",
+    "module": "Higher Order Functions and Callbacks",
+    "moduleOrder": 8,
+    "track": "Higher Order Functions and Callbacks",
+    "kind": "bonus",
+    "folder": "8_Higher Order Functions and Callbacks/6_Implement a Matching Object Filter (Bonus Projects)",
+    "path": "8_Higher Order Functions and Callbacks/6_Implement a Matching Object Filter (Bonus Projects)"
+  }
+,
+  {
+    "title": "Implement a Range-Based LCM Calculator",
+    "module": "Higher Order Functions and Callbacks",
+    "moduleOrder": 8,
+    "track": "Higher Order Functions and Callbacks",
+    "kind": "bonus",
+    "folder": "8_Higher Order Functions and Callbacks/7_Implement a Range-Based LCM Calculator (Bonus Projects)",
+    "path": "8_Higher Order Functions and Callbacks/7_Implement a Range-Based LCM Calculator (Bonus Projects)"
+  }
+,
+  {
+    "title": "Create a Deep Flattening Tool",
+    "module": "Higher Order Functions and Callbacks",
+    "moduleOrder": 8,
+    "track": "Higher Order Functions and Callbacks",
+    "kind": "bonus",
+    "folder": "8_Higher Order Functions and Callbacks/8_Create a Deep Flattening Tool (Bonus Projects)",
+    "path": "8_Higher Order Functions and Callbacks/8_Create a Deep Flattening Tool (Bonus Projects)"
+  }
+,
+  {
+    "title": "Build an All-True Property Validator",
+    "module": "Higher Order Functions and Callbacks",
+    "moduleOrder": 8,
+    "track": "Higher Order Functions and Callbacks",
+    "kind": "bonus",
+    "folder": "8_Higher Order Functions and Callbacks/9_Build an All-True Property Validator (Bonus Projects)",
+    "path": "8_Higher Order Functions and Callbacks/9_Build an All-True Property Validator (Bonus Projects)"
+  }
+,
+  {
+    "title": "Build a Favorite Icon Toggler",
+    "module": "DOM Manipulation and Events",
+    "moduleOrder": 9,
+    "track": "DOM Manipulation and Events",
+    "kind": "bonus",
+    "folder": "9_DOM Manipulation and Events/1_Build a Favorite Icon Toggler (Bonus Projects)",
+    "path": "9_DOM Manipulation and Events/1_Build a Favorite Icon Toggler (Bonus Projects)"
+  }
+,
+  {
+    "title": "Build a Music Instrument Filter",
+    "module": "DOM Manipulation and Events",
+    "moduleOrder": 9,
+    "track": "DOM Manipulation and Events",
+    "kind": "workshop",
+    "folder": "9_DOM Manipulation and Events/2_Build a Music Instrument Filter (Workshop)",
+    "path": "9_DOM Manipulation and Events/2_Build a Music Instrument Filter (Workshop)"
+  }
+,
+  {
+    "title": "Build a Real Time Counter",
+    "module": "DOM Manipulation and Events",
+    "moduleOrder": 9,
+    "track": "DOM Manipulation and Events",
+    "kind": "bonus",
+    "folder": "9_DOM Manipulation and Events/3_Build a Real Time Counter (Bonus Projects)",
+    "path": "9_DOM Manipulation and Events/3_Build a Real Time Counter (Bonus Projects)"
+  }
+,
+  {
+    "title": "Build a Lightbox Viewer",
+    "module": "DOM Manipulation and Events",
+    "moduleOrder": 9,
+    "track": "DOM Manipulation and Events",
+    "kind": "bonus",
+    "folder": "9_DOM Manipulation and Events/4_Build a Lightbox Viewer (Bonus Projects)",
+    "path": "9_DOM Manipulation and Events/4_Build a Lightbox Viewer (Bonus Projects)"
+  }
+,
+  {
+    "title": "Build a Rock, Paper, Scissors Game",
+    "module": "DOM Manipulation and Events",
+    "moduleOrder": 9,
+    "track": "DOM Manipulation and Events",
+    "kind": "workshop",
+    "folder": "9_DOM Manipulation and Events/5_Build a Rock, Paper, Scissors Game (Workshop)",
+    "path": "9_DOM Manipulation and Events/5_Build a Rock, Paper, Scissors Game (Workshop)"
+  }
+,
+  {
+    "title": "Build a Set of Football Team Cards",
+    "module": "DOM Manipulation and Events",
+    "moduleOrder": 9,
+    "track": "DOM Manipulation and Events",
+    "kind": "bonus",
+    "folder": "9_DOM Manipulation and Events/6_Build a Set of Football Team Cards (Bonus Projects)",
+    "path": "9_DOM Manipulation and Events/6_Build a Set of Football Team Cards (Bonus Projects)"
+  }
+
+];
+window.PROJECTS_DATA = window.CERT_2_PROJECTS_DATA;
+window.FCC_PROJECTS = window.CERT_2_PROJECTS_DATA;

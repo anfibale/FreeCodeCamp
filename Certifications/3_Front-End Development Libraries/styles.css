@@ -375,3 +375,136 @@ body {
     width: auto;
   }
 }
+
+
+/* === FCC-RWD-HIERARCHY-START === */
+.track-section,
+.module-section {
+  width: 100%;
+}
+
+.track-section > .category-title,
+.module-section > .category-title {
+  width: 100%;
+}
+
+.track-section > .category-title .collapse-btn,
+.module-section > .category-title .collapse-btn {
+  width: 100%;
+  justify-content: flex-start;
+}
+
+.modules-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  width: 100%;
+}
+
+.modules-list.collapsed {
+  display: none;
+}
+
+.modules-list:not(.collapsed) {
+  display: flex;
+  flex-direction: column;
+  opacity: 1;
+  visibility: visible;
+}
+
+.track-section > .modules-list {
+  margin-left: 1.1rem;
+  padding-left: 1.15rem;
+  margin-top: 0.45rem;
+  margin-bottom: 1.25rem;
+  border-left: 2px solid rgba(148, 163, 184, 0.25);
+}
+
+body:not(.dark-mode) .track-section > .modules-list {
+  border-left-color: rgba(15, 23, 42, 0.18);
+}
+
+.module-section > .projects-grid {
+  margin-left: 1.1rem;
+  padding-left: 0.95rem;
+  margin-top: 0.55rem;
+  margin-bottom: 0.85rem;
+  border-left: 1px solid rgba(148, 163, 184, 0.16);
+}
+
+body:not(.dark-mode) .module-section > .projects-grid {
+  border-left-color: rgba(15, 23, 42, 0.12);
+}
+
+.module-section > .projects-grid.collapsed {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .track-section > .modules-list,
+  .module-section > .projects-grid {
+    margin-left: 0.5rem;
+    padding-left: 0.65rem;
+  }
+}
+/* === FCC-RWD-HIERARCHY-END === */
+
+/* === FCC-PROJECTS-LIST-START === */
+.projects-grid {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 0.55rem !important;
+  width: 100%;
+}
+
+.projects-grid.collapsed {
+  display: none !important;
+}
+
+.projects-grid .project-card {
+  width: 100%;
+  justify-content: flex-start;
+  text-align: left;
+  padding: 0.85rem 1.1rem;
+}
+/* === FCC-PROJECTS-LIST-END === */
+
+/* Badges de tipo de projeto (Workshop / Lab / Bonus Project) */
+.project-card,
+.project-item,
+.project-row,
+.projects-list > a,
+.module-projects > a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.project-badge {
+  flex-shrink: 0;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+
+.project-badge--workshop {
+  background: rgba(59, 130, 246, 0.16);
+  color: #60a5fa;
+  border-color: rgba(59, 130, 246, 0.35);
+}
+
+.project-badge--lab {
+  background: rgba(16, 185, 129, 0.16);
+  color: #34d399;
+  border-color: rgba(16, 185, 129, 0.35);
+}
+
+.project-badge--bonus {
+  background: rgba(245, 158, 11, 0.16);
+  color: #fbbf24;
+  border-color: rgba(245, 158, 11, 0.35);
+}

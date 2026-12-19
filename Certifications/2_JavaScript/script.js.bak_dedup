@@ -1,0 +1,332 @@
+const rawProjects = Array.isArray(window.CERT_2_PROJECTS_DATA)
+  ? window.CERT_2_PROJECTS_DATA
+  : Array.isArray(window.PROJECTS_DATA)
+    ? window.PROJECTS_DATA
+    : Array.isArray(window.FCC_PROJECTS)
+      ? window.FCC_PROJECTS
+      : [];
+
+const CERT_ID = "2";
+
+const sectionsContainer = document.getElementById("sections-container");
+const searchInput = document.getElementById("search-input");
+const noResults = document.getElementById("no-results");
+const themeToggle = document.getElementById("theme-toggle");
+
+function ensureFilterButtons() {
+  const container =
+    document.querySelector(".tabs, .filters, .filter-tabs") ||
+    document.querySelector(".tab-btn")?.parentElement;
+
+  const desired = [
+    { filter: "all", label: "Todas" },
+    { filter: "workshop", label: "Workshops" },
+    { filter: "lab", label: "Labs" },
+    { filter: "bonus", label: "Bonus Projects" }
+  ];
+
+  let buttons = Array.from(document.querySelectorAll(".tab-btn"));
+
+  if (container && buttons.length !== desired.length) {
+    container.innerHTML = "";
+    buttons = desired.map((cfg, idx) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = idx === 0 ? "tab-btn active" : "tab-btn";
+      btn.dataset.filter = cfg.filter;
+      btn.textContent = cfg.label;
+      container.appendChild(btn);
+      return btn;
+    });
+  } else {
+    buttons.forEach((btn, idx) => {
+      const cfg = desired[idx];
+      if (!cfg) return;
+      btn.dataset.filter = cfg.filter;
+      btn.textContent = cfg.label;
+      btn.classList.toggle("active", idx === 0);
+    });
+  }
+
+  return buttons;
+}
+
+const tabButtons = ensureFilterButtons();
+let activeFilter = "all";
+
+const COLLAPSED_STORAGE_KEY = `fcc-cert-${CERT_ID}-collapsed-v2`;
+let collapsedState = {};
+try {
+  const savedCollapsed = localStorage.getItem(COLLAPSED_STORAGE_KEY);
+  collapsedState = savedCollapsed ? JSON.parse(savedCollapsed) : {};
+} catch {
+  collapsedState = {};
+}
+
+function saveCollapsedState() {
+  try {
+    localStorage.setItem(COLLAPSED_STORAGE_KEY, JSON.stringify(collapsedState));
+  } catch {}
+}
+
+function formatDisplayLabel(label) {
+  return String(label || "").replace(/^\d+[_.-]?\s*/, "");
+}
+
+function leadingOrderNum(text) {
+  const match = String(text || "").match(/^\s*(\d+)/);
+  return match ? Number(match[1]) : Number.POSITIVE_INFINITY;
+}
+
+function normalizeName(text) {
+  return formatDisplayLabel(text).toLowerCase().replace(/\s+/g, " ").trim();
+}
+
+function encodePath(relPath) {
+  const clean = String(relPath || "").replace(/^\/+|\/+$/g, "");
+  if (!clean) return "#";
+  return `${clean}/index.html`
+    .split("/")
+    .map((segment) => encodeURIComponent(segment))
+    .join("/");
+}
+
+function getProjectCategory(item) {
+  const text = `${item.module || ""} ${item.title || ""} ${item.folder || ""} ${item.path || ""}`.toLowerCase();
+  if (text.includes("bonus")) return "bonus";
+  if (/\blabs?\b/.test(text)) return "lab";
+  if (/\bworkshops?\b/.test(text)) return "workshop";
+  return "other";
+}
+
+function matchesFilter(item, filter) {
+  if (filter === "all") return true;
+  return getProjectCategory(item) === filter;
+}
+
+function buildTracks() {
+  const map = new Map();
+  rawProjects.forEach((p) => {
+    const trackKey = String(p.track || "0_Geral");
+    if (!map.has(trackKey)) {
+      map.set(trackKey, {
+        id: trackKey.toLowerCase(),
+        key: `track:${trackKey}`,
+        title: formatDisplayLabel(trackKey) || trackKey,
+        order: leadingOrderNum(trackKey),
+        items: []
+      });
+    }
+    map.get(trackKey).items.push(p);
+  });
+  return Array.from(map.values()).sort((a, b) => {
+    if (a.order !== b.order) return a.order - b.order;
+    return a.title.localeCompare(b.title, "en", { numeric: true });
+  });
+}
+
+const tracks = buildTracks();
+
+function resolveSectionInfo(trackKey, item) {
+  const rel = String(item.path || item.folder || "").replace(/^\/+|\/+$/g, "");
+  const parts = rel.split("/").filter(Boolean);
+  const rawModule = String(item.module || "").trim();
+  const rawTitle = String(item.title || "").trim();
+
+  if (/^(projetos|projects)$/i.test(rawModule) && parts.length >= 3) {
+    const parentTitle = formatDisplayLabel(parts[1]) || rawTitle;
+    const order = leadingOrderNum(parts[1]);
+    return {
+      key: `sec:${trackKey}:${order}:${normalizeName(parentTitle)}`,
+      title: parentTitle,
+      order
+    };
+  }
+
+  const modTitle = rawModule || formatDisplayLabel(parts[1] || "") || "Projetos";
+  const order =
+    typeof item.moduleOrder === "number" && Number.isFinite(item.moduleOrder)
+      ? item.moduleOrder
+      : leadingOrderNum(parts[1] || modTitle);
+
+  return {
+    key: `sec:${trackKey}:${order}:${normalizeName(modTitle)}`,
+    title: modTitle,
+    order
+  };
+}
+
+function createCollapsibleSection({ key, title, count, defaultCollapsed, levelClass, bodyClass, buildContent }) {
+  if (!(key in collapsedState)) {
+    collapsedState[key] = defaultCollapsed;
+  }
+  const isCollapsed = Boolean(collapsedState[key]);
+
+  const section = document.createElement("section");
+  section.className = `category-section ${levelClass}`;
+
+  const heading = document.createElement("h2");
+  heading.className = "category-title";
+
+  const toggleBtn = document.createElement("button");
+  toggleBtn.type = "button";
+  toggleBtn.className = "collapse-btn";
+  toggleBtn.setAttribute("aria-expanded", String(!isCollapsed));
+  toggleBtn.innerHTML = `
+    <span class="collapse-arrow" aria-hidden="true">▾</span>
+    <span>${formatDisplayLabel(title)}</span>
+    <span class="count-badge">${count}</span>
+  `;
+
+  const body = document.createElement("div");
+  body.className = isCollapsed ? `${bodyClass} collapsed` : bodyClass;
+
+  toggleBtn.addEventListener("click", () => {
+    const currentlyCollapsed = body.classList.toggle("collapsed");
+    toggleBtn.setAttribute("aria-expanded", String(!currentlyCollapsed));
+    collapsedState[key] = currentlyCollapsed;
+    saveCollapsedState();
+
+    if (!currentlyCollapsed && body.childElementCount === 0 && typeof buildContent === "function") {
+      buildContent(body);
+    }
+  });
+
+  if (!isCollapsed && typeof buildContent === "function") {
+    buildContent(body);
+  }
+
+  heading.appendChild(toggleBtn);
+  section.appendChild(heading);
+  section.appendChild(body);
+  return section;
+}
+
+function render() {
+  if (!sectionsContainer) return;
+
+  const query = (searchInput ? searchInput.value : "").toLowerCase().trim();
+  const isSearching = query.length > 0;
+  const shouldExpandModules = isSearching || activeFilter !== "all";
+  sectionsContainer.innerHTML = "";
+  let totalVisible = 0;
+
+  tracks.forEach((track) => {
+    const filteredItems = track.items.filter((item) => {
+      if (!matchesFilter(item, activeFilter)) return false;
+      if (!query) return true;
+      const hay = `${item.title || ""} ${item.module || ""} ${item.folder || ""} ${item.path || ""}`.toLowerCase();
+      return hay.includes(query);
+    });
+
+    if (filteredItems.length === 0) return;
+    totalVisible += filteredItems.length;
+
+    const sectionMap = new Map();
+    filteredItems.forEach((item) => {
+      const info = resolveSectionInfo(track.key.replace(/^track:/, ""), item);
+      if (!sectionMap.has(info.key)) {
+        sectionMap.set(info.key, { ...info, items: [] });
+      }
+      sectionMap.get(info.key).items.push(item);
+    });
+
+    const modules = Array.from(sectionMap.values())
+      .map((sec) => ({
+        ...sec,
+        items: sec.items.slice().sort((a, b) => {
+          const oa = leadingOrderNum((a.path || a.folder || "").split("/").pop() || a.title);
+          const ob = leadingOrderNum((b.path || b.folder || "").split("/").pop() || b.title);
+          if (oa !== ob) return oa - ob;
+          return String(a.title || "").localeCompare(String(b.title || ""), "en", { numeric: true });
+        })
+      }))
+      .sort((a, b) => {
+        if (a.order !== b.order) return a.order - b.order;
+        return a.title.localeCompare(b.title, "en", { numeric: true });
+      });
+
+    const trackSection = createCollapsibleSection({
+      key: track.key,
+      title: track.title,
+      count: filteredItems.length,
+      defaultCollapsed: false,
+      levelClass: "track-section",
+      bodyClass: "modules-list",
+      buildContent: (trackBody) => {
+        modules.forEach((mod) => {
+          const modSection = createCollapsibleSection({
+            key: `mod:${track.id}:${mod.key}`,
+            title: mod.title,
+            count: mod.items.length,
+            defaultCollapsed: !shouldExpandModules,
+            levelClass: "module-section",
+            bodyClass: "projects-grid",
+            buildContent: (modBody) => {
+              mod.items.forEach((item) => {
+                const card = document.createElement("a");
+                card.className = "project-card";
+                card.href = encodePath(item.path || item.folder || "");
+                card.innerHTML = `<span class="project-title">${formatDisplayLabel(item.title)}</span>`;
+                modBody.appendChild(card);
+              });
+            }
+          });
+          trackBody.appendChild(modSection);
+        });
+      }
+    });
+
+    sectionsContainer.appendChild(trackSection);
+  });
+
+  if (noResults) {
+    noResults.classList.toggle("hidden", totalVisible > 0);
+  }
+}
+
+if (searchInput) {
+  searchInput.addEventListener("input", render);
+}
+
+tabButtons.forEach((btn) => {
+  btn.addEventListener("click", () => {
+    tabButtons.forEach((b) => b.classList.remove("active"));
+    btn.classList.add("active");
+    activeFilter = btn.dataset.filter || "all";
+    render();
+  });
+});
+
+function updateThemeButton() {
+  if (!themeToggle) return;
+  const isDark = document.body.classList.contains("dark-mode");
+  themeToggle.textContent = isDark ? "☀️ Modo Claro" : "🌙 Modo Escuro";
+}
+
+let savedTheme = null;
+try {
+  savedTheme = localStorage.getItem("fcc-theme");
+} catch {}
+
+if (savedTheme === "light") {
+  document.body.classList.remove("dark-mode");
+} else {
+  document.body.classList.add("dark-mode");
+  if (!savedTheme) {
+    try { localStorage.setItem("fcc-theme", "dark"); } catch {}
+  }
+}
+
+if (themeToggle) {
+  themeToggle.addEventListener("click", () => {
+    document.body.classList.toggle("dark-mode");
+    try {
+      localStorage.setItem("fcc-theme", document.body.classList.contains("dark-mode") ? "dark" : "light");
+    } catch {}
+    updateThemeButton();
+  });
+}
+
+updateThemeButton();
+render();

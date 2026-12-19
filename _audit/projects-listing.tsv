@@ -1,0 +1,281 @@
+cert	track	module	moduleOrder	path
+1_Responsive Web Design	1_HTML	Basic HTML	1	1_HTML/1_Basic HTML/10_Build an HTML Audio and Video Player (Lab)
+1_Responsive Web Design	1_HTML	Basic HTML	1	1_HTML/1_Basic HTML/11_Build a Heart Icon (Workshop)
+1_Responsive Web Design	1_HTML	Basic HTML	1	1_HTML/1_Basic HTML/12_Build a Video Display Using iframe (Workshop)
+1_Responsive Web Design	1_HTML	Basic HTML	1	1_HTML/1_Basic HTML/13_Build a Video Compilation Page (Lab)
+1_Responsive Web Design	1_HTML	Basic HTML	1	1_HTML/1_Basic HTML/1_Build a Curriculum Outline (Workshop)
+1_Responsive Web Design	1_HTML	Basic HTML	1	1_HTML/1_Basic HTML/2_Debug Camperbot's Profile Page (Lab)
+1_Responsive Web Design	1_HTML	Basic HTML	1	1_HTML/1_Basic HTML/3_Debug a Pet Adoption Page (Lab)
+1_Responsive Web Design	1_HTML	Basic HTML	1	1_HTML/1_Basic HTML/4_Build a Cat Photo App (Workshop)
+1_Responsive Web Design	1_HTML	Basic HTML	1	1_HTML/1_Basic HTML/5_Build a Recipe Page (Lab)
+1_Responsive Web Design	1_HTML	Basic HTML	1	1_HTML/1_Basic HTML/6_Build a Bookstore Page (Workshop)
+1_Responsive Web Design	1_HTML	Basic HTML	1	1_HTML/1_Basic HTML/7_Build a Travel Agency Page (Lab)
+1_Responsive Web Design	1_HTML	Basic HTML	1	1_HTML/1_Basic HTML/8_Build an HTML Music Player (Workshop)
+1_Responsive Web Design	1_HTML	Basic HTML	1	1_HTML/1_Basic HTML/9_Build an HTML Video Player (Workshop)
+1_Responsive Web Design	1_HTML	Semantic HTML	2	1_HTML/2_Semantic HTML/1_Build a List of Major Web Browsers (Workshop)
+1_Responsive Web Design	1_HTML	Semantic HTML	2	1_HTML/2_Semantic HTML/2_Build Quincy's Job Tips Page (Workshop)
+1_Responsive Web Design	1_HTML	Semantic HTML	2	1_HTML/2_Semantic HTML/3_Build a Cat Blog Page (Workshop)
+1_Responsive Web Design	1_HTML	Semantic HTML	2	1_HTML/2_Semantic HTML/4_Build an Event Hub (Lab)
+1_Responsive Web Design	1_HTML	Forms and Tables	3	1_HTML/3_Forms and Tables/1_Build a Hotel Feedback Form (Workshop)
+1_Responsive Web Design	1_HTML	Forms and Tables	3	1_HTML/3_Forms and Tables/2_Build a Final Exams Table (Workshop)
+1_Responsive Web Design	1_HTML	Forms and Tables	3	1_HTML/3_Forms and Tables/3_Build a Book Catalog Table (Lab)
+1_Responsive Web Design	1_HTML	Bonus Project	4	1_HTML/4_Bonus Project - Build a Survey Form
+1_Responsive Web Design	1_HTML	Accessibility	5	1_HTML/5_Accessibility/1_Debug a Coding Journey Blog Page (Workshop)
+1_Responsive Web Design	1_HTML	Accessibility	5	1_HTML/5_Accessibility/2_Build a Tech Conference Schedule Table (Workshop)
+1_Responsive Web Design	1_HTML	Accessibility	5	1_HTML/5_Accessibility/3_Debug a Donation Form (Lab)
+1_Responsive Web Design	1_HTML	Accessibility	5	1_HTML/5_Accessibility/4_Build an Accessible Audio Controller (Workshop)
+1_Responsive Web Design	1_HTML	Accessibility	5	1_HTML/5_Accessibility/5_Build a Checkout Page (Lab)
+1_Responsive Web Design	1_HTML	Accessibility	5	1_HTML/5_Accessibility/6_Design a Movie Review Page (Lab)
+1_Responsive Web Design	1_HTML	Accessibility	5	1_HTML/5_Accessibility/7_Build a Multimedia Player (Lab)
+1_Responsive Web Design	2_CSS	Accessibility	10	2_CSS/10_Accessibility/1_Build a Quiz Webpage (Workshop)
+1_Responsive Web Design	2_CSS	Accessibility	10	2_CSS/10_Accessibility/2_Build a Tribute Page (Lab)
+1_Responsive Web Design	2_CSS	Positioning	11	2_CSS/11_Positioning/1_Build a Cat Painting (Workshop)
+1_Responsive Web Design	2_CSS	Positioning	11	2_CSS/11_Positioning/2_Build a House Painting (Lab)
+1_Responsive Web Design	2_CSS	Attribute Selectors	12	2_CSS/12_Attribute Selectors/1_Build a Balance Sheet (Workshop)
+1_Responsive Web Design	2_CSS	Bonus Project	13	2_CSS/13_Bonus Project - Build a Book Inventory App
+1_Responsive Web Design	2_CSS	Certification Projects	14	2_CSS/14_Responsive Design
+1_Responsive Web Design	2_CSS	Bonus Project	15	2_CSS/15_Bonus Project - Build a Technical Documentation Page
+1_Responsive Web Design	2_CSS	Variables	16	2_CSS/16_Variables/1_Build a City Skyline (Workshop)
+1_Responsive Web Design	2_CSS	Variables	16	2_CSS/16_Variables/2_Build an Availability Table (Lab)
+1_Responsive Web Design	2_CSS	Grid	17	2_CSS/17_Grid/1_Build a Magazine (Workshop)
+1_Responsive Web Design	2_CSS	Grid	17	2_CSS/17_Grid/2_Design a Newspaper Layout (Lab)
+1_Responsive Web Design	2_CSS	Bonus Project	18	2_CSS/18_Bonus Project - Build a Product Landing Page
+1_Responsive Web Design	2_CSS	Animations	19	2_CSS/19_Animations/1_Build an Animated Ferris Wheel (Workshop)
+1_Responsive Web Design	2_CSS	Animations	19	2_CSS/19_Animations/2_Build a Moon Orbit (Lab)
+1_Responsive Web Design	2_CSS	Animations	19	2_CSS/19_Animations/3_Build a Flappy Penguin (Workshop)
+1_Responsive Web Design	2_CSS	Animations	19	2_CSS/19_Animations/4_Build a Personal Portfolio (Lab)
+1_Responsive Web Design	2_CSS	Basic CSS	1	2_CSS/1_Basic CSS/1_Design a Cafe Menu (Workshop)
+1_Responsive Web Design	2_CSS	Basic CSS	1	2_CSS/1_Basic CSS/2_Design a Business Card (Lab)
+1_Responsive Web Design	2_CSS	Basic CSS	1	2_CSS/1_Basic CSS/3_Build a Stylized To-Do List (Lab)
+1_Responsive Web Design	2_CSS	Basic CSS	1	2_CSS/1_Basic CSS/4_Design a Blog Post Card (Lab)
+1_Responsive Web Design	2_CSS	Absolute and Relative Units	2	2_CSS/2_Absolute and Relative Units/1_Build an Event Flyer Page (Lab)
+1_Responsive Web Design	2_CSS	Pseudo Classes and Elements	3	2_CSS/3_Pseudo Classes and Elements/1_Design a Greeting Card (Workshop)
+1_Responsive Web Design	2_CSS	Pseudo Classes and Elements	3	2_CSS/3_Pseudo Classes and Elements/2_Design a Parent Teacher Conference Form (Workshop)
+1_Responsive Web Design	2_CSS	Pseudo Classes and Elements	3	2_CSS/3_Pseudo Classes and Elements/3_Build a Job Application Form (Lab)
+1_Responsive Web Design	2_CSS	Colors	4	2_CSS/4_Colors/1_Build a Set of Colored Markers (Workshop)
+1_Responsive Web Design	2_CSS	Colors	4	2_CSS/4_Colors/2_Design a Set of Colored Boxes (Lab)
+1_Responsive Web Design	2_CSS	Styling Forms	5	2_CSS/5_Styling Forms/1_Design a Registration Form (Workshop)
+1_Responsive Web Design	2_CSS	Styling Forms	5	2_CSS/5_Styling Forms/2_Design a Contact Form (Lab)
+1_Responsive Web Design	2_CSS	Styling Forms	5	2_CSS/5_Styling Forms/3_Build a Game Settings Panel (Workshop)
+1_Responsive Web Design	2_CSS	Styling Forms	5	2_CSS/5_Styling Forms/4_Design a Feature Selection Page (Lab)
+1_Responsive Web Design	2_CSS	The Box Model	6	2_CSS/6_The Box Model/1_Design a Rothko Painting (Workshop)
+1_Responsive Web Design	2_CSS	The Box Model	6	2_CSS/6_The Box Model/2_Build a Confidential Email Page (Lab)
+1_Responsive Web Design	2_CSS	Flexbox	7	2_CSS/7_Flexbox/1_Design a Set of Colorful Boxes (Workshop)
+1_Responsive Web Design	2_CSS	Flexbox	7	2_CSS/7_Flexbox/2_Design a Pricing Plans Layout Page (Lab)
+1_Responsive Web Design	2_CSS	Bonus Project	8	2_CSS/8_Bonus Project - Build a Page of Playing Cards
+1_Responsive Web Design	2_CSS	Typography	9	2_CSS/9_Typography/1_Build a Nutritional Label (Workshop)
+1_Responsive Web Design	2_CSS	Typography	9	2_CSS/9_Typography/2_Build a Newspaper Article (Lab)
+2_JavaScript	10_JavaScript and Accessibility	Certification Projects	1	10_JavaScript and Accessibility/1_Build a Planets Tablist
+2_JavaScript	10_JavaScript and Accessibility	Bonus Project	2	10_JavaScript and Accessibility/2_Bonus Project - Build a Theme Switcher
+2_JavaScript	11_Debugging	Certification Projects	1	11_Debugging/1_Build a Library Book Search
+2_JavaScript	11_Debugging	Certification Projects	2	11_Debugging/2_Debugging a Registration Form
+2_JavaScript	11_Debugging	Bonus Project	3	11_Debugging/3_Bonus Project - Debug a Random Background Color Changer
+2_JavaScript	12_Basic Regex	Certification Projects	1	12_Basic Regex/1_Build a Spam Filter
+2_JavaScript	12_Basic Regex	Bonus Project	2	12_Basic Regex/2_Bonus Project - Build a Palindrome Checker
+2_JavaScript	12_Basic Regex	Bonus Project	3	12_Basic Regex/3_Bonus Project - Build a RegEx Sandbox
+2_JavaScript	12_Basic Regex	Bonus Project	4	12_Basic Regex/4_Bonus Project - Implement a Pig Latin Translator
+2_JavaScript	12_Basic Regex	Bonus Project	5	12_Basic Regex/5_Bonus Project - Build a Smart Word Replacement Function
+2_JavaScript	12_Basic Regex	Bonus Project	6	12_Basic Regex/6_Bonus Project - Build a Markdown to HTML Converter
+2_JavaScript	13_Form Validation	Bonus Project	1	13_Form Validation/1_Bonus Project - Build a Customer Complaint Form
+2_JavaScript	14_Dates	Bonus Project	1	14_Dates/1_Bonus Project - Build a Date Conversion Program
+2_JavaScript	15_Audio and Video Events	Certification Projects	1	15_Audio and Video Events/1_Build a Music Player
+2_JavaScript	15_Audio and Video Events	Bonus Project	2	15_Audio and Video Events/2_Bonus Project - Build a Drum Machine
+2_JavaScript	16_Maps and Sets	Certification Projects	1	16_Maps and Sets/1_Build a Plant Nursery Catalog
+2_JavaScript	16_Maps and Sets	Bonus Project	2	16_Maps and Sets/2_Bonus Project - Build a Voting System
+2_JavaScript	17_localStorage and CRUD Operations	Certification Projects	1	17_localStorage and CRUD Operations/1_Build a Todo App using Local Storage
+2_JavaScript	18_Classes	Certification Projects	1	18_Classes/1_Build a Shopping Cart
+2_JavaScript	18_Classes	Bonus Project	2	18_Classes/2_Bonus Project - Build a Project Idea Board
+2_JavaScript	18_Classes	Bonus Project	3	18_Classes/3_Bonus Project - Build a Bank Account Management Program
+2_JavaScript	19_Recursion	Certification Projects	1	19_Recursion/1_Build a Countup
+2_JavaScript	19_Recursion	Bonus Project	2	19_Recursion/2_Bonus Project - Build a Countdown
+2_JavaScript	19_Recursion	Bonus Project	3	19_Recursion/3_Bonus Project - Build a Range of Numbers Generator
+2_JavaScript	19_Recursion	Bonus Project	4	19_Recursion/4_Bonus Project - Build a Permutation Generator
+2_JavaScript	1_Variables and Strings	Certification Projects	1	1_Variables and Strings/1_Build a Greeting Bot
+2_JavaScript	1_Variables and Strings	Bonus Project	2	1_Variables and Strings/2_Bonus Project - Build a JavaScript Trivia Bot
+2_JavaScript	1_Variables and Strings	Bonus Project	3	1_Variables and Strings/3_Bonus Project - Build a Sentence Maker
+2_JavaScript	1_Variables and Strings	Certification Projects	4	1_Variables and Strings/4_Build a String Inspector
+2_JavaScript	1_Variables and Strings	Certification Projects	5	1_Variables and Strings/5_Build a String Formatter
+2_JavaScript	1_Variables and Strings	Certification Projects	6	1_Variables and Strings/6_Build a String Transformer
+2_JavaScript	20_Data Structures	Certification Projects	1	20_Data Structures/1_Build a Linked List
+2_JavaScript	20_Data Structures	Bonus Project	2	20_Data Structures/2_Bonus Project - Implement Linked List Operations
+2_JavaScript	20_Data Structures	Bonus Project	3	20_Data Structures/3_Bonus Project - Implement a Stack
+2_JavaScript	20_Data Structures	Bonus Project	4	20_Data Structures/4_Bonus Project - Implement a Queue
+2_JavaScript	21_Algorithms	Certification Projects	1	21_Algorithms/1_Implement the Binary Search Algorithm
+2_JavaScript	21_Algorithms	Certification Projects	2	21_Algorithms/2_Implement the Merge Sort Algorithm
+2_JavaScript	21_Algorithms	Bonus Project	3	21_Algorithms/3_Bonus Project - Implement the Selection Sort Algorithm
+2_JavaScript	21_Algorithms	Bonus Project	4	21_Algorithms/4_Bonus Project - Implement the Quicksort Algorithm
+2_JavaScript	21_Algorithms	Bonus Project	5	21_Algorithms/5_Bonus Project - Implement the Insertion Sort Algorithm
+2_JavaScript	22_Graphs and Trees	Certification Projects	1	22_Graphs and Trees/1_Implement the Shortest Path Algorithm
+2_JavaScript	22_Graphs and Trees	Bonus Project	2	22_Graphs and Trees/2_Bonus Project - Build an Adjacency List to Matrix Converter
+2_JavaScript	22_Graphs and Trees	Certification Projects	3	22_Graphs and Trees/3_Implement the Breadth-First Search Algorithm
+2_JavaScript	22_Graphs and Trees	Bonus Project	4	22_Graphs and Trees/4_Bonus Project - Implement the Depth-First Search Algorithm
+2_JavaScript	22_Graphs and Trees	Bonus Project	5	22_Graphs and Trees/5_Bonus Project - Implement the N-Queens Algorithm
+2_JavaScript	23_Dynamic Programming	Bonus Project	1	23_Dynamic Programming/1_Bonus Project - Build an Nth Fibonacci Number Calculator
+2_JavaScript	23_Dynamic Programming	Bonus Project	2	23_Dynamic Programming/2_Bonus Project - Build a Prime Number Sum Calculator
+2_JavaScript	24_Functional Programming	Certification Projects	1	24_Functional Programming/1_Build a Recipe Ingredient Converter
+2_JavaScript	24_Functional Programming	Bonus Project	2	24_Functional Programming/2_Bonus Project - Build an Optional Arguments Sum Function
+2_JavaScript	24_Functional Programming	Bonus Project	3	24_Functional Programming/3_Bonus Project - Build a Sorting Visualizer
+2_JavaScript	25_Asynchronous JavaScript	Bonus Project	1	25_Asynchronous JavaScript/1_Bonus Project - Build an fCC Forum Leaderboard
+2_JavaScript	25_Asynchronous JavaScript	Bonus Project	2	25_Asynchronous JavaScript/2_Bonus Project - Build a Weather App
+2_JavaScript	2_Booleans and Numbers	Bonus Project	1	2_Booleans and Numbers/1_Bonus Project - Debug Type Coercion Errors in a Buggy App
+2_JavaScript	2_Booleans and Numbers	Bonus Project	2	2_Booleans and Numbers/2_Bonus Project - Debug Increment and Decrement Operator Errors in a Buggy App
+2_JavaScript	2_Booleans and Numbers	Certification Projects	3	2_Booleans and Numbers/3_Build a Logic Checker App
+2_JavaScript	2_Booleans and Numbers	Certification Projects	4	2_Booleans and Numbers/4_Build a Mathbot
+2_JavaScript	2_Booleans and Numbers	Bonus Project	5	2_Booleans and Numbers/5_Bonus Project - Build a Fortune Teller
+2_JavaScript	3_Functions	Certification Projects	1	3_Functions/1_Build a Calculator
+2_JavaScript	3_Functions	Bonus Project	2	3_Functions/2_Bonus Project - Build a Boolean Check Function
+2_JavaScript	3_Functions	Certification Projects	3	3_Functions/3_Build a Loan Qualification Checker
+2_JavaScript	3_Functions	Bonus Project	4	3_Functions/4_Bonus Project - Build a Celsius to Fahrenheit Converter
+2_JavaScript	3_Functions	Bonus Project	5	3_Functions/5_Bonus Project - Build a Card Counting Assistant
+2_JavaScript	3_Functions	Bonus Project	6	3_Functions/6_Bonus Project - Build a Leap Year Calculator
+2_JavaScript	3_Functions	Bonus Project	7	3_Functions/7_Bonus Project - Implement the Truncate String Algorithm
+2_JavaScript	3_Functions	Bonus Project	8	3_Functions/8_Bonus Project - Build a Confirm the Ending Tool
+2_JavaScript	4_Arrays	Certification Projects	1	4_Arrays/1_Build a Shopping List
+2_JavaScript	4_Arrays	Bonus Project	2	4_Arrays/2_Bonus Project - Build a Lunch Picker Program
+2_JavaScript	4_Arrays	Bonus Project	3	4_Arrays/3_Bonus Project - Build a Golf Score Translator
+2_JavaScript	5_Objects	Certification Projects	1	5_Objects/1_Build a Wildlife Tracker
+2_JavaScript	5_Objects	Bonus Project	2	5_Objects/2_Bonus Project - Build a Cargo Manifest Validator
+2_JavaScript	5_Objects	Certification Projects	3	5_Objects/3_Build a Recipe Tracker
+2_JavaScript	5_Objects	Bonus Project	4	5_Objects/4_Bonus Project - Build a Quiz Game
+2_JavaScript	5_Objects	Bonus Project	5	5_Objects/5_Bonus Project - Build a Record Collection
+2_JavaScript	6_Loops	Bonus Project	10	6_Loops/10_Bonus Project - Implement the Chunky Monkey Algorithm
+2_JavaScript	6_Loops	Bonus Project	11	6_Loops/11_Bonus Project - Build a Device Loan Ledger
+2_JavaScript	6_Loops	Certification Projects	12	6_Loops/12_Build a Heritage Library Catalog
+2_JavaScript	6_Loops	Bonus Project	13	6_Loops/13_Bonus Project - Build a Smart Pantry Restocker
+2_JavaScript	6_Loops	Certification Projects	14	6_Loops/14_Build a Festival Crowd Flow Simulator
+2_JavaScript	6_Loops	Certification Projects	15	6_Loops/15_Build a Campus Directory Normalizer
+2_JavaScript	6_Loops	Bonus Project	16	6_Loops/16_Bonus Project - Build a Proofreading Tool
+2_JavaScript	6_Loops	Bonus Project	1	6_Loops/1_Bonus Project - Build a Factorial Calculator
+2_JavaScript	6_Loops	Bonus Project	2	6_Loops/2_Bonus Project - Build a String Repeating Function
+2_JavaScript	6_Loops	Certification Projects	3	6_Loops/3_Build a Sentence Analyzer
+2_JavaScript	6_Loops	Bonus Project	4	6_Loops/4_Bonus Project - Build a Longest Word Finder App
+2_JavaScript	6_Loops	Bonus Project	5	6_Loops/5_Bonus Project - Implement the Mutations Algorithm
+2_JavaScript	6_Loops	Bonus Project	6	6_Loops/6_Bonus Project - Build a Missing Letter Detector
+2_JavaScript	6_Loops	Bonus Project	7	6_Loops/7_Bonus Project - Build a Profile Lookup
+2_JavaScript	6_Loops	Bonus Project	8	6_Loops/8_Bonus Project - Implement the Data Sanitizer Sweep Process
+2_JavaScript	6_Loops	Certification Projects	9	6_Loops/9_Build a Space Mission Roster
+2_JavaScript	7_JavaScript Fundamentals Review	Bonus Project	10	7_JavaScript Fundamentals Review/10_Bonus Project - Build an Inventory Management Program
+2_JavaScript	7_JavaScript Fundamentals Review	Bonus Project	11	7_JavaScript Fundamentals Review/11_Bonus Project - Implement a Unique Sorted Union
+2_JavaScript	7_JavaScript Fundamentals Review	Bonus Project	12	7_JavaScript Fundamentals Review/12_Bonus Project - Build a Password Generator App
+2_JavaScript	7_JavaScript Fundamentals Review	Bonus Project	13	7_JavaScript Fundamentals Review/13_Bonus Project - Design a Sum All Numbers Algorithm
+2_JavaScript	7_JavaScript Fundamentals Review	Bonus Project	14	7_JavaScript Fundamentals Review/14_Bonus Project - Implement a DNA Pair Generator
+2_JavaScript	7_JavaScript Fundamentals Review	Bonus Project	15	7_JavaScript Fundamentals Review/15_Bonus Project - Implement an HTML Entity Converter
+2_JavaScript	7_JavaScript Fundamentals Review	Bonus Project	16	7_JavaScript Fundamentals Review/16_Bonus Project - Build an Odd Fibonacci Sum Calculator
+2_JavaScript	7_JavaScript Fundamentals Review	Bonus Project	17	7_JavaScript Fundamentals Review/17_Bonus Project - Implement an Element Skipper
+2_JavaScript	7_JavaScript Fundamentals Review	Bonus Project	18	7_JavaScript Fundamentals Review/18_Bonus Project - Build a Playlist Remix Engine
+2_JavaScript	7_JavaScript Fundamentals Review	Bonus Project	1	7_JavaScript Fundamentals Review/1_Bonus Project - Build a String Inverter
+2_JavaScript	7_JavaScript Fundamentals Review	Bonus Project	2	7_JavaScript Fundamentals Review/2_Bonus Project - Build the Largest Number Finder
+2_JavaScript	7_JavaScript Fundamentals Review	Bonus Project	3	7_JavaScript Fundamentals Review/3_Bonus Project - Build a First Element Finder
+2_JavaScript	7_JavaScript Fundamentals Review	Bonus Project	4	7_JavaScript Fundamentals Review/4_Bonus Project - Implement the Slice and Splice Algorithm
+2_JavaScript	7_JavaScript Fundamentals Review	Bonus Project	5	7_JavaScript Fundamentals Review/5_Bonus Project - Build a Pyramid Generator
+2_JavaScript	7_JavaScript Fundamentals Review	Bonus Project	6	7_JavaScript Fundamentals Review/6_Bonus Project - Build a Gradebook App
+2_JavaScript	7_JavaScript Fundamentals Review	Bonus Project	7	7_JavaScript Fundamentals Review/7_Bonus Project - Restore a Coherent Narrative from an Array of Story Fragments
+2_JavaScript	7_JavaScript Fundamentals Review	Bonus Project	8	7_JavaScript Fundamentals Review/8_Bonus Project - Build a Title Case Converter
+2_JavaScript	7_JavaScript Fundamentals Review	Bonus Project	9	7_JavaScript Fundamentals Review/9_Bonus Project - Implement a Falsy Remover
+2_JavaScript	8_Higher Order Functions and Callbacks	Certification Projects	1	8_Higher Order Functions and Callbacks/1_Build a Library Manager
+2_JavaScript	8_Higher Order Functions and Callbacks	Bonus Project	2	8_Higher Order Functions and Callbacks/2_Bonus Project - Build a Book Organizer
+2_JavaScript	8_Higher Order Functions and Callbacks	Bonus Project	3	8_Higher Order Functions and Callbacks/3_Bonus Project - Implement a Sorted Index Finder
+2_JavaScript	8_Higher Order Functions and Callbacks	Bonus Project	4	8_Higher Order Functions and Callbacks/4_Bonus Project - Build a Symmetric Difference Function
+2_JavaScript	8_Higher Order Functions and Callbacks	Bonus Project	5	8_Higher Order Functions and Callbacks/5_Bonus Project - Implement a Value Remover Function
+2_JavaScript	8_Higher Order Functions and Callbacks	Bonus Project	6	8_Higher Order Functions and Callbacks/6_Bonus Project - Implement a Matching Object Filter
+2_JavaScript	8_Higher Order Functions and Callbacks	Bonus Project	7	8_Higher Order Functions and Callbacks/7_Bonus Project - Implement a Range-Based LCM Calculator
+2_JavaScript	8_Higher Order Functions and Callbacks	Bonus Project	8	8_Higher Order Functions and Callbacks/8_Bonus Project - Create a Deep Flattening Tool
+2_JavaScript	8_Higher Order Functions and Callbacks	Bonus Project	9	8_Higher Order Functions and Callbacks/9_Bonus Project - Build an All-True Property Validator
+2_JavaScript	9_DOM Manipulation and Events	Bonus Project	1	9_DOM Manipulation and Events/1_Bonus Project - Build a Favorite Icon Toggler
+2_JavaScript	9_DOM Manipulation and Events	Certification Projects	2	9_DOM Manipulation and Events/2_Build a Music Instrument Filter
+2_JavaScript	9_DOM Manipulation and Events	Bonus Project	3	9_DOM Manipulation and Events/3_Bonus Project - Build a Real Time Counter
+2_JavaScript	9_DOM Manipulation and Events	Bonus Project	4	9_DOM Manipulation and Events/4_Bonus Project - Build a Lightbox Viewer
+2_JavaScript	9_DOM Manipulation and Events	Certification Projects	5	9_DOM Manipulation and Events/5_Build a Rock, Paper, Scissors Game
+2_JavaScript	9_DOM Manipulation and Events	Bonus Project	6	9_DOM Manipulation and Events/6_Bonus Project - Build a Set of Football Team Cards
+3_Front-End Development Libraries	1_React Fundamentals	Certification Projects	1	1_React Fundamentals/1_Build a Reusable Mega Navbar
+3_Front-End Development Libraries	1_React Fundamentals	Bonus Project	2	1_React Fundamentals/2_Bonus Project - Build a Reusable Footer
+3_Front-End Development Libraries	1_React Fundamentals	Certification Projects	3	1_React Fundamentals/3_Build a Reusable Profile Card Component
+3_Front-End Development Libraries	1_React Fundamentals	Bonus Project	4	1_React Fundamentals/4_Bonus Project - Build a Mood Board
+3_Front-End Development Libraries	2_React State, Hooks, and Routing	Certification Projects	1	2_React State, Hooks, and Routing/1_Toggle Text App
+3_Front-End Development Libraries	2_React State, Hooks, and Routing	Certification Projects	2	2_React State, Hooks, and Routing/2_Build a Fruit Search App
+3_Front-End Development Libraries	2_React State, Hooks, and Routing	Bonus Project	3	2_React State, Hooks, and Routing/3_Bonus Project - Build a One-Time Password Generator
+3_Front-End Development Libraries	2_React State, Hooks, and Routing	Certification Projects	4	2_React State, Hooks, and Routing/4_Build a Superhero Application Form
+3_Front-End Development Libraries	2_React State, Hooks, and Routing	Bonus Project	5	2_React State, Hooks, and Routing/5_Bonus Project - Build an Event RSVP
+3_Front-End Development Libraries	2_React State, Hooks, and Routing	Certification Projects	6	2_React State, Hooks, and Routing/6_Build a Shopping List App
+3_Front-End Development Libraries	2_React State, Hooks, and Routing	Bonus Project	7	2_React State, Hooks, and Routing/7_Bonus Project - Build a Currency Converter
+3_Front-End Development Libraries	2_React State, Hooks, and Routing	Bonus Project	8	2_React State, Hooks, and Routing/8_Bonus Project - Build a Tic-Tac-Toe Game
+3_Front-End Development Libraries	3_CSS Libraries and Frameworks	Certification Projects	1	3_CSS Libraries and Frameworks/1_Build an Error Message Component
+3_Front-End Development Libraries	3_CSS Libraries and Frameworks	Certification Projects	2	3_CSS Libraries and Frameworks/2_Build a CTA Component
+3_Front-End Development Libraries	3_CSS Libraries and Frameworks	Certification Projects	3	3_CSS Libraries and Frameworks/3_Build a Pricing Component
+3_Front-End Development Libraries	3_CSS Libraries and Frameworks	Bonus Project	4	3_CSS Libraries and Frameworks/4_Bonus Project - Build a Music Shopping Cart Page
+3_Front-End Development Libraries	4_TypeScript Fundamentals	Certification Projects	1	4_TypeScript Fundamentals/1_Build a Type Safe User Profile
+3_Front-End Development Libraries	4_TypeScript Fundamentals	Certification Projects	2	4_TypeScript Fundamentals/2_Build a Type Safe Math Toolkit
+3_Front-End Development Libraries	4_TypeScript Fundamentals	Certification Projects	3	4_TypeScript Fundamentals/3_Build a Shape Manager
+3_Front-End Development Libraries	4_TypeScript Fundamentals	Bonus Project	4	4_TypeScript Fundamentals/4_Bonus Project - Build a Motorcycle Shop
+3_Front-End Development Libraries	4_TypeScript Fundamentals	Certification Projects	5	4_TypeScript Fundamentals/5_Build a Bug Emoji Picker
+3_Front-End Development Libraries	4_TypeScript Fundamentals	Bonus Project	6	4_TypeScript Fundamentals/6_Bonus Project - Build a Product Showcase
+3_Front-End Development Libraries	4_TypeScript Fundamentals	Certification Projects	7	4_TypeScript Fundamentals/7_Build a Fortune Telling App
+3_Front-End Development Libraries	4_TypeScript Fundamentals	Certification Projects	8	4_TypeScript Fundamentals/8_Build a Football Player Card Builder
+3_Front-End Development Libraries	4_TypeScript Fundamentals	Bonus Project	9	4_TypeScript Fundamentals/9_Bonus Project - Build a Digital Pet Game
+4_Python	10_Algorithms	Certification Projects	1	10_Algorithms/1_Implement the Binary Search Algorithm
+4_Python	10_Algorithms	Certification Projects	2	10_Algorithms/2_Implement the Merge Sort Algorithm
+4_Python	10_Algorithms	Bonus Project	3	10_Algorithms/3_Bonus Project - Implement the Quicksort Algorithm
+4_Python	10_Algorithms	Bonus Project	4	10_Algorithms/4_Bonus Project - Implement the Selection Sort Algorithm
+4_Python	10_Algorithms	Bonus Project	5	10_Algorithms/5_Bonus Project - Implement the Luhn Algorithm
+4_Python	10_Algorithms	Bonus Project	6	10_Algorithms/6_Bonus Project - Implement the Tower of Hanoi Algorithm
+4_Python	1_Graphs and Trees	Certification Projects	1	1_Graphs and Trees/1_Implement the Shortest Path Algorithm
+4_Python	1_Graphs and Trees	Bonus Project	2	1_Graphs and Trees/2_Bonus Project - Build an Adjacency List to Matrix Converter
+4_Python	1_Graphs and Trees	Certification Projects	3	1_Graphs and Trees/3_Implement the Breadth-First Search Algorithm
+4_Python	1_Graphs and Trees	Bonus Project	4	1_Graphs and Trees/4_Bonus Project - Implement the Depth-First Search Algorithm
+4_Python	1_Graphs and Trees	Bonus Project	5	1_Graphs and Trees/5_Bonus Project - Implement the N-Queens Algorithm
+4_Python	2_Dynamic Programming	Bonus Project	1	2_Dynamic Programming/1_Bonus Project - Build an Nth Fibonacci Number Calculator
+4_Python	3_Python Basics	Certification Projects	1	3_Python Basics/1_Build a Report Card Printer
+4_Python	3_Python Basics	Certification Projects	2	3_Python Basics/2_Build an Employee Profile Generator
+4_Python	3_Python Basics	Certification Projects	3	3_Python Basics/3_Build an Employee Profile Validator
+4_Python	3_Python Basics	Certification Projects	4	3_Python Basics/4_Build a Bill Splitter
+4_Python	3_Python Basics	Certification Projects	5	3_Python Basics/5_Build a Movie Ticket Booking Calculator
+4_Python	3_Python Basics	Bonus Project	6	3_Python Basics/6_Bonus Project - Build a Travel Weather Planner
+4_Python	3_Python Basics	Bonus Project	7	3_Python Basics/7_Bonus Project - Build an Apply Discount Function
+4_Python	3_Python Basics	Certification Projects	8	3_Python Basics/8_Build a Caesar Cipher
+4_Python	3_Python Basics	Bonus Project	9	3_Python Basics/9_Bonus Project - Build an RPG Character
+4_Python	4_Loops and Sequences	Certification Projects	1	4_Loops and Sequences/1_Build a PIN Extractor
+4_Python	4_Loops and Sequences	Bonus Project	2	4_Loops and Sequences/2_Bonus Project - Build a Number Pattern Generator
+4_Python	4_Loops and Sequences	Certification Projects	3	4_Loops and Sequences/3_Build a Medical Data Validator
+4_Python	4_Loops and Sequences	Bonus Project	4	4_Loops and Sequences/4_Bonus Project - Build a User Configuration Manager
+4_Python	5_Error Handling	Bonus Project	1	5_Error Handling/1_Bonus Project - Debug an ISBN Validator
+4_Python	6_Classes and Objects	Certification Projects	1	6_Classes and Objects/1_Build a Musical Instrument Inventory
+4_Python	6_Classes and Objects	Certification Projects	2	6_Classes and Objects/2_Build an Email Simulator
+4_Python	6_Classes and Objects	Bonus Project	3	6_Classes and Objects/3_Bonus Project - Build a Budget App
+4_Python	7_Object-Oriented Programming (OOP)	Certification Projects	1	7_Object-Oriented Programming (OOP)/1_Build a Salary Tracker
+4_Python	7_Object-Oriented Programming (OOP)	Bonus Project	2	7_Object-Oriented Programming (OOP)/2_Bonus Project - Build a Game Character Stats Tracker
+4_Python	7_Object-Oriented Programming (OOP)	Certification Projects	3	7_Object-Oriented Programming (OOP)/3_Build a Media Catalogue
+4_Python	7_Object-Oriented Programming (OOP)	Certification Projects	4	7_Object-Oriented Programming (OOP)/4_Build a Discount Calculator
+4_Python	7_Object-Oriented Programming (OOP)	Bonus Project	5	7_Object-Oriented Programming (OOP)/5_Bonus Project - Build a Player Interface
+4_Python	7_Object-Oriented Programming (OOP)	Bonus Project	6	7_Object-Oriented Programming (OOP)/6_Bonus Project - Build a Polygon Area Calculator
+4_Python	8_Linear Data Structures	Certification Projects	1	8_Linear Data Structures/1_Build a Linked List
+4_Python	8_Linear Data Structures	Bonus Project	2	8_Linear Data Structures/2_Bonus Project - Build a Hash Table
+4_Python	9_Recursion	Certification Projects	1	9_Recursion/1_Build a Countup Function
+4_Python	9_Recursion	Bonus Project	2	9_Recursion/2_Bonus Project - Build a Range of Numbers Generator
+5_Relational Database	1_Bash Fundamentals	Certification Projects	1	1_Bash Fundamentals/1_Build a Boilerplate
+5_Relational Database	2_SQL and PostgreSQL	Certification Projects	1	2_SQL and PostgreSQL/1_Build a Database of Video Game Characters
+5_Relational Database	2_SQL and PostgreSQL	Bonus Project	2	2_SQL and PostgreSQL/2_Bonus Project - Build a Celestial Bodies Database
+5_Relational Database	3_Bash Scripting	Certification Projects	1	3_Bash Scripting/1_Build Five Programs
+5_Relational Database	4_SQL and Bash	Certification Projects	1	4_SQL and Bash/1_Build a Student Database - Part 1
+5_Relational Database	4_SQL and Bash	Certification Projects	2	4_SQL and Bash/2_Build a Student Database - Part 2
+5_Relational Database	4_SQL and Bash	Certification Projects	3	4_SQL and Bash/3_Build a Kitty Ipsum Translator
+5_Relational Database	4_SQL and Bash	Certification Projects	4	4_SQL and Bash/4_Build a Bike Rental Shop
+5_Relational Database	4_SQL and Bash	Bonus Project	5	4_SQL and Bash/5_Bonus Project - Build a World Cup Database
+5_Relational Database	4_SQL and Bash	Bonus Project	6	4_SQL and Bash/6_Bonus Project - Build a Salon Appointment Scheduler
+5_Relational Database	5_Git	Certification Projects	1	5_Git/1_Build a Castle
+5_Relational Database	5_Git	Certification Projects	2	5_Git/2_Build an SQL Reference Object
+5_Relational Database	5_Git	Bonus Project	3	5_Git/3_Bonus Project - Build a Periodic Table Database
+5_Relational Database	5_Git	Bonus Project	4	5_Git/4_Bonus Project - Build a Number Guessing Game
+6_Back-End Development and APIs	10_WebSockets	Certification Projects	1	10_WebSockets/1_Build a Resource Monitor
+6_Back-End Development and APIs	10_WebSockets	Bonus Project	2	10_WebSockets/2_Bonus Project - Build a Chat App
+6_Back-End Development and APIs	1_Authentication	Bonus Project	1	1_Authentication/1_Bonus Project - Build a Family Movie Watchlist API
+6_Back-End Development and APIs	2_Introduction to Node.js	Certification Projects	1	2_Introduction to Node.js/1_Learn Node.js REPL
+6_Back-End Development and APIs	3_Node.js Core Modules	Certification Projects	1	3_Node.js Core Modules/1_Build a File Processor
+6_Back-End Development and APIs	4_Node Package Manager	Certification Projects	1	4_Node Package Manager/1_Build a Case Converter
+6_Back-End Development and APIs	4_Node Package Manager	Bonus Project	2	4_Node Package Manager/2_Bonus Project - Build a Prime Number Checker Module
+6_Back-End Development and APIs	5_HTTP and the Web Standards Model	Certification Projects	1	5_HTTP and the Web Standards Model/1_Build a Web Server
+6_Back-End Development and APIs	6_Introduction to Express	Certification Projects	1	6_Introduction to Express/1_Build a Random Joke App
+6_Back-End Development and APIs	7_Express Middleware	Certification Projects	1	7_Express Middleware/1_Build a Submission Form
+6_Back-End Development and APIs	7_Express Middleware	Bonus Project	2	7_Express Middleware/2_Bonus Project - Build a Data Sanitizer
+6_Back-End Development and APIs	8_REST API and Web Services	Certification Projects	1	8_REST API and Web Services/1_Build a Weather Service API
+6_Back-End Development and APIs	8_REST API and Web Services	Bonus Project	2	8_REST API and Web Services/2_Bonus Project - Build a Timestamp Microservice
+6_Back-End Development and APIs	9_Error Handling in Express	Certification Projects	1	9_Error Handling in Express/1_Build a Bank API
