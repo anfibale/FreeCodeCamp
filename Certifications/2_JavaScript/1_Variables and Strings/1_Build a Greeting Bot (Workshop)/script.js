@@ -643,3 +643,286 @@ if (typeof prevBreakpointBtn !== "undefined" && prevBreakpointBtn) {
 window.addEventListener("load", () => setTimeout(updateBreakpointNavState, 0));
 setTimeout(updateBreakpointNavState, 0);
 
+
+function syncBreakpointDotsWithMirror() {
+  if (!codeEditor || !breakpointGutter) return;
+
+  const editorStyles = window.getComputedStyle(codeEditor);
+  const lineHeight = parseFloat(editorStyles.lineHeight) || 24;
+  const paddingTop = parseFloat(editorStyles.paddingTop) || 0;
+
+  // Espelho invisível com a mesma geometria do textarea para medir wrap real
+  let mirror = document.getElementById("editor-wrap-mirror");
+  if (!mirror) {
+    mirror = document.createElement("div");
+    mirror.id = "editor-wrap-mirror";
+    mirror.setAttribute("aria-hidden", "true");
+    document.body.appendChild(mirror);
+  }
+
+  const editorRect = codeEditor.getBoundingClientRect();
+  mirror.style.position = "absolute";
+  mirror.style.left = "-99999px";
+  mirror.style.top = "0";
+  mirror.style.visibility = "hidden";
+  mirror.style.pointerEvents = "none";
+  mirror.style.boxSizing = "border-box";
+  mirror.style.width = `${codeEditor.clientWidth}px`;
+  mirror.style.fontFamily = editorStyles.fontFamily;
+  mirror.style.fontSize = editorStyles.fontSize;
+  mirror.style.fontWeight = editorStyles.fontWeight;
+  mirror.style.lineHeight = editorStyles.lineHeight;
+  mirror.style.letterSpacing = editorStyles.letterSpacing;
+  mirror.style.tabSize = editorStyles.tabSize;
+  mirror.style.padding = editorStyles.padding;
+  mirror.style.whiteSpace = "pre-wrap";
+  mirror.style.wordBreak = "break-word";
+
+  const lines = codeEditor.value.split("\n");
+  mirror.innerHTML = "";
+
+  const lineSpans = lines.map((lineText) => {
+    const span = document.createElement("span");
+    span.textContent = lineText.length ? lineText : " ";
+    mirror.appendChild(span);
+    mirror.appendChild(document.createTextNode("\n"));
+    return span;
+  });
+
+  const logLineIndices = [];
+  lines.forEach((line, idx) => {
+    if (/^\s*console\.log\s*\(/.test(line)) {
+      logLineIndices.push(idx);
+    }
+  });
+
+  // Sincronizar alturas entre editor, calha e consola
+  codeEditor.style.height = "auto";
+  const mirrorHeight = mirror.scrollHeight || codeEditor.scrollHeight || 0;
+  const targetHeight = Math.max(
+    mirrorHeight,
+    consoleOutput ? consoleOutput.scrollHeight || 0 : 0
+  );
+  codeEditor.style.height = `${targetHeight}px`;
+  breakpointGutter.style.height = `${targetHeight}px`;
+  if (consoleOutput) consoleOutput.style.height = `${targetHeight}px`;
+
+  const mirrorRect = mirror.getBoundingClientRect();
+  const reachedCount = consoleOutput
+    ? consoleOutput.querySelectorAll(".console-line:not(.error)").length
+    : 0;
+  const allDone = logLineIndices.length > 0 && reachedCount >= logLineIndices.length;
+
+  breakpointGutter.innerHTML = "";
+
+  logLineIndices.forEach((lineIdx, bpIdx) => {
+    const span = lineSpans[lineIdx];
+    const spanRect = span.getBoundingClientRect();
+    const topPx = (spanRect.top - mirrorRect.top) + spanRect.height / 2;
+
+    const dot = document.createElement("span");
+    dot.className = "bp-dot";
+    dot.dataset.line = String(lineIdx + 1);
+    dot.dataset.bpIndex = String(bpIdx);
+    dot.style.top = `${Number.isFinite(topPx) ? topPx : paddingTop + lineIdx * lineHeight + lineHeight / 2}px`;
+    dot.style.transform = "translateY(-50%)";
+
+    if (allDone || bpIdx < reachedCount) {
+      dot.classList.add("hit", "active");
+    }
+
+    breakpointGutter.appendChild(dot);
+  });
+
+  if (typeof updateBreakpointNavState === "function") {
+    updateBreakpointNavState();
+  }
+}
+
+window.renderBreakpointDots = function () {
+  syncBreakpointDotsWithMirror();
+};
+
+if (typeof ResizeObserver !== "undefined" && codeEditor) {
+  const editorResizeObserver = new ResizeObserver(() => {
+    requestAnimationFrame(syncBreakpointDotsWithMirror);
+  });
+  editorResizeObserver.observe(codeEditor);
+}
+
+[runBtn, breakpointBtn, clearBtn].forEach((btn) => {
+  if (!btn) return;
+  btn.addEventListener("click", () => setTimeout(syncBreakpointDotsWithMirror, 0));
+});
+
+if (typeof prevBreakpointBtn !== "undefined" && prevBreakpointBtn) {
+  prevBreakpointBtn.addEventListener("click", () =>
+    setTimeout(syncBreakpointDotsWithMirror, 0)
+  );
+}
+
+window.addEventListener("resize", () => requestAnimationFrame(syncBreakpointDotsWithMirror));
+window.addEventListener("load", () => {
+  syncBreakpointDotsWithMirror();
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(syncBreakpointDotsWithMirror);
+  }
+});
+
+setTimeout(syncBreakpointDotsWithMirror, 0);
+
+function equalizeEditorAndConsoleHeights() {
+  if (!codeEditor || !consoleOutput) return;
+
+  const editorWrap =
+    codeEditor.closest(".editor-shell, .editor-pane, .code-editor-wrap") || codeEditor;
+  const consoleWrap =
+    consoleOutput.closest(".console-pane, .console-wrap") || consoleOutput;
+
+  editorWrap.style.height = "auto";
+  consoleWrap.style.height = "auto";
+  codeEditor.style.height = "auto";
+  consoleOutput.style.height = "auto";
+  if (typeof breakpointGutter !== "undefined" && breakpointGutter) {
+    breakpointGutter.style.height = "auto";
+  }
+
+  const mirror = document.getElementById("editor-wrap-mirror");
+  const mirrorHeight = mirror ? mirror.scrollHeight : 0;
+
+  const editorHeight = Math.max(
+    codeEditor.scrollHeight || 0,
+    editorWrap.scrollHeight || 0,
+    mirrorHeight
+  );
+  const consoleHeight = Math.max(
+    consoleOutput.scrollHeight || 0,
+    consoleWrap.scrollHeight || 0
+  );
+
+  const targetHeight = Math.ceil(Math.max(editorHeight, consoleHeight));
+  if (!targetHeight) return;
+
+  editorWrap.style.height = `${targetHeight}px`;
+  consoleWrap.style.height = `${targetHeight}px`;
+  codeEditor.style.height = `${targetHeight}px`;
+  consoleOutput.style.height = `${targetHeight}px`;
+
+  if (typeof breakpointGutter !== "undefined" && breakpointGutter) {
+    breakpointGutter.style.height = `${targetHeight}px`;
+  }
+}
+
+const _prevSyncMirror =
+  typeof syncBreakpointDotsWithMirror === "function"
+    ? syncBreakpointDotsWithMirror
+    : null;
+
+if (_prevSyncMirror) {
+  window.syncBreakpointDotsWithMirror = function () {
+    _prevSyncMirror();
+    equalizeEditorAndConsoleHeights();
+  };
+}
+
+window.addEventListener("load", () => {
+  requestAnimationFrame(equalizeEditorAndConsoleHeights);
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => requestAnimationFrame(equalizeEditorAndConsoleHeights));
+  }
+});
+
+window.addEventListener("resize", () => {
+  requestAnimationFrame(equalizeEditorAndConsoleHeights);
+});
+
+setTimeout(equalizeEditorAndConsoleHeights, 0);
+
+function copyEditorHeightToConsole() {
+  if (!codeEditor || !consoleOutput) return;
+
+  const editorBox =
+    codeEditor.closest(".editor-shell, .code-editor-wrap") || codeEditor;
+  const consoleBox =
+    consoleOutput.closest(".console-wrap") || consoleOutput;
+
+  // Limpar altura forçada anterior na consola para medir o editor no seu tamanho natural
+  consoleBox.style.height = "auto";
+  consoleOutput.style.height = "auto";
+
+  const editorRect = editorBox.getBoundingClientRect();
+  const editorHeight = Math.round(editorRect.height);
+  if (!editorHeight) return;
+
+  const consoleCs = window.getComputedStyle(consoleBox);
+  const outputCs = window.getComputedStyle(consoleOutput);
+
+  const consoleBorderY =
+    (parseFloat(consoleCs.borderTopWidth) || 0) +
+    (parseFloat(consoleCs.borderBottomWidth) || 0);
+  const outputBorderY =
+    (parseFloat(outputCs.borderTopWidth) || 0) +
+    (parseFloat(outputCs.borderBottomWidth) || 0);
+
+  const boxTarget =
+    consoleCs.boxSizing === "border-box"
+      ? editorHeight
+      : Math.max(0, editorHeight - consoleBorderY);
+
+  const outputTarget =
+    outputCs.boxSizing === "border-box"
+      ? editorHeight
+      : Math.max(0, editorHeight - outputBorderY);
+
+  if (consoleBox !== consoleOutput) {
+    consoleBox.style.height = `${boxTarget}px`;
+  }
+  consoleOutput.style.height = `${outputTarget}px`;
+
+  if (typeof breakpointGutter !== "undefined" && breakpointGutter) {
+    breakpointGutter.style.height = `${editorHeight}px`;
+  }
+}
+
+const _prevEqualize =
+  typeof equalizeEditorAndConsoleHeights === "function"
+    ? equalizeEditorAndConsoleHeights
+    : null;
+
+window.equalizeEditorAndConsoleHeights = function () {
+  copyEditorHeightToConsole();
+};
+
+const _prevSyncMirrorCopy =
+  typeof syncBreakpointDotsWithMirror === "function"
+    ? syncBreakpointDotsWithMirror
+    : null;
+
+if (_prevSyncMirrorCopy) {
+  window.syncBreakpointDotsWithMirror = function () {
+    _prevSyncMirrorCopy();
+    copyEditorHeightToConsole();
+  };
+}
+
+if (typeof ResizeObserver !== "undefined" && codeEditor) {
+  const editorBoxTarget =
+    codeEditor.closest(".editor-shell, .code-editor-wrap") || codeEditor;
+  const copyHeightObserver = new ResizeObserver(() => {
+    requestAnimationFrame(copyEditorHeightToConsole);
+  });
+  copyHeightObserver.observe(editorBoxTarget);
+}
+
+window.addEventListener("load", () => {
+  requestAnimationFrame(copyEditorHeightToConsole);
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => requestAnimationFrame(copyEditorHeightToConsole));
+  }
+});
+
+window.addEventListener("resize", () => {
+  requestAnimationFrame(copyEditorHeightToConsole);
+});
+
+setTimeout(copyEditorHeightToConsole, 0);

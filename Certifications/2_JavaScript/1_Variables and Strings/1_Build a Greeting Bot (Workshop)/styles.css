@@ -688,3 +688,54 @@ main:has(.console-card),
   cursor: not-allowed !important;
   pointer-events: none;
 }
+
+/* Centrar as bolinhas de breakpoint horizontal e verticalmente na calha */
+.console-card .breakpoint-gutter {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.console-card .breakpoint-gutter .bp-dot {
+  position: absolute !important;
+  left: 50% !important;
+  right: auto !important;
+  margin-left: 0 !important;
+  transform: translate(-50%, -50%) !important;
+}
+
+/* Mesma altura exata entre editor (com calha) e consola */
+.console-card .console-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: stretch;
+  gap: 1rem;
+}
+
+.console-card .editor-pane,
+.console-card .console-pane,
+.console-card .editor-shell {
+  display: flex;
+  align-items: stretch;
+  min-height: 0;
+  height: 100%;
+}
+
+.console-card .editor-shell > textarea,
+.console-card .console-output {
+  box-sizing: border-box;
+  height: 100% !important;
+  min-height: 100% !important;
+}
+
+/* Copiar altura exata do editor para a consola sem conflitos de box-sizing */
+.console-card .console-grid {
+  align-items: start;
+}
+
+.console-card .console-pane,
+.console-card .console-output {
+  box-sizing: border-box;
+  min-height: 0 !important;
+}
