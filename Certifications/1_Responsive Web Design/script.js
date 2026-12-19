@@ -1,4 +1,6 @@
+// IIFE (função auto-executável) para isolar o escopo e evitar poluir o objeto global `window`
 (() => {
+  // Obtém a lista de projetos a partir da primeira variável global disponível (compatibilidade entre versões)
   const rawProjects =
     (Array.isArray(window.CERT_1_PROJECTS_DATA) && window.CERT_1_PROJECTS_DATA.length ? window.CERT_1_PROJECTS_DATA : null) ||
     (Array.isArray(window.FCC_RWD_PROJECTS) && window.FCC_RWD_PROJECTS.length ? window.FCC_RWD_PROJECTS : null) ||
@@ -6,12 +8,16 @@
     (Array.isArray(window.FCC_PROJECTS) && window.FCC_PROJECTS.length ? window.FCC_PROJECTS : null) ||
     [];
 
+  // Referências aos elementos principais do DOM
   const sectionsContainer = document.getElementById("sections-container");
   const searchInput = document.getElementById("search-input");
   const noResults = document.getElementById("no-results");
   const themeToggle = document.getElementById("theme-toggle");
+
+  // Interrompe a execução se o contentor principal não existir na página
   if (!sectionsContainer) return;
 
+  // Guarda os rótulos originais de cada botão de filtro (tab) para atualizar contadores sem perder o texto
   const tabButtons = Array.from(document.querySelectorAll(".tab-btn"));
   const tabLabels = new Map();
   tabButtons.forEach((btn) => {
@@ -19,11 +25,15 @@
     btn.dataset.label = label;
     tabLabels.set(btn, label);
   });
+
+  // Determina de forma segura se um projeto é "workshop" ou "lab"
   const getKindSafe = (item) => {
     if (item && (item.kind === "workshop" || item.kind === "lab")) return item.kind;
     const hay = `${item.title || ""} ${item.folder || ""} ${item.path || ""}`.toLowerCase();
     return hay.includes("workshop") ? "workshop" : "lab";
   };
+
+  // Recalcula e atualiza os contadores numéricos em cada tab, respeitando o texto de pesquisa atual
   const updateFilterCounts = () => {
     const q = (searchInput?.value || "").toLowerCase().trim();
     const baseList = rawProjects.filter((item) => {
@@ -31,12 +41,16 @@
       const hay = `${item.title || ""} ${item.module || ""} ${item.track || ""} ${item.folder || ""} ${item.path || ""}`.toLowerCase();
       return hay.includes(q);
     });
+
+    // Contadores por tipo e por estado de conclusão
     const counts = { all: baseList.length, workshop: 0, lab: 0, done: 0, wip: 0 };
     for (const item of baseList) {
       const k = getKindSafe(item);
       if (k === "workshop") counts.workshop += 1; else counts.lab += 1;
       if (item.wip) counts.wip += 1; else counts.done += 1;
     }
+
+    // Atualiza o HTML interno de cada botão de filtro
     tabButtons.forEach((btn) => {
       const filter = btn.dataset.filter || "all";
       const label = tabLabels.get(btn) || btn.textContent.trim();
@@ -44,8 +58,11 @@
       btn.innerHTML = `<span>${label}</span><span class="tab-count">${total}</span>`;
     });
   };
+
+  // Filtro ativo por defeito
   let activeFilter = "all";
 
+  // Chave de armazenamento e estado inicial de secções colapsadas (atualmente reiniciado em memória)
   const STORAGE_KEY = "fcc-rwd-collapsed-v9";
   let collapsedState = {};
   try {
@@ -54,32 +71,39 @@
     collapsedState = {};
   }
 
+  // Persiste o estado de colapso no localStorage (ignora erros de privacidade/quota)
   const saveCollapsed = () => {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(collapsedState));
     } catch {}
   };
 
+  // Gera os badges de estatística (em desenvolvimento / concluídos) para o cabeçalho de uma secção
   const buildSectionStatsHtml = (wipCount = 0, doneCount = 0) => {
     const parts = [];
     if (wipCount > 0) parts.push(`<span class="stat-badge stat-badge--wip">${wipCount} em desenvolvimento</span>`);
     if (doneCount > 0) parts.push(`<span class="stat-badge stat-badge--done">${doneCount} concluídos</span>`);
     return parts.length ? `<span class="section-stats">${parts.join("")}</span>` : "";
   };
+
+  // Limpa prefixos numéricos (ex.: "01_") e sufixos entre parênteses para exibição
   const formatDisplayLabel = (label) =>
     String(label || "")
       .replace(/^\d+[_.-]?\s*/, "")
       .replace(/\s*\([^)]*\)\s*$/i, "")
       .trim();
 
+  // Extrai o número inicial de uma string para ordenação (ou Infinity se não existir)
   const leadingOrder = (text) => {
     const m = String(text || "").match(/^\s*(\d+)/);
     return m ? Number(m[1]) : Number.POSITIVE_INFINITY;
   };
 
+  // Normaliza nomes de módulos para agrupar entradas equivalentes
   const normalizeName = (text) =>
     formatDisplayLabel(text).toLowerCase().replace(/\s+/g, " ").trim();
 
+  // Constrói o URL relativo codificado para o `index.html` de cada projeto
   const encodePath = (relPath) => {
     const clean = String(relPath || "").replace(/^\/+|\/+$/g, "");
     if (!clean) return "#";
@@ -89,17 +113,20 @@
       .join("/");
   };
 
+  // Determina o tipo do projeto considerando também o nome do módulo
   const getProjectKind = (item) => {
     if (item && (item.kind === "workshop" || item.kind === "lab")) return item.kind;
     const hay = `${item.module || ""} ${item.title || ""} ${item.folder || ""} ${item.path || ""}`.toLowerCase();
     return hay.includes("workshop") ? "workshop" : "lab";
   };
 
+  // Configuração das faixas/trilhas principais do currículo
   const tracks = [
     { id: "html", key: "track:html", title: "HTML", trackFolder: "1_HTML" },
     { id: "css", key: "track:css", title: "CSS", trackFolder: "2_CSS" }
   ];
 
+  // Cria uma secção recolhível com carregamento preguiçoso (lazy build) do conteúdo interno
   const createCollapsibleSection = ({ key, title, count, wipCount = 0, doneCount = 0, defaultCollapsed, levelClass, bodyClass, buildContent }) => {
     if (!(key in collapsedState)) collapsedState[key] = defaultCollapsed;
     const isCollapsed = Boolean(collapsedState[key]);
@@ -110,6 +137,7 @@
     const heading = document.createElement("h2");
     heading.className = "category-title";
 
+    // Botão acessível para alternar expansão/colapso
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "collapse-btn";
@@ -120,10 +148,12 @@
       <span class="count-badge">${count}</span>${buildSectionStatsHtml(wipCount, doneCount)}
     `;
 
+    // Corpo colapsável da secção
     const body = document.createElement("div");
     body.className = isCollapsed ? `${bodyClass} collapsed` : bodyClass;
     body.hidden = isCollapsed;
 
+    // Alterna estado visual, acessibilidade, persistência e constrói o conteúdo na 1.ª abertura
     btn.addEventListener("click", () => {
       const nowCollapsed = body.classList.toggle("collapsed");
       body.hidden = nowCollapsed;
@@ -135,6 +165,7 @@
       }
     });
 
+    // Se já começar expandida, constrói o conteúdo imediatamente
     if (!isCollapsed && typeof buildContent === "function") buildContent(body);
 
     heading.appendChild(btn);
@@ -142,14 +173,16 @@
     return section;
   };
 
+  // Renderiza toda a árvore de faixas, módulos e cartões de projetos conforme pesquisa e filtro
   const render = () => {
     if (typeof updateFilterCounts === "function") updateFilterCounts();
     const q = (searchInput?.value || "").toLowerCase().trim();
-    const shouldExpand = Boolean(q || activeFilter !== "all");
+    const shouldExpand = Boolean(q || activeFilter !== "all"); // Reservado para futura expansão automática em filtros/pesquisa
     sectionsContainer.innerHTML = "";
     let totalVisible = 0;
 
     tracks.forEach((track) => {
+      // Filtra projetos pertencentes à faixa atual, ao filtro ativo e ao termo de pesquisa
       const items = rawProjects.filter((item) => {
         if (item.track && item.track !== track.trackFolder) return false;
         if (!item.track && !String(item.path || item.folder || "").startsWith(track.trackFolder + "/")) return false;
@@ -163,6 +196,7 @@
       if (!items.length) return;
       totalVisible += items.length;
 
+      // Agrupa os projetos filtrados por módulo
       const modMap = new Map();
       items.forEach((item) => {
         const rel = String(item.path || item.folder || "").replace(/^\/+|\/+$/g, "");
@@ -180,10 +214,12 @@
         modMap.get(key).items.push(item);
       });
 
+      // Ordena os módulos pela ordem numérica ou alfabética natural
       const modules = Array.from(modMap.values()).sort((a, b) =>
         a.order !== b.order ? a.order - b.order : a.title.localeCompare(b.title, "en", { numeric: true })
       );
 
+      // Cria a secção colapsável da faixa (HTML / CSS)
       const trackSection = createCollapsibleSection({
         key: track.key,
         title: track.title,
@@ -195,6 +231,7 @@
         bodyClass: "modules-list",
         buildContent: (trackBody) => {
           modules.forEach((mod) => {
+            // Cria a secção colapsável de cada módulo
             const modSection = createCollapsibleSection({
               key: `mod:${mod.key}`,
               title: mod.title,
@@ -205,11 +242,14 @@
               levelClass: "module-section",
               bodyClass: "projects-grid",
               buildContent: (modBody) => {
+                // Ordena os projetos dentro do módulo pelo prefixo numérico da pasta/título
                 const sorted = mod.items.slice().sort((a, b) => {
                   const oa = leadingOrder((a.path || a.folder || "").split("/").pop() || a.title);
                   const ob = leadingOrder((b.path || b.folder || "").split("/").pop() || b.title);
                   return oa !== ob ? oa - ob : String(a.title || "").localeCompare(String(b.title || ""), "en", { numeric: true });
                 });
+
+                // Cria o cartão (link) de cada projeto com badges de tipo e estado
                 sorted.forEach((item) => {
                   const kind = getProjectKind(item);
                   const label = kind === "workshop" ? "Workshop" : "Lab";
@@ -229,10 +269,14 @@
       sectionsContainer.appendChild(trackSection);
     });
 
+    // Mostra ou esconde a mensagem de "sem resultados"
     noResults?.classList.toggle("hidden", totalVisible > 0);
   };
 
+  // Re-renderiza ao escrever na barra de pesquisa
   searchInput?.addEventListener("input", render);
+
+  // Atualiza o tab ativo, o filtro selecionado e re-renderiza ao clicar
   tabButtons.forEach((btn) => {
     btn.addEventListener("click", () => {
       tabButtons.forEach((b) => b.classList.remove("active"));
@@ -242,23 +286,26 @@
     });
   });
 
+  // Atualiza o texto do botão de alternância de tema conforme o estado atual
   const updateThemeButton = () => {
     if (!themeToggle) return;
     themeToggle.textContent = document.body.classList.contains("dark-mode") ? "☀️ Modo Claro" : "🌙 Modo Escuro";
   };
 
+  // Carrega o tema guardado (por omissão, modo escuro)
   let savedTheme = null;
   try { savedTheme = localStorage.getItem("fcc-theme"); } catch {}
   if (savedTheme === "light") document.body.classList.remove("dark-mode");
   else document.body.classList.add("dark-mode");
 
+  // Alterna entre modo claro e escuro e guarda a preferência
   themeToggle?.addEventListener("click", () => {
     document.body.classList.toggle("dark-mode");
     try { localStorage.setItem("fcc-theme", document.body.classList.contains("dark-mode") ? "dark" : "light"); } catch {}
     updateThemeButton();
   });
 
+  // Inicialização do botão de tema e da primeira renderização
   updateThemeButton();
   render();
 })();
-

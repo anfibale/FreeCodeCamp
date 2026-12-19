@@ -1,18 +1,22 @@
+/* Oculta elementos colapsados ou com o atributo [hidden], sobrepondo outras regras */
 .collapsed,
 [hidden] {
   display: none !important;
 }
 
+/* Espaçamento superior base para secções de faixa/track */
 .track-section {
   margin-top: 1.5rem;
 }
 
+/* Linha separadora e espaçamento do título principal de cada faixa */
 .track-section > .category-title {
   border-bottom: 1px solid rgba(148, 163, 184, 0.22);
   padding-bottom: 0.75rem;
   margin-bottom: 0.9rem;
 }
 
+/* Lista vertical de módulos com linha guia à esquerda */
 .track-section > .modules-list {
   margin-left: 1.15rem;
   padding-left: 1.35rem;
@@ -22,12 +26,14 @@
   gap: 1.15rem;
 }
 
+/* Linha separadora e espaçamento do título de cada módulo */
 .module-section > .category-title {
   border-bottom: 1px solid rgba(148, 163, 184, 0.16);
   padding-bottom: 0.65rem;
   margin-bottom: 0.85rem;
 }
 
+/* Lista vertical de projetos/cartões dentro de um módulo */
 .module-section > .projects-grid {
   margin-left: 1.15rem;
   padding-left: 1.35rem;
@@ -37,6 +43,7 @@
   gap: 0.75rem;
 }
 
+/* Botão transparente para expandir/recolher secções */
 .collapse-btn {
   display: inline-flex;
   align-items: center;
@@ -49,6 +56,7 @@
   padding: 0;
 }
 
+/* Ícone/seta de colapso com transição suave */
 .collapse-btn .collapse-arrow {
   display: inline-block;
   font-size: 0.85em;
@@ -56,10 +64,12 @@
   transition: transform 0.15s ease;
 }
 
+/* Roda a seta quando a secção está recolhida */
 .collapse-btn[aria-expanded="false"] .collapse-arrow {
   transform: rotate(-90deg);
 }
 
+/* Cartão de projeto em formato de linha horizontal */
 .project-card {
   display: flex;
   align-items: center;
@@ -71,6 +81,7 @@
   text-decoration: none;
 }
 
+/* Etiqueta/badge genérica (estilo base azul) */
 .project-badge {
   display: inline-flex;
   align-items: center;
@@ -85,51 +96,59 @@
   white-space: nowrap;
 }
 
+/* Variante de badge para workshops */
 .project-badge--workshop {
   border-color: rgba(56, 189, 248, 0.45);
   background: rgba(14, 116, 144, 0.25);
   color: #7dd3fc;
 }
 
+/* Variante de badge para labs (verde) */
 .project-badge--lab {
   border-color: rgba(34, 197, 94, 0.55);
   background: rgba(21, 128, 61, 0.28);
   color: #86efac;
 }
 
-/* Espaço mínimo entre separadores de módulos e faixas */
+/* Espaço mínimo entre separadores de módulos e faixas (override) */
 .track-section {
   margin-top: 0.35rem !important;
 }
 
+/* Compacta margem e padding inferior do título da faixa */
 .track-section > .category-title {
   padding-bottom: 0.25rem !important;
   margin-bottom: 0.2rem !important;
 }
 
+/* Compacta o espaçamento da lista de módulos */
 .track-section > .modules-list {
   gap: 0.1rem !important;
   margin-top: 0 !important;
   padding-top: 0.1rem !important;
 }
 
+/* Remove margens e paddings externos de cada módulo */
 .module-section {
   margin: 0 !important;
   padding: 0 !important;
 }
 
+/* Compacta o título do módulo */
 .module-section > .category-title {
   padding-top: 0.2rem !important;
   padding-bottom: 0.25rem !important;
   margin: 0 !important;
 }
 
+/* Compacta o espaçamento entre cartões de projeto */
 .module-section > .projects-grid {
   gap: 0.35rem !important;
   margin-top: 0.25rem !important;
   margin-bottom: 0.35rem !important;
 }
 
+/* Contentor horizontal para múltiplas badges num projeto */
 .project-badges {
   display: inline-flex;
   align-items: center;
@@ -137,18 +156,21 @@
   flex-wrap: wrap;
 }
 
+/* Variante de badge para trabalho em curso (âmbar) */
 .project-badge--wip {
   border-color: rgba(245, 158, 11, 0.55);
   background: rgba(180, 83, 9, 0.25);
   color: #fcd34d;
 }
 
+/* Alinhamento interno dos botões de separador/tab */
 .tab-btn {
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
 }
 
+/* Contador numérico em formato pílula dentro de um tab */
 .tab-count {
   display: inline-flex;
   align-items: center;
@@ -163,11 +185,13 @@
   color: inherit;
 }
 
+/* Contraste do contador quando o tab está ativo */
 .tab-btn.active .tab-count {
   background: rgba(255, 255, 255, 0.24);
   color: #ffffff;
 }
 
+/* Grupo de badges estatísticas numa secção */
 .section-stats {
   display: inline-flex;
   align-items: center;
@@ -176,6 +200,7 @@
   flex-wrap: wrap;
 }
 
+/* Base para badges de estatística */
 .stat-badge {
   display: inline-flex;
   align-items: center;
@@ -188,44 +213,48 @@
   border: 1px solid transparent;
 }
 
+/* Estatística de itens em curso (tema escuro) */
 .stat-badge--wip {
   background: rgba(180, 83, 9, 0.24);
   border-color: rgba(245, 158, 11, 0.55);
   color: #fcd34d;
 }
 
+/* Estatística de itens concluídos (tema escuro) */
 .stat-badge--done {
   background: rgba(21, 128, 61, 0.24);
   border-color: rgba(34, 197, 94, 0.5);
   color: #86efac;
 }
 
+/* Adaptação de cor para estatística WIP em modo claro */
 body:not(.dark-mode) .stat-badge--wip {
   background: rgba(245, 158, 11, 0.16);
   border-color: rgba(217, 119, 6, 0.45);
   color: #92400e;
 }
 
+/* Adaptação de cor para estatística concluída em modo claro */
 body:not(.dark-mode) .stat-badge--done {
   background: rgba(34, 197, 94, 0.15);
   border-color: rgba(22, 163, 74, 0.45);
   color: #166534;
 }
 
+/* Badge de projeto concluído */
 .project-badge--done {
   background: rgba(22, 163, 74, 0.16);
   color: #4ade80;
   border: 1px solid rgba(74, 222, 128, 0.35);
 }
 
-
-
-
+/* Título do painel lateral esquerdo do certificado */
 .cert-left-title {
   margin: 0 0 8px;
   font-size: 1rem;
 }
 
+/* Texto descritivo do painel lateral esquerdo */
 .cert-left-text {
   margin: 0 0 10px;
   font-size: 0.9rem;
@@ -233,15 +262,14 @@ body:not(.dark-mode) .stat-badge--done {
   opacity: 0.9;
 }
 
+/* Em ecrãs até 980px, o layout passa a coluna única */
 @media (max-width: 980px) {
   .dashboard-layout {
     grid-template-columns: 1fr;
   }
 }
 
-
-
-
+/* Reforço responsivo até 980px: coluna única e painel esquerdo estático */
 @media (max-width: 980px) {
   .dashboard-layout {
     grid-template-columns: 1fr;
@@ -253,7 +281,7 @@ body:not(.dark-mode) .stat-badge--done {
   }
 }
 
-
+/* Painel lateral esquerdo fixo (sticky) em desktop */
 .cert-left-panel {
   width: 100%;
   max-width: none;
@@ -263,11 +291,13 @@ body:not(.dark-mode) .stat-badge--done {
   top: 20px;
 }
 
+/* Área principal do dashboard com proteção contra overflow em grid/flex */
 .dashboard-main {
   min-width: 0;
   width: 100%;
 }
 
+/* Garante que o painel esquerdo deixa de ser sticky em ecrãs pequenos */
 @media (max-width: 980px) {
   .dashboard-layout {
     grid-template-columns: 1fr;
@@ -279,19 +309,18 @@ body:not(.dark-mode) .stat-badge--done {
 }
 
 /* Encostar o painel lateral à margem esquerda do viewport */
-
 .cert-left-panel {
   margin-left: 0 !important;
   padding-left: 20px;
 }
 
-/* Encostar o painel lateral à margem esquerda do viewport */
-
+/* Segunda regra duplicada para encostar o painel lateral à esquerda */
 .cert-left-panel {
   margin-left: 0 !important;
   padding-left: 20px;
 }
 
+/* Grelha principal de 3 colunas (painel esquerdo, conteúdo, painel direito) */
 .dashboard-layout {
   display: grid;
   grid-template-columns: 260px minmax(0, 1fr) 260px;
@@ -303,6 +332,7 @@ body:not(.dark-mode) .stat-badge--done {
   margin-right: 0;
 }
 
+/* Cartão sticky à direita para QR code / diploma */
 .cert-right-panel {
   width: 100%;
   box-sizing: border-box;
@@ -314,12 +344,14 @@ body:not(.dark-mode) .stat-badge--done {
   top: 20px;
 }
 
+/* Rótulo do QR code no painel direito */
 .cert-qr-label {
   margin: 0 0 12px;
   font-size: 0.95rem;
   font-weight: 600;
 }
 
+/* Caixa quadrada reservada para o QR code */
 .qr-placeholder {
   width: 100%;
   aspect-ratio: 1 / 1;
@@ -331,11 +363,13 @@ body:not(.dark-mode) .stat-badge--done {
   justify-content: center;
 }
 
+/* Texto auxiliar dentro do espaço reservado do QR code */
 .qr-placeholder-text {
   font-size: 0.85rem;
   opacity: 0.7;
 }
 
+/* Em ecrãs até 1220px, o painel direito desce para ocupar a linha inteira */
 @media (max-width: 1220px) {
   .dashboard-layout {
     grid-template-columns: 240px minmax(0, 1fr);
@@ -348,6 +382,7 @@ body:not(.dark-mode) .stat-badge--done {
   }
 }
 
+/* Em ecrãs até 980px, remove limite máximo do painel direito */
 @media (max-width: 980px) {
   .dashboard-layout {
     grid-template-columns: 1fr;
@@ -358,7 +393,7 @@ body:not(.dark-mode) .stat-badge--done {
   }
 }
 
-/* Alargar a coluna central mantendo a largura das laterais */
+/* Alargar a coluna central mantendo a largura das laterais (override) */
 .dashboard-layout {
   grid-template-columns: 260px minmax(0, 1fr) 260px !important;
   gap: 24px !important;
@@ -368,11 +403,13 @@ body:not(.dark-mode) .stat-badge--done {
   margin-right: 0 !important;
 }
 
+/* Garante encolhimento correto da coluna central no override */
 .dashboard-main {
   min-width: 0 !important;
   width: 100% !important;
 }
 
+/* Fixa a largura dos painéis laterais no override anterior */
 .cert-left-panel,
 .cert-right-panel {
   width: 260px !important;
@@ -386,6 +423,7 @@ body {
   overflow-x: hidden;
 }
 
+/* Redefine colunas, espaçamento e margens horizontais do layout */
 .dashboard-layout {
   width: 100% !important;
   max-width: 100% !important;
@@ -396,6 +434,7 @@ body {
   padding-right: 16px !important;
 }
 
+/* Permite que os painéis laterais acompanhem a largura da coluna da grelha */
 .cert-left-panel,
 .cert-right-panel {
   width: 100% !important;
@@ -412,6 +451,7 @@ body {
   overflow-x: hidden;
 }
 
+/* Remove centragem/largura máxima de contentores diretos do body */
 body > .container,
 body > .wrapper,
 body > .page,
@@ -424,6 +464,7 @@ body > div {
   box-sizing: border-box !important;
 }
 
+/* Remove padding esquerdo do layout para colar o painel lateral à borda */
 .dashboard-layout {
   width: 100% !important;
   max-width: 100% !important;
@@ -434,19 +475,21 @@ body > div {
   gap: 20px !important;
 }
 
+/* Ajusta margem e cantos direitos do painel esquerdo colado à borda */
 .cert-left-panel {
   margin-left: 0 !important;
   padding-left: 16px !important;
   border-radius: 0 12px 12px 0 !important;
 }
 
-/* Centrar "Veja o meu diploma." e mostrar data + nota do exame */
+/* Centrar "Veja o meu diploma." nos painéis da direita */
 #cert-right-qr .cert-qr-label,
 .cert-right-panel .cert-qr-label {
   text-align: center !important;
   width: 100%;
 }
 
+/* Caixa de metadados do exame (ex.: data e nota) */
 .cert-exam-meta {
   margin-top: 14px;
   padding: 12px 14px;
@@ -458,6 +501,7 @@ body > div {
   gap: 8px;
 }
 
+/* Linha individual de etiqueta/valor dos metadados */
 .cert-exam-row {
   display: flex;
   align-items: center;
@@ -466,10 +510,12 @@ body > div {
   font-size: 0.88rem;
 }
 
+/* Etiqueta do campo de metadados */
 .cert-exam-label {
   opacity: 0.78;
 }
 
+/* Valor destacado do campo de metadados */
 .cert-exam-value {
   font-weight: 600;
   text-align: right;
