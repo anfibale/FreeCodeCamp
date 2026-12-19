@@ -12,6 +12,36 @@
   if (!sectionsContainer) return;
 
   const tabButtons = Array.from(document.querySelectorAll(".tab-btn"));
+  const tabLabels = new Map();
+  tabButtons.forEach((btn) => {
+    const label = (btn.dataset.label || btn.textContent || "").trim();
+    btn.dataset.label = label;
+    tabLabels.set(btn, label);
+  });
+  const getKindSafe = (item) => {
+    if (item && (item.kind === "workshop" || item.kind === "lab")) return item.kind;
+    const hay = `${item.title || ""} ${item.folder || ""} ${item.path || ""}`.toLowerCase();
+    return hay.includes("workshop") ? "workshop" : "lab";
+  };
+  const updateFilterCounts = () => {
+    const q = (searchInput?.value || "").toLowerCase().trim();
+    const baseList = rawProjects.filter((item) => {
+      if (!q) return true;
+      const hay = `${item.title || ""} ${item.module || ""} ${item.track || ""} ${item.folder || ""} ${item.path || ""}`.toLowerCase();
+      return hay.includes(q);
+    });
+    const counts = { all: baseList.length, workshop: 0, lab: 0 };
+    for (const item of baseList) {
+      const k = getKindSafe(item);
+      if (k === "workshop") counts.workshop += 1; else counts.lab += 1;
+    }
+    tabButtons.forEach((btn) => {
+      const filter = btn.dataset.filter || "all";
+      const label = tabLabels.get(btn) || btn.textContent.trim();
+      const total = counts[filter] ?? 0;
+      btn.innerHTML = `<span>${label}</span><span class="tab-count">${total}</span>`;
+    });
+  };
   let activeFilter = "all";
 
   const formatDisplayLabel = (text) =>
@@ -65,6 +95,7 @@
   };
 
   const render = () => {
+    if (typeof updateFilterCounts === "function") updateFilterCounts();
     const q = (searchInput?.value || "").toLowerCase().trim();
     const items = rawProjects.filter((item) => {
       if (activeFilter !== "all" && getKind(item) !== activeFilter) return false;
