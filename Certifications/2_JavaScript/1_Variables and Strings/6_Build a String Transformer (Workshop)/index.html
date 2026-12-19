@@ -3,10 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Build a String Transformer - Em desenvolvimento</title>
+  <title>Build a String Transformer - Workshop</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body class="dark-mode">
+  <!-- Cabeçalho global do portfólio (tema e navegação) -->
   <header class="header">
     <div class="header-left">
       <div class="fcc-logo" aria-label="freeCodeCamp">
@@ -23,14 +24,48 @@
     </div>
   </header>
 
-  <main class="container">
-    <section class="wip-card">
-      <span class="wip-badge">Em desenvolvimento</span>
-      <h1 class="wip-title">Build a String Transformer</h1>
-      <p class="wip-text">Este projeto encontra-se em desenvolvimento.</p>
+  <!-- Classe extra `console-container` permite alargar o contentor sem afetar outras páginas -->
+  <main class="container console-container">
+    <section class="wip-card console-card">
+      <div class="console-header">
+        <div class="console-title-group"><h2>String Transformer</h2><span class="project-header-badges"><span class="project-badge project-badge--workshop">Workshop</span><span class="project-badge project-badge--wip">Em desenvolvimento</span></span></div>
+        <div class="console-actions">
+          <button id="run-btn" class="console-btn primary" type="button">▶ Executar</button>
+      <button id="prev-breakpoint-btn" class="console-btn" type="button">⏮ Anterior breakpoint</button>
+          <button id="breakpoint-btn" class="console-btn" type="button">⏭ Próximo breakpoint</button>
+          <button id="clear-btn" class="console-btn" type="button">Limpar</button>
+        </div>
+      </div>
+
+      <!-- Grelha lado a lado: Editor à esquerda, Console à direita -->
+      <div class="console-grid">
+        <div class="console-pane">
+          <label for="code-editor" class="pane-label">Editor (JavaScript)</label>
+          <!-- Apenas um wrapper e uma calha de breakpoints (removido o duplicado) -->
+          <div class="editor-wrapper">
+            <div id="breakpoint-gutter" class="breakpoint-gutter" aria-hidden="true"></div>
+<textarea id="code-editor" class="code-editor" spellcheck="false" readonly aria-readonly="true">
+const phrase = "hello freeCodeCamp world";
+const upper = phrase.toUpperCase();
+const replaced = upper.replace("FREECODECAMP", "JS");
+const parts = replaced.split(" ");
+
+console.log("Upper:", upper);
+console.log("Replaced:", replaced);
+console.log("Words:", parts.join(" | "));</textarea>
+          </div>
+        </div>
+
+        <div class="console-pane">
+          <span class="pane-label">Console</span>
+          <!-- Saída isolada do runner local (não toca no console global do browser) -->
+          <div id="console-output" class="console-output" role="log" aria-live="polite"></div>
+        </div>
+      </div>
     </section>
   </main>
 
+  <!-- Rodapé global com contactos -->
   <footer class="footer">
     <section id="contact">
       <h2>Vamos Conversar?</h2>
@@ -57,5 +92,7 @@
     </section>
   </footer>
   <script src="script.js"></script>
+  <script src="../../projects-data.js"></script>
+  <script src="../../project-badges.js"></script>
 </body>
 </html>

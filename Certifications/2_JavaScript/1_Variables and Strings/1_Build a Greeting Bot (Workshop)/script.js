@@ -926,3 +926,567 @@ window.addEventListener("resize", () => {
 });
 
 setTimeout(copyEditorHeightToConsole, 0);
+
+function getGreetingLogLineIndices() {
+  if (typeof codeEditor === "undefined" || !codeEditor) return [];
+  const lines = codeEditor.value.split("\n");
+  const indices = [];
+  lines.forEach((line, idx) => {
+    if (/^\s*console\.log\s*\(/.test(line)) {
+      indices.push(idx);
+    }
+  });
+  return indices;
+}
+
+function getGreetingReachedCount() {
+  if (typeof consoleOutput === "undefined" || !consoleOutput) return 0;
+  const lines = consoleOutput.querySelectorAll(".console-line:not(.error)");
+  if (lines.length > 0) return lines.length;
+  const text = (consoleOutput.innerText || consoleOutput.textContent || "").trim();
+  if (!text) return 0;
+  return text.split(/\r?\n/).filter((l) => l.trim().length > 0).length;
+}
+
+function syncGreetingLineNumbersAndBreakpoints() {
+  if (typeof codeEditor === "undefined" || !codeEditor) return;
+
+  const shell = codeEditor.closest(".editor-shell") || codeEditor.parentElement;
+  if (!shell) return;
+
+  let lineGutter = shell.querySelector("#line-numbers-gutter");
+  if (!lineGutter) {
+    lineGutter = document.createElement("div");
+    lineGutter.id = "line-numbers-gutter";
+    lineGutter.className = "line-numbers-gutter";
+    lineGutter.setAttribute("aria-hidden", "true");
+    shell.insertBefore(lineGutter, codeEditor);
+  }
+
+  const editorStyles = window.getComputedStyle(codeEditor);
+  const lineHeight = parseFloat(editorStyles.lineHeight) || 24;
+  const paddingTop = parseFloat(editorStyles.paddingTop) || 0;
+  const fontSize = editorStyles.fontSize || "14px";
+
+  let mirror = document.getElementById("greeting-wrap-mirror");
+  if (!mirror) {
+    mirror = document.createElement("div");
+    mirror.id = "greeting-wrap-mirror";
+    mirror.setAttribute("aria-hidden", "true");
+    document.body.appendChild(mirror);
+  }
+
+  mirror.style.position = "absolute";
+  mirror.style.left = "-99999px";
+  mirror.style.top = "0";
+  mirror.style.visibility = "hidden";
+  mirror.style.pointerEvents = "none";
+  mirror.style.boxSizing = "border-box";
+  mirror.style.width = `${codeEditor.clientWidth}px`;
+  mirror.style.fontFamily = editorStyles.fontFamily;
+  mirror.style.fontSize = editorStyles.fontSize;
+  mirror.style.fontWeight = editorStyles.fontWeight;
+  mirror.style.lineHeight = editorStyles.lineHeight;
+  mirror.style.letterSpacing = editorStyles.letterSpacing;
+  mirror.style.tabSize = editorStyles.tabSize;
+  mirror.style.padding = editorStyles.padding;
+  mirror.style.whiteSpace = "pre-wrap";
+  mirror.style.wordBreak = "break-word";
+
+  const lines = codeEditor.value.split("\n");
+  mirror.innerHTML = "";
+  const mirrorSpans = lines.map((lineText) => {
+    const span = document.createElement("span");
+    span.textContent = lineText.length ? lineText : " ";
+    mirror.appendChild(span);
+    mirror.appendChild(document.createTextNode("\n"));
+    return span;
+  });
+
+  const editorHeight = Math.round(
+    codeEditor.getBoundingClientRect().height || codeEditor.scrollHeight || 0
+  );
+  lineGutter.style.height = `${editorHeight}px`;
+  lineGutter.style.fontSize = fontSize;
+  lineGutter.style.fontFamily = editorStyles.fontFamily;
+  lineGutter.innerHTML = "";
+
+  const mirrorRect = mirror.getBoundingClientRect();
+  const logIndices = getGreetingLogLineIndices();
+  const logSet = new Set(logIndices);
+  const reachedCount = getGreetingReachedCount();
+  const allDone = logIndices.length > 0 && reachedCount >= logIndices.length;
+  const hitLineSet = new Set(
+    logIndices.filter((_, bpIdx) => allDone || bpIdx < reachedCount)
+  );
+
+  lines.forEach((_, idx) => {
+    let topPx = paddingTop + idx * lineHeight + lineHeight / 2;
+    if (mirrorSpans[idx] && mirrorRect.height > 0) {
+      const rect = mirrorSpans[idx].getBoundingClientRect();
+      topPx = rect.top - mirrorRect.top + Math.min(rect.height, lineHeight) / 2;
+    }
+
+    const numEl = document.createElement("span");
+    numEl.className = "line-number-item";
+    numEl.textContent = String(idx + 1);
+    numEl.style.top = `${Math.round(topPx)}px`;
+
+    if (logSet.has(idx)) {
+      numEl.classList.add("is-breakpoint");
+      if (hitLineSet.has(idx)) {
+        numEl.classList.add("is-hit", "is-active");
+      }
+    }
+
+    lineGutter.appendChild(numEl);
+  });
+}
+
+window.renderBreakpointDots = syncGreetingLineNumbersAndBreakpoints;
+
+if (typeof codeEditor !== "undefined" && codeEditor) {
+  codeEditor.addEventListener("input", () =>
+    requestAnimationFrame(syncGreetingLineNumbersAndBreakpoints)
+  );
+}
+
+[
+  typeof runBtn !== "undefined" ? runBtn : null,
+  typeof breakpointBtn !== "undefined" ? breakpointBtn : null,
+  typeof prevBreakpointBtn !== "undefined" ? prevBreakpointBtn : null,
+  typeof clearBtn !== "undefined" ? clearBtn : null,
+].forEach((btn) => {
+  if (!btn) return;
+  btn.addEventListener("click", () => {
+    setTimeout(syncGreetingLineNumbersAndBreakpoints, 0);
+    setTimeout(syncGreetingLineNumbersAndBreakpoints, 60);
+  });
+});
+
+if (
+  typeof consoleOutput !== "undefined" &&
+  consoleOutput &&
+  typeof MutationObserver !== "undefined"
+) {
+  const greetingConsoleObserver = new MutationObserver(() => {
+    requestAnimationFrame(syncGreetingLineNumbersAndBreakpoints);
+  });
+  greetingConsoleObserver.observe(consoleOutput, {
+    childList: true,
+    subtree: true,
+    characterData: true,
+  });
+}
+
+window.addEventListener("resize", () =>
+  requestAnimationFrame(syncGreetingLineNumbersAndBreakpoints)
+);
+window.addEventListener("load", () =>
+  setTimeout(syncGreetingLineNumbersAndBreakpoints, 0)
+);
+setTimeout(syncGreetingLineNumbersAndBreakpoints, 0);
+
+function matchConsoleHeightToEditorExact() {
+  if (
+    typeof codeEditor === "undefined" ||
+    !codeEditor ||
+    typeof consoleOutput === "undefined" ||
+    !consoleOutput
+  ) {
+    return;
+  }
+
+  const editorShell =
+    codeEditor.closest(".editor-shell") || codeEditor.parentElement;
+  const consoleWrap =
+    consoleOutput.closest(".console-wrap") || consoleOutput.parentElement;
+  const consolePane = consoleOutput.closest(".console-pane");
+
+  if (!editorShell) return;
+
+  // Medir a altura real do editor (com gutter e bordas)
+  const editorRect = editorShell.getBoundingClientRect();
+  const editorHeight = Math.round(editorRect.height);
+  if (!editorHeight) return;
+
+  const targets = [consoleWrap, consoleOutput].filter(
+    (el, idx, arr) => el && el !== consolePane && arr.indexOf(el) === idx
+  );
+
+  targets.forEach((el) => {
+    const cs = window.getComputedStyle(el);
+    const borderY =
+      (parseFloat(cs.borderTopWidth) || 0) +
+      (parseFloat(cs.borderBottomWidth) || 0);
+    const targetPx =
+      cs.boxSizing === "border-box"
+        ? editorHeight
+        : Math.max(0, editorHeight - borderY);
+
+    el.style.setProperty("height", `${targetPx}px`, "important");
+    el.style.setProperty("max-height", `${targetPx}px`, "important");
+  });
+}
+
+const _prevRenderForMatchHeight =
+  typeof window.renderBreakpointDots === "function"
+    ? window.renderBreakpointDots
+    : null;
+
+window.renderBreakpointDots = function (...args) {
+  if (_prevRenderForMatchHeight) {
+    _prevRenderForMatchHeight.apply(this, args);
+  }
+  requestAnimationFrame(matchConsoleHeightToEditorExact);
+};
+
+if (typeof ResizeObserver !== "undefined" && typeof codeEditor !== "undefined" && codeEditor) {
+  const editorObserved = codeEditor.closest(".editor-shell") || codeEditor;
+  const matchHeightObserver = new ResizeObserver(() => {
+    requestAnimationFrame(matchConsoleHeightToEditorExact);
+  });
+  matchHeightObserver.observe(editorObserved);
+}
+
+[
+  typeof runBtn !== "undefined" ? runBtn : null,
+  typeof breakpointBtn !== "undefined" ? breakpointBtn : null,
+  typeof prevBreakpointBtn !== "undefined" ? prevBreakpointBtn : null,
+  typeof clearBtn !== "undefined" ? clearBtn : null,
+].forEach((btn) => {
+  if (!btn) return;
+  btn.addEventListener("click", () => {
+    setTimeout(matchConsoleHeightToEditorExact, 0);
+    setTimeout(matchConsoleHeightToEditorExact, 80);
+  });
+});
+
+window.addEventListener("resize", () =>
+  requestAnimationFrame(matchConsoleHeightToEditorExact)
+);
+window.addEventListener("load", () => {
+  setTimeout(matchConsoleHeightToEditorExact, 0);
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() =>
+      requestAnimationFrame(matchConsoleHeightToEditorExact)
+    );
+  }
+});
+
+setTimeout(matchConsoleHeightToEditorExact, 0);
+
+function syncGreetingConsoleHeightToEditor() {
+  if (
+    typeof codeEditor === "undefined" ||
+    !codeEditor ||
+    typeof consoleOutput === "undefined" ||
+    !consoleOutput
+  ) {
+    return;
+  }
+
+  const editorShell =
+    codeEditor.closest(".editor-shell") || codeEditor.parentElement;
+  const consoleWrap =
+    consoleOutput.closest(".console-wrap") || consoleOutput.parentElement;
+  const consolePane = consoleOutput.closest(".console-pane");
+
+  if (!editorShell) return;
+
+  const editorHeight = Math.round(editorShell.getBoundingClientRect().height);
+  if (!editorHeight) return;
+
+  const targets = [consoleWrap, consoleOutput].filter(
+    (el, idx, arr) => el && el !== consolePane && arr.indexOf(el) === idx
+  );
+
+  targets.forEach((el) => {
+    const cs = window.getComputedStyle(el);
+    const borderY =
+      (parseFloat(cs.borderTopWidth) || 0) +
+      (parseFloat(cs.borderBottomWidth) || 0);
+    const targetPx =
+      cs.boxSizing === "border-box"
+        ? editorHeight
+        : Math.max(0, editorHeight - borderY);
+
+    el.style.setProperty("height", `${targetPx}px`, "important");
+    el.style.setProperty("max-height", `${targetPx}px`, "important");
+  });
+}
+
+const _prevRenderGreetingHeight =
+  typeof window.renderBreakpointDots === "function"
+    ? window.renderBreakpointDots
+    : null;
+
+window.renderBreakpointDots = function (...args) {
+  if (_prevRenderGreetingHeight) {
+    _prevRenderGreetingHeight.apply(this, args);
+  }
+  requestAnimationFrame(syncGreetingConsoleHeightToEditor);
+};
+
+if (typeof ResizeObserver !== "undefined" && typeof codeEditor !== "undefined" && codeEditor) {
+  const observedEditor = codeEditor.closest(".editor-shell") || codeEditor;
+  const greetingHeightRO = new ResizeObserver(() => {
+    requestAnimationFrame(syncGreetingConsoleHeightToEditor);
+  });
+  greetingHeightRO.observe(observedEditor);
+}
+
+[
+  typeof runBtn !== "undefined" ? runBtn : null,
+  typeof breakpointBtn !== "undefined" ? breakpointBtn : null,
+  typeof prevBreakpointBtn !== "undefined" ? prevBreakpointBtn : null,
+  typeof clearBtn !== "undefined" ? clearBtn : null,
+].forEach((btn) => {
+  if (!btn) return;
+  btn.addEventListener("click", () => {
+    setTimeout(syncGreetingConsoleHeightToEditor, 0);
+    setTimeout(syncGreetingConsoleHeightToEditor, 80);
+  });
+});
+
+window.addEventListener("resize", () =>
+  requestAnimationFrame(syncGreetingConsoleHeightToEditor)
+);
+window.addEventListener("load", () => {
+  setTimeout(syncGreetingConsoleHeightToEditor, 0);
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() =>
+      requestAnimationFrame(syncGreetingConsoleHeightToEditor)
+    );
+  }
+});
+
+setTimeout(syncGreetingConsoleHeightToEditor, 0);
+
+(function () {
+  function syncHeightOnly() {
+    if (typeof codeEditor === "undefined" || !codeEditor || typeof consoleOutput === "undefined" || !consoleOutput) return;
+    const editorShell = codeEditor.closest(".editor-shell") || codeEditor.parentElement;
+    const consoleWrap = consoleOutput.closest(".console-wrap") || consoleOutput.parentElement;
+    const consolePane = consoleOutput.closest(".console-pane");
+    if (!editorShell) return;
+
+    const h = Math.round(editorShell.getBoundingClientRect().height);
+    if (!h) return;
+
+    [consoleWrap, consoleOutput]
+      .filter((el, i, arr) => el && el !== consolePane && arr.indexOf(el) === i)
+      .forEach((el) => {
+        const cs = window.getComputedStyle(el);
+        const borderY = (parseFloat(cs.borderTopWidth) || 0) + (parseFloat(cs.borderBottomWidth) || 0);
+        const target = cs.boxSizing === "border-box" ? h : Math.max(0, h - borderY);
+        el.style.setProperty("height", `${target}px`, "important");
+        el.style.setProperty("max-height", `${target}px`, "important");
+      });
+  }
+
+  const origRender = typeof window.renderBreakpointDots === "function" ? window.renderBreakpointDots : null;
+  if (origRender) {
+    window.renderBreakpointDots = function (...args) {
+      const res = origRender.apply(this, args);
+      requestAnimationFrame(syncHeightOnly);
+      return res;
+    };
+  }
+
+  if (typeof ResizeObserver !== "undefined" && typeof codeEditor !== "undefined" && codeEditor) {
+    const ro = new ResizeObserver(() => requestAnimationFrame(syncHeightOnly));
+    ro.observe(codeEditor.closest(".editor-shell") || codeEditor);
+  }
+
+  window.addEventListener("resize", () => requestAnimationFrame(syncHeightOnly));
+  window.addEventListener("load", () => setTimeout(syncHeightOnly, 0));
+  setTimeout(syncHeightOnly, 0);
+})();
+
+(function () {
+  function syncConsoleToLineNumbersGutter() {
+    if (typeof consoleOutput === "undefined" || !consoleOutput) return;
+
+    const lineGutter =
+      document.getElementById("line-numbers-gutter") ||
+      document.querySelector(".line-numbers-gutter");
+    if (!lineGutter) return;
+
+    const gutterHeight = Math.round(lineGutter.getBoundingClientRect().height);
+    if (!gutterHeight) return;
+
+    const consoleWrap =
+      consoleOutput.closest(".console-wrap") || consoleOutput.parentElement;
+    const consolePane = consoleOutput.closest(".console-pane");
+
+    const targets = [consoleWrap, consoleOutput].filter(
+      (el, idx, arr) => el && el !== consolePane && arr.indexOf(el) === idx
+    );
+
+    targets.forEach((el) => {
+      const cs = window.getComputedStyle(el);
+      const borderY =
+        (parseFloat(cs.borderTopWidth) || 0) +
+        (parseFloat(cs.borderBottomWidth) || 0);
+      const targetPx =
+        cs.boxSizing === "border-box"
+          ? gutterHeight
+          : Math.max(0, gutterHeight - borderY);
+
+      el.style.setProperty("height", `${targetPx}px`, "important");
+      el.style.setProperty("max-height", `${targetPx}px`, "important");
+    });
+  }
+
+  const origRender =
+    typeof window.renderBreakpointDots === "function"
+      ? window.renderBreakpointDots
+      : null;
+
+  if (origRender) {
+    window.renderBreakpointDots = function (...args) {
+      const res = origRender.apply(this, args);
+      requestAnimationFrame(syncConsoleToLineNumbersGutter);
+      return res;
+    };
+  }
+
+  const lineGutterEl =
+    document.getElementById("line-numbers-gutter") ||
+    document.querySelector(".line-numbers-gutter");
+
+  if (typeof ResizeObserver !== "undefined" && lineGutterEl) {
+    const ro = new ResizeObserver(() =>
+      requestAnimationFrame(syncConsoleToLineNumbersGutter)
+    );
+    ro.observe(lineGutterEl);
+  }
+
+  [
+    typeof runBtn !== "undefined" ? runBtn : null,
+    typeof breakpointBtn !== "undefined" ? breakpointBtn : null,
+    typeof prevBreakpointBtn !== "undefined" ? prevBreakpointBtn : null,
+    typeof clearBtn !== "undefined" ? clearBtn : null,
+  ].forEach((btn) => {
+    if (!btn) return;
+    btn.addEventListener("click", () => {
+      setTimeout(syncConsoleToLineNumbersGutter, 0);
+      setTimeout(syncConsoleToLineNumbersGutter, 80);
+    });
+  });
+
+  window.addEventListener("resize", () =>
+    requestAnimationFrame(syncConsoleToLineNumbersGutter)
+  );
+  window.addEventListener("load", () => {
+    setTimeout(syncConsoleToLineNumbersGutter, 0);
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() =>
+        requestAnimationFrame(syncConsoleToLineNumbersGutter)
+      );
+    }
+  });
+
+  setTimeout(syncConsoleToLineNumbersGutter, 0);
+})();
+
+(function () {
+  function lockGreetingEqualHeights() {
+    if (typeof consoleOutput === "undefined" || !consoleOutput) return;
+
+    const lineGutter =
+      document.getElementById("line-numbers-gutter") ||
+      document.querySelector(".line-numbers-gutter");
+    const editorShell =
+      (typeof codeEditor !== "undefined" && codeEditor
+        ? codeEditor.closest(".editor-shell") || codeEditor.parentElement
+        : null) || document.querySelector(".editor-shell");
+
+    const refEl = lineGutter || editorShell;
+    if (!refEl) return;
+
+    const targetHeight = Math.round(refEl.getBoundingClientRect().height);
+    if (!targetHeight) return;
+
+    const consolePane = consoleOutput.closest(".console-pane");
+    const consoleWrap =
+      consoleOutput.closest(".console-wrap") || consoleOutput.parentElement;
+
+    if (consolePane) {
+      consolePane.style.removeProperty("height");
+      consolePane.style.removeProperty("min-height");
+      consolePane.style.removeProperty("max-height");
+    }
+
+    const targets = [consoleWrap, consoleOutput].filter(
+      (el, idx, arr) => el && el !== consolePane && arr.indexOf(el) === idx
+    );
+
+    targets.forEach((el) => {
+      const cs = window.getComputedStyle(el);
+      const borderY =
+        (parseFloat(cs.borderTopWidth) || 0) +
+        (parseFloat(cs.borderBottomWidth) || 0);
+      const px =
+        cs.boxSizing === "border-box"
+          ? targetHeight
+          : Math.max(0, targetHeight - borderY);
+
+      el.style.removeProperty("min-height");
+      el.style.removeProperty("max-height");
+      el.style.setProperty("height", `${px}px`, "important");
+    });
+
+    if (lineGutter) {
+      lineGutter.style.removeProperty("min-height");
+      lineGutter.style.removeProperty("max-height");
+      lineGutter.style.setProperty("height", `${targetHeight}px`, "important");
+    }
+  }
+
+  const prevRender =
+    typeof window.renderBreakpointDots === "function"
+      ? window.renderBreakpointDots
+      : null;
+
+  if (prevRender) {
+    window.renderBreakpointDots = function (...args) {
+      const out = prevRender.apply(this, args);
+      requestAnimationFrame(lockGreetingEqualHeights);
+      return out;
+    };
+  }
+
+  const observed =
+    document.getElementById("line-numbers-gutter") ||
+    document.querySelector(".editor-shell");
+
+  if (typeof ResizeObserver !== "undefined" && observed) {
+    const ro = new ResizeObserver(() =>
+      requestAnimationFrame(lockGreetingEqualHeights)
+    );
+    ro.observe(observed);
+  }
+
+  if (typeof MutationObserver !== "undefined") {
+    const mo = new MutationObserver(() =>
+      requestAnimationFrame(lockGreetingEqualHeights)
+    );
+    mo.observe(consoleOutput, { childList: true, subtree: true });
+  }
+
+  window.addEventListener("resize", () =>
+    requestAnimationFrame(lockGreetingEqualHeights)
+  );
+  window.addEventListener("load", () => {
+    setTimeout(lockGreetingEqualHeights, 0);
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() =>
+        requestAnimationFrame(lockGreetingEqualHeights)
+      );
+    }
+  });
+
+  setTimeout(lockGreetingEqualHeights, 0);
+})();

@@ -30,12 +30,71 @@
     return badge;
   }
 
+  function createStatusBadge(project) {
+    const isWip = Boolean(project && project.wip);
+    const badge = document.createElement("span");
+    badge.className = `project-badge ${isWip ? "project-badge--wip" : "project-badge--done"}`;
+    badge.textContent = isWip ? "Em desenvolvimento" : "Concluído";
+    return badge;
+  }
+
+  function getProjectsData() {
+    const candidates = [
+      window.CERT_PROJECTS_DATA,
+      window.CERT_2_PROJECTS_DATA,
+      window.PROJECTS_DATA,
+      window.FCC_PROJECTS,
+      window.projectsData
+    ];
+    for (const item of candidates) {
+      if (Array.isArray(item) && item.length) return item;
+      if (item && Array.isArray(item.projects)) return item.projects;
+    }
+    return [];
+  }
+
+  function findCurrentProject(data) {
+    const decodedPath = decodeURIComponent(window.location.pathname || "").replace(/\\/g, "/").toLowerCase();
+    if (!decodedPath) return null;
+
+    let best = null;
+    let bestLen = 0;
+
+    for (const p of data) {
+      const rel = String(p.path || p.folder || "").replace(/\\/g, "/").toLowerCase();
+      if (!rel) continue;
+      if (decodedPath.endsWith("/" + rel + "/index.html") || decodedPath.includes("/" + rel + "/")) {
+        if (rel.length > bestLen) {
+          best = p;
+          bestLen = rel.length;
+        }
+      }
+    }
+    return best;
+  }
+
+  function syncProjectHeader() {
+    const headerBadges = document.querySelector(".console-title-group .project-header-badges");
+    if (!headerBadges) return;
+
+    const data = getProjectsData();
+    if (!data.length) return;
+
+    const project = findCurrentProject(data);
+    if (!project) return;
+
+    headerBadges.innerHTML = "";
+    headerBadges.appendChild(createProjectBadge(project));
+    headerBadges.appendChild(createStatusBadge(project));
+  }
+
   window.getProjectKindInfo = getProjectKindInfo;
   window.createProjectBadge = createProjectBadge;
+  window.syncProjectHeader = syncProjectHeader;
 
   function hydrateCards() {
-    const data = window.CERT_2_PROJECTS_DATA || window.PROJECTS_DATA || window.FCC_PROJECTS || [];
-    if (!Array.isArray(data) || !data.length) return;
+    const data = getProjectsData();
+    if (!data.length) return;
 
     const byPath = [];
     const byTitle = new Map();
@@ -95,9 +154,16 @@
   }
 
   function scheduleHydrate() {
+    syncProjectHeader();
     hydrateCards();
-    requestAnimationFrame(hydrateCards);
-    setTimeout(hydrateCards, 80);
+    requestAnimationFrame(() => {
+      syncProjectHeader();
+      hydrateCards();
+    });
+    setTimeout(() => {
+      syncProjectHeader();
+      hydrateCards();
+    }, 80);
   }
 
   if (document.readyState === "loading") {
@@ -115,7 +181,7 @@
   const root = document.body || document.documentElement;
   const observer = new MutationObserver(() => {
     clearTimeout(observer._t);
-    observer._t = setTimeout(hydrateCards, 40);
+    observer._t = setTimeout(scheduleHydrate, 40);
   });
   observer.observe(root, { childList: true, subtree: true });
 })();
