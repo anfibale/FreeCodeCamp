@@ -386,3 +386,14 @@ body {
     text-align: center;
   }
 }
+
+/* Alinhar títulos Coffee e Desserts à esquerda dentro do menu */
+.container.cafe-container .menu h2 {
+  text-align: left !important;
+  margin-bottom: 10px !important;
+}
+
+.container.cafe-container .menu img {
+  margin-top: 0 !important;
+  margin-bottom: 12px !important;
+}

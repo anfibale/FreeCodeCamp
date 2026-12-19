@@ -211,10 +211,15 @@ body {
   text-align: left;
 }
 
-.container.cafe-container .menu h1,
-.container.cafe-container .menu h2 {
+.container.cafe-container .menu h1 {
   font-family: Impact, serif;
   text-align: center;
+  color: #000000;
+}
+
+.container.cafe-container .menu h2 {
+  font-family: Impact, serif;
+  text-align: left;
   color: #000000;
 }
 
