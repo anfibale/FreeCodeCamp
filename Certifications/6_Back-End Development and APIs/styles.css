@@ -129,3 +129,16 @@
   margin-top: 0.25rem !important;
   margin-bottom: 0.35rem !important;
 }
+
+.project-badges {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.project-badge--wip {
+  border-color: rgba(245, 158, 11, 0.55);
+  background: rgba(180, 83, 9, 0.25);
+  color: #fcd34d;
+}

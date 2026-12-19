@@ -172,7 +172,7 @@
                   const card = document.createElement("a");
                   card.className = "project-card";
                   card.href = encodePath(item.path || item.folder || "");
-                  card.innerHTML = `<span class="project-title">${formatDisplayLabel(item.title)}</span><span class="project-badge project-badge--${kind}">${label}</span>`;
+                  card.innerHTML = `<span class="project-title">${formatDisplayLabel(item.title)}</span><span class="project-badges"><span class="project-badge project-badge--${kind}">${label}</span>${item.wip ? `<span class="project-badge project-badge--wip">Em desenvolvimento</span>` : ``}</span>`;
                   modBody.appendChild(card);
                 });
               }

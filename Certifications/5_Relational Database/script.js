@@ -101,7 +101,7 @@
           const a = document.createElement("a");
           a.className = "project-card";
           a.href = encodePath(item.path || item.folder || "");
-          a.innerHTML = `<span class="project-title">${formatDisplayLabel(item.title)}</span><span class="project-badge project-badge--${kind}">${label}</span>`;
+          a.innerHTML = `<span class="project-title">${formatDisplayLabel(item.title)}</span><span class="project-badges"><span class="project-badge project-badge--${kind}">${label}</span>${item.wip ? `<span class="project-badge project-badge--wip">Em desenvolvimento</span>` : ``}</span>`;
           body.appendChild(a);
         }
       });
