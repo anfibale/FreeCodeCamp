@@ -153,7 +153,9 @@
       const items = rawProjects.filter((item) => {
         if (item.track && item.track !== track.trackFolder) return false;
         if (!item.track && !String(item.path || item.folder || "").startsWith(track.trackFolder + "/")) return false;
-        if (activeFilter !== "all" && getProjectKind(item) !== activeFilter) return false;
+        if (activeFilter === "done" && item.wip) return false;
+        if (activeFilter === "wip" && !item.wip) return false;
+        if (activeFilter !== "all" && activeFilter !== "done" && activeFilter !== "wip" && getProjectKind(item) !== activeFilter) return false;
         if (!q) return true;
         return `${item.title || ""} ${item.module || ""} ${item.folder || ""} ${item.path || ""}`.toLowerCase().includes(q);
       });
