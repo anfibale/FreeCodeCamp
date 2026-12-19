@@ -59,6 +59,12 @@
     } catch {}
   };
 
+  const buildSectionStatsHtml = (wipCount = 0, doneCount = 0) => {
+    const parts = [];
+    if (wipCount > 0) parts.push(`<span class="stat-badge stat-badge--wip">${wipCount} em desenvolvimento</span>`);
+    if (doneCount > 0) parts.push(`<span class="stat-badge stat-badge--done">${doneCount} concluídos</span>`);
+    return parts.length ? `<span class="section-stats">${parts.join("")}</span>` : "";
+  };
   const formatDisplayLabel = (label) =>
     String(label || "")
       .replace(/^\d+[_.-]?\s*/, "")
@@ -93,7 +99,7 @@
     { id: "css", key: "track:css", title: "CSS", trackFolder: "2_CSS" }
   ];
 
-  const createCollapsibleSection = ({ key, title, count, defaultCollapsed, levelClass, bodyClass, buildContent }) => {
+  const createCollapsibleSection = ({ key, title, count, wipCount = 0, doneCount = 0, defaultCollapsed, levelClass, bodyClass, buildContent }) => {
     if (!(key in collapsedState)) collapsedState[key] = defaultCollapsed;
     const isCollapsed = Boolean(collapsedState[key]);
 
@@ -110,7 +116,7 @@
     btn.innerHTML = `
       <span class="collapse-arrow" aria-hidden="true">▾</span>
       <span>${formatDisplayLabel(title)}</span>
-      <span class="count-badge">${count}</span>
+      <span class="count-badge">${count}</span>${buildSectionStatsHtml(wipCount, doneCount)}
     `;
 
     const body = document.createElement("div");
@@ -179,6 +185,8 @@
         key: track.key,
         title: track.title,
         count: items.length,
+        wipCount: items.filter((i) => Boolean(i.wip)).length,
+        doneCount: items.filter((i) => !i.wip).length,
         defaultCollapsed: !shouldExpand,
         levelClass: "track-section",
         bodyClass: "modules-list",
@@ -188,6 +196,8 @@
               key: `mod:${mod.key}`,
               title: mod.title,
               count: mod.items.length,
+              wipCount: mod.items.filter((i) => Boolean(i.wip)).length,
+              doneCount: mod.items.filter((i) => !i.wip).length,
               defaultCollapsed: !shouldExpand,
               levelClass: "module-section",
               bodyClass: "projects-grid",

@@ -44,6 +44,12 @@
   };
   let activeFilter = "all";
 
+  const buildSectionStatsHtml = (wipCount = 0, doneCount = 0) => {
+    const parts = [];
+    if (wipCount > 0) parts.push(`<span class="stat-badge stat-badge--wip">${wipCount} em desenvolvimento</span>`);
+    if (doneCount > 0) parts.push(`<span class="stat-badge stat-badge--done">${doneCount} concluídos</span>`);
+    return parts.length ? `<span class="section-stats">${parts.join("")}</span>` : "";
+  };
   const formatDisplayLabel = (text) =>
     String(text || "").replace(/^\d+[_.-]?\s*/, "").replace(/\s*\([^)]*\)\s*$/i, "").trim();
 
@@ -64,7 +70,7 @@
     return `${clean}/index.html`.split("/").map(encodeURIComponent).join("/");
   };
 
-  const makeSection = (title, count, levelClass, bodyClass, buildBody) => {
+  const makeSection = (title, count, wipCount = 0, doneCount = 0, levelClass, bodyClass, buildBody) => {
     const sec = document.createElement("section");
     sec.className = `category-section ${levelClass}`;
 
@@ -75,7 +81,7 @@
     btn.type = "button";
     btn.className = "collapse-btn";
     btn.setAttribute("aria-expanded", "false");
-    btn.innerHTML = `<span class="collapse-arrow">▾</span><span>${formatDisplayLabel(title)}</span><span class="count-badge">${count}</span>`;
+    btn.innerHTML = `<span class="collapse-arrow">▾</span><span>${formatDisplayLabel(title)}</span><span class="count-badge">${count}</span>${buildSectionStatsHtml(wipCount, doneCount)}`;
 
     const body = document.createElement("div");
     body.className = bodyClass;
@@ -124,7 +130,7 @@
     );
 
     for (const mod of mods) {
-      const sec = makeSection(mod.title, mod.list.length, "module-section", "projects-grid", (body) => {
+      const sec = makeSection(mod.title, mod.list.length, mod.list.filter((i) => Boolean(i.wip)).length, mod.list.filter((i) => !i.wip).length, "module-section", "projects-grid", (body) => {
         const sorted = mod.list.slice().sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
         for (const item of sorted) {
           const kind = getKind(item);
