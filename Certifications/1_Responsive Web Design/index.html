@@ -7,7 +7,9 @@
   <link rel="stylesheet" href="../../styles.css" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
+<!-- INÍCIO DO BODY -->
 <body class="dark-mode">
+  <!-- INÍCIO DO HEADER -->
   <header class="header">
     <div class="header-left">
       <div class="fcc-logo" aria-label="freeCodeCamp">
@@ -24,6 +26,7 @@
       <button id="theme-toggle" class="theme-btn" type="button" aria-label="Alternar tema">☀️ Modo Claro</button>
     </div>
   </header>
+  <!-- FIM DO HEADER -->
 
   <main class="container">
     <div class="dashboard-layout">
@@ -52,8 +55,12 @@
       </div>
       <aside id="cert-right-qr" class="cert-right-panel" aria-label="Diploma e QR Code">
         <p class="cert-qr-label">Veja o meu diploma.</p>
-        <div class="qr-placeholder" aria-label="Espaço reservado para o QR Code do diploma">
-          <span class="qr-placeholder-text">QR Code</span>
+        <div class="qr-placeholder" aria-label="QR Code do diploma">
+          <img
+            src="qr_code.jpg"
+            alt="QR Code do diploma de Responsive Web Design"
+            class="qr-code-img"
+          >
         </div>
         <div class="cert-exam-meta" aria-label="Resultado do exame">
           <div class="cert-exam-row">
@@ -73,6 +80,7 @@
     </p>
   </main>
 
+  <!-- INÍCIO DO FOOTER -->
   <footer class="footer">
     <section id="contact">
       <h2>Vamos Conversar?</h2>
@@ -98,8 +106,10 @@
       </div>
     </section>
   </footer>
+  <!-- FIM DO FOOTER -->
 
   <script src="projects-data.js"></script>
   <script src="script.js"></script>
 </body>
+<!-- FIM DO BODY -->
 </html>
