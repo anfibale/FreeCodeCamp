@@ -10,7 +10,6 @@
 
   // Referências aos elementos principais do DOM
   const sectionsContainer = document.getElementById("sections-container");
-  const searchInput = document.getElementById("search-input");
   const noResults = document.getElementById("no-results");
   const themeToggle = document.getElementById("theme-toggle");
 
@@ -33,18 +32,11 @@
     return hay.includes("workshop") ? "workshop" : "lab";
   };
 
-  // Recalcula e atualiza os contadores numéricos em cada tab, respeitando o texto de pesquisa atual
+  // Recalcula e atualiza os contadores numéricos em cada tab
   const updateFilterCounts = () => {
-    const q = (searchInput?.value || "").toLowerCase().trim();
-    const baseList = rawProjects.filter((item) => {
-      if (!q) return true;
-      const hay = `${item.title || ""} ${item.module || ""} ${item.track || ""} ${item.folder || ""} ${item.path || ""}`.toLowerCase();
-      return hay.includes(q);
-    });
-
     // Contadores por tipo e por estado de conclusão
-    const counts = { all: baseList.length, workshop: 0, lab: 0, done: 0, wip: 0 };
-    for (const item of baseList) {
+    const counts = { all: rawProjects.length, workshop: 0, lab: 0, done: 0, wip: 0 };
+    for (const item of rawProjects) {
       const k = getKindSafe(item);
       if (k === "workshop") counts.workshop += 1; else counts.lab += 1;
       if (item.wip) counts.wip += 1; else counts.done += 1;
@@ -173,24 +165,21 @@
     return section;
   };
 
-  // Renderiza toda a árvore de faixas, módulos e cartões de projetos conforme pesquisa e filtro
+  // Renderiza toda a árvore de faixas, módulos e cartões conforme o filtro ativo
   const render = () => {
     if (typeof updateFilterCounts === "function") updateFilterCounts();
-    const q = (searchInput?.value || "").toLowerCase().trim();
-    const shouldExpand = Boolean(q || activeFilter !== "all"); // Reservado para futura expansão automática em filtros/pesquisa
     sectionsContainer.innerHTML = "";
     let totalVisible = 0;
 
     tracks.forEach((track) => {
-      // Filtra projetos pertencentes à faixa atual, ao filtro ativo e ao termo de pesquisa
+      // Filtra projetos pela faixa atual e pelo filtro ativo
       const items = rawProjects.filter((item) => {
         if (item.track && item.track !== track.trackFolder) return false;
         if (!item.track && !String(item.path || item.folder || "").startsWith(track.trackFolder + "/")) return false;
         if (activeFilter === "done" && item.wip) return false;
         if (activeFilter === "wip" && !item.wip) return false;
         if (activeFilter !== "all" && activeFilter !== "done" && activeFilter !== "wip" && getProjectKind(item) !== activeFilter) return false;
-        if (!q) return true;
-        return `${item.title || ""} ${item.module || ""} ${item.folder || ""} ${item.path || ""}`.toLowerCase().includes(q);
+        return true;
       });
 
       if (!items.length) return;
@@ -226,7 +215,7 @@
         count: items.length,
         wipCount: items.filter((i) => Boolean(i.wip)).length,
         doneCount: items.filter((i) => !i.wip).length,
-        defaultCollapsed: true,
+        defaultCollapsed: false,
         levelClass: "track-section",
         bodyClass: "modules-list",
         buildContent: (trackBody) => {
@@ -272,9 +261,6 @@
     // Mostra ou esconde a mensagem de "sem resultados"
     noResults?.classList.toggle("hidden", totalVisible > 0);
   };
-
-  // Re-renderiza ao escrever na barra de pesquisa
-  searchInput?.addEventListener("input", render);
 
   // Atualiza o tab ativo, o filtro selecionado e re-renderiza ao clicar
   tabButtons.forEach((btn) => {

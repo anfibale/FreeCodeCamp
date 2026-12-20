@@ -160,7 +160,7 @@
 .project-badge--wip {
   border-color: rgba(245, 158, 11, 0.55);
   background: rgba(180, 83, 9, 0.25);
-  color: #fcd34d;
+  color: #fff;
 }
 
 /* Alinhamento interno dos botões de separador/tab */
@@ -191,6 +191,30 @@
   color: #ffffff;
 }
 
+.filter-tabs .tab-btn[data-filter="workshop"] {
+  border-color: rgba(56, 189, 248, 0.45);
+  background: rgba(14, 116, 144, 0.25);
+  color: #7dd3fc;
+}
+
+.filter-tabs .tab-btn[data-filter="lab"] {
+  border-color: rgba(34, 197, 94, 0.55);
+  background: rgba(21, 128, 61, 0.28);
+  color: #86efac;
+}
+
+.filter-tabs .tab-btn[data-filter="done"] {
+  border-color: rgba(74, 222, 128, 0.35);
+  background: rgba(22, 163, 74, 0.16);
+  color: #fff;
+}
+
+.filter-tabs .tab-btn[data-filter="wip"] {
+  border-color: rgba(245, 158, 11, 0.55);
+  background: rgba(180, 83, 9, 0.25);
+  color: #fff;
+}
+
 /* Grupo de badges estatísticas numa secção */
 .section-stats {
   display: inline-flex;
@@ -217,34 +241,34 @@
 .stat-badge--wip {
   background: rgba(180, 83, 9, 0.24);
   border-color: rgba(245, 158, 11, 0.55);
-  color: #fcd34d;
+  color: #fff;
 }
 
 /* Estatística de itens concluídos (tema escuro) */
 .stat-badge--done {
   background: rgba(21, 128, 61, 0.24);
   border-color: rgba(34, 197, 94, 0.5);
-  color: #86efac;
+  color: #fff;
 }
 
 /* Adaptação de cor para estatística WIP em modo claro */
 body:not(.dark-mode) .stat-badge--wip {
   background: rgba(245, 158, 11, 0.16);
   border-color: rgba(217, 119, 6, 0.45);
-  color: #92400e;
+  color: #fff;
 }
 
 /* Adaptação de cor para estatística concluída em modo claro */
 body:not(.dark-mode) .stat-badge--done {
   background: rgba(34, 197, 94, 0.15);
   border-color: rgba(22, 163, 74, 0.45);
-  color: #166534;
+  color: #fff;
 }
 
 /* Badge de projeto concluído */
 .project-badge--done {
   background: rgba(22, 163, 74, 0.16);
-  color: #4ade80;
+  color: #fff;
   border: 1px solid rgba(74, 222, 128, 0.35);
 }
 

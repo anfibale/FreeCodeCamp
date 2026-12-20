@@ -261,8 +261,8 @@ body {
 
 .project-badge--workshop { border-color: rgb(56 189 248 / .42); background: rgb(14 165 233 / .16); color: #38bdf8; }
 .project-badge--lab { border-color: rgb(52 211 153 / .42); background: rgb(16 185 129 / .14); color: #34d399; }
-.project-badge--done { border-color: rgb(16 185 129 / .42); background: rgb(16 185 129 / .14); color: #10b981; }
-.project-badge--wip { border-color: rgb(251 191 36 / .42); background: rgb(245 158 11 / .16); color: #fbbf24; }
+.project-badge--done { border-color: rgb(16 185 129 / .42); background: rgb(16 185 129 / .14); color: #fff; }
+.project-badge--wip { border-color: rgb(251 191 36 / .42); background: rgb(245 158 11 / .16); color: #fff; }
 
 .breadcrumb-bar { width: 100%; padding: .45rem 2rem; }
 .breadcrumb-bar .header-context { margin: 0; padding: 0; border: 0; font-size: .875rem; }

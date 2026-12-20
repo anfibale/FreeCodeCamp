@@ -40,13 +40,24 @@ const categories = [
 
 const sectionsContainer = document.getElementById("sections-container");
 const searchInput = document.getElementById("search-input");
-const noResults = document.getElementById("no-results");
+const projectSearchToggle = document.getElementById("project-search-toggle");
+const projectSearchResults = document.getElementById("project-search-results");
 const themeToggle = document.getElementById("theme-toggle");
 const tabButtons = document.querySelectorAll(".tab-btn");
+const searchableProjectData = categories.flatMap((category) =>
+  category.items.map((item) => ({
+    ...item,
+    categoryId: category.id,
+    sourceFolder: `${category.baseFolder}/${item.folder}`
+  }))
+);
 
 let activeFilter = "all";
+let showAllProjectResults = false;
 
 const COLLAPSED_STORAGE_KEY = "fcc-collapsed-v3";
+const projectSearchRecords = [];
+let projectIndexLoaded = false;
 const savedCollapsed = localStorage.getItem(COLLAPSED_STORAGE_KEY);
 const collapsedState = savedCollapsed
   ? JSON.parse(savedCollapsed)
@@ -60,36 +71,173 @@ function formatDisplayLabel(label) {
   return String(label || "").replace(/^\d+_\s*/, "");
 }
 
-function encodePath(baseFolder, folder) {
-  return `${baseFolder}/${folder}/index.html`
+function encodePath(path) {
+  return path
     .split("/")
     .map((segment) => encodeURIComponent(segment))
     .join("/");
 }
 
+const projectMetrics = new Map();
+
+function loadProjectRecords(item) {
+  return new Promise((resolve, reject) => {
+    const previousArrays = new Set(
+      Object.keys(window)
+        .map((key) => window[key])
+        .filter(Array.isArray)
+    );
+    const script = document.createElement("script");
+    script.src = encodePath(`${item.sourceFolder}/projects-data.js`);
+    script.onload = () => {
+      script.remove();
+      const newArrays = new Set(
+        Object.keys(window)
+          .map((key) => window[key])
+          .filter((value) => Array.isArray(value) && !previousArrays.has(value))
+      );
+
+      if (newArrays.size !== 1) {
+        reject(new Error(`Não foi possível identificar os projetos em ${item.sourceFolder}.`));
+        return;
+      }
+
+      resolve(newArrays.values().next().value);
+    };
+    script.onerror = () => {
+      script.remove();
+      reject(new Error(`Não foi possível carregar ${item.sourceFolder}/projects-data.js.`));
+    };
+    document.head.appendChild(script);
+  });
+}
+
+function summarizeProjects(records) {
+  const hasKinds = records.every(
+    (project) => project.kind === "workshop" || project.kind === "lab"
+  );
+  const hasStatuses = records.every((project) => typeof project.wip === "boolean");
+  const completed = records.filter((project) => project.wip === false).length;
+
+  return {
+    workshops: records.filter((project) => project.kind === "workshop").length,
+    labs: records.filter((project) => project.kind === "lab").length,
+    completed,
+    hasKinds,
+    hasStatuses,
+    isComplete: hasStatuses && records.length > 0 && completed === records.length
+  };
+}
+
+async function loadAllProjectData() {
+  for (const item of searchableProjectData) {
+    try {
+      const records = await loadProjectRecords(item);
+      if (records.length === 0) {
+        throw new Error(`Não há projetos listados em ${item.sourceFolder}/projects-data.js.`);
+      }
+      if (item.categoryId === "certifications") {
+        projectMetrics.set(item.sourceFolder, summarizeProjects(records));
+      }
+
+      records.forEach((project) => {
+        const projectPath = project.path || project.folder;
+        if (!project.title || !projectPath) {
+          throw new Error(`Projeto sem nome ou caminho em ${item.sourceFolder}/projects-data.js.`);
+        }
+
+        projectSearchRecords.push({
+          title: formatDisplayLabel(project.title),
+          category: `${formatDisplayLabel(item.title)} · ${
+            item.categoryId === "legacy" ? "Legacy" : "Certificação"
+          }`,
+          href: encodePath(`${item.sourceFolder}/${projectPath}/index.html`),
+          searchText: project.title.toLowerCase()
+        });
+      });
+    } catch (error) {
+      if (item.categoryId === "certifications") {
+        projectMetrics.set(item.sourceFolder, { error: true });
+      }
+      console.error(error);
+    }
+    renderProjectSearchResults(searchInput.value);
+  }
+
+  projectIndexLoaded = true;
+  renderProjectSearchResults(searchInput.value);
+  render();
+}
+
+function renderProjectSearchResults(query) {
+  projectSearchResults.innerHTML = "";
+  const normalizedQuery = query.toLowerCase().trim();
+  const shouldShow = showAllProjectResults || normalizedQuery.length > 0;
+  searchInput.setAttribute("aria-expanded", String(shouldShow));
+  projectSearchToggle.setAttribute("aria-expanded", String(shouldShow));
+  projectSearchToggle.setAttribute(
+    "aria-label",
+    showAllProjectResults ? "Fechar lista de projetos" : "Mostrar todos os projetos"
+  );
+  projectSearchToggle.title = showAllProjectResults
+    ? "Fechar lista de projetos"
+    : "Mostrar todos os projetos";
+  projectSearchToggle.classList.toggle("search-toggle--expanded", showAllProjectResults);
+
+  if (!shouldShow) {
+    projectSearchResults.classList.add("hidden");
+    return 0;
+  }
+
+  const matches = projectSearchRecords.filter((project) =>
+    !normalizedQuery || project.searchText.includes(normalizedQuery)
+  );
+
+  matches.forEach((project) => {
+    const result = document.createElement("a");
+    result.className = "search-result";
+    result.href = project.href;
+    result.setAttribute("role", "option");
+
+    const title = document.createElement("span");
+    title.className = "search-result-title";
+    title.textContent = project.title;
+
+    const category = document.createElement("span");
+    category.className = "search-result-category";
+    category.textContent = project.category;
+
+    result.append(title, category);
+    projectSearchResults.appendChild(result);
+  });
+
+  if (!projectIndexLoaded) {
+    const status = document.createElement("p");
+    status.className = "search-result-status";
+    status.textContent = "A carregar projetos...";
+    projectSearchResults.appendChild(status);
+  } else if (matches.length === 0) {
+    const status = document.createElement("p");
+    status.className = "search-result-status";
+    status.textContent = "Nenhum projeto encontrado.";
+    projectSearchResults.appendChild(status);
+  }
+
+  projectSearchResults.classList.remove("hidden");
+
+  return matches.length;
+}
+
 function render() {
-  const query = searchInput.value.toLowerCase().trim();
-  const isSearching = query.length > 0;
   sectionsContainer.innerHTML = "";
-  let totalVisible = 0;
 
   categories.forEach((category) => {
     if (activeFilter !== "all" && activeFilter !== category.id) {
       return;
     }
 
-    const filteredItems = category.items.filter(
-      (item) =>
-        item.title.toLowerCase().includes(query) ||
-        item.folder.toLowerCase().includes(query)
-    );
-
-    if (filteredItems.length === 0) {
-      return;
-    }
-
-    totalVisible += filteredItems.length;
-    const isCollapsed = isSearching ? false : Boolean(collapsedState[category.id]);
+    const filteredItems = category.items;
+    const isCollapsed = Boolean(collapsedState[category.id]);
 
     const section = document.createElement("section");
     section.className = "category-section";
@@ -120,8 +268,58 @@ function render() {
     filteredItems.forEach((item) => {
       const card = document.createElement("a");
       card.className = "project-card";
-      card.href = encodePath(category.baseFolder, item.folder);
-      card.innerHTML = `<span class="project-title">${formatDisplayLabel(item.title)}</span>`;
+      card.href = encodePath(`${category.baseFolder}/${item.folder}/index.html`);
+      const sourceFolder = `${category.baseFolder}/${item.folder}`;
+      const hasMetrics = category.id === "certifications";
+      const metrics = hasMetrics ? projectMetrics.get(sourceFolder) : null;
+
+      if (hasMetrics) {
+        card.classList.add("project-card--with-metrics");
+
+        if (metrics && metrics.isComplete) {
+          card.classList.add("project-card--complete");
+        }
+
+        const counts = document.createElement("span");
+        counts.className = "project-counts";
+        if (!metrics) {
+          counts.textContent = "A carregar dados dos projetos...";
+        } else if (metrics.error) {
+          counts.textContent = "Não foi possível carregar as contagens.";
+        } else if (metrics.hasKinds) {
+          counts.className = "project-badges";
+
+          const workshopBadge = document.createElement("span");
+          workshopBadge.className = "project-badge project-badge--workshop";
+          workshopBadge.textContent = `${metrics.workshops} Workshops`;
+
+          const labBadge = document.createElement("span");
+          labBadge.className = "project-badge project-badge--lab";
+          labBadge.textContent = `${metrics.labs} Labs`;
+
+          counts.append(workshopBadge, labBadge);
+        } else {
+          counts.textContent = "Workshops e labs: sem classificação nos dados";
+        }
+        card.appendChild(counts);
+      }
+
+      const title = document.createElement("span");
+      title.className = "project-title";
+      title.textContent = formatDisplayLabel(item.title);
+      if (hasMetrics) {
+        card.appendChild(title);
+      } else {
+        card.innerHTML = `<span class="project-title">${formatDisplayLabel(item.title)}</span>`;
+      }
+
+      if (hasMetrics && metrics && !metrics.error && !metrics.isComplete) {
+        const completed = document.createElement("span");
+        completed.className = "project-badge project-badge--done";
+        completed.textContent = `${metrics.completed} Concluídos`;
+        card.appendChild(completed);
+      }
+
       grid.appendChild(card);
     });
 
@@ -131,10 +329,20 @@ function render() {
     sectionsContainer.appendChild(section);
   });
 
-  noResults.classList.toggle("hidden", totalVisible > 0);
 }
 
-searchInput.addEventListener("input", render);
+searchInput.addEventListener("input", () => {
+  showAllProjectResults = false;
+  renderProjectSearchResults(searchInput.value);
+});
+
+projectSearchToggle.addEventListener("click", () => {
+  showAllProjectResults = !showAllProjectResults;
+  if (showAllProjectResults) {
+    searchInput.value = "";
+  }
+  renderProjectSearchResults(searchInput.value);
+});
 
 tabButtons.forEach((btn) => {
   btn.addEventListener("click", () => {
@@ -171,3 +379,5 @@ themeToggle.addEventListener("click", () => {
 
 updateThemeButton();
 render();
+renderProjectSearchResults(searchInput.value);
+loadAllProjectData();
