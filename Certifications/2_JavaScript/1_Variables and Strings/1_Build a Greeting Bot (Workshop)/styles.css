@@ -925,3 +925,27 @@ main:has(.console-card),
   background: rgba(245, 158, 11, 0.16);
   border-color: rgba(251, 191, 36, 0.42);
 }
+
+/* Barra de caminho alinhada ao header (não ao cartão) */
+.breadcrumb-bar {
+  width: 100%;
+  padding: 0.45rem 2rem;
+  box-sizing: border-box;
+}
+
+.breadcrumb-bar .header-context {
+  margin: 0;
+  font-size: 0.875rem;
+  opacity: 0.85;
+}
+
+/* Remover separador vertical antes do caminho na barra de breadcrumb */
+.breadcrumb-bar .header-context {
+  border-left: none;
+  padding-left: 0;
+}
+
+.breadcrumb-bar .header-context::before {
+  content: none;
+  display: none;
+}
