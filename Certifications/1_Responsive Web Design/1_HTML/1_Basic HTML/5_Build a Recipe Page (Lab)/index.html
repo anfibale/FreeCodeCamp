@@ -7,48 +7,82 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body class="dark-mode">
+  <!-- INÍCIO DO HEADER -->
   <header class="header">
+    <!-- Logótipo e contexto da certificação atual -->
     <div class="header-left">
       <div class="fcc-logo" aria-label="freeCodeCamp">
         <span>freeCodeCamp</span>
+        <!-- Ícone vetorial da chama do freeCodeCamp -->
         <svg class="fcc-flame" viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true">
           <path d="M13.5.67s.74 2.65.74 4.8c0 2.06-1.35 3.73-3.41 3.73-2.07 0-3.63-1.67-3.63-3.73l.03-.36C5.21 7.51 4 10.62 4 14c0 4.42 3.58 8 8 8s8-3.58 8-8C20 8.61 17.41 3.8 13.5.67zM11.71 19c-1.78 0-3.22-1.4-3.22-3.14 0-1.62 1.05-2.76 2.81-3.12 1.77-.36 3.6-1.21 4.62-2.58.39 1.29.59 2.65.59 4.04 0 2.65-2.15 4.8-4.8 4.8z"/>
         </svg>
       </div>
-      <nav class="header-context">Responsive Web Design / HTML / Basic HTML / Build a Recipe Page (Lab)</nav>
+      <nav class="header-context" aria-label="Certificação atual">Responsive Web Design</nav>
     </div>
+
+    <!-- Ações de navegação e alternância de tema -->
     <div class="header-actions">
       <a class="back-btn" href="../../../index.html">Voltar</a>
-      <button id="theme-toggle" class="theme-btn" type="button">☀️ Modo Claro</button>
+      <button id="theme-toggle" class="theme-btn" type="button" aria-label="Alternar tema">☀️ Modo Claro</button>
     </div>
   </header>
+  <!-- FIM DO HEADER -->
+  <div class="breadcrumb-bar">
+    <nav class="header-context" data-breadcrumb-root="Certifications" aria-label="Caminho do projeto"></nav>
+  </div>
 
-  <main class="container">
-    <section class="wip-card">
-        <head>
-    <meta charset="UTF-8">
-    <title>Garlic Butter Pasta</title>
-  </head>
-  <body>
-    <h1>Garlic Butter Pasta</h1>
-    <p>A quick, savory pasta tossed in browned garlic, butter, and parmesan for an easy weeknight dinner.</p>
-    <h2>Ingredients</h2>
-    <ul>
-      <li>250g spaghetti or linguine</li>
-      <li>3 tablespoons unsalted butter</li>
-      <li>4 cloves garlic, finely minced</li>
-      <li>1/2 cup grated parmesan cheese</li>
-      <li>Salt, black pepper, and chopped parsley</li>
-    </ul>
-    <h2>Instructions</h2>
-    <ol>
-      <li>Boil salted water in a large pot and cook the pasta until al dente, reserving a splash of pasta water.</li>
-      <li>Melt the butter in a skillet over medium heat and add the minced garlic for about 1 minute until fragrant.</li>
-      <li>Transfer the drained pasta into the skillet and toss with a little reserved pasta water.</li>
-      <li>Remove from heat, stir in the parmesan cheese, season with salt and pepper, and top with parsley.</li>
-    </ol>
-    <img src="https://cdn.freecodecamp.org/curriculum/labs/recipe.jpg" alt="Ingredients and prepared dish on a kitchen counter">
-  </body>
+  <main class="container editor-preview-container">
+    <section class="editor-preview-card">
+      <div class="project-header">
+        <div class="project-title-group"><h2></h2><span class="project-header-badges"></span></div>
+      </div>
+
+      <div class="editor-preview-grid">
+        <div class="editor-preview-pane">
+          <label for="html-editor" class="pane-label">Editor (HTML)</label>
+          <div class="editor-wrapper">
+            <div id="html-line-numbers" class="html-line-numbers" aria-hidden="true"></div>
+            <textarea id="html-editor" class="code-editor" spellcheck="false" wrap="soft" readonly aria-readonly="true" aria-label="Código HTML">
+      &lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;title&gt;Garlic Butter Pasta&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Garlic Butter Pasta&lt;/h1&gt;
+  &lt;p&gt;A quick, savory pasta tossed in browned garlic, butter, and parmesan for an easy weeknight dinner.&lt;/p&gt;
+  &lt;h2&gt;Ingredients&lt;/h2&gt;
+  &lt;ul&gt;
+    &lt;li&gt;250g spaghetti or linguine&lt;/li&gt;
+    &lt;li&gt;3 tablespoons unsalted butter&lt;/li&gt;
+    &lt;li&gt;4 cloves garlic, finely minced&lt;/li&gt;
+    &lt;li&gt;1/2 cup grated parmesan cheese&lt;/li&gt;
+    &lt;li&gt;Salt, black pepper, and chopped parsley&lt;/li&gt;
+  &lt;/ul&gt;
+  &lt;h2&gt;Instructions&lt;/h2&gt;
+  &lt;ol&gt;
+    &lt;li&gt;Boil salted water in a large pot and cook the pasta until al dente, reserving a splash of pasta water.&lt;/li&gt;
+    &lt;li&gt;Melt the butter in a skillet over medium heat and add the minced garlic for about 1 minute until fragrant.&lt;/li&gt;
+    &lt;li&gt;Transfer the drained pasta into the skillet and toss with a little reserved pasta water.&lt;/li&gt;
+    &lt;li&gt;Remove from heat, stir in the parmesan cheese, season with salt and pepper, and top with parsley.&lt;/li&gt;
+  &lt;/ol&gt;
+  &lt;img src="https://cdn.freecodecamp.org/curriculum/labs/recipe.jpg" alt="Ingredients and prepared dish on a kitchen counter"&gt;
+&lt;/body&gt;</textarea>
+          </div>
+        </div>
+
+        <div class="editor-preview-pane">
+          <span class="pane-label">Preview</span>
+          <div class="editor-wrapper preview-wrapper">
+            <iframe
+              id="html-preview"
+              class="html-preview"
+              title="Pré-visualização do HTML"
+              sandbox=""
+            ></iframe>
+          </div>
+        </div>
+      </div>
     </section>
   </main>
 
@@ -77,6 +111,7 @@
       </div>
     </section>
   </footer>
+  <script src="../../../projects-data.js"></script>
   <script src="script.js"></script>
 </body>
 </html>

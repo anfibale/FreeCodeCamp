@@ -7,46 +7,80 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body class="dark-mode">
+  <!-- INÍCIO DO HEADER -->
   <header class="header">
+    <!-- Logótipo e contexto da certificação atual -->
     <div class="header-left">
       <div class="fcc-logo" aria-label="freeCodeCamp">
         <span>freeCodeCamp</span>
+        <!-- Ícone vetorial da chama do freeCodeCamp -->
         <svg class="fcc-flame" viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true">
           <path d="M13.5.67s.74 2.65.74 4.8c0 2.06-1.35 3.73-3.41 3.73-2.07 0-3.63-1.67-3.63-3.73l.03-.36C5.21 7.51 4 10.62 4 14c0 4.42 3.58 8 8 8s8-3.58 8-8C20 8.61 17.41 3.8 13.5.67zM11.71 19c-1.78 0-3.22-1.4-3.22-3.14 0-1.62 1.05-2.76 2.81-3.12 1.77-.36 3.6-1.21 4.62-2.58.39 1.29.59 2.65.59 4.04 0 2.65-2.15 4.8-4.8 4.8z"/>
         </svg>
       </div>
-      <nav class="header-context">Responsive Web Design / HTML / Basic HTML / Build a Bookstore Page (Workshop)</nav>
+      <nav class="header-context" aria-label="Certificação atual">Responsive Web Design</nav>
     </div>
+
+    <!-- Ações de navegação e alternância de tema -->
     <div class="header-actions">
       <a class="back-btn" href="../../../index.html">Voltar</a>
-      <button id="theme-toggle" class="theme-btn" type="button">☀️ Modo Claro</button>
+      <button id="theme-toggle" class="theme-btn" type="button" aria-label="Alternar tema">☀️ Modo Claro</button>
     </div>
   </header>
+  <!-- FIM DO HEADER -->
+  <div class="breadcrumb-bar">
+    <nav class="header-context" data-breadcrumb-root="Certifications" aria-label="Caminho do projeto"></nav>
+  </div>
 
-  <main class="container">
-    <section class="wip-card">
-        <h1>XYZ Bookstore</h1>
-        <p>Browse our collection of amazing books!</p>
-              
-        <div class="card-container">
-          <div class="card" id="sally-adventure-book">
-            <h2>Sally's SciFi Adventure</h2>
-            <p>This is an epic story of Sally and her dog Rex as they navigate through other worlds.</p>
-            <button class="btn">Buy Now</button>
-          </div>
-          
-          <div class="card" id="dave-cooking-book">
-            <h2>Dave's Cooking Adventure</h2>
-            <p>This is the story of Dave as he learns to cook everything from pancakes to pasta, one recipe at a time.</p>
-            <button class="btn">Buy Now</button>
+  <main class="container editor-preview-container">
+    <section class="editor-preview-card">
+      <div class="project-header">
+        <div class="project-title-group"><h2></h2><span class="project-header-badges"></span></div>
+      </div>
+
+      <div class="editor-preview-grid">
+        <div class="editor-preview-pane">
+          <label for="html-editor" class="pane-label">Editor (HTML)</label>
+          <div class="editor-wrapper">
+            <div id="html-line-numbers" class="html-line-numbers" aria-hidden="true"></div>
+            <textarea id="html-editor" class="code-editor" spellcheck="false" wrap="soft" readonly aria-readonly="true" aria-label="Código HTML">
+&lt;h1&gt;XYZ Bookstore&lt;/h1&gt;
+  &lt;p&gt;Browse our collection of amazing books!&lt;/p&gt;
+
+  &lt;div class="card-container"&gt;
+    &lt;div class="card" id="sally-adventure-book"&gt;
+      &lt;h2&gt;Sally's SciFi Adventure&lt;/h2&gt;
+      &lt;p&gt;This is an epic story of Sally and her dog Rex as they navigate through other worlds.&lt;/p&gt;
+      &lt;button class="btn"&gt;Buy Now&lt;/button&gt;
+    &lt;/div&gt;
+
+    &lt;div class="card" id="dave-cooking-book"&gt;
+      &lt;h2&gt;Dave's Cooking Adventure&lt;/h2&gt;
+      &lt;p&gt;This is the story of Dave as he learns to cook everything from pancakes to pasta, one recipe at a time.&lt;/p&gt;
+      &lt;button class="btn"&gt;Buy Now&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;p&gt;Review your selections and continue to checkout.&lt;/p&gt;
+
+&lt;div class="btn-container"&gt;
+  &lt;button id="view-cart-btn" class="btn"&gt;View Cart&lt;/button&gt;
+  &lt;button id="checkout-btn" class="btn"&gt;Checkout&lt;/button&gt;
+&lt;/div&gt;</textarea>
           </div>
         </div>
-        
-        <p>Review your selections and continue to checkout.</p>
-        
-      <div class="btn-container">
-        <button id="view-cart-btn" class="btn">View Cart</button>
-        <button id="checkout-btn" class="btn">Checkout</button>
+
+        <div class="editor-preview-pane">
+          <span class="pane-label">Preview</span>
+          <div class="editor-wrapper preview-wrapper">
+            <iframe
+              id="html-preview"
+              class="html-preview"
+              title="Pré-visualização do HTML"
+              sandbox=""
+            ></iframe>
+          </div>
+        </div>
       </div>
     </section>
   </main>
@@ -76,6 +110,7 @@
       </div>
     </section>
   </footer>
+  <script src="../../../projects-data.js"></script>
   <script src="script.js"></script>
 </body>
 </html>

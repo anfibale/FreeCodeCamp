@@ -7,55 +7,89 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body class="dark-mode">
+  <!-- INÍCIO DO HEADER -->
   <header class="header">
+    <!-- Logótipo e contexto da certificação atual -->
     <div class="header-left">
       <div class="fcc-logo" aria-label="freeCodeCamp">
         <span>freeCodeCamp</span>
+        <!-- Ícone vetorial da chama do freeCodeCamp -->
         <svg class="fcc-flame" viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true">
           <path d="M13.5.67s.74 2.65.74 4.8c0 2.06-1.35 3.73-3.41 3.73-2.07 0-3.63-1.67-3.63-3.73l.03-.36C5.21 7.51 4 10.62 4 14c0 4.42 3.58 8 8 8s8-3.58 8-8C20 8.61 17.41 3.8 13.5.67zM11.71 19c-1.78 0-3.22-1.4-3.22-3.14 0-1.62 1.05-2.76 2.81-3.12 1.77-.36 3.6-1.21 4.62-2.58.39 1.29.59 2.65.59 4.04 0 2.65-2.15 4.8-4.8 4.8z"/>
         </svg>
       </div>
-      <nav class="header-context">Responsive Web Design / HTML / Basic HTML / Build a Travel Agency Page (Lab)</nav>
+      <nav class="header-context" aria-label="Certificação atual">Responsive Web Design</nav>
     </div>
+
+    <!-- Ações de navegação e alternância de tema -->
     <div class="header-actions">
       <a class="back-btn" href="../../../index.html">Voltar</a>
-      <button id="theme-toggle" class="theme-btn" type="button">☀️ Modo Claro</button>
+      <button id="theme-toggle" class="theme-btn" type="button" aria-label="Alternar tema">☀️ Modo Claro</button>
     </div>
   </header>
+  <!-- FIM DO HEADER -->
+  <div class="breadcrumb-bar">
+    <nav class="header-context" data-breadcrumb-root="Certifications" aria-label="Caminho do projeto"></nav>
+  </div>
 
-  <main class="container">
-    <section class="wip-card">
-      <h1>Discover Your Next Destination</h1>
-    <p>From ancient landmarks and alpine peaks to sun-drenched coastlines, we offer handcrafted travel experiences tailored to every kind of explorer.</p>
+  <main class="container editor-preview-container">
+    <section class="editor-preview-card">
+      <div class="project-header">
+        <div class="project-title-group"><h2></h2><span class="project-header-badges"></span></div>
+      </div>
 
-    <h2>Packages</h2>
-    <p>Choose the travel style that suits you best. Whether you enjoy meeting fellow adventurers or prefer a customized itinerary at your own pace, we have you covered.</p>
-    <ul>
-      <li><a href="https://www.freecodecamp.org/learn" target="_blank">Group Travels</a></li>
-      <li><a href="https://www.freecodecamp.org/learn" target="_blank">Private Tours</a></li>
-    </ul>
+      <div class="editor-preview-grid">
+        <div class="editor-preview-pane">
+          <label for="html-editor" class="pane-label">Editor (HTML)</label>
+          <div class="editor-wrapper">
+            <div id="html-line-numbers" class="html-line-numbers" aria-hidden="true"></div>
+            <textarea id="html-editor" class="code-editor" spellcheck="false" wrap="soft" readonly aria-readonly="true" aria-label="Código HTML">
+  &lt;h1&gt;Discover Your Next Destination&lt;/h1&gt;
+&lt;p&gt;From ancient landmarks and alpine peaks to sun-drenched coastlines, we offer handcrafted travel experiences tailored to every kind of explorer.&lt;/p&gt;
 
-    <h2>Top Itineraries</h2>
-    <figure>
-      <a href="https://www.freecodecamp.org/learn" target="_blank">
-        <img src="https://cdn.freecodecamp.org/curriculum/labs/colosseo.jpg" alt="The Roman Colosseum in Italy under a clear blue sky" />
-      </a>
-      <figcaption>Historic Rome &amp; Ancient Wonders</figcaption>
-    </figure>
+&lt;h2&gt;Packages&lt;/h2&gt;
+&lt;p&gt;Choose the travel style that suits you best. Whether you enjoy meeting fellow adventurers or prefer a customized itinerary at your own pace, we have you covered.&lt;/p&gt;
+&lt;ul&gt;
+  &lt;li&gt;&lt;a href="https://www.freecodecamp.org/learn" target="_blank"&gt;Group Travels&lt;/a&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;a href="https://www.freecodecamp.org/learn" target="_blank"&gt;Private Tours&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
 
-    <figure>
-      <a href="https://www.freecodecamp.org/learn" target="_blank">
-        <img src="https://cdn.freecodecamp.org/curriculum/labs/alps.jpg" alt="Scenic mountain peaks in the Alps" />
-      </a>
-      <figcaption>Alpine Peaks &amp; Mountain Retreats</figcaption>
-    </figure>
+&lt;h2&gt;Top Itineraries&lt;/h2&gt;
+&lt;figure&gt;
+  &lt;a href="https://www.freecodecamp.org/learn" target="_blank"&gt;
+    &lt;img src="https://cdn.freecodecamp.org/curriculum/labs/colosseo.jpg" alt="The Roman Colosseum in Italy under a clear blue sky" /&gt;
+  &lt;/a&gt;
+  &lt;figcaption&gt;Historic Rome &amp;amp; Ancient Wonders&lt;/figcaption&gt;
+&lt;/figure&gt;
 
-    <figure>
-      <a href="https://www.freecodecamp.org/learn" target="_blank">
-        <img src="https://cdn.freecodecamp.org/curriculum/labs/sea.jpg" alt="Turquoise sea waters along a peaceful coastline" />
-      </a>
-      <figcaption>Coastal Escapes &amp; Island Hopping</figcaption>
-    </figure>
+&lt;figure&gt;
+  &lt;a href="https://www.freecodecamp.org/learn" target="_blank"&gt;
+    &lt;img src="https://cdn.freecodecamp.org/curriculum/labs/alps.jpg" alt="Scenic mountain peaks in the Alps" /&gt;
+  &lt;/a&gt;
+  &lt;figcaption&gt;Alpine Peaks &amp;amp; Mountain Retreats&lt;/figcaption&gt;
+&lt;/figure&gt;
+
+&lt;figure&gt;
+  &lt;a href="https://www.freecodecamp.org/learn" target="_blank"&gt;
+    &lt;img src="https://cdn.freecodecamp.org/curriculum/labs/sea.jpg" alt="Turquoise sea waters along a peaceful coastline" /&gt;
+  &lt;/a&gt;
+  &lt;figcaption&gt;Coastal Escapes &amp;amp; Island Hopping&lt;/figcaption&gt;
+&lt;/figure&gt;</textarea>
+          </div>
+        </div>
+
+        <div class="editor-preview-pane">
+          <span class="pane-label">Preview</span>
+          <div class="editor-wrapper preview-wrapper">
+            <iframe
+              id="html-preview"
+              class="html-preview"
+              title="Pré-visualização do HTML"
+              sandbox=""
+            ></iframe>
+          </div>
+        </div>
+      </div>
     </section>
   </main>
 
@@ -84,6 +118,7 @@
       </div>
     </section>
   </footer>
+  <script src="../../../projects-data.js"></script>
   <script src="script.js"></script>
 </body>
 </html>

@@ -7,67 +7,102 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body class="dark-mode">
+  <!-- INÍCIO DO HEADER -->
   <header class="header">
+    <!-- Logótipo e contexto da certificação atual -->
     <div class="header-left">
       <div class="fcc-logo" aria-label="freeCodeCamp">
         <span>freeCodeCamp</span>
+        <!-- Ícone vetorial da chama do freeCodeCamp -->
         <svg class="fcc-flame" viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true">
           <path d="M13.5.67s.74 2.65.74 4.8c0 2.06-1.35 3.73-3.41 3.73-2.07 0-3.63-1.67-3.63-3.73l.03-.36C5.21 7.51 4 10.62 4 14c0 4.42 3.58 8 8 8s8-3.58 8-8C20 8.61 17.41 3.8 13.5.67zM11.71 19c-1.78 0-3.22-1.4-3.22-3.14 0-1.62 1.05-2.76 2.81-3.12 1.77-.36 3.6-1.21 4.62-2.58.39 1.29.59 2.65.59 4.04 0 2.65-2.15 4.8-4.8 4.8z"/>
         </svg>
       </div>
-      <nav class="header-context">Responsive Web Design / HTML / Basic HTML / Build a Cat Photo App (Workshop)</nav>
+      <nav class="header-context" aria-label="Certificação atual">Responsive Web Design</nav>
     </div>
+
+    <!-- Ações de navegação e alternância de tema -->
     <div class="header-actions">
       <a class="back-btn" href="../../../index.html">Voltar</a>
-      <button id="theme-toggle" class="theme-btn" type="button">☀️ Modo Claro</button>
+      <button id="theme-toggle" class="theme-btn" type="button" aria-label="Alternar tema">☀️ Modo Claro</button>
     </div>
   </header>
+  <!-- FIM DO HEADER -->
+  <div class="breadcrumb-bar">
+    <nav class="header-context" data-breadcrumb-root="Certifications" aria-label="Caminho do projeto"></nav>
+  </div>
 
-  <main class="container">
-    <section class="wip-card">
-        <head>
-    <meta charset="UTF-8">
-    <title>CatPhotoApp</title>
-  </head>
-  <body>
-    <main>
-      <h1>CatPhotoApp</h1>
-      <section>
-        <h2>Cat Photos</h2>
-        <p>Everyone loves <a href="https://cdn.freecodecamp.org/curriculum/cat-photo-app/running-cats.jpg">cute cats</a> online!</p>
-        <p>See more <a target="_blank" href="https://freecatphotoapp.com">cat photos</a> in our gallery.</p>
-        <a href="https://freecatphotoapp.com"><img src="https://cdn.freecodecamp.org/curriculum/cat-photo-app/relaxing-cat.jpg" alt="A cute orange cat lying on its back."></a>
-      </section>
-      <section>
-        <h2>Cat Lists</h2>
-        <h3>Things cats love:</h3>
-        <ul>
-          <li>catnip</li>
-          <li>laser pointers</li>
-          <li>lasagna</li>
-        </ul>
-        <figure>
-          <img src="https://cdn.freecodecamp.org/curriculum/cat-photo-app/lasagna.jpg" alt="A slice of lasagna on a plate.">
-          <figcaption>Cats <em>love</em> lasagna.</figcaption>  
-        </figure>
-        <h3>Top 3 things cats hate:</h3>
-        <ol>
-          <li>flea treatment</li>
-          <li>thunder</li>
-          <li>other cats</li>
-        </ol>
-        <figure>
-          <img src="https://cdn.freecodecamp.org/curriculum/cat-photo-app/cats.jpg" alt="Two tabby kittens sleeping together on a couch.">
-          <figcaption>Cats <strong>hate</strong> other cats.</figcaption>  
-        </figure>
-      </section>
-    </main>
-    <footer>
-      <p>
-        No Copyright - <a href="https://www.freecodecamp.org">freeCodeCamp.org</a>
-      </p>
-    </footer>
-  </body>
+  <main class="container editor-preview-container">
+    <section class="editor-preview-card">
+      <div class="project-header">
+        <div class="project-title-group"><h2></h2><span class="project-header-badges"></span></div>
+      </div>
+
+      <div class="editor-preview-grid">
+        <div class="editor-preview-pane">
+          <label for="html-editor" class="pane-label">Editor (HTML)</label>
+          <div class="editor-wrapper">
+            <div id="html-line-numbers" class="html-line-numbers" aria-hidden="true"></div>
+            <textarea id="html-editor" class="code-editor" spellcheck="false" wrap="soft" readonly aria-readonly="true" aria-label="Código HTML">
+      &lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;title&gt;CatPhotoApp&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;main&gt;
+    &lt;h1&gt;CatPhotoApp&lt;/h1&gt;
+    &lt;section&gt;
+      &lt;h2&gt;Cat Photos&lt;/h2&gt;
+      &lt;p&gt;Everyone loves &lt;a href="https://cdn.freecodecamp.org/curriculum/cat-photo-app/running-cats.jpg"&gt;cute cats&lt;/a&gt; online!&lt;/p&gt;
+      &lt;p&gt;See more &lt;a target="_blank" href="https://freecatphotoapp.com"&gt;cat photos&lt;/a&gt; in our gallery.&lt;/p&gt;
+      &lt;a href="https://freecatphotoapp.com"&gt;&lt;img src="https://cdn.freecodecamp.org/curriculum/cat-photo-app/relaxing-cat.jpg" alt="A cute orange cat lying on its back."&gt;&lt;/a&gt;
+    &lt;/section&gt;
+    &lt;section&gt;
+      &lt;h2&gt;Cat Lists&lt;/h2&gt;
+      &lt;h3&gt;Things cats love:&lt;/h3&gt;
+      &lt;ul&gt;
+        &lt;li&gt;catnip&lt;/li&gt;
+        &lt;li&gt;laser pointers&lt;/li&gt;
+        &lt;li&gt;lasagna&lt;/li&gt;
+      &lt;/ul&gt;
+      &lt;figure&gt;
+        &lt;img src="https://cdn.freecodecamp.org/curriculum/cat-photo-app/lasagna.jpg" alt="A slice of lasagna on a plate."&gt;
+        &lt;figcaption&gt;Cats &lt;em&gt;love&lt;/em&gt; lasagna.&lt;/figcaption&gt;  
+      &lt;/figure&gt;
+      &lt;h3&gt;Top 3 things cats hate:&lt;/h3&gt;
+      &lt;ol&gt;
+        &lt;li&gt;flea treatment&lt;/li&gt;
+        &lt;li&gt;thunder&lt;/li&gt;
+        &lt;li&gt;other cats&lt;/li&gt;
+      &lt;/ol&gt;
+      &lt;figure&gt;
+        &lt;img src="https://cdn.freecodecamp.org/curriculum/cat-photo-app/cats.jpg" alt="Two tabby kittens sleeping together on a couch."&gt;
+        &lt;figcaption&gt;Cats &lt;strong&gt;hate&lt;/strong&gt; other cats.&lt;/figcaption&gt;  
+      &lt;/figure&gt;
+    &lt;/section&gt;
+  &lt;/main&gt;
+  &lt;footer&gt;
+    &lt;p&gt;
+      No Copyright - &lt;a href="https://www.freecodecamp.org"&gt;freeCodeCamp.org&lt;/a&gt;
+    &lt;/p&gt;
+  &lt;/footer&gt;
+&lt;/body&gt;</textarea>
+          </div>
+        </div>
+
+        <div class="editor-preview-pane">
+          <span class="pane-label">Preview</span>
+          <div class="editor-wrapper preview-wrapper">
+            <iframe
+              id="html-preview"
+              class="html-preview"
+              title="Pré-visualização do HTML"
+              sandbox=""
+            ></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="footer">
@@ -95,6 +130,7 @@
       </div>
     </section>
   </footer>
+  <script src="../../../projects-data.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
