@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Build a Greeting Bot - Em desenvolvimento</title>
+  <title>Build a Greeting Bot</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body class="dark-mode">
@@ -24,6 +24,7 @@
       <button id="theme-toggle" class="theme-btn" type="button" aria-label="Alternar tema">☀️ Modo Claro</button>
     </div>
   </header>
+  
   <div class="breadcrumb-bar">
     <nav class="header-context" data-breadcrumb-root="Certifications" aria-label="Caminho do projeto"></nav>
   </div>
@@ -32,7 +33,7 @@
   <main class="container console-container">
     <section class="wip-card console-card">
       <div class="console-header">
-        <div class="console-title-group"><h2>Greeting Bot</h2><span class="project-header-badges"><span class="project-badge project-badge--workshop">Workshop</span><span class="project-badge project-badge--done">Concluído</span></span></div>
+        <div class="console-title-group"><h2></h2><span class="project-header-badges"></span></div>
         <div class="console-actions">
           <button id="run-btn" class="console-btn primary" type="button">▶ Executar</button>
       <button id="prev-breakpoint-btn" class="console-btn" type="button">⏮ Anterior breakpoint</button>
@@ -48,7 +49,8 @@
           <!-- Apenas um wrapper e uma calha de breakpoints (removido o duplicado) -->
           <div class="editor-wrapper">
             <div id="breakpoint-gutter" class="breakpoint-gutter" aria-hidden="true"></div>
-            <textarea id="code-editor" class="code-editor" spellcheck="false" readonly aria-readonly="true">console.log("Hi there!");
+            <textarea id="code-editor" class="code-editor" spellcheck="false" readonly aria-readonly="true">
+console.log("Hi there!");
 console.log("I am excited to talk to you.");
 console.log("Allow me to introduce myself.");
 
@@ -108,9 +110,7 @@ console.log("Well, it was nice to talk to you. Have a nice day!");</textarea>
       </div>
     </section>
   </footer>
-  <script src="script.js"></script>
   <script src="../../projects-data.js"></script>
-  <script src="../../project-badges.js"></script>
-  <script src="../../header-context.js" defer></script>
+  <script src="script.js"></script>
 </body>
 </html>

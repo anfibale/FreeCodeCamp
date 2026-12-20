@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Build a Greeting Bot - Em desenvolvimento</title>
+  <title>Implement the Quicksort Algorithm</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body class="dark-mode">
@@ -16,19 +16,24 @@
           <path d="M13.5.67s.74 2.65.74 4.8c0 2.06-1.35 3.73-3.41 3.73-2.07 0-3.63-1.67-3.63-3.73l.03-.36C5.21 7.51 4 10.62 4 14c0 4.42 3.58 8 8 8s8-3.58 8-8C20 8.61 17.41 3.8 13.5.67zM11.71 19c-1.78 0-3.22-1.4-3.22-3.14 0-1.62 1.05-2.76 2.81-3.12 1.77-.36 3.6-1.21 4.62-2.58.39 1.29.59 2.65.59 4.04 0 2.65-2.15 4.8-4.8 4.8z"/>
         </svg>
       </div>
-      <nav class="header-context">JavaScript / Variables and Strings / Build a Greeting Bot</nav>
+      <nav class="header-context" aria-label="Certificação atual">JavaScript</nav>
     </div>
+
     <div class="header-actions">
       <a class="back-btn" href="../../index.html">Voltar</a>
-      <button id="theme-toggle" class="theme-btn" type="button">☀️ Modo Claro</button>
+      <button id="theme-toggle" class="theme-btn" type="button" aria-label="Alternar tema">☀️ Modo Claro</button>
     </div>
   </header>
+  
+  <div class="breadcrumb-bar">
+    <nav class="header-context" data-breadcrumb-root="Certifications" aria-label="Caminho do projeto"></nav>
+  </div>
 
   <!-- Classe extra `console-container` permite alargar o contentor sem afetar outras páginas -->
   <main class="container console-container">
     <section class="wip-card console-card">
       <div class="console-header">
-        <div class="console-title-group"><h2>Greeting Bot</h2><span class="project-header-badges"><span class="project-badge project-badge--workshop">Workshop</span><span class="project-badge project-badge--done">Concluído</span></span></div>
+        <div class="console-title-group"><h2></h2><span class="project-header-badges"></span></div>
         <div class="console-actions">
           <button id="run-btn" class="console-btn primary" type="button">▶ Executar</button>
       <button id="prev-breakpoint-btn" class="console-btn" type="button">⏮ Anterior breakpoint</button>
@@ -44,28 +49,7 @@
           <!-- Apenas um wrapper e uma calha de breakpoints (removido o duplicado) -->
           <div class="editor-wrapper">
             <div id="breakpoint-gutter" class="breakpoint-gutter" aria-hidden="true"></div>
-            <textarea id="code-editor" class="code-editor" spellcheck="false" readonly aria-readonly="true">console.log("Hi there!");
-console.log("I am excited to talk to you.");
-console.log("Allow me to introduce myself.");
-
-let bot = "teacherBot";
-console.log("My name is " + bot + ".");
-
-let botLocation = "the universe";
-console.log("I live in " + botLocation + ".");
-
-bot = "professorBot";
-console.log("My nickname is " + bot + ".");
-
-bot = "awesomeTeacherBot";
-const newNicknameGreeting = "I love my nickname but I wish people would call me " + bot + ".";
-console.log(newNicknameGreeting);
-
-const favoriteSubject = "Computer Science";
-const favoriteSubjectSentence = "My favorite subject is " + favoriteSubject + ".";
-console.log(favoriteSubjectSentence);
-
-console.log("Well, it was nice to talk to you. Have a nice day!");</textarea>
+            <textarea id="code-editor" class="code-editor" spellcheck="false" readonly aria-readonly="true"></textarea>
           </div>
         </div>
 
@@ -104,8 +88,7 @@ console.log("Well, it was nice to talk to you. Have a nice day!");</textarea>
       </div>
     </section>
   </footer>
-  <script src="script.js"></script>
   <script src="../../projects-data.js"></script>
-  <script src="../../project-badges.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>
