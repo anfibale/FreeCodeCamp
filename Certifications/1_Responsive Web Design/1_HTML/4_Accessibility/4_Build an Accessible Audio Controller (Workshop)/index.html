@@ -44,9 +44,19 @@
           <div class="editor-wrapper">
             <div id="html-line-numbers" class="html-line-numbers" aria-hidden="true"></div>
             <textarea id="html-editor" class="code-editor" spellcheck="false" wrap="soft" readonly aria-readonly="true" aria-label="Código HTML">
-&lt;span class="wip-badge"&gt;Em desenvolvimento&lt;/span&gt;
-&lt;h1 class="wip-title"&gt;Build an Accessible Audio Controller (Workshop)&lt;/h1&gt;
-&lt;p class="wip-text"&gt;Este projeto encontra-se em desenvolvimento.&lt;/p&gt;</textarea>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Accessible Controls</title>
+</head>
+<body>
+<h1>Audio Controls</h1><button type="button">Play</button>
+<div><span id="volume-label">Volume</span><span id="volume-description">Adjust the sound level</span><input type="range" min="0" max="100" value="50" aria-labelledby="volume-label volume-description"></div>
+<button type="button">Mute</button>
+</body>
+</html></textarea>
           </div>
         </div>
 

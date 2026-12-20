@@ -44,9 +44,22 @@
           <div class="editor-wrapper">
             <div id="html-line-numbers" class="html-line-numbers" aria-hidden="true"></div>
             <textarea id="html-editor" class="code-editor" spellcheck="false" wrap="soft" readonly aria-readonly="true" aria-label="Código HTML">
-&lt;span class="wip-badge"&gt;Em desenvolvimento&lt;/span&gt;
-&lt;h1 class="wip-title"&gt;Debug a Donation Form (Lab)&lt;/h1&gt;
-&lt;p class="wip-text"&gt;Este projeto encontra-se em desenvolvimento.&lt;/p&gt;</textarea>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Donation Form</title>
+</head>
+<body>
+<h1>Donation Form</h1><form>
+<label for="full-name">Full Name:</label><input id="full-name" type="text" name="name" required>
+<label for="email">Email Address:</label><input id="email" type="email" name="email" required>
+<label for="amount">Donation Amount ($):</label><input id="amount" type="number" name="amount" required>
+<label for="newsletter">Subscribe</label><input id="newsletter" type="checkbox" name="newsletter"><input type="submit" value="Send">
+</form>
+</body>
+</html></textarea>
           </div>
         </div>
 
