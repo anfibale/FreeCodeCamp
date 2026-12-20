@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Build a Sentence Maker</title>
+  <title>Build a Teacher Chatbot</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body class="dark-mode">
@@ -50,27 +50,49 @@
           <div class="editor-wrapper">
             <div id="breakpoint-gutter" class="breakpoint-gutter" aria-hidden="true"></div>
             <textarea id="code-editor" class="code-editor" spellcheck="false" readonly aria-readonly="true">
-let adjective = "brave";
-let noun = "dragon";
-let verb = "annoyed";
-let place = "volcano";
-let adjective2 = "enormous";
-let noun2 = "marshmallows";
+console.log("Hi there!");
 
-let firstStory = `Once upon a time, there was a(n) ${adjective} ${noun} who loved to eat ${noun2}. The ${noun} lived in a ${place} and had ${adjective2} nostrils that blew fire when it was ${verb}.`;
+const botName = "teacherBot";
 
-console.log(`First story: ${firstStory}`);
+const greeting = `My name is ${botName}.`;
+console.log(greeting);
 
-adjective = "tiny";
-noun = "hamster";
-verb = "hangry";
-place = "library";
-adjective2 = "fluffy";
-noun2 = "croissants";
+const subject = "JavaScript";
+const topic = "strings";
 
-let secondStory = `Once upon a time, there was a(n) ${adjective} ${noun} who loved to eat ${noun2}. The ${noun} lived in a ${place} and had ${adjective2} nostrils that blew fire when it was ${verb}.`;
+const sentence = `Today, you will learn about ${topic} in ${subject}.`;
+console.log(sentence);
 
-console.log(`Second story: ${secondStory}`);</textarea>
+const strLengthIntro = `Here is an example of using the length property on the word ${subject}.`;
+console.log(strLengthIntro);
+
+console.log(subject.length);
+
+console.log(`Here is an example of using the length property on the word ${topic}.`);
+console.log(topic.length);
+
+console.log(`Here is an example of accessing the first letter in the word ${subject}.`);
+
+console.log(subject[0]);
+
+console.log(`Here is an example of accessing the second letter in the word ${subject}.`);
+console.log(subject[1]);
+
+console.log(`Here is an example of accessing the last letter in the word ${subject}.`);
+
+const lastCharacter = subject[subject.length - 1];
+console.log(lastCharacter);
+
+const learningIsFunSentence = "Learning is fun.";
+
+console.log("Here are examples of finding the positions of substrings in the sentence.");
+
+console.log(learningIsFunSentence.indexOf("Learning"));
+
+console.log(learningIsFunSentence.indexOf("fun"));
+console.log(learningIsFunSentence.indexOf("learning"));
+
+console.log("I hope you enjoyed learning today.");</textarea>
           </div>
         </div>
 
