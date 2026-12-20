@@ -168,6 +168,30 @@
   color: #ffffff;
 }
 
+.filter-tabs .tab-btn[data-filter="workshop"] {
+  border-color: rgba(56, 189, 248, 0.45);
+  background: rgba(14, 116, 144, 0.25);
+  color: #7dd3fc;
+}
+
+.filter-tabs .tab-btn[data-filter="lab"] {
+  border-color: rgba(34, 197, 94, 0.55);
+  background: rgba(21, 128, 61, 0.28);
+  color: #86efac;
+}
+
+.filter-tabs .tab-btn[data-filter="done"] {
+  border-color: rgba(74, 222, 128, 0.35);
+  background: rgba(22, 163, 74, 0.16);
+  color: #fff;
+}
+
+.filter-tabs .tab-btn[data-filter="wip"] {
+  border-color: rgba(245, 158, 11, 0.55);
+  background: rgba(180, 83, 9, 0.25);
+  color: #fff;
+}
+
 .section-stats {
   display: inline-flex;
   align-items: center;

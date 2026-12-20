@@ -35,13 +35,38 @@
 
   <!-- Conteúdo principal -->
   <main class="container">
-    <!-- Grelha de 3 colunas: resumo, projetos e diploma -->
+    <!-- Grelha de 2 colunas: resumo e diploma, projetos -->
     <div class="dashboard-layout">
-      <!-- Painel lateral esquerdo: descrição da certificação -->
-      <aside id="cert-left-text" class="cert-left-panel" aria-label="Sobre a certificação">
-        <h2 class="cert-left-title">Responsive Web Design</h2>
-        <p class="cert-left-text">Aprendi os fundamentos de HTML e CSS, incluindo layout moderno, design, acessibilidade e desenvolvimento web responsivo. Desenvolvi projetos práticos e adquiri as habilidades necessárias para criar páginas web profissionais e fáceis de usar.</p>
-      </aside>
+      <div class="cert-sidebar">
+        <!-- Painel lateral: descrição da certificação -->
+        <aside id="cert-left-text" class="cert-left-panel" aria-label="Sobre a certificação">
+          <h2 class="cert-left-title">Responsive Web Design</h2>
+          <p class="cert-left-text">Aprendi os fundamentos de HTML e CSS, incluindo layout moderno, design, acessibilidade e desenvolvimento web responsivo. Desenvolvi projetos práticos e adquiri as habilidades necessárias para criar páginas web profissionais e fáceis de usar.</p>
+        </aside>
+
+        <!-- Painel do diploma abaixo da descrição -->
+        <aside id="cert-right-qr" class="cert-right-panel" aria-label="Diploma e QR Code">
+          <p class="cert-qr-label">Veja o meu diploma.</p>
+          <div class="qr-placeholder" aria-label="QR Code do diploma">
+            <img
+              src="QRCODE_RWD.jpg"
+              alt="QR Code do diploma de Responsive Web Design"
+              class="qr-code-img"
+            >
+          </div>
+          <!-- Resumo da data e classificação obtida -->
+          <div class="cert-exam-meta" aria-label="Resultado do exame">
+            <div class="cert-exam-row">
+              <span class="cert-exam-label">Data do exame</span>
+              <strong class="cert-exam-value">25/09/2026</strong>
+            </div>
+            <div class="cert-exam-row">
+              <span class="cert-exam-label">Nota</span>
+              <strong class="cert-exam-value">92.00%</strong>
+            </div>
+          </div>
+        </aside>
+      </div>
 
       <!-- Coluna central: filtros e árvore de projetos -->
       <div class="dashboard-main">
@@ -60,28 +85,6 @@
         <div id="sections-container"></div>
       </div>
 
-      <!-- Painel lateral direito: QR code do diploma e metadados do exame -->
-      <aside id="cert-right-qr" class="cert-right-panel" aria-label="Diploma e QR Code">
-        <p class="cert-qr-label">Veja o meu diploma.</p>
-        <div class="qr-placeholder" aria-label="QR Code do diploma">
-          <img
-            src="QRCODE_RWD.jpg"
-            alt="QR Code do diploma de Responsive Web Design"
-            class="qr-code-img"
-          >
-        </div>
-        <!-- Resumo da data e classificação obtida -->
-        <div class="cert-exam-meta" aria-label="Resultado do exame">
-          <div class="cert-exam-row">
-            <span class="cert-exam-label">Data do exame</span>
-            <strong class="cert-exam-value">25/09/2026</strong>
-          </div>
-          <div class="cert-exam-row">
-            <span class="cert-exam-label">Nota</span>
-            <strong class="cert-exam-value">92.00%</strong>
-          </div>
-        </div>
-      </aside>
     </div>
 
     <!-- Mensagem exibida quando nenhum projeto corresponde ao filtro -->

@@ -6,7 +6,6 @@
     [];
 
   const sectionsContainer = document.getElementById("sections-container");
-  const searchInput = document.getElementById("search-input");
   const noResults = document.getElementById("no-results");
   const themeToggle = document.getElementById("theme-toggle");
   if (!sectionsContainer) return;
@@ -24,14 +23,8 @@
     return hay.includes("workshop") ? "workshop" : "lab";
   };
   const updateFilterCounts = () => {
-    const q = (searchInput?.value || "").toLowerCase().trim();
-    const baseList = rawProjects.filter((item) => {
-      if (!q) return true;
-      const hay = `${item.title || ""} ${item.module || ""} ${item.track || ""} ${item.folder || ""} ${item.path || ""}`.toLowerCase();
-      return hay.includes(q);
-    });
-    const counts = { all: baseList.length, workshop: 0, lab: 0, done: 0, wip: 0 };
-    for (const item of baseList) {
+    const counts = { all: rawProjects.length, workshop: 0, lab: 0, done: 0, wip: 0 };
+    for (const item of rawProjects) {
       const k = getKindSafe(item);
       if (k === "workshop") counts.workshop += 1; else counts.lab += 1;
       if (item.wip) counts.wip += 1; else counts.done += 1;
@@ -103,13 +96,11 @@
 
   const render = () => {
     if (typeof updateFilterCounts === "function") updateFilterCounts();
-    const q = (searchInput?.value || "").toLowerCase().trim();
     const items = rawProjects.filter((item) => {
       if (activeFilter === "done" && item.wip) return false;
       if (activeFilter === "wip" && !item.wip) return false;
       if (activeFilter !== "all" && activeFilter !== "done" && activeFilter !== "wip" && getKind(item) !== activeFilter) return false;
-      if (!q) return true;
-      return `${item.title || ""} ${item.module || ""} ${item.track || ""} ${item.folder || ""}`.toLowerCase().includes(q);
+      return true;
     });
 
     sectionsContainer.innerHTML = "";
@@ -149,7 +140,6 @@
     }
   };
 
-  searchInput?.addEventListener("input", render);
   tabButtons.forEach((btn) => {
     btn.addEventListener("click", () => {
       tabButtons.forEach((b) => b.classList.remove("active"));

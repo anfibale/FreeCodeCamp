@@ -34,6 +34,11 @@
 
   <main class="container editor-preview-container">
     <section class="editor-preview-card">
+      <nav class="project-navigation" aria-label="Navegação entre projetos">
+        <a class="back-btn" href="../1_Build a Hotel Feedback Form (Workshop)/index.html">Anterior</a>
+        <a class="back-btn" href="../3_Build a Book Catalog Table (Lab)/index.html">Próximo</a>
+      </nav>
+
       <div class="project-header">
         <div class="project-title-group"><h2></h2><span class="project-header-badges"></span></div>
       </div>
@@ -44,19 +49,50 @@
           <div class="editor-wrapper">
             <div id="html-line-numbers" class="html-line-numbers" aria-hidden="true"></div>
             <textarea id="html-editor" class="code-editor" spellcheck="false" wrap="soft" readonly aria-readonly="true" aria-label="Código HTML">
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Calculus Final Exams Table</title>
-</head>
-<body>
-<table><caption>Calculus Final Exam Grades</caption><thead><tr><th>Last Name</th><th>First Name</th><th>Grade</th></tr></thead><tbody>
-<tr><td>Davis</td><td>Alex</td><td>54</td></tr><tr><td>Doe</td><td>Samantha</td><td>92</td></tr><tr><td>Rodriguez</td><td>Marcus</td><td>88</td></tr><tr><td>Thompson</td><td>Jane</td><td>77</td></tr><tr><td>Williams</td><td>Natalie</td><td>83</td></tr>
-</tbody><tfoot><tr><td colspan="2">Average Grade</td><td>78.8</td></tr></tfoot></table>
-</body>
-</html></textarea>
+<table>
+  <caption>Calculus Final Exam Grades</caption>
+  <thead>
+    <tr>
+      <th scope="col">Last Name</th>
+      <th scope="col">First Name</th>
+      <th scope="col">Grade</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row">Davis</th>
+      <td>Alex</td>
+      <td>54</td>
+    </tr>
+    <tr>
+      <th scope="row">Doe</th>
+      <td>Samantha</td>
+      <td>92</td>
+    </tr>
+    <tr>
+      <th scope="row">Rodriguez</th>
+      <td>Marcus</td>
+      <td>88</td>
+    </tr>
+    <tr>
+      <th scope="row">Thompson</th>
+      <td>Jane</td>
+      <td>77</td>
+    </tr>
+    <tr>
+      <th scope="row">Williams</th>
+      <td>Natalie</td>
+      <td>83</td>
+    </tr>
+  </tbody>
+  <tfoot>
+    <tr>
+      <th scope="row" colspan="2">Average Grade</th>
+      <td>78.8</td>
+    </tr>
+  </tfoot>
+</table>
+</textarea>
           </div>
         </div>
 

@@ -125,6 +125,9 @@
 
     const section = document.createElement("section");
     section.className = `category-section ${levelClass}`;
+    if (levelClass === "module-section" && count > 0 && doneCount === count) {
+      section.classList.add("all-complete");
+    }
 
     const heading = document.createElement("h2");
     heading.className = "category-title";
@@ -243,7 +246,7 @@
                   const kind = getProjectKind(item);
                   const label = kind === "workshop" ? "Workshop" : "Lab";
                   const card = document.createElement("a");
-                  card.className = "project-card";
+                  card.className = item.wip ? "project-card" : "project-card project-card--complete";
                   card.href = encodePath(item.path || item.folder || "");
                   card.innerHTML = `<span class="project-title">${formatDisplayLabel(item.title)}</span><span class="project-badges"><span class="project-badge project-badge--${kind}">${label}</span>${item.wip ? `<span class="project-badge project-badge--wip">Em desenvolvimento</span>` : `<span class="project-badge project-badge--done">Concluído</span>`}</span>`;
                   modBody.appendChild(card);
