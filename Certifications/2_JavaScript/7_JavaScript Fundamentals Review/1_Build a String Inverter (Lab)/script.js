@@ -166,7 +166,12 @@ function buildSteps(code) {
 }
 
 function normalizeDeclarations(code) {
-  return code.replace(/\b(let|const|var)\s+([A-Za-z_$][\w$]*)/g, "$2");
+  return code
+    .replace(
+      /\b(let|const|var)\s+([A-Za-z_$][\w$]*)\s*;/g,
+      "$2 = undefined;"
+    )
+    .replace(/\b(let|const|var)\s+([A-Za-z_$][\w$]*)/g, "$2");
 }
 // FIM: Detecção de console.log
 
