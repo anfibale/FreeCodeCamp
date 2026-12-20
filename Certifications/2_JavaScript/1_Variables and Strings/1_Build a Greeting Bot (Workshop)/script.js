@@ -1490,3 +1490,43 @@ setTimeout(syncGreetingConsoleHeightToEditor, 0);
 
   setTimeout(lockGreetingEqualHeights, 0);
 })();
+
+(() => {
+  const nav = document.querySelector('.breadcrumb-bar .header-context[data-breadcrumb-root]');
+  if (!nav) return;
+
+  const rootName = nav.dataset.breadcrumbRoot || 'Certifications';
+  const segments = decodeURIComponent(window.location.pathname)
+    .split('/')
+    .filter(Boolean);
+
+  const rootIdx = segments.lastIndexOf(rootName);
+  if (rootIdx === -1) return;
+
+  const trail = segments.slice(rootIdx + 1);
+  if (trail.length && trail[trail.length - 1].toLowerCase() === 'index.html') {
+    trail.pop();
+  }
+
+  const clean = trail
+    .map((seg) =>
+      seg
+        .replace(/^\d+_/, '')
+        .replace(/\s*\([^)]*\)\s*$/, '')
+        .replace(/[_-]+/g, ' ')
+        .trim()
+    )
+    .filter(Boolean);
+
+  if (!clean.length) return;
+
+  const projectName = clean.pop();
+  const titleEl = document.querySelector('.console-header h2, .console-title-group h2, main h2');
+  if (titleEl && projectName) {
+    titleEl.textContent = projectName;
+  }
+
+  if (!clean.length) return;
+
+  nav.textContent = clean.join(' / ');
+})();
