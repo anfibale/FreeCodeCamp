@@ -36,9 +36,9 @@ window.CERT_1_PROJECTS_DATA = [
   
   //CSS -> Basic CSS
   {"track":"2_CSS","trackOrder":2,"moduleOrder":1,"module":"Basic CSS","order":1,"kind":"workshop","wip":false,"title":"Design a Cafe Menu","folder":"1_Design a Cafe Menu (Workshop)","path":"2_CSS/1_Basic CSS/1_Design a Cafe Menu (Workshop)"},
-  {"track":"2_CSS","trackOrder":2,"moduleOrder":1,"module":"Basic CSS","order":2,"kind":"lab","wip":true,"title":"Design a Business Card","folder":"2_Design a Business Card (Lab)","path":"2_CSS/1_Basic CSS/2_Design a Business Card (Lab)"},
-  {"track":"2_CSS","trackOrder":2,"moduleOrder":1,"module":"Basic CSS","order":3,"kind":"lab","wip":true,"title":"Build a Stylized To-Do List","folder":"3_Build a Stylized To-Do List (Lab)","path":"2_CSS/1_Basic CSS/3_Build a Stylized To-Do List (Lab)"},
-  {"track":"2_CSS","trackOrder":2,"moduleOrder":1,"module":"Basic CSS","order":4,"kind":"lab","wip":true,"title":"Design a Blog Post Card","folder":"4_Design a Blog Post Card (Lab)","path":"2_CSS/1_Basic CSS/4_Design a Blog Post Card (Lab)"},
+  {"track":"2_CSS","trackOrder":2,"moduleOrder":1,"module":"Basic CSS","order":2,"kind":"lab","wip":false,"title":"Design a Business Card","folder":"2_Design a Business Card (Lab)","path":"2_CSS/1_Basic CSS/2_Design a Business Card (Lab)"},
+  {"track":"2_CSS","trackOrder":2,"moduleOrder":1,"module":"Basic CSS","order":3,"kind":"lab","wip":false,"title":"Build a Stylized To-Do List","folder":"3_Build a Stylized To-Do List (Lab)","path":"2_CSS/1_Basic CSS/3_Build a Stylized To-Do List (Lab)"},
+  {"track":"2_CSS","trackOrder":2,"moduleOrder":1,"module":"Basic CSS","order":4,"kind":"lab","wip":false,"title":"Design a Blog Post Card","folder":"4_Design a Blog Post Card (Lab)","path":"2_CSS/1_Basic CSS/4_Design a Blog Post Card (Lab)"},
   //CSS -> Absolute and Relative Units
   {"track":"2_CSS","trackOrder":2,"moduleOrder":2,"module":"Absolute and Relative Units","order":1,"kind":"lab","wip":false,"title":"Build an Event Flyer Page","folder":"1_Build an Event Flyer Page (Lab)","path":"2_CSS/2_Absolute and Relative Units/1_Build an Event Flyer Page (Lab)"},
   //CSS -> Pseudo Classes and Elements
