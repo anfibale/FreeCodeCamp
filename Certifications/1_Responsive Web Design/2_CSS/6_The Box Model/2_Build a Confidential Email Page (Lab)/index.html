@@ -41,7 +41,7 @@
     <section class="editor-preview-card">
       <!-- Navegação entre projetos (ativada/gerida por script.js) -->
       <nav class="project-navigation" aria-label="Navegação entre projetos">
-        <a class="back-btn" href="../1_Design a Rothko Painting (Workshop)/index.html">Anterior</a>
+        <a class="back-btn" href="../1_Build a Set of Colored Markers (Workshop)/index.html">Anterior</a>
         <button class="back-btn" type="button" disabled aria-disabled="true">Próximo</button>
       </nav>
 
@@ -77,70 +77,48 @@
 
             <!-- Código HTML inicial do flyer -->
             <textarea id="html-editor" class="code-editor" spellcheck="false" wrap="soft" aria-label="Código HTML">
-<main id="email">
-    <div id="confidential">CONFIDENTIAL</div>
-    <div id="top-secret">TOP SECRET</div>
-
-    <p>
-      To: <span class="blurred">Director Vance</span><br />
-      From: <span class="blurred">Unit 09 Courier</span>
-    </p>
-
-    <p>
-      The transfer scheduled for <span class="blurred">02:40 UTC</span> has been moved to
-      <span class="blurred">Harbor Pier 4</span>. Confirm receipt using backup channel
-      <span class="blurred">Echo-7</span>.
-    </p>
-
-    <p>
-      Do not forward this message or store a local copy of the
-      <span class="blurred">decryption key</span> outside the secure vault.
-    </p>
-  </main>
+<div class="color-grid">
+  <div class="color-box color1"></div>
+  <div class="color-box color2"></div>
+  <div class="color-box color3"></div>
+  <div class="color-box color4"></div>
+  <div class="color-box color5"></div>
+</div>
             </textarea>
 
             <!-- Código CSS inicial do flyer -->
             <textarea id="css-editor" class="code-editor is-hidden" spellcheck="false" wrap="soft" aria-label="Código CSS">
-body {
-  margin: 0;
-  background-color: #1c1917;
-  font-family: "Courier New", Courier, monospace;
-}
+* {box-sizing: border-box;}
 
-#email {
-  box-sizing: border-box;
-  width: 500px;
-  margin: 50px auto 0;
-  padding: 50px;
-  border: 2px solid #44403c;
-  background-color: #fafaf9;
-  color: #1c1917;
-}
+body {background-color: #f4f4f4;
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;}
 
-#confidential,
-#top-secret {
-  display: inline-block;
-  padding: 8px 14px;
-  margin-left: 18px;
-  font-weight: 700;
-  letter-spacing: 2px;
-}
+.color-grid {display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 16px;}
 
-#confidential {
-  border: 3px solid #b91c1c;
-  color: #b91c1c;
-  transform: rotate(-8deg);
-}
+.color-box {width: 120px;
+            height: 120px;
+            min-width: 80px;
+            min-height: 80px;
+            flex: 0 0 auto;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(15, 23, 42, 0.12);}
 
-#top-secret {
-  border: 3px solid #9a3412;
-  color: #9a3412;
-  transform: rotate(7deg);
-}
+.color1 {background-color: #ff6b6b; /* Hex */}
 
-.blurred {
-  filter: blur(3px);
-}
+.color2 {background-color: rgb(78, 205, 196); /* RGB */}
+
+.color3 {background-color: cornflowerblue; /* Named color */}
+
+.color4 {background-color: hsl(42, 95%, 58%); /* HSL */}
+
+.color5 {background-color: rgba(139, 92, 246, 0.9); /* Extra format */}
             </textarea>
           </div>
         </div>
