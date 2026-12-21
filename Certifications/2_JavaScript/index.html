@@ -27,10 +27,32 @@
 
   <main class="container">
     <div class="dashboard-layout">
-      <aside id="cert-left-text" class="cert-left-panel" aria-label="Sobre a certificação">
-        <h2 class="cert-left-title">JavaScript</h2>
-        <p class="cert-left-text">Neste curso aprendi conceitos fundamentais de programação em JavaScript, como trabalhar com variáveis, funções, objetos, arrays e fluxo de controlo. Também aprendi a manipular o DOM, a lidar com eventos e a aplicar técnicas como programação assíncrona, programação funcional e boas práticas de acessibilidade.</p>
-      </aside>
+      <div class="cert-sidebar">
+        <aside id="cert-left-text" class="cert-left-panel" aria-label="Sobre a certificação">
+          <h2 class="cert-left-title">JavaScript</h2>
+          <p class="cert-left-text">Neste curso aprendi conceitos fundamentais de programação em JavaScript, como trabalhar com variáveis, funções, objetos, arrays e fluxo de controlo. Também aprendi a manipular o DOM, a lidar com eventos e a aplicar técnicas como programação assíncrona, programação funcional e boas práticas de acessibilidade.</p>
+        </aside>
+        <aside id="cert-right-qr" class="cert-right-panel" aria-label="Diploma e QR Code">
+          <p class="cert-qr-label">Veja o meu diploma.</p>
+          <div class="qr-placeholder" aria-label="Espaço reservado para o QR Code do diploma">
+            <img
+              src="QR_Code_JS.jpg"
+              alt="QR Code do diploma de JavaScript"
+              class="qr-code-img"
+            >
+          </div>
+          <div class="cert-exam-meta" aria-label="Resultado do exame">
+            <div class="cert-exam-row">
+              <span class="cert-exam-label">Data do exame</span>
+              <strong class="cert-exam-value">14/09/2026</strong>
+            </div>
+            <div class="cert-exam-row">
+              <span class="cert-exam-label">Nota</span>
+              <strong class="cert-exam-value">86.00%</strong>
+            </div>
+          </div>
+        </aside>
+      </div>
       <div class="dashboard-main">
     <div class="controls">
       <div class="filter-tabs" role="tablist" aria-label="Filtrar categoria">
@@ -44,26 +66,6 @@
 
     <div id="sections-container"></div>
       </div>
-      <aside id="cert-right-qr" class="cert-right-panel" aria-label="Diploma e QR Code">
-        <p class="cert-qr-label">Veja o meu diploma.</p>
-        <div class="qr-placeholder" aria-label="Espaço reservado para o QR Code do diploma">
-          <img
-            src="QR_Code_JS.jpg"
-            alt="QR Code do diploma de JavaScript"
-            class="qr-code-img"
-          >
-        </div>
-        <div class="cert-exam-meta" aria-label="Resultado do exame">
-          <div class="cert-exam-row">
-            <span class="cert-exam-label">Data do exame</span>
-            <strong class="cert-exam-value">14/09/2026</strong>
-          </div>
-          <div class="cert-exam-row">
-            <span class="cert-exam-label">Nota</span>
-            <strong class="cert-exam-value">86.00%</strong>
-          </div>
-        </div>
-      </aside>
     </div>
 
     <p id="no-results" class="no-results hidden">

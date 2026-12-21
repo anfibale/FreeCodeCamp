@@ -67,6 +67,9 @@
   const makeSection = (title, count, wipCount = 0, doneCount = 0, levelClass, bodyClass, buildBody) => {
     const sec = document.createElement("section");
     sec.className = `category-section ${levelClass}`;
+    if (count > 0 && doneCount === count) {
+      sec.classList.add("all-complete");
+    }
 
     const h2 = document.createElement("h2");
     h2.className = "category-title";
@@ -130,7 +133,7 @@
           const kind = getKind(item);
           const label = kind === "workshop" ? "Workshop" : "Lab";
           const a = document.createElement("a");
-          a.className = "project-card";
+          a.className = item.wip ? "project-card" : "project-card project-card--complete";
           a.href = encodePath(item.path || item.folder || "");
           a.innerHTML = `<span class="project-title">${formatDisplayLabel(item.title)}</span><span class="project-badges"><span class="project-badge project-badge--${kind}">${label}</span>${item.wip ? `<span class="project-badge project-badge--wip">Em desenvolvimento</span>` : `<span class="project-badge project-badge--done">Concluído</span>`}</span>`;
           body.appendChild(a);

@@ -125,7 +125,7 @@
 
     const section = document.createElement("section");
     section.className = `category-section ${levelClass}`;
-    if (levelClass === "module-section" && count > 0 && doneCount === count) {
+    if ((levelClass === "track-section" || levelClass === "module-section") && count > 0 && doneCount === count) {
       section.classList.add("all-complete");
     }
 

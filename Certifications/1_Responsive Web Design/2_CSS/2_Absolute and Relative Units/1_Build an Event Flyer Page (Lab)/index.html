@@ -3,9 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Build an Event Flyer Page (Lab) - Em desenvolvimento</title>
+  <title>Build a Heart Icon (Workshop)</title>
   <link rel="stylesheet" href="styles.css" />
-  <link rel="stylesheet" href="../../../project-breadcrumbs.css" />
 </head>
 <body class="dark-mode">
   <!-- INÍCIO DO HEADER -->
@@ -33,11 +32,75 @@
     <nav class="header-context" data-breadcrumb-root="Certifications" aria-label="Caminho do projeto"></nav>
   </div>
 
-  <main class="container">
-    <section class="wip-card">
-      <span class="wip-badge">Em desenvolvimento</span>
-      <h1 class="wip-title">Build an Event Flyer Page (Lab)</h1>
-      <p class="wip-text">Este projeto encontra-se em desenvolvimento.</p>
+  <main class="container editor-preview-container">
+    <section class="editor-preview-card">
+      <nav class="project-navigation" aria-label="Navegação entre projetos">
+        <a class="back-btn" type="button" disabled aria-disabled="true">Anterior</a>
+        <a class="back-btn" type="button" disabled aria-disabled="true">Próximo</a>
+      </nav>
+
+      <div class="project-header">
+        <div class="project-title-group"><h2></h2><span class="project-header-badges"></span></div>
+      </div>
+
+      <div class="editor-preview-grid">
+        <div class="editor-preview-pane">
+          <label for="html-editor" class="pane-label">Editor (HTML)</label>
+          <div class="editor-wrapper">
+            <div id="html-line-numbers" class="html-line-numbers" aria-hidden="true"></div>
+            <textarea id="html-editor" class="code-editor" spellcheck="false" wrap="soft" readonly aria-readonly="true" aria-label="Código HTML">
+<header>
+  <img src="https://cdn.freecodecamp.org/curriculum/labs/event.jpg" alt="Outdoor festival lights and stage setup">
+  <h1>Twilight Sound &amp; Art Fest</h1>
+  <p class="subtitle">Join us for an unforgettable evening of live indie music, local art, and street food.</p>
+  <p class="date-location"><strong>When:</strong> October 17th | <strong>Where:</strong> Riverside Park</p>
+</header>
+
+<hr>
+
+<main>
+  <section>
+    <h2>Festival Highlights</h2>
+    <ul>
+      <li>Live Acoustic &amp; Indie Bands</li>
+      <li>Interactive Neon Art Installations</li>
+      <li>Artisan Craft Market</li>
+      <li>Late-Night Vinyl DJ Set</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Food &amp; Drink</h2>
+    <ul>
+      <li>Wood-Fired Pizza Trucks</li>
+      <li>Plant-Based Street Tacos</li>
+      <li>Local Craft Brewery Taproom</li>
+      <li>Gourmet Coffee &amp; Pastries</li>
+    </ul>
+  </section>
+</main>
+
+<hr>
+
+<footer>
+  <p>&copy; 2026 Twilight Sound &amp; Art Fest. Free entry before 6:00 PM.</p>
+</footer>
+</textarea>
+          </div>
+        </div>
+
+        <div class="editor-preview-pane">
+          <span class="pane-label">Preview</span>
+          <div class="editor-wrapper preview-wrapper">
+            <iframe
+              id="html-preview"
+              class="html-preview"
+              title="Pré-visualização do HTML"
+              sandbox=""
+            ></iframe>
+          </div>
+        </div>
+      </div>
     </section>
   </main>
 
@@ -66,7 +129,7 @@
       </div>
     </section>
   </footer>
+  <script src="../../../projects-data.js"></script>
   <script src="script.js"></script>
-  <script src="../../../project-breadcrumbs.js"></script>
 </body>
 </html>

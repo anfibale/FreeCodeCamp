@@ -296,7 +296,8 @@ body {
 }
 
 .collapse-btn {
-  display: inline-flex;
+  display: flex;
+  width: 100%;
   align-items: center;
   gap: 0.6rem;
   background: transparent;

@@ -34,6 +34,7 @@
 }
 
 /* Lista vertical de projetos/cartões dentro de um módulo */
+.track-section.all-complete > .category-title,
 .module-section.all-complete > .category-title {
   border-bottom-color: rgba(34, 197, 94, 0.65);
 }

@@ -27,10 +27,28 @@
 
   <main class="container">
     <div class="dashboard-layout">
-      <aside id="cert-left-text" class="cert-left-panel" aria-label="Sobre a certificação">
-        <h2 class="cert-left-title">Responsive Web Design</h2>
-        <p class="cert-left-text">Aprendi os fundamentos de HTML e CSS, incluindo layout moderno, design, acessibilidade e desenvolvimento web responsivo. Desenvolvi projetos práticos e adquiri as habilidades necessárias para criar páginas web profissionais e fáceis de usar.</p>
-      </aside>
+      <div class="cert-sidebar">
+        <aside id="cert-left-text" class="cert-left-panel" aria-label="Sobre a certificação">
+          <h2 class="cert-left-title">Responsive Web Design</h2>
+          <p class="cert-left-text">Aprendi os fundamentos de HTML e CSS, incluindo layout moderno, design, acessibilidade e desenvolvimento web responsivo. Desenvolvi projetos práticos e adquiri as habilidades necessárias para criar páginas web profissionais e fáceis de usar.</p>
+        </aside>
+        <aside id="cert-right-qr" class="cert-right-panel" aria-label="Diploma e QR Code">
+          <p class="cert-qr-label">Veja o meu diploma.</p>
+          <div class="qr-placeholder" aria-label="Espaço reservado para o QR Code do diploma">
+            <span class="qr-placeholder-text">QR Code</span>
+          </div>
+          <div class="cert-exam-meta" aria-label="Resultado do exame">
+            <div class="cert-exam-row">
+              <span class="cert-exam-label">Data do exame</span>
+              <strong class="cert-exam-value">25/09/2026, 17:36:12</strong>
+            </div>
+            <div class="cert-exam-row">
+              <span class="cert-exam-label">Nota</span>
+              <strong class="cert-exam-value">92.00%</strong>
+            </div>
+          </div>
+        </aside>
+      </div>
       <div class="dashboard-main">
     <div class="controls">
       <div class="filter-tabs" role="tablist" aria-label="Filtrar categoria">
@@ -44,22 +62,6 @@
 
     <div id="sections-container"></div>
       </div>
-      <aside id="cert-right-qr" class="cert-right-panel" aria-label="Diploma e QR Code">
-        <p class="cert-qr-label">Veja o meu diploma.</p>
-        <div class="qr-placeholder" aria-label="Espaço reservado para o QR Code do diploma">
-          <span class="qr-placeholder-text">QR Code</span>
-        </div>
-        <div class="cert-exam-meta" aria-label="Resultado do exame">
-          <div class="cert-exam-row">
-            <span class="cert-exam-label">Data do exame</span>
-            <strong class="cert-exam-value">25/09/2026, 17:36:12</strong>
-          </div>
-          <div class="cert-exam-row">
-            <span class="cert-exam-label">Nota</span>
-            <strong class="cert-exam-value">92.00%</strong>
-          </div>
-        </div>
-      </aside>
     </div>
 
     <p id="no-results" class="no-results hidden">

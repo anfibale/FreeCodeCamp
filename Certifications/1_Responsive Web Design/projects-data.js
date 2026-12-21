@@ -1,5 +1,5 @@
 window.CERT_1_PROJECTS_DATA = [
-  //HTML -> Basic HTML
+  //HTML -> Basic HTML                                                   "order"  ,"kind"           ,"wip"       ,"title"
   {"track":"1_HTML","trackOrder":1,"moduleOrder":1,"module":"Basic HTML","order":1,"kind":"workshop","wip":false,"title":"Build a Curriculum Outline","folder":"1_Build a Curriculum Outline (Workshop)","path":"1_HTML/1_Basic HTML/1_Build a Curriculum Outline (Workshop)"},
   {"track":"1_HTML","trackOrder":1,"moduleOrder":1,"module":"Basic HTML","order":2,"kind":"lab","wip":false,"title":"Debug Camperbot's Profile Page","folder":"2_Debug Camperbot's Profile Page (Lab)","path":"1_HTML/1_Basic HTML/2_Debug Camperbot's Profile Page (Lab)"},
   {"track":"1_HTML","trackOrder":1,"moduleOrder":1,"module":"Basic HTML","order":3,"kind":"lab","wip":false,"title":"Debug a Pet Adoption Page","folder":"3_Debug a Pet Adoption Page (Lab)","path":"1_HTML/1_Basic HTML/3_Debug a Pet Adoption Page (Lab)"},
@@ -10,8 +10,8 @@ window.CERT_1_PROJECTS_DATA = [
   {"track":"1_HTML","trackOrder":1,"moduleOrder":1,"module":"Basic HTML","order":8,"kind":"workshop","wip":false,"title":"Build an HTML Music Player","folder":"8_Build an HTML Music Player (Workshop)","path":"1_HTML/1_Basic HTML/8_Build an HTML Music Player (Workshop)"},
   {"track":"1_HTML","trackOrder":1,"moduleOrder":1,"module":"Basic HTML","order":9,"kind":"workshop","wip":false,"title":"Build an HTML Video Player","folder":"9_Build an HTML Video Player (Workshop)","path":"1_HTML/1_Basic HTML/9_Build an HTML Video Player (Workshop)"},
   {"track":"1_HTML","trackOrder":1,"moduleOrder":1,"module":"Basic HTML","order":10,"kind":"lab","wip":false,"title":"Build an HTML Audio and Video Player","folder":"10_Build an HTML Audio and Video Player (Lab)","path":"1_HTML/1_Basic HTML/10_Build an HTML Audio and Video Player (Lab)"},
-  {"track":"1_HTML","trackOrder":1,"moduleOrder":1,"module":"Basic HTML","order":11,"kind":"workshop","wip":false,"title":"Build a Video Display Using iframe","folder":"11_Build a Heart Icon (Workshop)","path":"1_HTML/1_Basic HTML/11_Build a Heart Icon (Workshop)"},
-  {"track":"1_HTML","trackOrder":1,"moduleOrder":1,"module":"Basic HTML","order":11,"kind":"workshop","wip":false,"title":"Build a Video Display Using iframe","folder":"12_Build a Video Display Using iframe (Workshop)","path":"1_HTML/1_Basic HTML/12_Build a Video Display Using iframe (Workshop)"},
+  {"track":"1_HTML","trackOrder":1,"moduleOrder":1,"module":"Basic HTML","order":11,"kind":"workshop","wip":false,"title":"Build a Heart Icon","folder":"11_Build a Heart Icon (Workshop)","path":"1_HTML/1_Basic HTML/11_Build a Heart Icon (Workshop)"},
+  {"track":"1_HTML","trackOrder":1,"moduleOrder":1,"module":"Basic HTML","order":12,"kind":"workshop","wip":false,"title":"Build a Video Display Using iframe","folder":"12_Build a Video Display Using iframe (Workshop)","path":"1_HTML/1_Basic HTML/12_Build a Video Display Using iframe (Workshop)"},
   {"track":"1_HTML","trackOrder":1,"moduleOrder":1,"module":"Basic HTML","order":13,"kind":"lab","wip":false,"title":"Build a Video Compilation Page","folder":"13_Build a Video Compilation Page (Lab)","path":"1_HTML/1_Basic HTML/13_Build a Video Compilation Page (Lab)"},
   //HTML -> Semantic HTML
   {"track":"1_HTML","trackOrder":1,"moduleOrder":2,"module":"Semantic HTML","order":1,"kind":"workshop","wip":false,"title":"Build a List of Major Web Browsers","folder":"1_Build a List of Major Web Browsers (Workshop)","path":"1_HTML/2_Semantic HTML/1_Build a List of Major Web Browsers (Workshop)"},
@@ -31,6 +31,9 @@ window.CERT_1_PROJECTS_DATA = [
   {"track":"1_HTML","trackOrder":1,"moduleOrder":4,"module":"Accessibility","order":5,"kind":"lab","wip":false,"title":"Build a Checkout Page","folder":"5_Build a Checkout Page (Lab)","path":"1_HTML/4_Accessibility/5_Build a Checkout Page (Lab)"},
   {"track":"1_HTML","trackOrder":1,"moduleOrder":4,"module":"Accessibility","order":6,"kind":"lab","wip":false,"title":"Design a Movie Review Page","folder":"6_Design a Movie Review Page (Lab)","path":"1_HTML/4_Accessibility/6_Design a Movie Review Page (Lab)"},
   {"track":"1_HTML","trackOrder":1,"moduleOrder":4,"module":"Accessibility","order":7,"kind":"lab","wip":false,"title":"Build a Multimedia Player","folder":"7_Build a Multimedia Player (Lab)","path":"1_HTML/4_Accessibility/7_Build a Multimedia Player (Lab)"},
+  
+  
+  
   //CSS -> Basic CSS
   {"track":"2_CSS","trackOrder":2,"moduleOrder":1,"module":"Basic CSS","order":1,"kind":"workshop","wip":false,"title":"Design a Cafe Menu","folder":"1_Design a Cafe Menu (Workshop)","path":"2_CSS/1_Basic CSS/1_Design a Cafe Menu (Workshop)"},
   {"track":"2_CSS","trackOrder":2,"moduleOrder":1,"module":"Basic CSS","order":2,"kind":"lab","wip":true,"title":"Design a Business Card","folder":"2_Design a Business Card (Lab)","path":"2_CSS/1_Basic CSS/2_Design a Business Card (Lab)"},
