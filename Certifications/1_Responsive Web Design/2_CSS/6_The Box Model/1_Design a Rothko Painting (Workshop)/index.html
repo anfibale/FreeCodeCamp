@@ -76,52 +76,66 @@
 
             <!-- Código HTML inicial do flyer -->
             <textarea id="html-editor" class="code-editor" spellcheck="false" wrap="soft" aria-label="Código HTML">
-<h1>CSS Color Markers</h1>
-<div class="container">
-  <div class="marker red">
-    <div class="cap"></div>
-    <div class="sleeve"></div>
-  </div>
-  <div class="marker green">
-    <div class="cap"></div>
-    <div class="sleeve"></div>
-  </div>
-  <div class="marker blue">
-    <div class="cap"></div>
-    <div class="sleeve"></div>
+<div class="frame">
+  <div class="canvas">
+    <div class="one"></div>
+    <div class="two"></div>
+    <div class="three"></div>
   </div>
 </div>
             </textarea>
 
             <!-- Código CSS inicial do flyer -->
             <textarea id="css-editor" class="code-editor is-hidden" spellcheck="false" wrap="soft" aria-label="Código CSS">
-h1 {text-align: center;}
+.canvas {
+  width: 500px;
+  height: 600px;
+  background-color: #4d0f00;
+  overflow: hidden;
+  filter: blur(2px);
+}
 
-.container {background-color: rgb(255, 255, 255);
-            padding: 10px 0;}
+.frame {
+  border: 50px solid black;
+  width: 500px;
+  padding: 50px;
+  margin: 20px auto;
+}
 
-.marker {width: 200px;
-        height: 25px;
-        margin: 10px auto;}
+.one {
+  width: 425px;
+  height: 150px;
+  background-color: #efb762;
+  margin: 20px auto;
+  box-shadow: 0 0 3px 3px #efb762;
+  border-radius: 9px;
+  transform: rotate(-0.6deg);
+}
 
-.cap {width: 60px;
-      height: 25px;}
+.two {
+  width: 475px;
+  height: 200px;
+  background-color: #8f0401;
+  margin: 0 auto 20px;
+  box-shadow: 0 0 3px 3px #8f0401;
+  border-radius: 8px 10px;
+  transform: rotate(0.4deg);
+}
 
-.sleeve {width: 110px;
-        height: 25px;
-        background-color: rgba(255, 255, 255, 0.5);
-        border-left: 10px double rgba(0, 0, 0, 0.75);}
+.one, .two {
+  filter: blur(1px);
+}
 
-.cap, .sleeve {display: inline-block;}
-
-.red {background: linear-gradient(rgb(122, 74, 14), rgb(245, 62, 113), rgb(162, 27, 27));
-      box-shadow: 0 0 20px 0 rgba(83, 14, 14, 0.8);}
-
-.green {background: linear-gradient(#55680D, #71F53E, #116C31);
-        box-shadow: 0 0 20px 0 #3B7E20CC;}
-
-.blue {background: linear-gradient(hsl(186, 76%, 16%), hsl(223, 90%, 60%), hsl(240, 56%, 42%));
-      box-shadow: 0 0 20px 0 hsla(223, 59%, 31%, 0.8);}
+.three {
+  width: 91%;
+  height: 28%;
+  background-color: #b20403;
+  margin: auto;
+  filter: blur(2px);
+  box-shadow: 0 0 5px 5px #b20403;
+  border-radius: 30px 25px 60px 12px;
+  transform: rotate(-0.2deg);
+}
             </textarea>
           </div>
         </div>
