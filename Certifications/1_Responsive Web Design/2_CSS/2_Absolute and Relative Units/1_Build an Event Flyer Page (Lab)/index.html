@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Build a Heart Icon (Workshop)</title>
+  <title>Build an Event Flyer Page - freeCodeCamp</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body class="dark-mode">
@@ -35,20 +35,34 @@
   <main class="container editor-preview-container">
     <section class="editor-preview-card">
       <nav class="project-navigation" aria-label="Navegação entre projetos">
-        <a class="back-btn" type="button" disabled aria-disabled="true">Anterior</a>
-        <a class="back-btn" type="button" disabled aria-disabled="true">Próximo</a>
+        <button class="back-btn" type="button" disabled aria-disabled="true">Anterior</button>
+        <button class="back-btn" type="button" disabled aria-disabled="true">Próximo</button>
       </nav>
 
       <div class="project-header">
         <div class="project-title-group"><h2></h2><span class="project-header-badges"></span></div>
       </div>
 
+      <div class="editor-toolbar" role="tablist" aria-label="Controlos do editor e pré-visualização">
+        <span id="editor-mode-label" class="pane-label editor-mode-label">Editor (HTML)</span>
+
+        <div class="editor-tabs" aria-label="Selecionar editor de código">
+          <button id="tab-html" class="editor-tab active" type="button" role="tab" aria-selected="true" aria-controls="html-editor">
+            HTML
+          </button>
+          <button id="tab-css" class="editor-tab" type="button" role="tab" aria-selected="false" aria-controls="css-editor">
+            CSS
+          </button>
+        </div>
+
+        <span class="pane-label preview-label">Preview</span>
+      </div>
+
       <div class="editor-preview-grid">
         <div class="editor-preview-pane">
-          <label for="html-editor" class="pane-label">Editor (HTML)</label>
           <div class="editor-wrapper">
             <div id="html-line-numbers" class="html-line-numbers" aria-hidden="true"></div>
-            <textarea id="html-editor" class="code-editor" spellcheck="false" wrap="soft" readonly aria-readonly="true" aria-label="Código HTML">
+            <textarea id="html-editor" class="code-editor" spellcheck="false" wrap="soft" aria-label="Código HTML">
 <header>
   <img src="https://cdn.freecodecamp.org/curriculum/labs/event.jpg" alt="Outdoor festival lights and stage setup">
   <h1>Twilight Sound &amp; Art Fest</h1>
@@ -86,11 +100,105 @@
   <p>&copy; 2026 Twilight Sound &amp; Art Fest. Free entry before 6:00 PM.</p>
 </footer>
 </textarea>
+
+            <textarea id="css-editor" class="code-editor is-hidden" spellcheck="false" wrap="soft" aria-label="Código CSS">
+body {
+  padding-top: 50px;
+  padding-bottom: 50px;
+  margin-top: 0;
+  margin-bottom: 0;
+  margin-left: auto;
+  margin-right: auto;
+  width: 85vw;
+  min-height: calc(100vh - 100px);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: #0f172a;
+  color: #2b2623;
+  text-align: center;
+  line-height: 1.6;
+}
+
+header img {
+  width: 100%;
+  max-width: 720px;
+  height: auto;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+h1 {
+  font-size: 2.5rem;
+  color: #c84b31;
+  margin-top: 24px;
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  font-size: 1.15rem;
+  color: #524a44;
+  margin: 0 auto 12px auto;
+  max-width: 600px;
+}
+
+.date-location {
+  font-size: 1rem;
+  color: #2b2623;
+  background-color: #ebe4d8;
+  display: inline-block;
+  padding: 6px 16px;
+  border-radius: 20px;
+}
+
+hr {
+  width: 85%;
+  border: none;
+  border-top: 2px solid #d5cab8;
+  margin: 32px auto;
+}
+
+main {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 24px;
+}
+
+section {
+  width: 45%;
+  min-width: 260px;
+  background-color: #ffffff;
+  padding: 20px;
+  border-radius: 10px;
+  box-sizing: border-box;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+  text-align: left;
+}
+
+section h2 {
+  color: #2d4263;
+  border-bottom: 2px solid #f0e8dc;
+  padding-bottom: 8px;
+  margin-top: 0;
+}
+
+ul {
+  padding-left: 20px;
+  margin-bottom: 0;
+}
+
+li {
+  margin-bottom: 8px;
+}
+
+footer {
+  font-size: 0.9rem;
+  color: #6b615a;
+}
+</textarea>
           </div>
         </div>
 
         <div class="editor-preview-pane">
-          <span class="pane-label">Preview</span>
           <div class="editor-wrapper preview-wrapper">
             <iframe
               id="html-preview"

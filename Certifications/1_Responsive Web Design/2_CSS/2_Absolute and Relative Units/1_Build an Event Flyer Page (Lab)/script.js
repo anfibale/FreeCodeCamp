@@ -1,21 +1,28 @@
 const themeToggle = document.getElementById("theme-toggle");
 const htmlEditor = document.getElementById("html-editor");
+const cssEditor = document.getElementById("css-editor");
+const tabHtml = document.getElementById("tab-html");
+const tabCss = document.getElementById("tab-css");
+const editorModeLabel = document.getElementById("editor-mode-label");
 const lineNumbers = document.getElementById("html-line-numbers");
 const htmlPreview = document.getElementById("html-preview");
 
-// Mede as linhas visuais, incluindo as que quebram por falta de largura.
+let activeEditor = htmlEditor;
+
+// Mede as linhas visuais do editor que está atualmente ativo.
 function updateEditorLayout() {
-  const style = window.getComputedStyle(htmlEditor);
+  const style = window.getComputedStyle(activeEditor);
   const lineHeight = parseFloat(style.lineHeight) || 22;
-  const lines = htmlEditor.value.split("\n");
+  const lines = activeEditor.value.split("\n");
   const mirror = document.createElement("div");
+
   Object.assign(mirror.style, {
     position: "fixed",
     top: "0",
     left: "-100000px",
     visibility: "hidden",
     boxSizing: "border-box",
-    width: `${htmlEditor.clientWidth}px`,
+    width: `${activeEditor.clientWidth}px`,
     padding: style.padding,
     font: style.font,
     lineHeight: style.lineHeight,
@@ -47,14 +54,38 @@ function updateEditorLayout() {
   });
   lineNumbers.textContent = labels.join("\n");
 
-  htmlEditor.style.height = "auto";
-  const height = Math.max(460, htmlEditor.scrollHeight);
-  htmlEditor.style.height = `${height}px`;
+  activeEditor.style.height = "auto";
+  const height = Math.max(460, activeEditor.scrollHeight);
+  activeEditor.style.height = `${height}px`;
   lineNumbers.style.height = `${height}px`;
-  htmlEditor.closest(".editor-wrapper").style.height = `${height + 2}px`;
+  activeEditor.closest(".editor-wrapper").style.height = `${height + 2}px`;
   htmlPreview.style.height = `${height}px`;
   htmlPreview.closest(".editor-wrapper").style.height = `${height + 2}px`;
 }
+
+// Alterna entre o editor de HTML e o de CSS.
+function switchEditor(type) {
+  const isHtml = type === "html";
+  activeEditor = isHtml ? htmlEditor : cssEditor;
+
+  htmlEditor.classList.toggle("is-hidden", !isHtml);
+  cssEditor.classList.toggle("is-hidden", isHtml);
+
+  tabHtml.classList.toggle("active", isHtml);
+  tabHtml.setAttribute("aria-selected", String(isHtml));
+
+  tabCss.classList.toggle("active", !isHtml);
+  tabCss.setAttribute("aria-selected", String(!isHtml));
+
+  if (editorModeLabel) {
+    editorModeLabel.textContent = isHtml ? "Editor (HTML)" : "Editor (CSS)";
+  }
+
+  updateEditorLayout();
+}
+
+tabHtml?.addEventListener("click", () => switchEditor("html"));
+tabCss?.addEventListener("click", () => switchEditor("css"));
 
 function updateThemeButton() {
   if (!themeToggle) return;
@@ -90,14 +121,33 @@ themeToggle?.addEventListener("click", () => {
   updateThemeButton();
 });
 
+// Combina o HTML com o CSS dentro do iframe de pré-visualização.
 function renderHtmlPreview() {
-  htmlPreview.srcdoc = htmlEditor.value;
+  const html = htmlEditor.value;
+  const css = cssEditor ? cssEditor.value : "";
+
+  htmlPreview.srcdoc = `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <style>${css}</style>
+</head>
+<body>
+  ${html}
+</body>
+</html>`;
 }
 
 htmlEditor.addEventListener("input", () => {
   renderHtmlPreview();
   updateEditorLayout();
 });
+
+cssEditor?.addEventListener("input", () => {
+  renderHtmlPreview();
+  updateEditorLayout();
+});
+
 window.addEventListener("resize", updateEditorLayout);
 renderHtmlPreview();
 updateEditorLayout();
