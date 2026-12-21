@@ -40,7 +40,7 @@
     <section class="editor-preview-card">
       <!-- Navegação entre projetos (ativada/gerida por script.js) -->
       <nav class="project-navigation" aria-label="Navegação entre projetos">
-        <a class="back-btn" href="../1_Build a Set of Colored Markers (Workshop)/index.html">Anterior</a>
+        <a class="back-btn" href="../3_Build a Game Settings Panel (Workshop)/index.html">Anterior</a>
         <button class="back-btn" type="button" disabled aria-disabled="true">Próximo</button>
       </nav>
 
@@ -76,48 +76,99 @@
 
             <!-- Código HTML inicial do flyer -->
             <textarea id="html-editor" class="code-editor" spellcheck="false" wrap="soft" aria-label="Código HTML">
-<div class="color-grid">
-  <div class="color-box color1"></div>
-  <div class="color-box color2"></div>
-  <div class="color-box color3"></div>
-  <div class="color-box color4"></div>
-  <div class="color-box color5"></div>
-</div>
+<main class="page">
+    <h1>Feature Selection</h1>
+
+    <div class="feature-card-container">
+      <label class="feature-card">
+        <span class="feature-title">Cloud Sync</span>
+        <span class="feature-desc">Keep workspaces and drafts synced across devices.</span>
+        <input type="checkbox">
+      </label>
+
+      <label class="feature-card">
+        <span class="feature-title">Instant Export</span>
+        <span class="feature-desc">Download clean bundles in one click.</span>
+        <input type="checkbox">
+      </label>
+
+      <label class="feature-card">
+        <span class="feature-title">Priority Support</span>
+        <span class="feature-desc">Direct engineering responses on active tickets.</span>
+        <input type="checkbox">
+      </label>
+    </div>
+  </main>
             </textarea>
 
             <!-- Código CSS inicial do flyer -->
             <textarea id="css-editor" class="code-editor is-hidden" spellcheck="false" wrap="soft" aria-label="Código CSS">
-* {box-sizing: border-box;}
+* {  box-sizing: border-box;}
 
-body {background-color: #f4f4f4;
-      margin: 0;
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      padding: 24px;}
+body {  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 2rem;
+  font-family: system-ui, -apple-system, sans-serif;
+  background: #0f172a;
+  color: #f8fafc;}
 
-.color-grid {display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 16px;}
+.page {  width: 100%;
+  max-width: 720px;}
 
-.color-box {width: 120px;
-            height: 120px;
-            min-width: 80px;
-            min-height: 80px;
-            flex: 0 0 auto;
-            border-radius: 12px;
-            box-shadow: 0 8px 20px rgba(15, 23, 42, 0.12);}
+h1 {  margin: 0 0 1.5rem;
+  font-size: 2rem;
+  text-align: center;}
 
-.color1 {background-color: #ff6b6b; /* Hex */}
+.feature-card-container {  display: grid;
+  gap: 1rem;}
 
-.color2 {background-color: rgb(78, 205, 196); /* RGB */}
+.feature-card {  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.35rem 1rem;
+  align-items: center;
+  padding: 1.15rem 1.35rem;
+  border-radius: 14px;
+  border: 1px solid #334155;
+  background: #1e293b;
+  cursor: pointer;}
 
-.color3 {background-color: cornflowerblue; /* Named color */}
+.feature-title {  grid-column: 1;
+  font-weight: 600;
+  font-size: 1.05rem;}
 
-.color4 {background-color: hsl(42, 95%, 58%); /* HSL */}
+.feature-desc {  grid-column: 1;
+  font-size: 0.9rem;
+  color: #94a3b8;}
 
-.color5 {background-color: rgba(139, 92, 246, 0.9); /* Extra format */}
+input[type="checkbox"] {  grid-column: 2;
+  grid-row: 1 / span 2;
+  appearance: none;
+  -webkit-appearance: none;
+  position: relative;
+  width: 1.75rem;
+  height: 1.75rem;
+  margin: 0;
+  border-width: 2px;
+  border-style: solid;
+  border-color: #64748b;
+  border-radius: 6px;
+  background-color: #0f172a;
+  cursor: pointer;}
+
+input[type="checkbox"]:checked {  background-color: #10b981;
+  border-color: #34d399;}
+
+input[type="checkbox"]:checked::after {  content: "✓";
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #ffffff;
+  font-weight: bold;
+  font-size: 1.1rem;
+  line-height: 1;}
             </textarea>
           </div>
         </div>
