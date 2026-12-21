@@ -76,132 +76,152 @@
 
             <!-- Código HTML inicial do flyer -->
             <textarea id="html-editor" class="code-editor" spellcheck="false" wrap="soft" aria-label="Código HTML">
-<header>
-  <img src="https://cdn.freecodecamp.org/curriculum/labs/event.jpg" alt="Outdoor festival lights and stage setup">
-  <h1>Twilight Sound &amp; Art Fest</h1>
-  <p class="subtitle">Join us for an unforgettable evening of live indie music, local art, and street food.</p>
-  <p class="date-location"><strong>When:</strong> October 17th | <strong>Where:</strong> Riverside Park</p>
-</header>
+<main class="todo-card">
+  <h1>My To-Do List</h1>
 
-<hr>
+  <ul class="todo-list">
+    <li>
+      <input type="checkbox" id="task-1">
+      <label for="task-1">Review CSS pseudo-classes</label>
+      <ul class="sub-item">
+        <li>
+          <a class="sub-item-link" href="https://developer.mozilla.org/en-US/docs/Web/CSS/Pseudo-classes" target="_blank" rel="noopener noreferrer">
+            MDN Pseudo-classes Guide
+          </a>
+          </li>
+        </ul>
+      </li>
 
-<main>
-  <section>
-    <h2>Festival Highlights</h2>
-    <ul>
-      <li>Live Acoustic &amp; Indie Bands</li>
-      <li>Interactive Neon Art Installations</li>
-      <li>Artisan Craft Market</li>
-      <li>Late-Night Vinyl DJ Set</li>
+      <li>
+        <input type="checkbox" id="task-2">
+        <label for="task-2">Practice Flexbox layouts</label>
+        <ul class="sub-item">
+          <li>
+            <a class="sub-item-link" href="https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_flexible_box_layout" target="_blank" rel="noopener noreferrer">
+              Flexbox Reference
+            </a>
+          </li>
+        </ul>
+      </li>
+
+      <li>
+        <input type="checkbox" id="task-3">
+        <label for="task-3">Update GitHub portfolio</label>
+        <ul class="sub-item">
+          <li>
+            <a class="sub-item-link" href="https://github.com/" target="_blank" rel="noopener noreferrer">
+              Open GitHub
+            </a>
+          </li>
+        </ul>
+      </li>
+
+      <li>
+        <input type="checkbox" id="task-4">
+        <label for="task-4">Continue Responsive Web Design</label>
+        <ul class="sub-item">
+          <li>
+            <a class="sub-item-link" href="https://www.freecodecamp.org/learn/" target="_blank" rel="noopener noreferrer">
+              freeCodeCamp Curriculum
+            </a>
+          </li>
+        </ul>
+      </li>
     </ul>
-  </section>
-
-  <section>
-    <h2>Food &amp; Drink</h2>
-    <ul>
-      <li>Wood-Fired Pizza Trucks</li>
-      <li>Plant-Based Street Tacos</li>
-      <li>Local Craft Brewery Taproom</li>
-      <li>Gourmet Coffee &amp; Pastries</li>
-    </ul>
-  </section>
 </main>
-
-<hr>
-
-<footer>
-  <p>&copy; 2026 Twilight Sound &amp; Art Fest. Free entry before 6:00 PM.</p>
-</footer>
             </textarea>
 
             <!-- Código CSS inicial do flyer -->
             <textarea id="css-editor" class="code-editor is-hidden" spellcheck="false" wrap="soft" aria-label="Código CSS">
-body {
-  padding: 50px 0;
-  margin: 0 auto;
-  width: 85vw;
-  min-height: calc(100vh - 100px);
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  background-color: #0f172a;
-  color: #2b2623;
-  text-align: center;
-  line-height: 1.6;
+* {
+  box-sizing: border-box;
 }
 
-header img {
-  width: 100%;
-  max-width: 720px;
-  height: auto;
+body {
+  margin: 0;
+  padding: 40px 16px;
+  min-height: 100vh;
+  background-color: #0f172a;
+  color: #1e293b;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.todo-card {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 28px;
+  background-color: #ffffff;
   border-radius: 12px;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
 }
 
 h1 {
-  font-size: 2.5rem;
-  color: #c84b31;
-  margin: 24px 0 8px;
+  margin: 0 0 20px;
+  text-align: center;
+  font-size: 1.65rem;
+  color: #0f172a;
 }
 
-.subtitle {
-  font-size: 1.15rem;
-  color: #524a44;
-  margin: 0 auto 12px;
-  max-width: 600px;
-}
-
-.date-location {
-  font-size: 1rem;
-  color: #2b2623;
-  background-color: #ebe4d8;
-  display: inline-block;
-  padding: 6px 16px;
-  border-radius: 20px;
-}
-
-hr {
-  width: 85%;
-  border: none;
-  border-top: 2px solid #d5cab8;
-  margin: 32px auto;
-}
-
-main {
+.todo-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
   display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 24px;
+  flex-direction: column;
+  gap: 14px;
 }
 
-section {
-  width: 45%;
-  min-width: 260px;
-  background-color: #ffffff;
-  padding: 20px;
-  border-radius: 10px;
-  box-sizing: border-box;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
-  text-align: left;
+.todo-list > li {
+  padding: 14px 16px;
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
 }
 
-section h2 {
-  color: #2d4263;
-  border-bottom: 2px solid #f0e8dc;
-  padding-bottom: 8px;
-  margin-top: 0;
+input[type="checkbox"] {
+  accent-color: #2563eb;
+  margin-right: 8px;
+  cursor: pointer;
 }
 
-ul {
-  padding-left: 20px;
-  margin-bottom: 0;
+label {
+  font-weight: 600;
+  cursor: pointer;
 }
 
-li {
-  margin-bottom: 8px;
+.sub-item {
+  list-style: disc;
+  margin: 8px 0 0 24px;
+  padding: 0;
 }
 
-footer {
-  font-size: 0.9rem;
-  color: #6b615a;
+/* Remove underline from all links */
+a {
+  text-decoration: none;
+  font-size: 0.95rem;
+  border-radius: 3px;
+}
+
+/* Link states in LVHA order */
+a:link {
+  color: #2563eb;
+}
+
+a:visited {
+  color: #7c3aed;
+}
+
+a:hover {
+  color: #0d9488;
+}
+
+a:focus {
+  outline: 2px solid #f59e0b;
+  outline-offset: 2px;
+}
+
+a:active {
+  color: #dc2626;
 }
             </textarea>
           </div>

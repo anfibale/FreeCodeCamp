@@ -40,8 +40,8 @@
     <section class="editor-preview-card">
       <!-- Navegação entre projetos (ativada/gerida por script.js) -->
       <nav class="project-navigation" aria-label="Navegação entre projetos">
-        <button class="back-btn" type="button" disabled aria-disabled="true">Anterior</button>
-        <button class="back-btn" type="button" disabled aria-disabled="true">Próximo</button>
+        <a class="back-btn" href="../1_Design a Cafe Menu (Workshop)/index.html">Anterior</a>
+        <a class="back-btn" href="../3_Build a Stylized To-Do List (Lab)/index.html">Próximo</a>
       </nav>
 
       <!-- Título e distintivos injetados dinamicamente -->
@@ -76,132 +76,110 @@
 
             <!-- Código HTML inicial do flyer -->
             <textarea id="html-editor" class="code-editor" spellcheck="false" wrap="soft" aria-label="Código HTML">
-<header>
-  <img src="https://cdn.freecodecamp.org/curriculum/labs/event.jpg" alt="Outdoor festival lights and stage setup">
-  <h1>Twilight Sound &amp; Art Fest</h1>
-  <p class="subtitle">Join us for an unforgettable evening of live indie music, local art, and street food.</p>
-  <p class="date-location"><strong>When:</strong> October 17th | <strong>Where:</strong> Riverside Park</p>
-</header>
+<div class="business-card">
+  <img
+    class="profile-image"
+    src="anfibale.jpeg"
+    alt="Close-up of a blooming pink flower"
+  >
+  <p class="full-name">André Leite</p>
+  <p class="designation">Web Developer</p>
+  <p class="company">ANFIBALE</p>
 
-<hr>
+  <hr>
 
-<main>
-  <section>
-    <h2>Festival Highlights</h2>
-    <ul>
-      <li>Live Acoustic &amp; Indie Bands</li>
-      <li>Interactive Neon Art Installations</li>
-      <li>Artisan Craft Market</li>
-      <li>Late-Night Vinyl DJ Set</li>
-    </ul>
-  </section>
+  <p>anfibale@gmail.com</p>
+  <p></p>
+  <a class="portfolio-link" href="https://github.com/ANFIBALE" target="_blank" rel="noopener noreferrer">Portfolio</a>
 
-  <section>
-    <h2>Food &amp; Drink</h2>
-    <ul>
-      <li>Wood-Fired Pizza Trucks</li>
-      <li>Plant-Based Street Tacos</li>
-      <li>Local Craft Brewery Taproom</li>
-      <li>Gourmet Coffee &amp; Pastries</li>
-    </ul>
-  </section>
-</main>
+  <hr>
 
-<hr>
-
-<footer>
-  <p>&copy; 2026 Twilight Sound &amp; Art Fest. Free entry before 6:00 PM.</p>
-</footer>
+  <div class="social-media">
+    <h2>Connect with me</h2>
+    <a href="https://twitter.com/" target="_blank" rel="noopener noreferrer">Twitter</a>
+    <a href="https://www.linkedin.com/in/anfibale/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    <a href="https://github.com/ANFIBALE" target="_blank" rel="noopener noreferrer">GitHub</a>
+  </div>
+</div>
             </textarea>
 
             <!-- Código CSS inicial do flyer -->
             <textarea id="css-editor" class="code-editor is-hidden" spellcheck="false" wrap="soft" aria-label="Código CSS">
 body {
-  padding: 50px 0;
-  margin: 0 auto;
-  width: 85vw;
-  min-height: calc(100vh - 100px);
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   background-color: #0f172a;
-  color: #2b2623;
+  font-family: Arial, sans-serif;
+}
+
+p {
+  margin-top: 5px;
+  margin-bottom: 5px;
+}
+
+a {
+  text-decoration: none;
+  color: #2b4c7e;
+}
+
+a:hover {
+  color: #162947;
+}
+
+.business-card {
+  width: 300px;
+  background-color: #f7f3f0;
+  padding: 20px;
+  margin-top: 100px;
+  margin-left: auto;
+  margin-right: auto;
   text-align: center;
-  line-height: 1.6;
+  font-size: 16px;
+  border-radius: 10px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
 }
 
-header img {
-  width: 100%;
-  max-width: 720px;
-  height: auto;
-  border-radius: 12px;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+.profile-image {
+  max-width: 100%;
+  border-radius: 6px;
+  margin-bottom: 10px;
 }
 
-h1 {
-  font-size: 2.5rem;
-  color: #c84b31;
-  margin: 24px 0 8px;
-}
-
-.subtitle {
-  font-size: 1.15rem;
-  color: #524a44;
-  margin: 0 auto 12px;
-  max-width: 600px;
-}
-
-.date-location {
-  font-size: 1rem;
+.full-name {
+  font-size: 1.35rem;
+  font-weight: bold;
   color: #2b2623;
-  background-color: #ebe4d8;
-  display: inline-block;
-  padding: 6px 16px;
-  border-radius: 20px;
+}
+
+.designation {
+  color: #5c534e;
+}
+
+.company {
+  color: #7d6e66;
+  font-size: 0.95rem;
 }
 
 hr {
-  width: 85%;
   border: none;
-  border-top: 2px solid #d5cab8;
-  margin: 32px auto;
+  border-top: 1px solid #d5c7be;
+  margin: 15px 0;
 }
 
-main {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 24px;
+.portfolio-link {
+  display: inline-block;
+  margin-top: 8px;
+  font-weight: bold;
 }
 
-section {
-  width: 45%;
-  min-width: 260px;
-  background-color: #ffffff;
-  padding: 20px;
-  border-radius: 10px;
-  box-sizing: border-box;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
-  text-align: left;
+.social-media h2 {
+  font-size: 1.1rem;
+  color: #2b2623;
+  margin-bottom: 10px;
 }
 
-section h2 {
-  color: #2d4263;
-  border-bottom: 2px solid #f0e8dc;
-  padding-bottom: 8px;
-  margin-top: 0;
-}
-
-ul {
-  padding-left: 20px;
-  margin-bottom: 0;
-}
-
-li {
-  margin-bottom: 8px;
-}
-
-footer {
-  font-size: 0.9rem;
-  color: #6b615a;
+.social-media a {
+  display: inline-block;
+  margin: 0 8px;
+  font-size: 0.95rem;
 }
             </textarea>
           </div>
