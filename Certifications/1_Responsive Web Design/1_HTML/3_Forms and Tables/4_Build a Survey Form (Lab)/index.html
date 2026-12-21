@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Build a Survey Form (Lab) - Em desenvolvimento</title>
+  <title>Build a Survey Form</title>
   <link rel="stylesheet" href="../../../../../styles.css" />
   <link rel="stylesheet" href="styles.css" />
 </head>
@@ -28,7 +28,7 @@
       <button id="theme-toggle" class="theme-btn" type="button" aria-label="Alternar tema">☀️ Modo Claro</button>
     </div>
   </header>
-  <!-- FIM DO HEADER -->
+  <!-- O caminho é preenchido a partir do URL pelo JavaScript. -->
   <div class="breadcrumb-bar">
     <nav class="header-context" data-breadcrumb-root="Certifications" aria-label="Caminho do projeto"></nav>
   </div>
@@ -50,14 +50,6 @@
           <div class="editor-wrapper">
             <div id="html-line-numbers" class="html-line-numbers" aria-hidden="true"></div>
             <textarea id="html-editor" class="code-editor" spellcheck="false" wrap="soft" readonly aria-readonly="true" aria-label="Código HTML">
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Survey Form</title>
-</head>
-<body>
 <h1 id="title">freeCodeCamp Survey Form</h1><p id="description">Thank you for taking the time to help us improve the platform.</p>
 <form id="survey-form">
 <label id="name-label" for="name">Name</label><input id="name" name="name" type="text" placeholder="Enter your name" required>
@@ -69,8 +61,7 @@
 <p>What would you like to see improved?</p><label><input name="improve" value="html" type="checkbox">HTML and CSS</label><label><input name="improve" value="javascript" type="checkbox">JavaScript</label>
 <label for="comments">Any comments or suggestions?</label><textarea id="comments" name="comments" placeholder="Enter your comments">&#60;/textarea&#62;<button id="submit" type="submit">Submit</button>
 </form>
-</body>
-</html></textarea>
+</textarea>
           </div>
         </div>
 

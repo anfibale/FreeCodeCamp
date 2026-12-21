@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Build an Accessible Audio Controller (Workshop) - Em desenvolvimento</title>
+  <title>Build an Accessible Audio Controller</title>
   <link rel="stylesheet" href="../../../../../styles.css" />
   <link rel="stylesheet" href="styles.css" />
 </head>
@@ -28,7 +28,7 @@
       <button id="theme-toggle" class="theme-btn" type="button" aria-label="Alternar tema">☀️ Modo Claro</button>
     </div>
   </header>
-  <!-- FIM DO HEADER -->
+  <!-- O caminho é preenchido a partir do URL pelo JavaScript. -->
   <div class="breadcrumb-bar">
     <nav class="header-context" data-breadcrumb-root="Certifications" aria-label="Caminho do projeto"></nav>
   </div>
@@ -50,19 +50,10 @@
           <div class="editor-wrapper">
             <div id="html-line-numbers" class="html-line-numbers" aria-hidden="true"></div>
             <textarea id="html-editor" class="code-editor" spellcheck="false" wrap="soft" readonly aria-readonly="true" aria-label="Código HTML">
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Accessible Controls</title>
-</head>
-<body>
 <h1>Audio Controls</h1><button type="button">Play</button>
 <div><span id="volume-label">Volume</span><span id="volume-description">Adjust the sound level</span><input type="range" min="0" max="100" value="50" aria-labelledby="volume-label volume-description"></div>
 <button type="button">Mute</button>
-</body>
-</html></textarea>
+</textarea>
           </div>
         </div>
 
