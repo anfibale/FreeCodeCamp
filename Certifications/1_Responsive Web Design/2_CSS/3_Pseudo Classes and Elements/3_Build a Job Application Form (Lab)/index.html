@@ -126,7 +126,138 @@
 
             <!-- Código CSS inicial do flyer -->
             <textarea id="css-editor" class="code-editor is-hidden" spellcheck="false" wrap="soft" aria-label="Código CSS">
+* {box-sizing: border-box;}
 
+body {margin: 0;
+      padding: 2rem 1rem;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: #f1f5f9;
+      color: #1e293b;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;}
+
+.container {width: 100%;
+            max-width: 540px;
+            background-color: #ffffff;
+            padding: 2rem;
+            border-radius: 14px;
+            box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);}
+
+h1 {margin: 0 0 0.35rem;
+    font-size: 1.75rem;
+    color: #0f172a;}
+
+.subtitle {margin: 0 0 1.75rem;
+          font-size: 0.95rem;
+          color: #64748b;}
+
+.form-group {margin-bottom: 1.25rem;}
+
+label {display: block;
+      margin-bottom: 0.4rem;
+      font-weight: 600;
+      font-size: 0.92rem;
+      color: #334155;}
+
+input[type="text"],
+input[type="email"],
+select,
+textarea {width: 100%;
+          padding: 0.7rem 0.85rem;
+          font-size: 0.95rem;
+          font-family: inherit;
+          border: 2px solid #cbd5e1;
+          border-radius: 8px;
+          background-color: #f8fafc;
+          color: #0f172a;
+          transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;}
+
+textarea {resize: vertical;}
+
+input:first-of-type {border-radius: 14px;
+                     background-color: #f0f4ff;}
+
+input:invalid,
+select:invalid,
+textarea:invalid {border-color: red;}
+
+input:valid,
+select:valid,
+textarea:valid {border-color: green;}
+
+input:focus,
+textarea:focus {
+  border-color: #4f46e5;
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+}
+
+.radio-group {
+  margin: 0 0 1.25rem;
+  padding: 1rem;
+  border: 2px solid #e2e8f0;
+  border-radius: 10px;}
+
+.radio-group legend {
+  padding: 0 0.45rem;
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: #334155;}
+
+.radio-option {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-top: 0.55rem;}
+
+.radio-option label {
+  display: inline;
+  margin-bottom: 0;
+  font-weight: 500;
+  cursor: pointer;}
+
+.radio-group input[type="radio"] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  border: 2px solid #94a3b8;
+  border-radius: 50%;
+  background-color: #ffffff;
+  cursor: pointer;
+  margin: 0;
+  transition: all 0.2s ease;}
+
+/* Tests 16, 17, 18: Checked radio button styling */
+.radio-group input[type="radio"]:checked {
+  border-color: #4f46e5;
+  background-color: #4f46e5;
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.25);}
+
+/* Test 19: Change associated label text color when radio is checked */
+.radio-group input[type="radio"]:checked + label {
+  color: #4f46e5;
+  font-weight: 600;}
+
+button[type="submit"] {
+  width: 100%;
+  padding: 0.85rem 1.25rem;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #ffffff;
+  background-color: #4f46e5;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.1s ease;}
+
+button:hover {
+  background-color: #4338ca;}
+
+button[type="submit"]:active {
+  transform: scale(0.99);}
             </textarea>
           </div>
         </div>

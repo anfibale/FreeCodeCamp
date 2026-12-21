@@ -77,56 +77,48 @@
 
             <!-- Código HTML inicial do flyer -->
             <textarea id="html-editor" class="code-editor" spellcheck="false" wrap="soft" aria-label="Código HTML">
-<div class="container">
-  <h1>Join Our Team</h1>
-  <p class="subtitle">Tell us a bit about yourself and the role you're interested in.</p>
-  <form action="#" method="post">
-    <div class="form-group">
-      <label for="name">Full Name</label>
-      <input type="text" id="name" name="name" placeholder="Jane Doe" required>
-    </div>
-    <div class="form-group">
-      <label for="email">Email Address</label>
-      <input type="email" id="email" name="email" placeholder="jane.doe@example.com" required>
-    </div>
-    <div class="form-group">
-      <label for="position">Position</label>
-      <select id="position" name="position" required>
-        <option value="" disabled selected>Select a position</option>
-        <option value="frontend">Frontend Developer</option>
-        <option value="backend">Backend Developer</option>
-        <option value="fullstack">Full-Stack Developer</option>
-        <option value="designer">UI/UX Designer</option>
-      </select>
-    </div>
-    <fieldset class="radio-group">
-      <legend>Availability</legend>
-      <div class="radio-option">
-        <input type="radio" id="full-time" name="availability" value="full-time" required>
-        <label for="full-time">Full-Time</label>
-      </div>
-      <div class="radio-option">
-        <input type="radio" id="part-time" name="availability" value="part-time">
-        <label for="part-time">Part-Time</label>
-      </div>
-      <div class="radio-option">
-        <input type="radio" id="freelance" name="availability" value="freelance">
-        <label for="freelance">Freelance / Contract</label>
-      </div>
-    </fieldset>
-    <div class="form-group">
-      <label for="message">Why do you want to work with us?</label>
-      <textarea id="message" name="message" rows="4" placeholder="Share your experience or what excites you about this role..." required>&lt;/textarea&gt;
-    </div>
-
-      <button type="submit">Submit Application</button>
-    </form>
-  </div>
+<div class="color-grid">
+  <div class="color-box color1"></div>
+  <div class="color-box color2"></div>
+  <div class="color-box color3"></div>
+  <div class="color-box color4"></div>
+  <div class="color-box color5"></div>
+</div>
             </textarea>
 
             <!-- Código CSS inicial do flyer -->
             <textarea id="css-editor" class="code-editor is-hidden" spellcheck="false" wrap="soft" aria-label="Código CSS">
+* {box-sizing: border-box;}
 
+body {background-color: #f4f4f4;
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;}
+
+.color-grid {display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 16px;}
+
+.color-box {width: 120px;
+            height: 120px;
+            min-width: 80px;
+            min-height: 80px;
+            flex: 0 0 auto;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(15, 23, 42, 0.12);}
+
+.color1 {background-color: #ff6b6b; /* Hex */}
+
+.color2 {background-color: rgb(78, 205, 196); /* RGB */}
+
+.color3 {background-color: cornflowerblue; /* Named color */}
+
+.color4 {background-color: hsl(42, 95%, 58%); /* HSL */}
+
+.color5 {background-color: rgba(139, 92, 246, 0.9); /* Extra format */}
             </textarea>
           </div>
         </div>
