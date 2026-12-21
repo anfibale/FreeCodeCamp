@@ -25,13 +25,7 @@ body.dark-mode {
   --shadow: 0 4px 6px -1px rgb(0 0 0 / .4);
 }
 
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 body {
   min-height: 100vh;
@@ -44,13 +38,9 @@ body {
 }
 
 /* ==========================================================================
-   HEADER
+   HEADER E BREADCRUMB
    ========================================================================== */
-.header,
-.footer {
-  background: var(--card);
-  border-color: var(--border);
-}
+.header, .footer { background: var(--card); border-color: var(--border); }
 
 .header {
   display: flex;
@@ -63,16 +53,9 @@ body {
   box-shadow: var(--shadow);
 }
 
-.header-left,
-.fcc-logo,
-.header-actions,
-.back-btn,
-.theme-btn {
-  display: flex;
-  align-items: center;
-}
-
+.header-left, .fcc-logo, .header-actions, .back-btn, .theme-btn { display: flex; align-items: center; }
 .header-left { min-width: 0; }
+
 .fcc-logo {
   gap: .35rem;
   color: var(--heading);
@@ -93,13 +76,9 @@ body {
   white-space: nowrap;
 }
 
-.header-actions {
-  gap: .65rem;
-  margin-left: auto;
-}
+.header-actions { gap: .65rem; margin-left: auto; }
 
-.back-btn,
-.theme-btn {
+.back-btn, .theme-btn {
   width: 150px;
   height: 40px;
   justify-content: center;
@@ -114,12 +93,13 @@ body {
   text-decoration: none;
   cursor: pointer;
 }
+.back-btn:hover, .theme-btn:hover { border-color: var(--accent); }
 
-.back-btn:hover,
-.theme-btn:hover { border-color: var(--accent); }
+.breadcrumb-bar { width: 100%; padding: .45rem 2rem; }
+.breadcrumb-bar .header-context { margin: 0; padding: 0; border: 0; font-size: .875rem; }
 
 /* ==========================================================================
-   CONTEÚDO PRINCIPAL
+   CONTEÚDO PRINCIPAL E NAVEGAÇÃO DE PROJETO
    ========================================================================== */
 .container {
   width: 100%;
@@ -131,7 +111,6 @@ body {
   margin: 3rem auto;
   padding: 0 1.5rem;
 }
-
 .container.editor-preview-container { max-width: min(1320px, 96vw); }
 
 .editor-preview-card {
@@ -146,19 +125,12 @@ body {
   text-align: left;
 }
 
-.project-header,
-.project-title-group,
-.project-header-badges {
+.project-header, .project-title-group, .project-header-badges {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
 }
-
-.project-header {
-  justify-content: center;
-  gap: 1rem;
-  margin-bottom: 1rem;
-}
+.project-header { justify-content: center; gap: 1rem; margin-bottom: 1rem; }
 
 .project-title-group {
   width: 100%;
@@ -167,61 +139,23 @@ body {
   gap: .65rem;
   text-align: center;
 }
-.project-header-badges {
-  justify-content: center;
-  gap: .5rem;
-}
-.project-title-group h2 {
-  color: var(--heading);
-  font-size: 1.25rem;
-  text-align: center;
-}
+.project-title-group h2 { color: var(--heading); font-size: 1.25rem; text-align: center; }
+.project-header-badges { justify-content: center; gap: .5rem; }
 
 .project-navigation {
-  display: flex;
-  gap: .65rem;
-  justify-content: space-between;
   position: absolute;
   top: 1.5rem;
   left: 1.5rem;
   right: 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  gap: .65rem;
 }
-
-.project-navigation .back-btn {
-  width: auto;
-  flex: 0 0 auto;
-}
-
-.project-navigation .back-btn:disabled {
-  cursor: not-allowed;
-  opacity: .5;
-  visibility: hidden;
-}
-
-.editor-preview-grid {
-  width: 100%;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1rem;
-  align-items: start;
-}
-
-.editor-preview-pane,
-.editor-wrapper,
-.code-editor {
-  min-width: 0;
-  max-width: 100%;
-}
-
-.editor-preview-pane { display: flex; flex-direction: column; }
-.pane-label {
-  color: var(--muted);
-  font-size: .8rem;
-  font-weight: 600;
-}
+.project-navigation .back-btn { width: auto; flex: 0 0 auto; }
+.project-navigation .back-btn:disabled { cursor: not-allowed; opacity: .5; visibility: hidden; }
 
 /* ==========================================================================
-   BARRA SUPERIOR (LABEL | BOTÕES AO CENTRO | PREVIEW)
+   BARRA SUPERIOR (LABEL | TABS | PREVIEW À DIREITA)
    ========================================================================== */
 .editor-toolbar {
   display: grid;
@@ -232,12 +166,8 @@ body {
   margin-bottom: .45rem;
 }
 
-.editor-mode-label {
-  grid-column: 1;
-  grid-row: 1;
-  justify-self: start;
-}
-
+/* .editor-tabs ocupa 1 / -1 para centrar e o translateX aplica o ajuste fino para a esquerda */
+.editor-mode-label { grid-column: 1; grid-row: 1; justify-self: start; }
 .editor-tabs {
   grid-column: 1 / -1;
   grid-row: 1;
@@ -246,13 +176,11 @@ body {
   align-items: center;
   gap: .35rem;
   z-index: 1;
+  transform: translateX(-4.5rem);
 }
+.preview-label { grid-column: 2; grid-row: 1; justify-self: start; }
 
-.preview-label {
-  grid-column: 2;
-  grid-row: 1;
-  justify-self: start;
-}
+.pane-label { color: var(--muted); font-size: .8rem; font-weight: 600; }
 
 .editor-tab {
   padding: .35rem .9rem;
@@ -265,25 +193,23 @@ body {
   cursor: pointer;
   transition: background-color .2s ease, color .2s ease, border-color .2s ease;
 }
-
-.editor-tab:hover {
-  color: var(--heading);
-  border-color: var(--accent);
-}
-
-.editor-tab.active {
-  background: var(--sidebar);
-  color: var(--heading);
-  border-color: var(--accent);
-}
-
-.code-editor.is-hidden {
-  display: none;
-}
+.editor-tab:hover { color: var(--heading); border-color: var(--accent); }
+.editor-tab.active { background: var(--sidebar); color: var(--heading); border-color: var(--accent); }
 
 /* ==========================================================================
    EDITOR E PRÉ-VISUALIZAÇÃO
    ========================================================================== */
+.editor-preview-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  align-items: start;
+}
+
+.editor-preview-pane, .editor-wrapper, .code-editor { min-width: 0; max-width: 100%; }
+.editor-preview-pane { display: flex; flex-direction: column; }
+
 .editor-wrapper {
   min-height: 460px;
   display: flex;
@@ -295,24 +221,25 @@ body {
 }
 
 .code-editor {
+  flex: 1;
   width: 100%;
   min-height: 460px;
   padding: .9rem;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: .9rem;
-  line-height: 1.5;
-  flex: 1;
   border: 0;
   background: var(--sidebar);
   color: var(--heading);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: .9rem;
+  line-height: 1.5;
   resize: none;
   overflow: hidden;
   white-space: pre-wrap;
   overflow-wrap: break-word;
   field-sizing: content;
 }
+.code-editor.is-hidden { display: none; }
 
-/* A calha estreita acompanha a numeração produzida para as linhas visuais. */
+/* Calha estreita alinhada à altura das linhas visuais do editor */
 .html-line-numbers {
   flex: 0 0 1.5rem;
   padding: .9rem .25rem .9rem 0;
@@ -337,7 +264,7 @@ body {
 }
 
 /* ==========================================================================
-   BADGES E BREADCRUMB
+   BADGES
    ========================================================================== */
 .project-badge {
   display: inline-flex;
@@ -350,27 +277,18 @@ body {
   line-height: 1.2;
   white-space: nowrap;
 }
-
 .project-badge--workshop { border-color: rgb(56 189 248 / .42); background: rgb(14 165 233 / .16); color: #38bdf8; }
 .project-badge--lab { border-color: rgb(52 211 153 / .42); background: rgb(16 185 129 / .14); color: #34d399; }
 .project-badge--done { border-color: rgb(16 185 129 / .42); background: rgb(16 185 129 / .14); color: #fff; }
 .project-badge--wip { border-color: rgb(251 191 36 / .42); background: rgb(245 158 11 / .16); color: #fff; }
 
-.breadcrumb-bar { width: 100%; padding: .45rem 2rem; }
-.breadcrumb-bar .header-context { margin: 0; padding: 0; border: 0; font-size: .875rem; }
-
 /* ==========================================================================
    FOOTER E RESPONSIVO
    ========================================================================== */
-.footer {
-  padding: 1.5rem;
-  border-top: 1px solid var(--border);
-  color: var(--muted);
-  text-align: center;
-}
-
+.footer { padding: 1.5rem; border-top: 1px solid var(--border); color: var(--muted); text-align: center; }
 #contact { padding: 1rem 2rem; }
 .social-links { display: flex; flex-wrap: wrap; justify-content: center; gap: .9rem; margin-top: 1.25rem; }
+
 .social-link {
   display: inline-flex;
   align-items: center;
@@ -390,37 +308,25 @@ body {
   .editor-preview-grid { grid-template-columns: 1fr; }
   .editor-toolbar {
     grid-template-columns: 1fr auto;
-    grid-template-areas:
-      "tabs tabs"
-      "editor preview";
+    grid-template-areas: "tabs tabs" "editor preview";
   }
   .editor-tabs {
     grid-area: tabs;
     grid-column: auto;
     grid-row: auto;
     justify-self: center;
+    transform: none;
   }
-  .editor-mode-label {
-    grid-area: editor;
-    grid-column: auto;
-    grid-row: auto;
-  }
-  .preview-label {
-    grid-area: preview;
-    grid-column: auto;
-    grid-row: auto;
-    justify-self: end;
-  }
+  .editor-mode-label { grid-area: editor; grid-column: auto; grid-row: auto; }
+  .preview-label { grid-area: preview; grid-column: auto; grid-row: auto; justify-self: end; }
 }
+
 @media (max-width: 720px) {
   .header-context { display: none; }
   .breadcrumb-bar .header-context { display: block; }
-  .project-navigation {
-    position: static;
-    margin-bottom: 1rem;
-    justify-content: space-between;
-  }
+  .project-navigation { position: static; margin-bottom: 1rem; justify-content: space-between; }
 }
+
 @media (max-width: 600px) {
   .header-actions { width: 100%; justify-content: space-between; }
   .back-btn, .theme-btn { width: auto; flex: 1; }
