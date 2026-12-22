@@ -76,48 +76,226 @@
 
             <!-- Código HTML inicial do flyer -->
             <textarea id="html-editor" class="code-editor" spellcheck="false" wrap="soft" aria-label="Código HTML">
-<div class="color-grid">
-  <div class="color-box color1"></div>
-  <div class="color-box color2"></div>
-  <div class="color-box color3"></div>
-  <div class="color-box color4"></div>
-  <div class="color-box color5"></div>
-</div>
+<main class="schedule-shell">
+    <table>
+      <caption>Weekly Meeting Availability Schedule</caption>
+      <thead>
+        <tr>
+          <th scope="col" aria-label="Time slot"></th>
+          <th scope="col">Monday</th>
+          <th scope="col">Tuesday</th>
+          <th scope="col">Wednesday</th>
+          <th scope="col">Thursday</th>
+          <th scope="col">Friday</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="sharp">
+          <th class="time" scope="row">09:00</th>
+          <td class="available-0" aria-label="0 available"></td>
+          <td class="available-2" aria-label="2 available"></td>
+          <td class="available-4" aria-label="4 available"></td>
+          <td class="available-1" aria-label="1 available"></td>
+          <td class="available-3" aria-label="3 available"></td>
+        </tr>
+        <tr class="half">
+          <th class="time" scope="row">09:30</th>
+          <td class="available-1" aria-label="1 available"></td>
+          <td class="available-3" aria-label="3 available"></td>
+          <td class="available-5" aria-label="5+ available"></td>
+          <td class="available-2" aria-label="2 available"></td>
+          <td class="available-4" aria-label="4 available"></td>
+        </tr>
+        <tr class="sharp">
+          <th class="time" scope="row">10:00</th>
+          <td class="available-3" aria-label="3 available"></td>
+          <td class="available-5" aria-label="5+ available"></td>
+          <td class="available-2" aria-label="2 available"></td>
+          <td class="available-4" aria-label="4 available"></td>
+          <td class="available-1" aria-label="1 available"></td>
+        </tr>
+        <tr class="half">
+          <th class="time" scope="row">10:30</th>
+          <td class="available-2" aria-label="2 available"></td>
+          <td class="available-4" aria-label="4 available"></td>
+          <td class="available-1" aria-label="1 available"></td>
+          <td class="available-3" aria-label="3 available"></td>
+          <td class="available-0" aria-label="0 available"></td>
+        </tr>
+        <tr class="sharp">
+          <th class="time" scope="row">11:00</th>
+          <td class="available-4" aria-label="4 available"></td>
+          <td class="available-1" aria-label="1 available"></td>
+          <td class="available-3" aria-label="3 available"></td>
+          <td class="available-5" aria-label="5+ available"></td>
+          <td class="available-2" aria-label="2 available"></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div id="legend">
+      <span>Availability</span>
+      <div id="legend-gradient"></div>
+    </div>
+  </main>
             </textarea>
 
             <!-- Código CSS inicial do flyer -->
             <textarea id="css-editor" class="code-editor is-hidden" spellcheck="false" wrap="soft" aria-label="Código CSS">
-* {box-sizing: border-box;}
+/* Variáveis globais de cores e bordas (Testes 13-18, 25-26) */
+:root {
+  --color0: #eef2f6;
+  --color1: #c7d9ec;
+  --color2: #93bce3;
+  --color3: #5b9ad5;
+  --color4: #2d72b5;
+  --color5: #12457a;
+  --solid-border: 2px solid #1e293b;
+  --dashed-border: 2px dashed #64748b;
+}
 
-body {background-color: #f4f4f4;
-      margin: 0;
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      padding: 24px;}
+/* Reset básico de box-sizing */
+* {
+  box-sizing: border-box;
+}
 
-.color-grid {display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 16px;}
+/* Estilo base da página */
+body {
+  margin: 0;
+  padding: 2rem;
+  font-family: "Inter", "Segoe UI", system-ui, sans-serif;
+  background-color: #f8fafc;
+  color: #0f172a;
+}
 
-.color-box {width: 120px;
-            height: 120px;
-            min-width: 80px;
-            min-height: 80px;
-            flex: 0 0 auto;
-            border-radius: 12px;
-            box-shadow: 0 8px 20px rgba(15, 23, 42, 0.12);}
+/* Contentor centrado da tabela */
+.schedule-shell {
+  max-width: 860px;
+  margin: 0 auto;
+}
 
-.color1 {background-color: #ff6b6b; /* Hex */}
+/* Estrutura principal da tabela */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: #ffffff;
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+}
 
-.color2 {background-color: rgb(78, 205, 196); /* RGB */}
+/* Legenda da tabela */
+caption {
+  caption-side: top;
+  text-align: left;
+  font-size: 1.35rem;
+  font-weight: 700;
+  margin-bottom: 0.85rem;
+  color: #0f172a;
+}
 
-.color3 {background-color: cornflowerblue; /* Named color */}
+/* Cabeçalhos dos dias da semana */
+thead th {
+  padding: 0.75rem 0.6rem;
+  background-color: #0f172a;
+  color: #f8fafc;
+  font-weight: 600;
+  border-right: 1px solid #334155;
+}
 
-.color4 {background-color: hsl(42, 95%, 58%); /* HSL */}
+/* Remove borda direita no último cabeçalho */
+thead th:last-child {
+  border-right: none;
+}
 
-.color5 {background-color: rgba(139, 92, 246, 0.9); /* Extra format */}
+/* Coluna de horários */
+th.time {
+  padding: 0.65rem 0.9rem;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  background-color: #f1f5f9;
+  color: #334155;
+  border-right: 2px solid #cbd5e1;
+  white-space: nowrap;
+}
+
+/* Dimensões base das células de dados */
+td {
+  height: 44px;
+  min-width: 96px;
+}
+
+/* Teste 27 e Teste 28: filhos diretos td de .sharp com --solid-border */
+.sharp  td {
+  border-bottom: var(--solid-border)!Important;
+}
+
+/* Teste 29 e Teste 30: filhos diretos td de .half com --dashed-border */
+.half  td {
+  border-bottom: var(--dashed-border);
+}
+
+/* Teste 19: fundo para disponibilidade 0 */
+.available-0 {
+  background-color: var(--color0);
+}
+
+/* Teste 20: fundo para disponibilidade 1 */
+.available-1 {
+  background-color: var(--color1);
+}
+
+/* Teste 21: fundo para disponibilidade 2 */
+.available-2 {
+  background-color: var(--color2);
+}
+
+/* Teste 22: fundo para disponibilidade 3 */
+.available-3 {
+  background-color: var(--color3);
+}
+
+/* Teste 23: fundo para disponibilidade 4 */
+.available-4 {
+  background-color: var(--color4);
+}
+
+/* Teste 24: fundo para disponibilidade 5+ */
+.available-5 {
+  background-color: var(--color5);
+}
+
+/* Contentor da legenda */
+#legend {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1.1rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+/* Barra de gradiente com transições duras em percentagens inteiras (Testes 34-35) */
+#legend-gradient {
+  flex: 1;
+  max-width: 340px;
+  height: 20px;
+  border: 1px solid #0f172a;
+  border-radius: 4px;
+  background-image: linear-gradient(
+    90deg,
+    var(--color0) 0%,
+    var(--color0) 16%,
+    var(--color1) 16%,
+    var(--color1) 33%,
+    var(--color2) 33%,
+    var(--color2) 50%,
+    var(--color3) 50%,
+    var(--color3) 66%,
+    var(--color4) 66%,
+    var(--color4) 83%,
+    var(--color5) 83%,
+    var(--color5) 100%
+  );
+}
             </textarea>
           </div>
         </div>

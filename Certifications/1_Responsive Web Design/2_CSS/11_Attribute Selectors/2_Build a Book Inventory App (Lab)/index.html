@@ -76,48 +76,196 @@
 
             <!-- Código HTML inicial do flyer -->
             <textarea id="html-editor" class="code-editor" spellcheck="false" wrap="soft" aria-label="Código HTML">
-<div class="color-grid">
-  <div class="color-box color1"></div>
-  <div class="color-box color2"></div>
-  <div class="color-box color3"></div>
-  <div class="color-box color4"></div>
-  <div class="color-box color5"></div>
-</div>
+<h1>Book Inventory</h1>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Title</th>
+        <th>Author</th>
+        <th>Category</th>
+        <th>Status</th>
+        <th>Rate</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="read">
+        <td>The Three Musketeers</td>
+        <td>Alexandre Dumas</td>
+        <td>Historical Novel</td>
+        <td><span class="status">Read</span></td>
+        <td>
+          <span class="rate three">
+            <span></span>
+            <span></span>
+            <span></span>
+          </span>
+        </td>
+      </tr>
+      <tr class="to-read">
+        <td>The Plague</td>
+        <td>Albert Camus</td>
+        <td>Philosophical Novel</td>
+        <td><span class="status">To Read</span></td>
+        <td>
+          <span class="rate">
+            <span></span>
+            <span></span>
+            <span></span>
+          </span>
+        </td>
+      </tr>
+      <tr class="read">
+        <td>The Metamorphosis</td>
+        <td>Franz Kafka</td>
+        <td>Novella</td>
+        <td><span class="status">Read</span></td>
+        <td>
+          <span class="rate one">
+            <span></span>
+            <span></span>
+            <span></span>
+          </span>
+        </td>
+      </tr>
+      <tr class="read">
+        <td>Dead Souls</td>
+        <td>Nikolai Gogol</td>
+        <td>Picaresque</td>
+        <td><span class="status">Read</span></td>
+        <td>
+          <span class="rate two">
+            <span></span>
+            <span></span>
+            <span></span>
+          </span>
+        </td>
+      </tr>
+      <tr class="in-progress">
+        <td>Lord of the Flies</td>
+        <td>William Golding</td>
+        <td>Allegorical Novel</td>
+        <td><span class="status">In Progress</span></td>
+        <td>
+          <span class="rate">
+            <span></span>
+            <span></span>
+            <span></span>
+          </span>
+        </td>
+      </tr>
+      <tr class="read">
+        <td>Do Androids Dream of Electric Sheep?</td>
+        <td>Philip K. Dick</td>
+        <td>Science Fiction</td>
+        <td><span class="status">Read</span></td>
+        <td>
+          <span class="rate two">
+            <span></span>
+            <span></span>
+            <span></span>
+          </span>
+        </td>
+      </tr>
+    </tbody>
+  </table>
             </textarea>
 
             <!-- Código CSS inicial do flyer -->
             <textarea id="css-editor" class="code-editor is-hidden" spellcheck="false" wrap="soft" aria-label="Código CSS">
-* {box-sizing: border-box;}
+/* Configurações Globais e Tabela */
+body {
+  font-family: sans-serif;
+  margin: 20px;
+}
 
-body {background-color: #f4f4f4;
-      margin: 0;
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      padding: 24px;}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: center;
+}
 
-.color-grid {display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 16px;}
+th, td {
+  padding: 12px 8px;
+}
 
-.color-box {width: 120px;
-            height: 120px;
-            min-width: 80px;
-            min-height: 80px;
-            flex: 0 0 auto;
-            border-radius: 12px;
-            box-shadow: 0 8px 20px rgba(15, 23, 42, 0.12);}
+thead tr {
+  background-image: linear-gradient(to bottom, #72edf2, #51adcf);
+}
 
-.color1 {background-color: #ff6b6b; /* Hex */}
+/* 1. Definir display inline-block para todos os spans */
+span {
+  display: inline-block;
+}
 
-.color2 {background-color: rgb(78, 205, 196); /* RGB */}
+/* 2. Seletores de atributo para as linhas (tr) */
+tr[class="read"] {
+  background-image: linear-gradient(to bottom, #a8ff78, #78ffd6);
+}
 
-.color3 {background-color: cornflowerblue; /* Named color */}
+tr[class="to-read"] {
+  background-image: linear-gradient(to bottom, #e0e0e0, #ffffff);
+}
 
-.color4 {background-color: hsl(42, 95%, 58%); /* HSL */}
+tr[class="in-progress"] {
+  background-image: linear-gradient(to bottom, #ffe000, #799f0c);
+}
 
-.color5 {background-color: rgba(139, 92, 246, 0.9); /* Extra format */}
+/* 3. Seletores de atributo para .status descendentes de tr com a classe correspondente */
+tr[class="to-read"] span[class="status"] {
+  border: 1px solid #d90000;
+  background-image: linear-gradient(to bottom, #ff4e50, #f9d423);
+  color: #000;
+}
+
+tr[class="read"] span[class="status"] {
+  border: 1px solid #00b0ff;
+  background-image: linear-gradient(to bottom, #00b09b, #96c93d);
+  color: #000;
+}
+
+tr[class="in-progress"] span[class="status"] {
+  border: 1px solid #e65100;
+  background-image: linear-gradient(to bottom, #f8b500, #fceabb);
+  color: #000;
+}
+
+/* 4. Propriedades de altura, largura e padding para span[class="status"] e span com classe que começa por rate */
+span[class="status"], span[class^="rate"] {
+  height: 28px;
+  width: 110px;
+  padding: 0;
+  line-height: 28px;
+  text-align: center;
+  border-radius: 15px;
+  box-sizing: border-box;
+}
+
+/* 5. Filhos diretos de elementos span com classe que começa por rate */
+span[class^="rate"] > span {
+  border: 1px solid #888;
+  border-radius: 50%;
+  margin: 0 2px;
+  height: 16px;
+  width: 16px;
+  background-color: #eee;
+  vertical-align: middle;
+}
+
+/* 6. Testes 48 e 49: Primeiro descendente dos elementos span com a palavra "one" */
+span[class~="one"] span:first-child {
+  background-image: linear-gradient(to bottom, #ffe000, #799f0c);
+}
+
+/* 7. Testes 50 e 51: Dois primeiros descendentes dos elementos span com a palavra "two" */
+span[class~="two"] span:nth-child(-n+2) {
+  background-image: linear-gradient(to bottom, #ffe000, #799f0c);
+}
+
+/* 8. Testes 52 e 53: Elementos span descendentes dos elementos span com a palavra "three" */
+span[class~="three"] span {
+  background-image: linear-gradient(to bottom, #ffe000, #799f0c);
+}
             </textarea>
           </div>
         </div>
