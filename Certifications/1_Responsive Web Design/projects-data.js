@@ -68,8 +68,8 @@ window.CERT_1_PROJECTS_DATA = [
   {"track":"2_CSS","trackOrder":2,"moduleOrder":9,"module":"Accessibility","order":1,"kind":"workshop","wip":false,"title":"Build a Quiz Webpage","folder":"1_Build a Quiz Webpage (Workshop)","path":"2_CSS/9_Accessibility/1_Build a Quiz Webpage (Workshop)"},
   {"track":"2_CSS","trackOrder":2,"moduleOrder":9,"module":"Accessibility","order":2,"kind":"lab","wip":false,"title":"Build a Tribute Page","folder":"2_Build a Tribute Page (Lab)","path":"2_CSS/9_Accessibility/2_Build a Tribute Page (Lab)"},
   //CSS -> Positioning
-  {"track":"2_CSS","trackOrder":2,"moduleOrder":10,"module":"Positioning","order":1,"kind":"workshop","wip":true,"title":"Build a Cat Painting","folder":"1_Build a Cat Painting (Workshop)","path":"2_CSS/10_Positioning/1_Build a Cat Painting (Workshop)"},
-  {"track":"2_CSS","trackOrder":2,"moduleOrder":10,"module":"Positioning","order":2,"kind":"lab","wip":true,"title":"Build a House Painting","folder":"2_Build a House Painting (Lab)","path":"2_CSS/10_Positioning/2_Build a House Painting (Lab)"},
+  {"track":"2_CSS","trackOrder":2,"moduleOrder":10,"module":"Positioning","order":1,"kind":"workshop","wip":false,"title":"Build a Cat Painting","folder":"1_Build a Cat Painting (Workshop)","path":"2_CSS/10_Positioning/1_Build a Cat Painting (Workshop)"},
+  {"track":"2_CSS","trackOrder":2,"moduleOrder":10,"module":"Positioning","order":2,"kind":"lab","wip":false,"title":"Build a House Painting","folder":"2_Build a House Painting (Lab)","path":"2_CSS/10_Positioning/2_Build a House Painting (Lab)"},
   //CSS -> Attribute Selectors
   {"track":"2_CSS","trackOrder":2,"moduleOrder":11,"module":"Attribute Selectors","order":1,"kind":"workshop","wip":true,"title":"Build a Balance Sheet","folder":"1_Build a Balance Sheet (Workshop)","path":"2_CSS/11_Attribute Selectors/1_Build a Balance Sheet (Workshop)"},
   {"track":"2_CSS","trackOrder":2,"moduleOrder":11,"module":"Attribute Selectors","order":2,"kind":"lab","wip":true,"title":"Build a Book Inventory App","folder":"2_Build a Book Inventory App (Lab)","path":"2_CSS/11_Attribute Selectors/2_Build a Book Inventory App (Lab)"},

@@ -4,8 +4,8 @@ window.Certifications = {
     "total": 67,
     "workshops": 33,
     "labs": 34,
-    "completed": 52,
-    "inProgress": 15,
+    "completed": 54,
+    "inProgress": 13,
     "hasKinds": true,
     "isComplete": false
   },
