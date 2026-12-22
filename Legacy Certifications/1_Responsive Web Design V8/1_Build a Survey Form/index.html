@@ -25,14 +25,14 @@
 
     <!-- Navegação de retorno e alternância de tema -->
     <div class="header-actions">
-      <a class="back-btn" href="../../../index.html">Voltar</a>
+      <a class="back-btn" href="../index.html">Voltar</a>
       <button id="theme-toggle" class="theme-btn" type="button" aria-label="Alternar tema">☀️ Modo Claro</button>
     </div>
   </header>
 
   <!-- O caminho é preenchido a partir do URL pelo JavaScript. -->
   <div class="breadcrumb-bar">
-    <nav class="header-context" data-breadcrumb-root="Certifications" aria-label="Caminho do projeto"></nav>
+    <nav class="header-context" data-breadcrumb-root="Legacy Certifications" aria-label="Caminho do projeto"></nav>
   </div>
 
   <!-- ==================== CONTEÚDO PRINCIPAL ==================== -->
@@ -41,7 +41,7 @@
       <!-- Navegação entre projetos (ativada/gerida por script.js) -->
       <nav class="project-navigation" aria-label="Navegação entre projetos">
         <button class="back-btn" type="button" disabled aria-disabled="true">Anterior</button>
-        <a class="back-btn" href="../2_Design a Business Card (Lab)/index.html">Próximo</a>
+        <a class="back-btn" href="../2_Build a Tribute Page/index.html">Próximo</a>
       </nav>
 
       <!-- Título e distintivos injetados dinamicamente -->
@@ -76,63 +76,23 @@
 
             <!-- Código HTML inicial do flyer -->
             <textarea id="html-editor" class="code-editor" spellcheck="false" wrap="soft" aria-label="Código HTML">
-<div class="menu">
-  <main>
-    <h1>CAMPER CAFE</h1>
-    <p class="established">Est. 2020</p>
-    <hr>
-    <section>
-      <h2>Coffee</h2>
-      <img src="https://cdn.freecodecamp.org/curriculum/css-cafe/coffee.jpg" alt="coffee icon"/>
-      <article class="item">
-        <p class="flavor">French Vanilla</p><p class="price">3.00</p>
-      </article>
-      <article class="item">
-        <p class="flavor">Caramel Macchiato</p><p class="price">3.75</p>
-      </article>
-      <article class="item">
-        <p class="flavor">Pumpkin Spice</p><p class="price">3.50</p>
-      </article>
-      <article class="item">
-        <p class="flavor">Hazelnut</p><p class="price">4.00</p>
-      </article>
-      <article class="item">
-        <p class="flavor">Mocha</p><p class="price">4.50</p>
-      </article>
-    </section>
-    <section>
-      <h2>Desserts</h2>
-      <img src="https://cdn.freecodecamp.org/curriculum/css-cafe/pie.jpg" alt="pie icon"/>
-      <article class="item">
-        <p class="dessert">Donut</p><p class="price">1.50</p>
-      </article>
-      <article class="item">
-        <p class="dessert">Cherry Pie</p><p class="price">2.75</p>
-      </article>
-      <article class="item">
-        <p class="dessert">Cheesecake</p><p class="price">3.00</p>
-      </article>
-      <article class="item">
-        <p class="dessert">Cinnamon Roll</p><p class="price">2.50</p>
-      </article>
-    </section>
-  </main>
-  <hr class="bottom-line">
-  <footer>
-    <address>
-      <p>
-        <a href="https://www.freecodecamp.org" target="_blank">Visit our website</a>
-      </p>
-      <p class="address">123 Free Code Camp Drive</p>
-    </address>
-  </footer>
-</div>
+<h1 id="title">freeCodeCamp Survey Form</h1><p id="description">Thank you for taking the time to help us improve the platform.</p>
+<form id="survey-form">
+<label id="name-label" for="name">Name</label><input id="name" name="name" type="text" placeholder="Enter your name" required>
+<label id="email-label" for="email">Email</label><input id="email" name="email" type="email" placeholder="Enter your email" required>
+<label id="number-label" for="number">Age</label><input id="number" name="age" type="number" min="10" max="99" placeholder="Age">
+<label for="dropdown">Which option best describes your current role?</label><select id="dropdown" name="role"><option value="student">Student</option><option value="professional">Professional</option></select>
+<p>Would you recommend freeCodeCamp to a friend?</p><label><input name="recommend" value="definitely" type="radio">Definitely</label><label><input name="recommend" value="maybe" type="radio">Maybe</label>
+<label for="feature">What is your favorite feature?</label><select id="feature" name="feature"><option value="challenges">Challenges</option><option value="projects">Projects</option></select>
+<p>What would you like to see improved?</p><label><input name="improve" value="html" type="checkbox">HTML and CSS</label><label><input name="improve" value="javascript" type="checkbox">JavaScript</label>
+<label for="comments">Any comments or suggestions?</label><textarea id="comments" name="comments" placeholder="Enter your comments">&lt;/textarea&gt;
+<button id="submit" type="submit">Submit</button>
+</form>
             </textarea>
 
             <!-- Código CSS inicial do flyer -->
             <textarea id="css-editor" class="code-editor is-hidden" spellcheck="false" wrap="soft" aria-label="Código CSS">
 body {
-  background-image: url(https://cdn.freecodecamp.org/curriculum/css-cafe/beans.jpg);
   font-family: sans-serif;
   padding: 20px;
 }

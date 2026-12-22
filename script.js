@@ -26,12 +26,16 @@ const categories = [
 // Referências DOM, estado em memória e índices de métricas/pesquisa.
 const dom = {
   sections: document.getElementById("sections-container"),
+  // [PESQUISA] Input principal da barra de pesquisa.
   search: document.getElementById("search-input"),
+  // [PESQUISA] Botão para expandir/recolher todos os resultados da pesquisa.
   toggle: document.getElementById("project-search-toggle"),
+  // [PESQUISA] Contentor dropdown onde são desenhadas as correspondências.
   results: document.getElementById("project-search-results"),
   theme: document.getElementById("theme-toggle"),
   tabs: [...document.querySelectorAll(".tab-btn")]
 };
+// [PESQUISA] `showAllResults` controla se o dropdown fica aberto sem texto; `searchRecords` guarda os itens pesquisáveis (atualmente vazio).
 let activeFilter = "all", showAllResults = false, dataLoaded = false, dataError = false;
 const searchRecords = [], metricsMap = new Map();
 
@@ -82,11 +86,12 @@ async function loadAllProjectData() {
     indexMetricsDictionary(legacy, "legacy");
   } catch (err) { dataError = true; console.error(err); }
   dataLoaded = true;
+  // [PESQUISA] Revalida o dropdown assim que os dados terminam de carregar.
   renderSearchResults(dom.search.value);
   render();
 }
 
-// Dropdown de pesquisa (filtrado ou expandido).
+// [PESQUISA] Dropdown de pesquisa (filtrado ou expandido).
 function renderSearchResults(query) {
   const q = query.toLowerCase().trim(), show = showAllResults || q.length > 0;
   const label = showAllResults ? "Fechar lista de projetos" : "Mostrar todos os projetos";
@@ -96,6 +101,7 @@ function renderSearchResults(query) {
   dom.toggle.title = label;
   dom.toggle.classList.toggle("search-toggle--expanded", showAllResults);
   if (!show) return dom.results.replaceChildren(), dom.results.classList.add("hidden"), 0;
+  // Filtra `searchRecords` pelo termo atual (ou devolve tudo quando expandido).
   const matches = searchRecords.filter((r) => !q || r.searchText.includes(q));
   const status = !dataLoaded ? "A carregar dados..." : !matches.length ? "Pesquisa individual indisponível (projects-data.js contém apenas resumos por secção)." : null;
   dom.results.replaceChildren(
@@ -140,7 +146,9 @@ function render() {
 }
 
 // Eventos de pesquisa, filtros e tema escuro/claro.
+// [PESQUISA] Filtra em tempo real conforme o utilizador escreve.
 dom.search.addEventListener("input", () => { showAllResults = false; renderSearchResults(dom.search.value); });
+// [PESQUISA] Alterna entre mostrar todos os projetos e fechar o dropdown.
 dom.toggle.addEventListener("click", () => { showAllResults = !showAllResults; if (showAllResults) dom.search.value = ""; renderSearchResults(dom.search.value); });
 dom.tabs.forEach((btn) => btn.addEventListener("click", () => { dom.tabs.forEach((b) => b.classList.toggle("active", b === btn)); activeFilter = btn.dataset.filter; render(); }));
 const syncTheme = () => { const dark = document.body.classList.toggle("dark-mode", localStorage.getItem(STORAGE.theme) !== "light"); dom.theme.textContent = dark ? "☀️ Modo Claro" : "🌙 Modo Escuro"; };
@@ -148,4 +156,5 @@ if (!localStorage.getItem(STORAGE.theme)) localStorage.setItem(STORAGE.theme, "d
 dom.theme.addEventListener("click", () => { localStorage.setItem(STORAGE.theme, document.body.classList.contains("dark-mode") ? "light" : "dark"); syncTheme(); });
 
 // Arranque inicial.
+// [PESQUISA] Inicializa o estado visual do dropdown com o valor atual do input.
 syncTheme(); render(); renderSearchResults(dom.search.value); loadAllProjectData();

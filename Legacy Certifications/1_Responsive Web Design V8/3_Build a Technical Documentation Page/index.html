@@ -3,11 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Build a Technical Documentation Page - Em desenvolvimento</title>
-  <link rel="stylesheet" href="styles.css" />
+  <title>Build a Technical Documentation Page</title>
+
+  <!-- Estilos globais do portfólio e estilos específicos da página -->
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body class="dark-mode">
+  <!-- ==================== CABEÇALHO ==================== -->
   <header class="header">
+    <!-- Marca e contexto da certificação ativa -->
     <div class="header-left">
       <div class="fcc-logo" aria-label="freeCodeCamp">
         <span>freeCodeCamp</span>
@@ -15,47 +20,572 @@
           <path d="M13.5.67s.74 2.65.74 4.8c0 2.06-1.35 3.73-3.41 3.73-2.07 0-3.63-1.67-3.63-3.73l.03-.36C5.21 7.51 4 10.62 4 14c0 4.42 3.58 8 8 8s8-3.58 8-8C20 8.61 17.41 3.8 13.5.67zM11.71 19c-1.78 0-3.22-1.4-3.22-3.14 0-1.62 1.05-2.76 2.81-3.12 1.77-.36 3.6-1.21 4.62-2.58.39 1.29.59 2.65.59 4.04 0 2.65-2.15 4.8-4.8 4.8z"/>
         </svg>
       </div>
-      <nav class="header-context">Responsive Web Design V8 / Build a Technical Documentation Page</nav>
+      <nav class="header-context" aria-label="Certificação atual">Responsive Web Design</nav>
     </div>
+
+    <!-- Navegação de retorno e alternância de tema -->
     <div class="header-actions">
       <a class="back-btn" href="../index.html">Voltar</a>
-      <button id="theme-toggle" class="theme-btn" type="button">☀️ Modo Claro</button>
+      <button id="theme-toggle" class="theme-btn" type="button" aria-label="Alternar tema">☀️ Modo Claro</button>
     </div>
   </header>
 
-  <main class="container">
-    <section class="wip-card">
-      <span class="wip-badge">Em desenvolvimento</span>
-      <h1 class="wip-title">Build a Technical Documentation Page</h1>
-      <p class="wip-text">Este projeto encontra-se em desenvolvimento.</p>
+  <!-- O caminho é preenchido a partir do URL pelo JavaScript. -->
+  <div class="breadcrumb-bar">
+    <nav class="header-context" data-breadcrumb-root="Legacy Certifications" aria-label="Caminho do projeto"></nav>
+  </div>
+
+  <!-- ==================== CONTEÚDO PRINCIPAL ==================== -->
+  <main class="container editor-preview-container">
+    <section class="editor-preview-card">
+      <!-- Navegação entre projetos (ativada/gerida por script.js) -->
+      <nav class="project-navigation" aria-label="Navegação entre projetos">
+        <a class="back-btn" href="../2_Build a Tribute Page/index.html">Anterior</a>
+        <a class="back-btn" href="../4_Build a Product Landing Page/index.html">Próximo</a>
+      </nav>
+
+      <!-- Título e distintivos injetados dinamicamente -->
+      <div class="project-header">
+        <div class="project-title-group">
+          <h2></h2>
+          <span class="project-header-badges"></span>
+        </div>
+      </div>
+
+      <!-- Barra de separadores (HTML / CSS) e rótulo do preview -->
+      <div class="editor-toolbar" role="tablist" aria-label="Controlos do editor e pré-visualização">
+        <span id="editor-mode-label" class="pane-label editor-mode-label">Editor (HTML)</span>
+
+        <div class="editor-tabs" aria-label="Selecionar editor de código">
+          <button id="tab-html" class="editor-tab active" type="button" role="tab" aria-selected="true" aria-controls="html-editor">
+            HTML
+          </button>
+          <button id="tab-css" class="editor-tab" type="button" role="tab" aria-selected="false" aria-controls="css-editor">
+            CSS
+          </button>
+        </div>
+
+        <span class="pane-label preview-label">Preview</span>
+      </div>
+
+      <!-- Grelha dividida: editores de código à esquerda, iframe isolado à direita -->
+      <div class="editor-preview-grid">
+        <div class="editor-preview-pane">
+          <div class="editor-wrapper">
+            <div id="html-line-numbers" class="html-line-numbers" aria-hidden="true"></div>
+
+            <!-- Código HTML inicial do flyer -->
+            <textarea id="html-editor" class="code-editor" spellcheck="false" wrap="soft" aria-label="Código HTML">
+<header class="top-brand-bar">
+      <div class="fcc-logo" aria-label="freeCodeCamp">
+        <span>freeCodeCamp</span>
+        <svg class="fcc-flame" viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true">
+          <path d="M13.5.67s.74 2.65.74 4.8c0 2.06-1.35 3.73-3.41 3.73-2.07 0-3.63-1.67-3.63-3.73l.03-.36C5.21 7.51 4 10.62 4 14c0 4.42 3.58 8 8 8s8-3.58 8-8C20 8.61 17.41 3.8 13.5.67zM11.71 19c-1.78 0-3.22-1.4-3.22-3.14 0-1.62 1.05-2.76 2.81-3.12 1.77-.36 3.6-1.21 4.62-2.58.39 1.29.59 2.65.59 4.04 0 2.65-2.15 4.8-4.8 4.8z" />
+        </svg>
+      </div>
+    </header>
+
+    <nav id="navbar">
+      <header>JS Guia Técnico</header>
+      <a class="nav-link" href="#Introdução">Introdução</a>
+      <a class="nav-link" href="#Sintaxe_Básica">Sintaxe Básica</a>
+      <a class="nav-link" href="#Variáveis_e_Constantes">Variáveis e Constantes</a>
+      <a class="nav-link" href="#Funções_e_Escopo">Funções e Escopo</a>
+      <a class="nav-link" href="#Manipulação_de_DOM">Manipulação de DOM</a>
+      <a class="nav-link" href="#Desenvolvedor_do_Projeto">Desenvolvedor do Projeto</a>
+    </nav>
+
+    <main id="main-doc">
+
+      <!-- Section 1: Introdução -->
+      <section class="main-section" id="Introdução">
+        <header>Introdução</header>
+        <p>JavaScript é uma linguagem de programação interpretada, estruturada e de alto nível com tipagem dinâmica fraca e multiparadigma. Juntamente com HTML e CSS, o JavaScript é uma das três principais tecnologias da World Wide Web.</p>
+        <p>A linguagem permite criar páginas web interativas, processar dados no lado do cliente e desenvolver aplicações completas de servidor utilizando plataformas modernas de execução.</p>
+        <p>Para exibir mensagens de depuração no console do navegador, utilizamos o método incorporado <code>console.log()</code>.</p>
+      </section>
+
+      <!-- Section 2: Sintaxe Básica -->
+      <section class="main-section" id="Sintaxe_Básica">
+        <header>Sintaxe Básica</header>
+        <p>A sintaxe do JavaScript é o conjunto de regras de como os programas são estruturados. O código é composto por instruções executadas sequencialmente pelo interpretador.</p>
+        <p>As instruções em JavaScript podem ser separadas por ponto e vírgula <code>;</code> ao final de cada declaração importante.</p>
+        <pre><code><span class="comment">// Exemplo de instrução básica em JS</span>
+<span class="keyword">let</span> mensagem = <span class="string">"Olá, Mundo!"</span>;
+<span class="function">console</span>.<span class="function">log</span>(mensagem);</code></pre>
+        <p>A linguagem oferece diversos tipos de dados primitivos essenciais:</p>
+        <ul>
+          <li><code>String</code> - Para dados textuais</li>
+          <li><code>Number</code> - Para valores numéricos reais e inteiros</li>
+          <li><code>Boolean</code> - Para valores lógicos verdadeiro ou falso</li>
+          <li><code>Null</code> e <code>Undefined</code> - Para ausência de valor</li>
+        </ul>
+      </section>
+
+      <!-- Section 3: Variáveis e Constantes -->
+      <section class="main-section" id="Variáveis_e_Constantes">
+        <header>Variáveis e Constantes</header>
+        <p>No JavaScript moderno (ES6+), existem três palavras-chave principais para declarar identificadores de dados no sistema.</p>
+        <p>Recomenda-se evitar o uso da instrução clássica <code>var</code> devido aos problemas de escopo abrangente e hoisting imprevisto.</p>
+        <pre><code><span class="keyword">const</span> PI = <span class="string">3.14159</span>;
+<span class="keyword">let</span> contador = <span class="string">0</span>;
+contador += <span class="string">1</span>;</code></pre>
+        <p>Regras recomendadas para escolha do tipo de declaração:</p>
+        <ol>
+          <li>Use <code>const</code> por padrão para todos os valores que não serão reatribuídos.</li>
+          <li>Use <code>let</code> quando precisar reatribuir o valor da variável posteriormente.</li>
+        </ol>
+      </section>
+
+      <!-- Section 4: Funções e Escopo -->
+      <section class="main-section" id="Funções_e_Escopo">
+        <header>Funções e Escopo</header>
+        <p>Funções são blocos de construção fundamentais em JavaScript. Elas permitem agrupar um conjunto de instruções reutilizáveis para executar uma tarefa específica.</p>
+        <p>Sintaxes de funções incluem declarações tradicionais e as modernas <em>Arrow Functions</em> que utilizam o operador de flecha <code>=&gt;</code>.</p>
+        <pre><code><span class="comment">// Arrow Function declarada de forma sucinta</span>
+<span class="keyword">const</span> somar = (a, b) =&gt; a + b;
+<span class="function">console</span>.<span class="function">log</span>(<span class="function">somar</span>(<span class="string">5</span>, <span class="string">10</span>));</code></pre>
+      </section>
+
+      <!-- Section 5: Manipulação de DOM -->
+      <section class="main-section" id="Manipulação_de_DOM">
+        <header>Manipulação de DOM</header>
+        <p>O DOM (Document Object Model) representa a estrutura do documento HTML como uma árvore de objetos interativos.</p>
+        <p>Com métodos como <code>document.querySelector()</code>, os desenvolvedores podem capturar e alterar elementos da interface em tempo real.</p>
+        <pre><code><span class="keyword">const</span> titulo = document.<span class="function">querySelector</span>(<span class="string">'h1'</span>);
+titulo.textContent = <span class="string">'Novo Título'</span>;</code></pre>
+      </section>
+
+      <!-- Section 6: Desenvolvedor do Projeto -->
+      <section class="main-section" id="Desenvolvedor_do_Projeto">
+        <header>Desenvolvedor do Projeto</header>
+
+        <div class="dev-hero">
+          <img
+            class="avatar"
+            src="https://media.licdn.com/dms/image/v2/C4D03AQGGx6VLfbY8mA/profile-displayphoto-shrink_400_400/profile-displayphoto-shrink_400_400/0/1646511316286?e=1797465600&v=beta&t=J3skUlEybtaWgEl1K3LnMoG-Hv64C5U7xMF77A645F4"
+            alt="Foto de perfil de André Leite"
+          />
+          <div class="dev-intro">
+            <h2 class="dev-welcome">Bem-vindo!</h2>
+            <p class="dev-subtitle">
+              O meu nome é André Leite (Anfibale),<br />
+              vou contar-vos um pouco do meu trajecto profissional e ambições.
+            </p>
+          </div>
+        </div>
+
+        <p>
+          O meu percurso profissional começou na área da Eletrónica e Automação Industrial, onde passei a última década a desenvolver software para PLCs, desenhar esquemas elétricos e liderar equipas técnicas em projetos exigentes. Ao longo deste caminho, a paixão pela programação e pela resolução lógica de problemas levou-me a dar o próximo passo: mergulhar no ecossistema do desenvolvimento web.
+        </p>
+        <p>
+          Em 2026, dediquei-me intensivamente à minha requalificação tecnológica através da freeCodeCamp e da Microsoft, adquirindo competências sólidas em JavaScript, HTML/CSS (Responsive Web Design), bibliotecas de Front-End, Python e C#. Hoje, o meu objetivo é claro: integrar uma equipa dinâmica em regime remoto, onde possa contribuir como programador web, trazendo comigo o rigor técnico, a autonomia e a visão estruturada que a engenharia e a automação me proporcionaram.
+        </p>
+
+        <div class="social-links" aria-label="Redes e perfis de André Leite">
+          <a
+            class="social-link"
+            href="https://www.linkedin.com/in/TEU_PERFIL_LINKEDIN/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Perfil do LinkedIn de André Leite"
+            title="LinkedIn"
+          >
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true">
+              <path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19ZM8.34 17.34V10.67H6.12V17.34H8.34ZM7.23 9.75C8 9.75 8.48 9.24 8.48 8.61C8.47 7.97 8 7.47 7.24 7.47C6.49 7.47 6 7.97 6 8.61C6 9.24 6.47 9.75 7.22 9.75H7.23ZM17.88 17.34V13.45C17.88 11.37 16.77 10.4 15.29 10.4C14.11 10.4 13.58 11.05 13.28 11.51V10.67H11.06C11.09 11.27 11.06 17.34 11.06 17.34H13.28V13.62C13.28 13.42 13.3 13.22 13.36 13.08C13.52 12.68 13.88 12.27 14.49 12.27C15.28 12.27 15.66 12.87 15.66 13.75V17.34H17.88Z" />
+            </svg>
+            <span>LinkedIn</span>
+          </a>
+
+          <a
+            class="social-link"
+            href="https://github.com/ANFIBALE"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Perfil do GitHub ANFIBALE"
+            title="GitHub"
+          >
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2C6.475 2 2 6.475 2 12C2 16.425 4.8625 20.1625 8.8375 21.4875C9.3375 21.575 9.525 21.275 9.525 21.0125C9.525 20.775 9.5125 19.9875 9.5125 19.15C7 19.6125 6.35 18.5375 6.15 17.975C6.0375 17.6875 5.55 16.8 5.125 16.5625C4.775 16.375 4.275 15.9125 5.1125 15.9C5.9 15.8875 6.4625 16.625 6.65 16.925C7.55 18.4375 8.9875 18.0125 9.5625 17.75C9.65 17.1 9.9125 16.6625 10.2 16.4125C7.975 16.1625 5.65 15.3 5.65 11.475C5.65 10.3875 6.0375 9.4875 6.675 8.7875C6.575 8.5375 6.225 7.5125 6.775 6.1375C6.775 6.1375 7.6125 5.875 9.525 7.1625C10.325 6.9375 11.175 6.825 12.025 6.825C12.875 6.825 13.725 6.9375 14.525 7.1625C16.4375 5.8625 17.275 6.1375 17.275 6.1375C17.825 7.5125 17.475 8.5375 17.375 8.7875C18.0125 9.4875 18.4 10.375 18.4 11.475C18.4 15.3125 16.0625 16.1625 13.8375 16.4125C14.2 16.725 14.5125 17.325 14.5125 18.2625C14.5125 19.6 14.5 20.675 14.5 21.0125C14.5 21.275 14.6875 21.5875 15.1875 21.4875C19.1375 20.1625 22 16.4125 22 12C22 6.475 17.525 2 12 2Z" />
+            </svg>
+            <span>GitHub</span>
+          </a>
+
+          <a
+            class="social-link"
+            href="https://www.freecodecamp.org/ANFIBALE"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Perfil do freeCodeCamp ANFIBALE"
+            title="freeCodeCamp"
+          >
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true">
+              <path d="M13.5.67s.74 2.65.74 4.8c0 2.06-1.35 3.73-3.41 3.73-2.07 0-3.63-1.67-3.63-3.73l.03-.36C5.21 7.51 4 10.62 4 14c0 4.42 3.58 8 8 8s8-3.58 8-8C20 8.61 17.41 3.8 13.5.67zM11.71 19c-1.78 0-3.22-1.4-3.22-3.14 0-1.62 1.05-2.76 2.81-3.12 1.77-.36 3.6-1.21 4.62-2.58.39 1.29.59 2.65.59 4.04 0 2.65-2.15 4.8-4.8 4.8z" />
+            </svg>
+            <span>freeCodeCamp</span>
+          </a>
+        </div>
+      </section>
+            </textarea>
+
+            <!-- Código CSS inicial do flyer -->
+            <textarea id="css-editor" class="code-editor is-hidden" spellcheck="false" wrap="soft" aria-label="Código CSS">
+:root {
+  --bg-primary: #0b111d;
+  --bg-secondary: #1e293b;
+  --bg-sidebar: #0e1524;
+  --bg-code: #090d16;
+  --text-main: #cbd5e1;
+  --text-muted: #94a3b8;
+  --text-heading: #f8fafc;
+  --accent: #38bdf8;
+  --accent-hover: #0ea5e9;
+  --border-color: #1e293b;
+  --code-color: #f43f5e;
+  --sidebar-width: clamp(230px, 24vw, 310px);
+  --topbar-height: clamp(52px, 6vw, 60px);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background-color: var(--bg-primary);
+  color: var(--text-main);
+  line-height: 1.7;
+}
+
+body {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* Barra superior fixa centrada sobre a área principal */
+.top-brand-bar {
+  position: fixed;
+  top: 0;
+  left: var(--sidebar-width);
+  right: 0;
+  height: var(--topbar-height);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(11, 17, 29, 0.92);
+  backdrop-filter: blur(8px);
+  z-index: 120;
+}
+
+.fcc-logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  font-size: clamp(0.95rem, 1.4vw, 1.15rem);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--text-heading);
+}
+
+.fcc-flame {
+  width: clamp(18px, 2vw, 22px);
+  height: clamp(18px, 2vw, 22px);
+  flex-shrink: 0;
+  color: var(--text-heading);
+}
+
+/* Barra lateral fixa à esquerda */
+#navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: var(--sidebar-width);
+  height: 100vh;
+  background-color: var(--bg-sidebar);
+  border-right: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  z-index: 150;
+  overflow-y: auto;
+}
+
+#navbar header {
+  padding: 1.35rem 1.5rem;
+  font-size: clamp(1rem, 1.35vw, 1.2rem);
+  font-weight: 700;
+  color: var(--text-heading);
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+#navbar header::before {
+  content: '</>';
+  color: var(--accent);
+  font-family: 'Fira Code', monospace;
+  font-weight: 600;
+}
+
+.nav-link {
+  display: block;
+  padding: 0.95rem 1.5rem;
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: clamp(0.88rem, 1.05vw, 0.95rem);
+  font-weight: 400;
+  border-left: 3px solid transparent;
+  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: var(--text-heading);
+  background-color: rgba(56, 189, 248, 0.05);
+  border-left-color: var(--accent);
+}
+
+/* Conteúdo principal à direita da barra lateral */
+#main-doc {
+  margin-left: var(--sidebar-width);
+  padding: calc(var(--topbar-height) + 1.5rem) clamp(1.5rem, 4.5vw, 4rem) 3.5rem;
+  width: 100%;
+  max-width: min(1050px, calc(100% - var(--sidebar-width)));
+  flex-grow: 1;
+}
+
+.main-section {
+  margin-bottom: 3.5rem;
+  scroll-margin-top: calc(var(--topbar-height) + 1.25rem);
+}
+
+.main-section header {
+  font-size: clamp(1.45rem, 2.4vw, 1.9rem);
+  font-weight: 700;
+  color: var(--text-heading);
+  margin-bottom: 1.15rem;
+  padding-bottom: 0.55rem;
+  border-bottom: 1px solid var(--border-color);
+}
+
+p {
+  margin-bottom: 1.25rem;
+  color: var(--text-main);
+  font-size: clamp(0.95rem, 1.15vw, 1.03rem);
+}
+
+ul, ol {
+  margin: 1rem 0 1.5rem 2rem;
+  color: var(--text-main);
+}
+
+li {
+  margin-bottom: 0.6rem;
+}
+
+code {
+  font-family: 'Fira Code', monospace;
+  font-size: 0.88em;
+}
+
+p code, li code {
+  background-color: rgba(244, 63, 94, 0.14);
+  color: #fb7185;
+  padding: 0.2rem 0.5rem;
+  border-radius: 5px;
+  border: 1px solid rgba(244, 63, 94, 0.28);
+}
+
+pre {
+  background-color: var(--bg-code);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: clamp(0.9rem, 2vw, 1.25rem);
+  margin: 1.25rem 0 1.75rem 0;
+  overflow-x: auto;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+}
+
+pre code {
+  background: transparent;
+  color: #f1f5f9;
+  padding: 0;
+  border: none;
+  font-size: clamp(0.82rem, 1.05vw, 0.92rem);
+  line-height: 1.6;
+}
+
+.keyword { color: #f43f5e; }
+.function { color: #38bdf8; }
+.string { color: #4ade80; }
+.comment { color: #64748b; font-style: italic; }
+
+/* Layout estilo apresentação ao lado da foto */
+.dev-hero {
+  display: flex;
+  align-items: center;
+  gap: clamp(1.5rem, 4vw, 3.2rem);
+  margin: 1.5rem 0 1.75rem;
+}
+
+.avatar {
+  width: clamp(145px, 18vw, 190px);
+  height: clamp(145px, 18vw, 190px);
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #2563eb;
+  flex-shrink: 0;
+}
+
+.dev-intro {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.dev-welcome {
+  font-size: clamp(2rem, 3.6vw, 2.85rem);
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--text-heading);
+}
+
+.dev-subtitle {
+  margin-bottom: 0;
+  font-size: clamp(1rem, 1.35vw, 1.2rem);
+  line-height: 1.55;
+  color: var(--text-main);
+}
+
+.social-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.9rem;
+  margin-top: 1.5rem;
+  width: 100%;
+}
+
+.social-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.65rem 1.05rem;
+  border-radius: 8px;
+  background-color: var(--bg-sidebar);
+  border: 1px solid var(--border-color);
+  color: var(--text-heading);
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.social-link svg {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  color: var(--accent);
+}
+
+.social-link:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+  background-color: rgba(56, 189, 248, 0.08);
+  color: var(--accent);
+}
+
+/* Ajuste automático para ecrãs mais pequenos */
+@media (max-width: 868px) {
+  body {
+    flex-direction: column;
+  }
+
+  .top-brand-bar {
+    position: sticky;
+    top: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  #navbar {
+    position: relative;
+    width: 100%;
+    height: auto;
+    border-right: none;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  #main-doc {
+    margin-left: 0;
+    max-width: 100%;
+    padding: 1.75rem clamp(1.1rem, 4vw, 1.75rem) 3rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .dev-hero {
+    flex-direction: column;
+    text-align: center;
+    gap: 1.1rem;
+  }
+}
+            </textarea>
+          </div>
+        </div>
+
+        <!-- Pré-visualização em sandbox (sem scripts nem acesso ao DOM pai) -->
+        <div class="editor-preview-pane">
+          <div class="editor-wrapper preview-wrapper">
+            <iframe
+              id="html-preview"
+              class="html-preview"
+              title="Pré-visualização do HTML"
+              sandbox=""
+            ></iframe>
+          </div>
+        </div>
+      </div>
     </section>
   </main>
 
+  <!-- ==================== RODAPÉ ==================== -->
   <footer class="footer">
     <section id="contact">
       <h2>Vamos Conversar?</h2>
       <div class="social-links" aria-label="Redes e perfis de André Leite">
         <a class="social-link" href="https://www.linkedin.com/in/anfibale/" target="_blank" rel="noopener noreferrer" title="LinkedIn">
           <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true">
-            <path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19ZM8.34 17.34V10.67H6.12V17.34H8.34ZM7.23 9.75C8 9.75 8.48 9.24 8.48 8.61C8.47 7.97 8 7.47 7.24 7.47C6.49 7.47 6 7.97 6 8.61C6 9.24 6.47 9.75 7.22 9.75H7.23ZM17.88 17.34V13.45C17.88 11.37 16.77 10.4 15.29 10.4C14.11 10.4 13.58 11.05 13.28 11.51V10.67H11.06C11.09 11.27 11.06 17.34 11.06 17.34H13.28V13.62C13.28 13.42 13.3 13.22 13.36 13.08C13.52 12.68 13.88 12.27 14.49 12.27C15.28 12.27 15.66 12.87 15.66 13.75V17.34H17.88Z" />
+            <path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19ZM8.34 17.34V10.67H6.12V17.34H8.34ZM7.23 9.75C8 9.75 8.48 9.24 8.48 8.61C8.47 7.97 8 7.47 7.24 7.47C6.49 7.47 6 7.97 6 8.61C6 9.24 6.47 9.75 7.22 9.75H7.23ZM17.88 17.34V13.45C17.88 11.37 16.77 10.4 15.29 10.4C14.11 10.4 13.58 11.05 13.28 11.51V10.67H11.06C11.09 11.27 11.06 17.34 11.06 17.34H13.28V13.62C13.28 13.42 13.3 13.22 13.36 13.08C13.52 12.68 13.88 12.27 14.49 12.27C15.28 12.27 15.66 12.87 15.66 13.75V17.34H17.88Z"/>
           </svg>
           <span>LinkedIn</span>
         </a>
+
         <a id="profile-link" class="social-link" href="https://github.com/ANFIBALE" target="_blank" rel="noopener noreferrer" title="GitHub">
           <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true">
-            <path d="M12 2C6.475 2 2 6.475 2 12C2 16.425 4.8625 20.1625 8.8375 21.4875C9.3375 21.575 9.525 21.275 9.525 21.0125C9.525 20.775 9.5125 19.9875 9.5125 19.15C7 19.6125 6.35 18.5375 6.15 17.975C6.0375 17.6875 5.55 16.8 5.125 16.5625C4.775 16.375 4.275 15.9125 5.1125 15.9C5.9 15.8875 6.4625 16.625 6.65 16.925C7.55 18.4375 8.9875 18.0125 9.5625 17.75C9.65 17.1 9.9125 16.6625 10.2 16.4125C7.975 16.1625 5.65 15.3 5.65 11.475C5.65 10.3875 6.0375 9.4875 6.675 8.7875C6.575 8.5375 6.225 7.5125 6.775 6.1375C6.775 6.1375 7.6125 5.875 9.525 7.1625C10.325 6.9375 11.175 6.825 12.025 6.825C12.875 6.825 13.725 6.9375 14.525 7.1625C16.4375 5.8625 17.275 6.1375 17.275 6.1375C17.825 7.5125 17.475 8.5375 17.375 8.7875C18.0125 9.4875 18.4 10.375 18.4 11.475C18.4 15.3125 16.0625 16.1625 13.8375 16.4125C14.2 16.725 14.5125 17.325 14.5125 18.2625C14.5125 19.6 14.5 20.675 14.5 21.0125C14.5 21.275 14.6875 21.5875 15.1875 21.4875C19.1375 20.1625 22 16.4125 22 12C22 6.475 17.525 2 12 2Z" />
+            <path d="M12 2C6.475 2 2 6.475 2 12C2 16.425 4.8625 20.1625 8.8375 21.4875C9.3375 21.575 9.525 21.275 9.525 21.0125C9.525 20.775 9.5125 19.9875 9.5125 19.15C7 19.6125 6.35 18.5375 6.15 17.975C6.0375 17.6875 5.55 16.8 5.125 16.5625C4.775 16.375 4.275 15.9125 5.1125 15.9C5.9 15.8875 6.4625 16.625 6.65 16.925C7.55 18.4375 8.9875 18.0125 9.5625 17.75C9.65 17.1 9.9125 16.6625 10.2 16.4125C7.975 16.1625 5.65 15.3 5.65 11.475C5.65 10.3875 6.0375 9.4875 6.675 8.7875C6.575 8.5375 6.225 7.5125 6.775 6.1375C6.775 6.1375 7.6125 5.875 9.525 7.1625C10.325 6.9375 11.175 6.825 12.025 6.825C12.875 6.825 13.725 6.9375 14.525 7.1625C16.4375 5.8625 17.275 6.1375 17.275 6.1375C17.825 7.5125 17.475 8.5375 17.375 8.7875C18.0125 9.4875 18.4 10.375 18.4 11.475C18.4 15.3125 16.0625 16.1625 13.8375 16.4125C14.2 16.725 14.5125 17.325 14.5125 18.2625C14.5125 19.6 14.5 20.675 14.5 21.0125C14.5 21.275 14.6875 21.5875 15.1875 21.4875C19.1375 20.1625 22 16.4125 22 12C22 6.475 17.525 2 12 2Z"/>
           </svg>
           <span>GitHub</span>
         </a>
+
         <a class="social-link" href="https://www.freecodecamp.org/ANFIBALE" target="_blank" rel="noopener noreferrer" title="freeCodeCamp">
           <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true">
-            <path d="M13.5.67s.74 2.65.74 4.8c0 2.06-1.35 3.73-3.41 3.73-2.07 0-3.63-1.67-3.63-3.73l.03-.36C5.21 7.51 4 10.62 4 14c0 4.42 3.58 8 8 8s8-3.58 8-8C20 8.61 17.41 3.8 13.5.67zM11.71 19c-1.78 0-3.22-1.4-3.22-3.14 0-1.62 1.05-2.76 2.81-3.12 1.77-.36 3.6-1.21 4.62-2.58.39 1.29.59 2.65.59 4.04 0 2.65-2.15 4.8-4.8 4.8z" />
+            <path d="M13.5.67s.74 2.65.74 4.8c0 2.06-1.35 3.73-3.41 3.73-2.07 0-3.63-1.67-3.63-3.73l.03-.36C5.21 7.51 4 10.62 4 14c0 4.42 3.58 8 8 8s8-3.58 8-8C20 8.61 17.41 3.8 13.5.67zM11.71 19c-1.78 0-3.22-1.4-3.22-3.14 0-1.62 1.05-2.76 2.81-3.12 1.77-.36 3.6-1.21 4.62-2.58.39 1.29.59 2.65.59 4.04 0 2.65-2.15 4.8-4.8 4.8z"/>
           </svg>
           <span>freeCodeCamp</span>
         </a>
       </div>
     </section>
   </footer>
-  <script src="script.js"></script>
+
+  <!-- Scripts da aplicação -->
+  <script src="../../../projects-data.js"></script>
+  <script src="script.js" defer></script>
 </body>
 </html>

@@ -3,11 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Build a Product Landing Page - Em desenvolvimento</title>
-  <link rel="stylesheet" href="styles.css" />
+  <title>Build a Product Landing Page</title>
+
+  <!-- Estilos globais do portfólio e estilos específicos da página -->
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body class="dark-mode">
+  <!-- ==================== CABEÇALHO ==================== -->
   <header class="header">
+    <!-- Marca e contexto da certificação ativa -->
     <div class="header-left">
       <div class="fcc-logo" aria-label="freeCodeCamp">
         <span>freeCodeCamp</span>
@@ -15,47 +20,609 @@
           <path d="M13.5.67s.74 2.65.74 4.8c0 2.06-1.35 3.73-3.41 3.73-2.07 0-3.63-1.67-3.63-3.73l.03-.36C5.21 7.51 4 10.62 4 14c0 4.42 3.58 8 8 8s8-3.58 8-8C20 8.61 17.41 3.8 13.5.67zM11.71 19c-1.78 0-3.22-1.4-3.22-3.14 0-1.62 1.05-2.76 2.81-3.12 1.77-.36 3.6-1.21 4.62-2.58.39 1.29.59 2.65.59 4.04 0 2.65-2.15 4.8-4.8 4.8z"/>
         </svg>
       </div>
-      <nav class="header-context">Responsive Web Design V8 / Build a Product Landing Page</nav>
+      <nav class="header-context" aria-label="Certificação atual">Responsive Web Design</nav>
     </div>
+
+    <!-- Navegação de retorno e alternância de tema -->
     <div class="header-actions">
       <a class="back-btn" href="../index.html">Voltar</a>
-      <button id="theme-toggle" class="theme-btn" type="button">☀️ Modo Claro</button>
+      <button id="theme-toggle" class="theme-btn" type="button" aria-label="Alternar tema">☀️ Modo Claro</button>
     </div>
   </header>
 
-  <main class="container">
-    <section class="wip-card">
-      <span class="wip-badge">Em desenvolvimento</span>
-      <h1 class="wip-title">Build a Product Landing Page</h1>
-      <p class="wip-text">Este projeto encontra-se em desenvolvimento.</p>
+  <!-- O caminho é preenchido a partir do URL pelo JavaScript. -->
+  <div class="breadcrumb-bar">
+    <nav class="header-context" data-breadcrumb-root="Legacy Certifications" aria-label="Caminho do projeto"></nav>
+  </div>
+
+  <!-- ==================== CONTEÚDO PRINCIPAL ==================== -->
+  <main class="container editor-preview-container">
+    <section class="editor-preview-card">
+      <!-- Navegação entre projetos (ativada/gerida por script.js) -->
+      <nav class="project-navigation" aria-label="Navegação entre projetos">
+        <a class="back-btn" href="../3_Build a Technical Documentation Page/index.html">Anterior</a>
+        <a class="back-btn" href="../5_Build a Personal Portfolio Webpage/index.html">Próximo</a>
+      </nav>
+
+      <!-- Título e distintivos injetados dinamicamente -->
+      <div class="project-header">
+        <div class="project-title-group">
+          <h2></h2>
+          <span class="project-header-badges"></span>
+        </div>
+      </div>
+
+      <!-- Barra de separadores (HTML / CSS) e rótulo do preview -->
+      <div class="editor-toolbar" role="tablist" aria-label="Controlos do editor e pré-visualização">
+        <span id="editor-mode-label" class="pane-label editor-mode-label">Editor (HTML)</span>
+
+        <div class="editor-tabs" aria-label="Selecionar editor de código">
+          <button id="tab-html" class="editor-tab active" type="button" role="tab" aria-selected="true" aria-controls="html-editor">
+            HTML
+          </button>
+          <button id="tab-css" class="editor-tab" type="button" role="tab" aria-selected="false" aria-controls="css-editor">
+            CSS
+          </button>
+        </div>
+
+        <span class="pane-label preview-label">Preview</span>
+      </div>
+
+      <!-- Grelha dividida: editores de código à esquerda, iframe isolado à direita -->
+      <div class="editor-preview-grid">
+        <div class="editor-preview-pane">
+          <div class="editor-wrapper">
+            <div id="html-line-numbers" class="html-line-numbers" aria-hidden="true"></div>
+
+            <!-- Código HTML inicial do flyer -->
+            <textarea id="html-editor" class="code-editor" spellcheck="false" wrap="soft" aria-label="Código HTML">
+<main>
+      <section class="hero">
+        <h1>Precision wireless typing, built for long sessions.</h1>
+        <p class="subtitle">
+          Gasket-mounted aluminum chassis, hot-swappable switches, and low-latency dual-mode connectivity.
+        </p>
+
+        <form id="form" action="https://www.freecodecamp.org/email-submit" method="post">
+          <label class="sr-only" for="email">Email address</label>
+          <input
+            id="email"
+            name="email"
+            type="email"
+            placeholder="Enter your email for launch updates"
+            required
+          />
+          <input id="submit" type="submit" value="Get Early Access" />
+        </form>
+      </section>
+
+      <section id="features" class="section">
+        <h2>Features</h2>
+        <div class="feature-list">
+          <article class="feature-card">
+            <h3>Acoustic Gasket Mount</h3>
+            <p>Silicone dampeners and a polycarbonate plate soften bottom-out and cut hollow resonance.</p>
+          </article>
+          <article class="feature-card">
+            <h3>Hot-Swap PCB</h3>
+            <p>Swap 3-pin or 5-pin mechanical switches in seconds without soldering.</p>
+          </article>
+          <article class="feature-card">
+            <h3>Multi-Device Battery</h3>
+            <p>Up to 180 hours of use over 2.4 GHz or Bluetooth with USB-C fast charging.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="demo" class="section">
+        <h2>Sound &amp; Build Overview</h2>
+        <div class="video-wrapper">
+          <iframe
+            id="video"
+            src="https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ"
+            title="Kestrel 75 product overview"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen
+          ></iframe>
+        </div>
+      </section>
+
+      <section id="pricing" class="section">
+        <h2>Configurations</h2>
+        <div class="pricing-grid">
+          <article class="price-card">
+            <h3>Barebones Kit</h3>
+            <p class="price">$129</p>
+            <p>CNC case, hot-swap PCB, stabilizers, and carrying sleeve.</p>
+          </article>
+          <article class="price-card featured">
+            <h3>Studio Edition</h3>
+            <p class="price">$179</p>
+            <p>Pre-lubed tactile switches, PBT dye-sub keycaps, and 2.4 GHz dongle.</p>
+          </article>
+          <article class="price-card">
+            <h3>Desk Bundle</h3>
+            <p class="price">$219</p>
+            <p>Studio Edition plus braided coiled cable and wrist rest.</p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer id="footer">
+      <p>Kestrel Hardware — Designed for focused work.</p>
+    </footer>
+            </textarea>
+
+            <!-- Código CSS inicial do flyer -->
+            <textarea id="css-editor" class="code-editor is-hidden" spellcheck="false" wrap="soft" aria-label="Código CSS">
+:root {
+  --bg-primary: #0b111d;
+  --bg-secondary: #1e293b;
+  --bg-sidebar: #0e1524;
+  --bg-code: #090d16;
+  --text-main: #cbd5e1;
+  --text-muted: #94a3b8;
+  --text-heading: #f8fafc;
+  --accent: #38bdf8;
+  --accent-hover: #0ea5e9;
+  --border-color: #1e293b;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: var(--bg-primary);
+  color: var(--text-main);
+  padding-top: 96px;
+  line-height: 1.6;
+}
+
+/* Header Fixo e Navegação com Flexbox */
+#header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  background-color: rgba(14, 21, 36, 0.94);
+  backdrop-filter: blur(8px);
+  padding: 14px 36px;
+  border-bottom: 1px solid var(--border-color);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+  z-index: 1000;
+}
+
+.brand-group {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.fcc-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-heading);
+  text-decoration: none;
+  font-size: 1rem;
+  font-weight: 700;
+  padding: 6px 10px;
+  border-radius: 6px;
+  background-color: var(--bg-code);
+  border: 1px solid var(--border-color);
+  transition: color 0.25s ease, border-color 0.25s ease, background-color 0.25s ease, transform 0.25s ease;
+}
+
+.fcc-logo:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+  background-color: rgba(56, 189, 248, 0.08);
+  transform: translateY(-1px);
+}
+
+.fcc-flame {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+#header-img {
+  max-width: 230px;
+  height: auto;
+  display: block;
+  filter: brightness(0.96);
+  transition: filter 0.25s ease, transform 0.25s ease;
+}
+
+#header-img:hover {
+  filter: brightness(1.08);
+  transform: scale(1.02);
+}
+
+#nav-bar ul {
+  display: flex;
+  list-style: none;
+  gap: 24px;
+}
+
+.nav-link {
+  text-decoration: none;
+  color: var(--text-muted);
+  font-weight: 600;
+  font-size: 1rem;
+  padding: 6px 10px;
+  border-radius: 6px;
+  transition: color 0.25s ease, background-color 0.25s ease;
+}
+
+.nav-link:hover {
+  color: var(--text-heading);
+  background-color: rgba(56, 189, 248, 0.1);
+}
+
+/* Container Principal */
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 24px 20px 40px;
+}
+
+/* Hero & Formulário */
+#hero {
+  text-align: center;
+  margin-bottom: 48px;
+  padding: 28px 20px;
+  background-color: var(--bg-sidebar);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+}
+
+#hero:hover {
+  border-color: var(--accent);
+  background-color: #111a2d;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+#hero h2 {
+  font-size: 1.8rem;
+  margin-bottom: 20px;
+  color: var(--text-heading);
+}
+
+#form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+}
+
+#email {
+  width: 100%;
+  max-width: 360px;
+  padding: 12px 15px;
+  background-color: var(--bg-code);
+  color: var(--text-heading);
+  border: 1px solid var(--bg-secondary);
+  border-radius: 6px;
+  font-size: 1rem;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+#email::placeholder {
+  color: var(--text-muted);
+}
+
+#email:hover,
+#email:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.16);
+}
+
+#submit {
+  padding: 12px 26px;
+  background-color: var(--accent);
+  color: var(--bg-code);
+  border: none;
+  border-radius: 6px;
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 0.25s ease, transform 0.25s ease;
+}
+
+#submit:hover {
+  background-color: var(--accent-hover);
+  color: var(--text-heading);
+  transform: translateY(-2px);
+}
+
+/* Recursos (Features) */
+#features {
+  margin-bottom: 50px;
+}
+
+.grid {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20px;
+  gap: 20px;
+  padding: 18px 22px;
+  background-color: var(--bg-sidebar);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  transition: transform 0.25s ease, border-color 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.grid:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent);
+  background-color: #111a2d;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+}
+
+.icon {
+  font-size: 2.3rem;
+  width: 60px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--bg-code);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+
+.desc h2 {
+  font-size: 1.3rem;
+  color: var(--text-heading);
+  margin-bottom: 5px;
+}
+
+.desc p {
+  color: var(--text-main);
+}
+
+/* Vídeo Incorporado */
+#how-it-works {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 50px;
+  padding: 16px;
+  background-color: var(--bg-sidebar);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+#how-it-works:hover {
+  border-color: var(--accent);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+}
+
+#video {
+  width: 100%;
+  max-width: 560px;
+  height: 315px;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  background-color: var(--bg-code);
+}
+
+/* Seção de Preços com Flexbox */
+#pricing {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 50px;
+}
+
+.product {
+  flex: 1;
+  background-color: var(--bg-sidebar);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  text-align: center;
+  padding-bottom: 25px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+  transition: transform 0.25s ease, border-color 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.product:hover {
+  transform: translateY(-5px);
+  border-color: var(--accent);
+  background-color: #111a2d;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4);
+}
+
+.level {
+  background-color: var(--bg-secondary);
+  color: var(--text-heading);
+  padding: 15px;
+  font-weight: bold;
+  font-size: 1.1rem;
+  border-top-left-radius: 9px;
+  border-top-right-radius: 9px;
+  border-bottom: 1px solid var(--border-color);
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.product:hover .level {
+  background-color: rgba(56, 189, 248, 0.16);
+  color: var(--accent);
+}
+
+.product h2 {
+  font-size: 1.65rem;
+  margin: 20px 0;
+  color: var(--text-heading);
+}
+
+.product ol {
+  list-style: none;
+  margin-bottom: 22px;
+  padding: 0 15px;
+}
+
+.product ol li {
+  margin-bottom: 10px;
+  color: var(--text-main);
+}
+
+.btn {
+  padding: 10px 22px;
+  background-color: var(--accent);
+  color: var(--bg-code);
+  border: none;
+  border-radius: 6px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: background-color 0.25s ease, color 0.25s ease, transform 0.2s ease;
+}
+
+.btn:hover {
+  background-color: var(--accent-hover);
+  color: var(--text-heading);
+  transform: scale(1.04);
+}
+
+/* Rodapé */
+footer {
+  background-color: var(--bg-sidebar);
+  border: 1px solid var(--border-color);
+  padding: 22px;
+  text-align: center;
+  border-radius: 10px;
+  transition: border-color 0.25s ease;
+}
+
+footer:hover {
+  border-color: rgba(56, 189, 248, 0.45);
+}
+
+footer ul {
+  display: flex;
+  justify-content: center;
+  list-style: none;
+  gap: 24px;
+  margin-bottom: 10px;
+}
+
+footer a {
+  text-decoration: none;
+  color: var(--text-muted);
+  font-size: 0.92rem;
+  font-weight: 500;
+  transition: color 0.25s ease;
+}
+
+footer a:hover {
+  color: var(--accent);
+}
+
+footer span {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+/* Media Queries para Responsividade */
+@media (max-width: 760px) {
+  #header {
+    flex-direction: column;
+    padding: 12px 16px;
+    gap: 10px;
+  }
+
+  .brand-group {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+  }
+
+  #header-img {
+    max-width: 190px;
+  }
+
+  body {
+    padding-top: 145px;
+  }
+
+  #pricing {
+    flex-direction: column;
+  }
+
+  #nav-bar ul {
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}
+            </textarea>
+          </div>
+        </div>
+
+        <!-- Pré-visualização em sandbox (sem scripts nem acesso ao DOM pai) -->
+        <div class="editor-preview-pane">
+          <div class="editor-wrapper preview-wrapper">
+            <iframe
+              id="html-preview"
+              class="html-preview"
+              title="Pré-visualização do HTML"
+              sandbox=""
+            ></iframe>
+          </div>
+        </div>
+      </div>
     </section>
   </main>
 
+  <!-- ==================== RODAPÉ ==================== -->
   <footer class="footer">
     <section id="contact">
       <h2>Vamos Conversar?</h2>
       <div class="social-links" aria-label="Redes e perfis de André Leite">
         <a class="social-link" href="https://www.linkedin.com/in/anfibale/" target="_blank" rel="noopener noreferrer" title="LinkedIn">
           <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true">
-            <path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19ZM8.34 17.34V10.67H6.12V17.34H8.34ZM7.23 9.75C8 9.75 8.48 9.24 8.48 8.61C8.47 7.97 8 7.47 7.24 7.47C6.49 7.47 6 7.97 6 8.61C6 9.24 6.47 9.75 7.22 9.75H7.23ZM17.88 17.34V13.45C17.88 11.37 16.77 10.4 15.29 10.4C14.11 10.4 13.58 11.05 13.28 11.51V10.67H11.06C11.09 11.27 11.06 17.34 11.06 17.34H13.28V13.62C13.28 13.42 13.3 13.22 13.36 13.08C13.52 12.68 13.88 12.27 14.49 12.27C15.28 12.27 15.66 12.87 15.66 13.75V17.34H17.88Z" />
+            <path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19ZM8.34 17.34V10.67H6.12V17.34H8.34ZM7.23 9.75C8 9.75 8.48 9.24 8.48 8.61C8.47 7.97 8 7.47 7.24 7.47C6.49 7.47 6 7.97 6 8.61C6 9.24 6.47 9.75 7.22 9.75H7.23ZM17.88 17.34V13.45C17.88 11.37 16.77 10.4 15.29 10.4C14.11 10.4 13.58 11.05 13.28 11.51V10.67H11.06C11.09 11.27 11.06 17.34 11.06 17.34H13.28V13.62C13.28 13.42 13.3 13.22 13.36 13.08C13.52 12.68 13.88 12.27 14.49 12.27C15.28 12.27 15.66 12.87 15.66 13.75V17.34H17.88Z"/>
           </svg>
           <span>LinkedIn</span>
         </a>
+
         <a id="profile-link" class="social-link" href="https://github.com/ANFIBALE" target="_blank" rel="noopener noreferrer" title="GitHub">
           <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true">
-            <path d="M12 2C6.475 2 2 6.475 2 12C2 16.425 4.8625 20.1625 8.8375 21.4875C9.3375 21.575 9.525 21.275 9.525 21.0125C9.525 20.775 9.5125 19.9875 9.5125 19.15C7 19.6125 6.35 18.5375 6.15 17.975C6.0375 17.6875 5.55 16.8 5.125 16.5625C4.775 16.375 4.275 15.9125 5.1125 15.9C5.9 15.8875 6.4625 16.625 6.65 16.925C7.55 18.4375 8.9875 18.0125 9.5625 17.75C9.65 17.1 9.9125 16.6625 10.2 16.4125C7.975 16.1625 5.65 15.3 5.65 11.475C5.65 10.3875 6.0375 9.4875 6.675 8.7875C6.575 8.5375 6.225 7.5125 6.775 6.1375C6.775 6.1375 7.6125 5.875 9.525 7.1625C10.325 6.9375 11.175 6.825 12.025 6.825C12.875 6.825 13.725 6.9375 14.525 7.1625C16.4375 5.8625 17.275 6.1375 17.275 6.1375C17.825 7.5125 17.475 8.5375 17.375 8.7875C18.0125 9.4875 18.4 10.375 18.4 11.475C18.4 15.3125 16.0625 16.1625 13.8375 16.4125C14.2 16.725 14.5125 17.325 14.5125 18.2625C14.5125 19.6 14.5 20.675 14.5 21.0125C14.5 21.275 14.6875 21.5875 15.1875 21.4875C19.1375 20.1625 22 16.4125 22 12C22 6.475 17.525 2 12 2Z" />
+            <path d="M12 2C6.475 2 2 6.475 2 12C2 16.425 4.8625 20.1625 8.8375 21.4875C9.3375 21.575 9.525 21.275 9.525 21.0125C9.525 20.775 9.5125 19.9875 9.5125 19.15C7 19.6125 6.35 18.5375 6.15 17.975C6.0375 17.6875 5.55 16.8 5.125 16.5625C4.775 16.375 4.275 15.9125 5.1125 15.9C5.9 15.8875 6.4625 16.625 6.65 16.925C7.55 18.4375 8.9875 18.0125 9.5625 17.75C9.65 17.1 9.9125 16.6625 10.2 16.4125C7.975 16.1625 5.65 15.3 5.65 11.475C5.65 10.3875 6.0375 9.4875 6.675 8.7875C6.575 8.5375 6.225 7.5125 6.775 6.1375C6.775 6.1375 7.6125 5.875 9.525 7.1625C10.325 6.9375 11.175 6.825 12.025 6.825C12.875 6.825 13.725 6.9375 14.525 7.1625C16.4375 5.8625 17.275 6.1375 17.275 6.1375C17.825 7.5125 17.475 8.5375 17.375 8.7875C18.0125 9.4875 18.4 10.375 18.4 11.475C18.4 15.3125 16.0625 16.1625 13.8375 16.4125C14.2 16.725 14.5125 17.325 14.5125 18.2625C14.5125 19.6 14.5 20.675 14.5 21.0125C14.5 21.275 14.6875 21.5875 15.1875 21.4875C19.1375 20.1625 22 16.4125 22 12C22 6.475 17.525 2 12 2Z"/>
           </svg>
           <span>GitHub</span>
         </a>
+
         <a class="social-link" href="https://www.freecodecamp.org/ANFIBALE" target="_blank" rel="noopener noreferrer" title="freeCodeCamp">
           <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true">
-            <path d="M13.5.67s.74 2.65.74 4.8c0 2.06-1.35 3.73-3.41 3.73-2.07 0-3.63-1.67-3.63-3.73l.03-.36C5.21 7.51 4 10.62 4 14c0 4.42 3.58 8 8 8s8-3.58 8-8C20 8.61 17.41 3.8 13.5.67zM11.71 19c-1.78 0-3.22-1.4-3.22-3.14 0-1.62 1.05-2.76 2.81-3.12 1.77-.36 3.6-1.21 4.62-2.58.39 1.29.59 2.65.59 4.04 0 2.65-2.15 4.8-4.8 4.8z" />
+            <path d="M13.5.67s.74 2.65.74 4.8c0 2.06-1.35 3.73-3.41 3.73-2.07 0-3.63-1.67-3.63-3.73l.03-.36C5.21 7.51 4 10.62 4 14c0 4.42 3.58 8 8 8s8-3.58 8-8C20 8.61 17.41 3.8 13.5.67zM11.71 19c-1.78 0-3.22-1.4-3.22-3.14 0-1.62 1.05-2.76 2.81-3.12 1.77-.36 3.6-1.21 4.62-2.58.39 1.29.59 2.65.59 4.04 0 2.65-2.15 4.8-4.8 4.8z"/>
           </svg>
           <span>freeCodeCamp</span>
         </a>
       </div>
     </section>
   </footer>
-  <script src="script.js"></script>
+
+  <!-- Scripts da aplicação -->
+  <script src="../../../projects-data.js"></script>
+  <script src="script.js" defer></script>
 </body>
 </html>

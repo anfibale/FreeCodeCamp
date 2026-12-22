@@ -76,48 +76,381 @@
 
             <!-- Código HTML inicial do flyer -->
             <textarea id="html-editor" class="code-editor" spellcheck="false" wrap="soft" aria-label="Código HTML">
-<div class="color-grid">
-  <div class="color-box color1"></div>
-  <div class="color-box color2"></div>
-  <div class="color-box color3"></div>
-  <div class="color-box color4"></div>
-  <div class="color-box color5"></div>
-</div>
+ <!-- Barra de Navegação Fixa com Logo à Esquerda e Links Centrados -->
+  <nav id="navbar">
+    <a class="fcc-logo" href="https://www.freecodecamp.org/" target="_blank" rel="noopener noreferrer" aria-label="freeCodeCamp">
+      <span>freeCodeCamp</span>
+      <svg class="fcc-flame" viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true">
+        <path d="M13.5.67s.74 2.65.74 4.8c0 2.06-1.35 3.73-3.41 3.73-2.07 0-3.63-1.67-3.63-3.73l.03-.36C5.21 7.51 4 10.62 4 14c0 4.42 3.58 8 8 8s8-3.58 8-8C20 8.61 17.41 3.8 13.5.67zM11.71 19c-1.78 0-3.22-1.4-3.22-3.14 0-1.62 1.05-2.76 2.81-3.12 1.77-.36 3.6-1.21 4.62-2.58.39 1.29.59 2.65.59 4.04 0 2.65-2.15 4.8-4.8 4.8z" />
+      </svg>
+    </a>
+
+    <ul>
+      <li><a href="#welcome-section">Início</a></li>
+      <li><a href="#projects">Projetos</a></li>
+      <li><a href="#contact">Contato</a></li>
+    </ul>
+  </nav>
+
+  <!-- Seção de Boas-Vindas -->
+  <section id="welcome-section">
+    <div class="dev-hero">
+          <img
+            class="avatar"
+            src="https://media.licdn.com/dms/image/v2/C4D03AQGGx6VLfbY8mA/profile-displayphoto-shrink_400_400/profile-displayphoto-shrink_400_400/0/1646511316286?e=1797465600&v=beta&t=J3skUlEybtaWgEl1K3LnMoG-Hv64C5U7xMF77A645F4"
+            alt="Foto de perfil de André Leite"
+          />
+          <div class="dev-intro">
+            <h1 class="dev-welcome">Bem-vindo!</h1>
+            <p class="dev-subtitle">
+              O meu nome é André Leite (Anfibale),<br />
+              vou contar-vos um pouco do meu trajecto profissional e ambições.
+            </p>
+          </div>
+        </div>
+
+        <p>
+          O meu percurso profissional começou na área da Eletrónica e Automação Industrial, onde passei a última década a desenvolver software para PLCs, desenhar esquemas elétricos e liderar equipas técnicas em projetos exigentes. Ao longo deste caminho, a paixão pela programação e pela resolução lógica de problemas levou-me a dar o próximo passo: mergulhar no ecossistema do desenvolvimento web.
+        </p>
+        <p>
+          Em 2026, dediquei-me intensivamente à minha requalificação tecnológica através da freeCodeCamp e da Microsoft, adquirindo competências sólidas em JavaScript, HTML/CSS (Responsive Web Design), bibliotecas de Front-End, Python e C#. Hoje, o meu objetivo é claro: integrar uma equipa dinâmica em regime remoto, onde possa contribuir como programador web, trazendo comigo o rigor técnico, a autonomia e a visão estruturada que a engenharia e a automação me proporcionaram.
+        </p>
+  </section>
+
+  <!-- Seção de Projetos -->
+  <section id="projects">
+    <h2>Meus Projetos</h2>
+    <div class="projects-grid">
+
+      <!-- Cartão de Projeto (project-tile) -->
+      <div class="project-tile">
+        <h3>Órbita Lunar</h3>
+        <p>Animação CSS de um sistema orbital.</p>
+        <a href="https://github.com/ANFIBALE" target="_blank" rel="noopener noreferrer" class="project-btn">Ver Projeto</a>
+      </div>
+
+      <div class="project-tile">
+        <h3>Roda Gigante</h3>
+        <p>Animação de rotação contínua com keyframes.</p>
+        <a href="https://github.com/ANFIBALE" target="_blank" rel="noopener noreferrer" class="project-btn">Ver Projeto</a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Seção de Contato e Perfil -->
+  <section id="contact">
+    <h2>Vamos Conversar?</h2>
+    <div class="social-links" aria-label="Redes e perfis de André Leite">
+      <a
+        class="social-link"
+        href="https://www.linkedin.com/in/TEU_PERFIL_LINKEDIN/"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Perfil do LinkedIn de André Leite"
+        title="LinkedIn"
+      >
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true">
+          <path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19ZM8.34 17.34V10.67H6.12V17.34H8.34ZM7.23 9.75C8 9.75 8.48 9.24 8.48 8.61C8.47 7.97 8 7.47 7.24 7.47C6.49 7.47 6 7.97 6 8.61C6 9.24 6.47 9.75 7.22 9.75H7.23ZM17.88 17.34V13.45C17.88 11.37 16.77 10.4 15.29 10.4C14.11 10.4 13.58 11.05 13.28 11.51V10.67H11.06C11.09 11.27 11.06 17.34 11.06 17.34H13.28V13.62C13.28 13.42 13.3 13.22 13.36 13.08C13.52 12.68 13.88 12.27 14.49 12.27C15.28 12.27 15.66 12.87 15.66 13.75V17.34H17.88Z" />
+        </svg>
+        <span>LinkedIn</span>
+      </a>
+
+      <a
+        id="profile-link"
+        class="social-link"
+        href="https://github.com/ANFIBALE"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Perfil do GitHub ANFIBALE"
+        title="GitHub"
+      >
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true">
+          <path d="M12 2C6.475 2 2 6.475 2 12C2 16.425 4.8625 20.1625 8.8375 21.4875C9.3375 21.575 9.525 21.275 9.525 21.0125C9.525 20.775 9.5125 19.9875 9.5125 19.15C7 19.6125 6.35 18.5375 6.15 17.975C6.0375 17.6875 5.55 16.8 5.125 16.5625C4.775 16.375 4.275 15.9125 5.1125 15.9C5.9 15.8875 6.4625 16.625 6.65 16.925C7.55 18.4375 8.9875 18.0125 9.5625 17.75C9.65 17.1 9.9125 16.6625 10.2 16.4125C7.975 16.1625 5.65 15.3 5.65 11.475C5.65 10.3875 6.0375 9.4875 6.675 8.7875C6.575 8.5375 6.225 7.5125 6.775 6.1375C6.775 6.1375 7.6125 5.875 9.525 7.1625C10.325 6.9375 11.175 6.825 12.025 6.825C12.875 6.825 13.725 6.9375 14.525 7.1625C16.4375 5.8625 17.275 6.1375 17.275 6.1375C17.825 7.5125 17.475 8.5375 17.375 8.7875C18.0125 9.4875 18.4 10.375 18.4 11.475C18.4 15.3125 16.0625 16.1625 13.8375 16.4125C14.2 16.725 14.5125 17.325 14.5125 18.2625C14.5125 19.6 14.5 20.675 14.5 21.0125C14.5 21.275 14.6875 21.5875 15.1875 21.4875C19.1375 20.1625 22 16.4125 22 12C22 6.475 17.525 2 12 2Z" />
+        </svg>
+        <span>GitHub</span>
+      </a>
+
+      <a
+        class="social-link"
+        href="https://www.freecodecamp.org/ANFIBALE"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Perfil do freeCodeCamp ANFIBALE"
+        title="freeCodeCamp"
+      >
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true">
+          <path d="M13.5.67s.74 2.65.74 4.8c0 2.06-1.35 3.73-3.41 3.73-2.07 0-3.63-1.67-3.63-3.73l.03-.36C5.21 7.51 4 10.62 4 14c0 4.42 3.58 8 8 8s8-3.58 8-8C20 8.61 17.41 3.8 13.5.67zM11.71 19c-1.78 0-3.22-1.4-3.22-3.14 0-1.62 1.05-2.76 2.81-3.12 1.77-.36 3.6-1.21 4.62-2.58.39 1.29.59 2.65.59 4.04 0 2.65-2.15 4.8-4.8 4.8z" />
+        </svg>
+        <span>freeCodeCamp</span>
+      </a>
+    </div>
+  </section>
             </textarea>
 
             <!-- Código CSS inicial do flyer -->
             <textarea id="css-editor" class="code-editor is-hidden" spellcheck="false" wrap="soft" aria-label="Código CSS">
-* {box-sizing: border-box;}
+:root {
+  --bg-sidebar: #0f172a;
+  --bg-code: #1e293b;
+  --text-heading: #f8fafc;
+  --accent: #38bdf8;
+  --border-color: #334155;
+}
 
-body {background-color: #f4f4f4;
-      margin: 0;
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      padding: 24px;}
+/* Reset básico e configurações gerais */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
 
-.color-grid {display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 16px;}
+html {
+  scroll-behavior: smooth;
+}
 
-.color-box {width: 120px;
-            height: 120px;
-            min-width: 80px;
-            min-height: 80px;
-            flex: 0 0 auto;
-            border-radius: 12px;
-            box-shadow: 0 8px 20px rgba(15, 23, 42, 0.12);}
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #ffffff;
+  background-color: #0f172a;
+  line-height: 1.6;
+  padding-top: 68px;
+}
 
-.color1 {background-color: #ff6b6b; /* Hex */}
+/* Barra de Navegação Fixa com Logo à Esquerda e Links Centrados */
+#navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  min-height: 68px;
+  background-color: #1e293b;
+  padding: 1rem 2rem;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 1.5rem;
+  z-index: 1000;
+}
 
-.color2 {background-color: rgb(78, 205, 196); /* RGB */}
+.fcc-logo {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: #f8fafc;
+  text-decoration: none;
+  font-size: 1.05rem;
+  font-weight: 700;
+  transition: color 0.3s ease, transform 0.25s ease;
+}
 
-.color3 {background-color: cornflowerblue; /* Named color */}
+.fcc-logo:hover {
+  color: #38bdf8;
+  transform: translateY(-1px);
+}
 
-.color4 {background-color: hsl(42, 95%, 58%); /* HSL */}
+.fcc-flame {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+}
 
-.color5 {background-color: rgba(139, 92, 246, 0.9); /* Extra format */}
+#navbar ul {
+  grid-column: 2;
+  justify-self: center;
+  display: flex;
+  justify-content: center;
+  list-style: none;
+  gap: 2rem;
+}
+
+#navbar a {
+  color: #f8fafc;
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.3s ease;
+}
+
+#navbar a:hover {
+  color: #38bdf8;
+}
+
+/* Seção de Boas-Vindas */
+#welcome-section {
+  min-height: calc(100vh - 68px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+  text-align: center;
+  padding: 2rem 1rem;
+}
+
+#welcome-section h1 {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+  color: #38bdf8;
+}
+
+#welcome-section p {
+  font-size: 1.25rem;
+  color: #94a3b8;
+}
+
+/* Seção de Projetos */
+#projects {
+  padding: 6rem 2rem 4rem 2rem;
+  background-color: #0f172a;
+  text-align: center;
+}
+
+#projects h2 {
+  font-size: 2.25rem;
+  margin-bottom: 3rem;
+  color: #f8fafc;
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.project-tile {
+  background-color: #1e293b;
+  padding: 2rem;
+  border-radius: 8px;
+  border: 1px solid #334155;
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.project-tile:hover {
+  transform: translateY(-5px);
+  border-color: #38bdf8;
+}
+
+.project-tile h3 {
+  font-size: 1.5rem;
+  margin-bottom: 0.5rem;
+  color: #38bdf8;
+}
+
+.project-tile p {
+  color: #94a3b8;
+  margin-bottom: 1.5rem;
+}
+
+.project-btn {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  background-color: #0284c7;
+  color: #ffffff;
+  text-decoration: none;
+  border-radius: 4px;
+  font-weight: 500;
+}
+
+.project-btn:hover {
+  background-color: #0369a1;
+}
+
+/* Seção de Contato e Perfil */
+#contact {
+  padding: 5rem 2rem;
+  text-align: center;
+  background-color: #1e293b;
+}
+
+#contact h2 {
+  margin-bottom: 1.5rem;
+}
+
+.social-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.9rem;
+  margin-top: 1.5rem;
+  width: 100%;
+}
+
+.social-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.65rem 1.05rem;
+  border-radius: 8px;
+  background-color: var(--bg-sidebar);
+  border: 1px solid var(--border-color);
+  color: var(--text-heading);
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.social-link svg {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  color: var(--accent);
+}
+
+.social-link:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+  background-color: rgba(56, 189, 248, 0.08);
+  color: var(--accent);
+}
+
+/* Media Query Responsiva */
+@media (max-width: 600px) {
+  body {
+    padding-top: 112px;
+  }
+
+  #navbar {
+    display: flex;
+    flex-direction: column;
+    padding: 0.85rem 1rem;
+    gap: 0.75rem;
+  }
+
+  .fcc-logo {
+    justify-self: center;
+  }
+
+  #navbar ul {
+    justify-content: center;
+    gap: 1rem;
+  }
+
+  #welcome-section h1 {
+    font-size: 2rem;
+  }
+}
+
+
+/* Layout estilo apresentação ao lado da foto */
+.dev-hero {
+  display: flex;
+  align-items: center;
+  gap: clamp(1.5rem, 4vw, 3.2rem);
+  margin: 1.5rem 0 1.75rem;
+}
+
+.avatar {
+  width: clamp(145px, 18vw, 190px);
+  height: clamp(145px, 18vw, 190px);
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #2563eb;
+  flex-shrink: 0;
+}
             </textarea>
           </div>
         </div>

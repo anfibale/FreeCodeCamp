@@ -4,8 +4,8 @@ window.Certifications = {
     "total": 67,
     "workshops": 33,
     "labs": 34,
-    "completed": 60,
-    "inProgress": 7,
+    "completed": 62,
+    "inProgress": 5,
     "hasKinds": true,
     "isComplete": false
   },
@@ -62,14 +62,14 @@ window.Certifications = {
 window.Legacy = {
   "Legacy Certifications\\1_Responsive Web Design V8": {
     "total": 5,
-    "completed": 0,
+    "completed": 5,
     "inProgress": 0,
-    "isComplete": false
+    "isComplete": true
   },
   "Legacy Certifications\\2_JavaScript Algorithms and Data Structures V7": {
     "total": 5,
     "completed": 0,
-    "inProgress": 0,
+    "inProgress": 5,
     "isComplete": false
   },
   "Legacy Certifications\\3_Front-End Development Libraries V8": {

@@ -82,12 +82,12 @@ window.CERT_1_PROJECTS_DATA = [
   //CSS -> Grid
   {"track":"2_CSS","trackOrder":2,"moduleOrder":14,"module":"Grid","order":1,"kind":"workshop","wip":true,"title":"Build a Magazine","folder":"1_Build a Magazine (Workshop)","path":"2_CSS/14_Grid/1_Build a Magazine (Workshop)"},
   {"track":"2_CSS","trackOrder":2,"moduleOrder":14,"module":"Grid","order":2,"kind":"lab","wip":true,"title":"Design a Newspaper Layout","folder":"2_Design a Newspaper Layout (Lab)","path":"2_CSS/14_Grid/2_Design a Newspaper Layout (Lab)"},
-  {"track":"2_CSS","trackOrder":2,"moduleOrder":14,"module":"Grid","order":3,"kind":"lab","wip":true,"title":"Build a Product Landing Page","folder":"3_Build a Product Landing Page (Lab)","path":"2_CSS/14_Grid/3_Build a Product Landing Page (Lab)"},
+  {"track":"2_CSS","trackOrder":2,"moduleOrder":14,"module":"Grid","order":3,"kind":"lab","wip":false,"title":"Build a Product Landing Page","folder":"3_Build a Product Landing Page (Lab)","path":"2_CSS/14_Grid/3_Build a Product Landing Page (Lab)"},
   //CSS -> Animations
   {"track":"2_CSS","trackOrder":2,"moduleOrder":15,"module":"Animations","order":1,"kind":"workshop","wip":true,"title":"Build an Animated Ferris Wheel","folder":"1_Build an Animated Ferris Wheel (Workshop)","path":"2_CSS/15_Animations/1_Build an Animated Ferris Wheel (Workshop)"},
   {"track":"2_CSS","trackOrder":2,"moduleOrder":15,"module":"Animations","order":2,"kind":"lab","wip":true,"title":"Build a Moon Orbit","folder":"2_Build a Moon Orbit (Lab)","path":"2_CSS/15_Animations/2_Build a Moon Orbit (Lab)"},
   {"track":"2_CSS","trackOrder":2,"moduleOrder":15,"module":"Animations","order":3,"kind":"workshop","wip":true,"title":"Build a Flappy Penguin","folder":"3_Build a Flappy Penguin (Workshop)","path":"2_CSS/15_Animations/3_Build a Flappy Penguin (Workshop)"},
-  {"track":"2_CSS","trackOrder":2,"moduleOrder":15,"module":"Animations","order":4,"kind":"lab","wip":true,"title":"Build a Personal Portfolio","folder":"4_Build a Personal Portfolio (Lab)","path":"2_CSS/15_Animations/4_Build a Personal Portfolio (Lab)"}
+  {"track":"2_CSS","trackOrder":2,"moduleOrder":15,"module":"Animations","order":4,"kind":"lab","wip":false,"title":"Build a Personal Portfolio","folder":"4_Build a Personal Portfolio (Lab)","path":"2_CSS/15_Animations/4_Build a Personal Portfolio (Lab)"}
 ];
 window.PROJECTS_DATA = window.CERT_1_PROJECTS_DATA;
 window.FCC_RWD_PROJECTS = window.CERT_1_PROJECTS_DATA;

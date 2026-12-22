@@ -1,3 +1,6 @@
+/* ==========================================================================
+   Variáveis de tema (claro por omissão; escuro em body.dark-mode)
+   ========================================================================== */
 :root {
   --bg-color: #f4f6f9;
   --card-bg: #ffffff;
@@ -6,9 +9,18 @@
   --text-heading: #0f172a;
   --text-muted: #64748b;
   --accent: #2563eb;
+  --accent-hover: #1d4ed8;
   --border-color: #e2e8f0;
   --badge-bg: #e0e7ff;
   --badge-text: #1e40af;
+  --wip-bg: #92400e;
+  --wip-text: #ffffff;
+  --wip-border: #b45309;
+  --done-bg: rgba(22, 163, 74, 0.16);
+  --done-text: #14532d;
+  --done-border: rgba(22, 163, 74, 0.55);
+  --done-card-border: #16a34a;
+  --done-card-border-hover: #22c55e;
   --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.08), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
 }
 
@@ -20,13 +32,27 @@ body.dark-mode {
   --text-heading: #f8fafc;
   --text-muted: #94a3b8;
   --accent: #3b82f6;
+  --accent-hover: #60a5fa;
   --border-color: #334155;
   --badge-bg: #1e3a8a;
   --badge-text: #dbeafe;
+  --wip-bg: #3a2314;
+  --wip-text: #ffffff;
+  --wip-border: #b4690e;
+  --done-bg: rgba(21, 128, 61, 0.35);
+  --done-text: #ffffff;
+  --done-border: rgba(34, 197, 94, 0.65);
+  --done-card-border: #16a34a;
+  --done-card-border-hover: #22c55e;
   --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.4);
 }
 
-*, *::before, *::after {
+/* ==========================================================================
+   Reset e base
+   ========================================================================== */
+*,
+*::before,
+*::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
@@ -42,6 +68,13 @@ body {
   transition: background-color 0.25s ease, color 0.25s ease;
 }
 
+.hidden {
+  display: none;
+}
+
+/* ==========================================================================
+   Cabeçalho e ações
+   ========================================================================== */
 .header {
   background-color: var(--card-bg);
   border-bottom: 1px solid var(--border-color);
@@ -109,7 +142,7 @@ body {
   padding: 0 0.75rem;
   white-space: nowrap;
   text-decoration: none;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-family: inherit;
   background-color: var(--bg-color);
   color: var(--text-main);
   border: 1px solid var(--border-color);
@@ -118,15 +151,18 @@ body {
   font-size: 0.9rem;
   font-weight: 500;
   line-height: 1;
-  transition: all 0.2s ease;
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
 }
 
 .back-btn:hover,
 .back-link:hover,
 .theme-btn:hover {
-  border-color: var(--accent, #3b82f6);
+  border-color: var(--accent);
 }
 
+/* ==========================================================================
+   Layout principal e controlos
+   ========================================================================== */
 .container {
   max-width: 1150px;
   width: 100%;
@@ -155,6 +191,7 @@ body {
   background-color: var(--card-bg);
   color: var(--text-main);
   outline: none;
+  transition: border-color 0.2s ease;
 }
 
 #search-input:focus {
@@ -176,6 +213,11 @@ body {
   cursor: pointer;
   font-size: 0.9rem;
   font-weight: 500;
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.tab-btn:hover {
+  border-color: var(--accent);
 }
 
 .tab-btn.active {
@@ -184,11 +226,17 @@ body {
   border-color: var(--accent);
 }
 
+/* ==========================================================================
+   Secções, colapso e grelha de projetos
+   ========================================================================== */
 .category-section {
   margin-bottom: 2.5rem;
 }
 
 .category-title {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
   font-size: 1.35rem;
   margin-bottom: 1rem;
   padding-bottom: 0.5rem;
@@ -225,6 +273,7 @@ body {
   padding: 0.2rem 0.6rem;
   border-radius: 999px;
   font-weight: 600;
+  white-space: nowrap;
 }
 
 .projects-grid {
@@ -237,18 +286,21 @@ body {
   display: none;
 }
 
+/* Cartão clicável centrado (título em cima, badge pílula em baixo) */
 .project-card {
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
   text-align: center;
+  gap: 0.75rem;
   text-decoration: none;
-  color: var(--text-main);
+  color: var(--text-heading);
   background-color: var(--card-bg);
   border: 1px solid var(--border-color);
-  border-radius: 12px;
-  padding: 1.35rem 1.25rem;
-  min-height: 76px;
+  border-radius: 14px;
+  padding: 1.5rem 1.35rem;
+  min-height: 126px;
   box-shadow: var(--shadow);
   transition: transform 0.2s ease, border-color 0.2s ease;
 }
@@ -258,10 +310,56 @@ body {
   border-color: var(--accent);
 }
 
+/* Borda verde quando o projeto individual está concluído */
+.project-card--done,
+.project-card--complete {
+  border-color: var(--done-card-border);
+}
+
+.project-card--done:hover,
+.project-card--complete:hover {
+  border-color: var(--done-card-border-hover);
+}
+
+/* Mantém a borda neutra em projetos WIP (com realce de acento no hover) */
+.project-card--wip {
+  border-color: var(--border-color);
+}
+
+.project-card--wip:hover {
+  border-color: var(--accent);
+}
+
 .project-title {
-  font-size: 1.02rem;
+  font-size: 1.08rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--text-heading);
+}
+
+.project-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.3rem 0.9rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
   font-weight: 600;
-  line-height: 1.35;
+  line-height: 1.2;
+  white-space: nowrap;
+  border: 1px solid transparent;
+}
+
+.project-card .project-badge--wip {
+  background-color: var(--wip-bg);
+  border-color: var(--wip-border);
+  color: var(--wip-text);
+}
+
+.project-card .project-badge--done {
+  background-color: var(--done-bg);
+  border-color: var(--done-border);
+  color: var(--done-text);
 }
 
 .no-results {
@@ -271,10 +369,9 @@ body {
   font-size: 1.05rem;
 }
 
-.hidden {
-  display: none;
-}
-
+/* ==========================================================================
+   Rodapé e contacto
+   ========================================================================== */
 .footer {
   text-align: center;
   padding: 1.5rem;
@@ -332,11 +429,9 @@ body {
   color: var(--accent);
 }
 
-.footer h2,
-
-
-
-
+/* ==========================================================================
+   Responsividade
+   ========================================================================== */
 @media (max-width: 720px) {
   .header-context {
     display: none;
@@ -344,6 +439,15 @@ body {
 }
 
 @media (max-width: 600px) {
+  .header {
+    padding: 1rem 1.25rem;
+  }
+
+  .container {
+    margin: 1.25rem auto;
+    padding: 0 1rem;
+  }
+
   .header-actions {
     width: 100%;
     justify-content: space-between;
@@ -354,5 +458,14 @@ body {
   .header-actions .theme-btn {
     flex: 1;
     width: auto;
+  }
+
+  .filter-tabs {
+    width: 100%;
+  }
+
+  .tab-btn {
+    flex: 1;
+    text-align: center;
   }
 }
