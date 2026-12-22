@@ -76,48 +76,117 @@
 
             <!-- Código HTML inicial do flyer -->
             <textarea id="html-editor" class="code-editor" spellcheck="false" wrap="soft" aria-label="Código HTML">
-<div class="color-grid">
-  <div class="color-box color1"></div>
-  <div class="color-box color2"></div>
-  <div class="color-box color3"></div>
-  <div class="color-box color4"></div>
-  <div class="color-box color5"></div>
-</div>
+<main id="main">
+    <div class="fcc-logo" aria-label="freeCodeCamp">
+      <span>freeCodeCamp</span>
+      <svg class="fcc-flame" viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true">
+        <path d="M13.5.67s.74 2.65.74 4.8c0 2.06-1.35 3.73-3.41 3.73-2.07 0-3.63-1.67-3.63-3.73l.03-.36C5.21 7.51 4 10.62 4 14c0 4.42 3.58 8 8 8s8-3.58 8-8C20 8.61 17.41 3.8 13.5.67zM11.71 19c-1.78 0-3.22-1.4-3.22-3.14 0-1.62 1.05-2.76 2.81-3.12 1.77-.36 3.6-1.21 4.62-2.58.39 1.29.59 2.65.59 4.04 0 2.65-2.15 4.8-4.8 4.8z"/>
+      </svg>
+    </div>
+    <h1 id="title">Dr. Norman Borlaug</h1>
+    <p>Click on my 👉<a class="anfibale" href="www.linkedin.com/in/anfibale" target="_blank" rel="noopener noreferrer">ANFIBALE</a>👈 and follow me!</p>
+    <p>O homem que salvou um bilhão de vidas</p>
+
+    <figure id="img-div">
+      <img 
+        id="image" 
+        src="https://cdn.freecodecamp.org/testable-projects-fcc/images/tribute-page-main-image.jpg" 
+        alt="Dr. Norman Borlaug treina cientistas no México"
+      >
+      <figcaption id="img-caption">
+        O Dr. Norman Borlaug, terceiro a partir da esquerda, treina jovens biólogos no México.
+      </figcaption>
+    </figure>
+
+    <section id="tribute-info">
+      <h2>Aqui está uma linha do tempo da vida do Dr. Borlaug:</h2>
+      <ul>
+        <li><strong>1914</strong> - Nasce em Cresco, Iowa.</li>
+        <li><strong>1944</strong> - Vai para o México para liderar a pesquisa de melhoramento do trigo.</li>
+        <li><strong>1970</strong> - Recebe o Prêmio Nobel da Paz.</li>
+        <li><strong>2009</strong> - Falece aos 95 anos.</li>
+      </ul>
+    </section>
+
+    <h3>
+      Leia mais sobre esta pessoa incrível em seu 
+      <a class="wiki" id="tribute-link" href="https://pt.wikipedia.org/wiki/Norman_Borlaug" target="_blank">
+        artigo da Wikipedia
+      </a>.
+    </h3>
+    <footer class="footer">
+      <p class="anfibale">BY ANFIBALE</p>
+    </footer>
+  </main>
             </textarea>
 
             <!-- Código CSS inicial do flyer -->
             <textarea id="css-editor" class="code-editor is-hidden" spellcheck="false" wrap="soft" aria-label="Código CSS">
-* {box-sizing: border-box;}
+#image {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
 
-body {background-color: #f4f4f4;
-      margin: 0;
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      padding: 24px;}
+#img-div {
+  background: #eee;
+  padding: 10px;
+  margin: 0;
+}
 
-.color-grid {display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 16px;}
+body {
+  font-family: sans-serif;
+  text-align: center;
+  margin: 0;
+  padding: 20px;
+  background:linear-gradient(
+    45deg,#747474 45%,
+    #ffffff 15%);
+}
 
-.color-box {width: 120px;
-            height: 120px;
-            min-width: 80px;
-            min-height: 80px;
-            flex: 0 0 auto;
-            border-radius: 12px;
-            box-shadow: 0 8px 20px rgba(15, 23, 42, 0.12);}
+.anfibale {
+  text-align: center;
+  font-weight: 600;
+  font-family: "Comic Sans MS", "Comic Sans", cursive, sans-serif !important;
+}
 
-.color1 {background-color: #ff6b6b; /* Hex */}
+.anfibale a {
+  text-decoration: none;
+  color: #dc2626; /* Equivale ao text-red-600 */
+  font-weight: 600;
+  transition: color 0.2s ease, font-weight 0.2s ease;
+}
 
-.color2 {background-color: rgb(78, 205, 196); /* RGB */}
 
-.color3 {background-color: cornflowerblue; /* Named color */}
+.anfibale a:hover {
+  color: #f97316; /* Equivale ao text-orange-500 */
+  font-weight: 700; /* Equivale ao font-bold */
+}
 
-.color4 {background-color: hsl(42, 95%, 58%); /* HSL */}
+#tribute-info {
+  text-align: left;
+  max-width: 600px;
+  margin: 2rem auto;
+}
 
-.color5 {background-color: rgba(139, 92, 246, 0.9); /* Extra format */}
+.wiki {
+  text-align: center;
+  font-weight: 600;
+}
+
+.wiki a {
+  text-decoration: none;
+  color: #dc2626; /* Equivale ao text-red-600 */
+  font-weight: 600;
+  transition: color 0.2s ease, font-weight 0.2s ease;
+}
+
+
+.wiki a:hover {
+  color: #f97316; /* Equivale ao text-orange-500 */
+  font-weight: 700; /* Equivale ao font-bold */
+}
             </textarea>
           </div>
         </div>

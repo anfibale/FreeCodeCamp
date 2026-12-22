@@ -62,8 +62,8 @@ window.CERT_1_PROJECTS_DATA = [
   {"track":"2_CSS","trackOrder":2,"moduleOrder":7,"module":"Flexbox","order":3,"kind":"lab","wip":false,"title":"Design a Pricing Plans Layout Page","folder":"3_Design a Pricing Plans Layout Page (Lab)","path":"2_CSS/7_Flexbox/3_Design a Pricing Plans Layout Page (Lab)"},
   {"track":"2_CSS","trackOrder":2,"moduleOrder":7,"module":"Flexbox","order":4,"kind":"lab","wip":false,"title":"Build a Page of Playing Cards","folder":"4_Build a Page of Playing Cards (Lab)","path":"2_CSS/7_Flexbox/4_Build a Page of Playing Cards (Lab)"},
   //CSS -> Typography
-  {"track":"2_CSS","trackOrder":2,"moduleOrder":8,"module":"Typography","order":1,"kind":"workshop","wip":true,"title":"Build a Nutritional Label","folder":"1_Build a Nutritional Label (Workshop)","path":"2_CSS/8_Typography/1_Build a Nutritional Label (Workshop)"},
-  {"track":"2_CSS","trackOrder":2,"moduleOrder":8,"module":"Typography","order":2,"kind":"lab","wip":true,"title":"Build a Newspaper Article","folder":"2_Build a Newspaper Article (Lab)","path":"2_CSS/8_Typography/2_Build a Newspaper Article (Lab)"},
+  {"track":"2_CSS","trackOrder":2,"moduleOrder":8,"module":"Typography","order":1,"kind":"workshop","wip":false,"title":"Build a Nutritional Label","folder":"1_Build a Nutritional Label (Workshop)","path":"2_CSS/8_Typography/1_Build a Nutritional Label (Workshop)"},
+  {"track":"2_CSS","trackOrder":2,"moduleOrder":8,"module":"Typography","order":2,"kind":"lab","wip":false,"title":"Build a Newspaper Article","folder":"2_Build a Newspaper Article (Lab)","path":"2_CSS/8_Typography/2_Build a Newspaper Article (Lab)"},
   //CSS -> Accessibility
   {"track":"2_CSS","trackOrder":2,"moduleOrder":9,"module":"Accessibility","order":1,"kind":"workshop","wip":true,"title":"Build a Quiz Webpage","folder":"1_Build a Quiz Webpage (Workshop)","path":"2_CSS/9_Accessibility/1_Build a Quiz Webpage (Workshop)"},
   {"track":"2_CSS","trackOrder":2,"moduleOrder":9,"module":"Accessibility","order":2,"kind":"lab","wip":true,"title":"Build a Tribute Page","folder":"2_Build a Tribute Page (Lab)","path":"2_CSS/9_Accessibility/2_Build a Tribute Page (Lab)"},
