@@ -65,8 +65,8 @@ window.CERT_1_PROJECTS_DATA = [
   {"track":"2_CSS","trackOrder":2,"moduleOrder":8,"module":"Typography","order":1,"kind":"workshop","wip":false,"title":"Build a Nutritional Label","folder":"1_Build a Nutritional Label (Workshop)","path":"2_CSS/8_Typography/1_Build a Nutritional Label (Workshop)"},
   {"track":"2_CSS","trackOrder":2,"moduleOrder":8,"module":"Typography","order":2,"kind":"lab","wip":false,"title":"Build a Newspaper Article","folder":"2_Build a Newspaper Article (Lab)","path":"2_CSS/8_Typography/2_Build a Newspaper Article (Lab)"},
   //CSS -> Accessibility
-  {"track":"2_CSS","trackOrder":2,"moduleOrder":9,"module":"Accessibility","order":1,"kind":"workshop","wip":true,"title":"Build a Quiz Webpage","folder":"1_Build a Quiz Webpage (Workshop)","path":"2_CSS/9_Accessibility/1_Build a Quiz Webpage (Workshop)"},
-  {"track":"2_CSS","trackOrder":2,"moduleOrder":9,"module":"Accessibility","order":2,"kind":"lab","wip":true,"title":"Build a Tribute Page","folder":"2_Build a Tribute Page (Lab)","path":"2_CSS/9_Accessibility/2_Build a Tribute Page (Lab)"},
+  {"track":"2_CSS","trackOrder":2,"moduleOrder":9,"module":"Accessibility","order":1,"kind":"workshop","wip":false,"title":"Build a Quiz Webpage","folder":"1_Build a Quiz Webpage (Workshop)","path":"2_CSS/9_Accessibility/1_Build a Quiz Webpage (Workshop)"},
+  {"track":"2_CSS","trackOrder":2,"moduleOrder":9,"module":"Accessibility","order":2,"kind":"lab","wip":false,"title":"Build a Tribute Page","folder":"2_Build a Tribute Page (Lab)","path":"2_CSS/9_Accessibility/2_Build a Tribute Page (Lab)"},
   //CSS -> Positioning
   {"track":"2_CSS","trackOrder":2,"moduleOrder":10,"module":"Positioning","order":1,"kind":"workshop","wip":true,"title":"Build a Cat Painting","folder":"1_Build a Cat Painting (Workshop)","path":"2_CSS/10_Positioning/1_Build a Cat Painting (Workshop)"},
   {"track":"2_CSS","trackOrder":2,"moduleOrder":10,"module":"Positioning","order":2,"kind":"lab","wip":true,"title":"Build a House Painting","folder":"2_Build a House Painting (Lab)","path":"2_CSS/10_Positioning/2_Build a House Painting (Lab)"},
