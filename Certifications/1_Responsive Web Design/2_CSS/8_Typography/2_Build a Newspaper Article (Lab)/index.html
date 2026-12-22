@@ -76,48 +76,95 @@
 
             <!-- Código HTML inicial do flyer -->
             <textarea id="html-editor" class="code-editor" spellcheck="false" wrap="soft" aria-label="Código HTML">
-<div class="color-grid">
-  <div class="color-box color1"></div>
-  <div class="color-box color2"></div>
-  <div class="color-box color3"></div>
-  <div class="color-box color4"></div>
-  <div class="color-box color5"></div>
-</div>
+<main class="newspaper">
+      <div class="name">The Daily Chronicle</div>
+      <div class="date">December 22, 2026</div>
+      <h1 class="headline">Local Coastal Town Unveils Solar-Powered Boardwalk</h1>
+      <h2 class="sub-headline">New renewable infrastructure lights the shoreline and powers public benches year-round</h2>
+      <div class="author">By Clara Mendes</div>
+      <p class="text">
+        Residents gathered along the Atlantic promenade early Monday morning to celebrate the completion of a two-kilometer solar-powered boardwalk. Embedded photovoltaic tiles beneath durable recycled decking capture sunlight throughout the day, supplying clean energy to LED path lights, weather stations, and charging ports for visitors.
+      </p>
+      <p class="text">
+        City engineers report that the project is expected to cut municipal lighting expenses significantly while offering a resilient walkway during winter storms. Neighboring municipalities have already requested briefings on the design, hoping to adopt similar sustainable upgrades along their own waterfronts next year.
+      </p>
+    </main>
             </textarea>
 
             <!-- Código CSS inicial do flyer -->
             <textarea id="css-editor" class="code-editor is-hidden" spellcheck="false" wrap="soft" aria-label="Código CSS">
-* {box-sizing: border-box;}
+html {
+  font-size: 24px;
+}
 
-body {background-color: #f4f4f4;
-      margin: 0;
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      padding: 24px;}
+body {
+  margin: 0;
+  padding: 2rem 1rem;
+  background-color: #f3efe6;
+  color: #1f2421;
+}
 
-.color-grid {display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 16px;}
+.newspaper {
+  font-size: 16px;
+  font-family: 'Open Sans', sans-serif;
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 2.5rem;
+  background-color: #fffdf8;
+  border: 1px solid #d6d0c4;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
 
-.color-box {width: 120px;
-            height: 120px;
-            min-width: 80px;
-            min-height: 80px;
-            flex: 0 0 auto;
-            border-radius: 12px;
-            box-shadow: 0 8px 20px rgba(15, 23, 42, 0.12);}
+.name {
+  font-size: 2rem;
+  font-family: 'Times New Roman', serif;
+  text-transform: uppercase;
+  text-align: center;
+  border-bottom: 3px double #1f2421;
+  padding-bottom: 0.4rem;
+  margin-bottom: 0.5rem;
+}
 
-.color1 {background-color: #ff6b6b; /* Hex */}
+.date {
+  text-align: center;
+  color: #5c574d;
+  margin-bottom: 1.5rem;
+  letter-spacing: 0.05em;
+}
 
-.color2 {background-color: rgb(78, 205, 196); /* RGB */}
+.headline {
+  font-size: 2em;
+  font-weight: bold;
+  line-height: 1.15;
+  margin: 0 0 0.75rem;
+}
 
-.color3 {background-color: cornflowerblue; /* Named color */}
+.sub-headline {
+  font-weight: 100;
+  font-size: 1.5em;
+  font-style: italic;
+  color: #3d3a34;
+  margin: 0 0 1rem;
+}
 
-.color4 {background-color: hsl(42, 95%, 58%); /* HSL */}
+.author {
+  text-transform: uppercase;
+  font-weight: bold;
+  border-bottom: 1px solid #d6d0c4;
+  padding-bottom: 0.75rem;
+  margin-bottom: 1.25rem;
+}
 
-.color5 {background-color: rgba(139, 92, 246, 0.9); /* Extra format */}
+.text {
+  text-indent: 20px;
+  line-height: 2em;
+  margin: 0 0 1rem;
+}
+
+.text::first-letter {
+  font-weight: bold;
+  font-size: 2em;
+}
             </textarea>
           </div>
         </div>

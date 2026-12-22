@@ -76,52 +76,60 @@
 
             <!-- Código HTML inicial do flyer -->
             <textarea id="html-editor" class="code-editor" spellcheck="false" wrap="soft" aria-label="Código HTML">
-<h1>CSS Color Markers</h1>
-<div class="container">
-  <div class="marker red">
-    <div class="cap"></div>
-    <div class="sleeve"></div>
-  </div>
-  <div class="marker green">
-    <div class="cap"></div>
-    <div class="sleeve"></div>
-  </div>
-  <div class="marker blue">
-    <div class="cap"></div>
-    <div class="sleeve"></div>
-  </div>
-</div>
+<header class="header">
+      <h1>css flexbox photo gallery</h1>
+    </header>
+    <div class="gallery">
+      <img src="https://cdn.freecodecamp.org/curriculum/css-photo-gallery/1.jpg" alt="Sleeping tabby cat">
+      <img src="https://cdn.freecodecamp.org/curriculum/css-photo-gallery/2.jpg" alt="Cat lying on its back">
+      <img src="https://cdn.freecodecamp.org/curriculum/css-photo-gallery/3.jpg" alt="Cat looking to the side">
+      <img src="https://cdn.freecodecamp.org/curriculum/css-photo-gallery/4.jpg" alt="Cat tucked under a blanket">
+      <img src="https://cdn.freecodecamp.org/curriculum/css-photo-gallery/5.jpg" alt="White kitten with blue eyes">
+      <img src="https://cdn.freecodecamp.org/curriculum/css-photo-gallery/6.jpg" alt="Two kittens sitting together">
+      <img src="https://cdn.freecodecamp.org/curriculum/css-photo-gallery/7.jpg" alt="Cat hiding under a rug">
+      <img src="https://cdn.freecodecamp.org/curriculum/css-photo-gallery/8.jpg" alt="Ginger kitten staring at camera">
+      <img src="https://cdn.freecodecamp.org/curriculum/css-photo-gallery/9.jpg" alt="Black and white cats cuddling">
+    </div>
             </textarea>
 
             <!-- Código CSS inicial do flyer -->
             <textarea id="css-editor" class="code-editor is-hidden" spellcheck="false" wrap="soft" aria-label="Código CSS">
-h1 {text-align: center;}
+* {  box-sizing: border-box;}
 
-.container {background-color: rgb(255, 255, 255);
-            padding: 10px 0;}
+body {
+  margin: 0;
+  font-family: sans-serif;
+  background: #f5f6f7;}
 
-.marker {width: 200px;
-        height: 25px;
-        margin: 10px auto;}
+.header {
+  text-align: center;
+  text-transform: uppercase;
+  padding: 32px;
+  background-color: #0a0a23;
+  color: #fff;
+  border-bottom: 4px solid #fdb347;}
 
-.cap {width: 60px;
-      height: 25px;}
+.gallery {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 20px 10px;}
 
-.sleeve {width: 110px;
-        height: 25px;
-        background-color: rgba(255, 255, 255, 0.5);
-        border-left: 10px double rgba(0, 0, 0, 0.75);}
+.gallery img {
+  width: 100%;
+  max-width: 350px;
+  height: 300px;
+  object-fit: cover;
+  border-radius: 10px;}
 
-.cap, .sleeve {display: inline-block;}
-
-.red {background: linear-gradient(rgb(122, 74, 14), rgb(245, 62, 113), rgb(162, 27, 27));
-      box-shadow: 0 0 20px 0 rgba(83, 14, 14, 0.8);}
-
-.green {background: linear-gradient(#55680D, #71F53E, #116C31);
-        box-shadow: 0 0 20px 0 #3B7E20CC;}
-
-.blue {background: linear-gradient(hsl(186, 76%, 16%), hsl(223, 90%, 60%), hsl(240, 56%, 42%));
-      box-shadow: 0 0 20px 0 hsla(223, 59%, 31%, 0.8);}
+.gallery::after {
+  content: "";
+  width: 350px;}
             </textarea>
           </div>
         </div>

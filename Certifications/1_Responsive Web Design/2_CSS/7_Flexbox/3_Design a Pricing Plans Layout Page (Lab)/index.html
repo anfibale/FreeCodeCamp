@@ -76,10 +76,119 @@
 
             <!-- Código HTML inicial -->
             <textarea id="html-editor" class="code-editor" spellcheck="false" wrap="soft" aria-label="Código HTML">
+<h1>Pricing Plans</h1>
+    <div class="pricing-container">
+      <div class="pricing-card basic-plan">
+        <h2>Basic</h2>
+        <p>$9/month</p>
+        <ul>
+          <li>1 project</li>
+          <li>Email support</li>
+        </ul>
+        <button type="button">Choose Basic</button>
+      </div>
+
+      <div class="pricing-card pro-plan">
+        <h2>Pro</h2>
+        <p>$19/month</p>
+        <ul>
+          <li>10 projects</li>
+          <li>Priority support</li>
+          <li>Custom domains</li>
+        </ul>
+        <button type="button">Choose Pro</button>
+      </div>
+
+      <div class="pricing-card premium-plan">
+        <h2>Premium</h2>
+        <p>$29/month</p>
+        <ul>
+          <li>Unlimited projects</li>
+          <li>24/7 support</li>
+          <li>Team analytics</li>
+        </ul>
+        <button type="button">Choose Premium</button>
+      </div>
+    </div>
 </textarea>
 
             <!-- Código CSS inicial -->
             <textarea id="css-editor" class="code-editor is-hidden" spellcheck="false" wrap="soft" aria-label="Código CSS">
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 2rem;
+  font-family: system-ui, -apple-system, sans-serif;
+  background-color: #f4f6fb;
+  color: #111827;
+}
+
+h1 {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.pricing-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.25rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.pricing-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  flex: 0 0 200px;
+  border: 2px solid black;
+  border-radius: 10px;
+  padding: 1.25rem;
+  background-color: #ffffff;
+}
+
+.pricing-card h2 {
+  margin: 0 0 0.5rem;
+}
+
+.pricing-card p {
+  margin: 0 0 1rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.pricing-card ul {
+  margin: 0 0 1.25rem;
+  padding-left: 1.15rem;
+}
+
+.pricing-card button {
+  padding: 0.65rem 1rem;
+  border: 1px solid #111827;
+  border-radius: 6px;
+  background-color: #111827;
+  color: #ffffff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.basic-plan {
+  order: 0;
+}
+
+.pro-plan {
+  order: 1;
+  flex-grow: 2;
+  background-color: #eef4ff;
+}
+
+.premium-plan {
+  order: 2;
+}
 </textarea>
           </div>
         </div>

@@ -76,48 +76,181 @@
 
             <!-- Código HTML inicial do flyer -->
             <textarea id="html-editor" class="code-editor" spellcheck="false" wrap="soft" aria-label="Código HTML">
-<div class="color-grid">
-  <div class="color-box color1"></div>
-  <div class="color-box color2"></div>
-  <div class="color-box color3"></div>
-  <div class="color-box color4"></div>
-  <div class="color-box color5"></div>
+<main id="playing-cards">
+    <div id="playing-cards">
+  <!-- Ás de Espadas -->
+  <div class="card">
+    <div class="left">
+      <span>A</span>
+      <span>♠</span>
+    </div>
+    <div class="middle big">
+      <span>♠</span>
+    </div>
+    <div class="right">
+      <span>A</span>
+      <span>♠</span>
+    </div>
+  </div>
+
+  <!-- 2 de Paus -->
+  <div class="card">
+    <div class="left">
+      <span>2</span>
+      <span>♣</span>
+    </div>
+    <div class="middle big">
+      <span>♣</span>
+      <span class="flip">♣</span>
+    </div>
+    <div class="right">
+      <span>2</span>
+      <span>♣</span>
+    </div>
+  </div>
+
+  <!-- 3 de Copas -->
+  <div class="card red">
+    <div class="left">
+      <span>3</span>
+      <span>♥</span>
+    </div>
+    <div class="middle big">
+      <span>♥</span>
+      <span>♥</span>
+      <span class="flip">♥</span>
+    </div>
+    <div class="right">
+      <span>3</span>
+      <span>♥</span>
+    </div>
+  </div>
+
+  <!-- 4 de Paus -->
+  <div class="card">
+    <div class="left">
+      <span>4</span>
+      <span>♣</span>
+    </div>
+    <div class="middle big">
+      <div class="row">
+        <span>♣</span>
+        <span>♣</span>
+      </div>
+      <div class="row flip">
+        <span>♣</span>
+        <span>♣</span>
+      </div>
+    </div>
+    <div class="right">
+      <span>4</span>
+      <span>♣</span>
+    </div>
+  </div>
+
+  <!-- 5 de Ouros -->
+  <div class="card red">
+    <div class="left">
+      <span>5</span>
+      <span>♦</span>
+    </div>
+    <div class="middle big">
+      <div class="row">
+        <span>♦</span>
+        <span>♦</span>
+      </div>
+      <span>♦</span>
+      <div class="row flip">
+        <span>♦</span>
+        <span>♦</span>
+      </div>
+    </div>
+    <div class="right">
+      <span>5</span>
+      <span>♦</span>
+    </div>
+  </div>
 </div>
             </textarea>
 
             <!-- Código CSS inicial do flyer -->
             <textarea id="css-editor" class="code-editor is-hidden" spellcheck="false" wrap="soft" aria-label="Código CSS">
-* {box-sizing: border-box;}
+body {
+  background-color: #d8b4d8; 
+  margin: 0;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+}
 
-body {background-color: #f4f4f4;
-      margin: 0;
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      padding: 24px;}
+#playing-cards {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
 
-.color-grid {display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 16px;}
+.card {
+  display: flex;
+  justify-content: space-between;
+  width: 200px;
+  height: 280px;
+  background: linear-gradient(135deg, #d4f1f9 0%, #ffffff 100%);
+  border: 1px solid #000000;
+  border-radius: 10px;
+  box-shadow: 3px 3px 6px rgba(0, 0, 0, 0.4);
+  padding: 8px;
+  box-sizing: border-box;
+  color: #000000; /* Cor padrão para Paus e Espadas */
+}
 
-.color-box {width: 120px;
-            height: 120px;
-            min-width: 80px;
-            min-height: 80px;
-            flex: 0 0 auto;
-            border-radius: 12px;
-            box-shadow: 0 8px 20px rgba(15, 23, 42, 0.12);}
+/* Cartas vermelhas (Copas e Ouros) */
+.card.red {
+  color: #ff0000;
+}
 
-.color1 {background-color: #ff6b6b; /* Hex */}
+/* Colunas das pontas */
+.left, .right {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-weight: bold;
+  font-size: 3rem;
+  line-height: 0.7;
+}
 
-.color2 {background-color: rgb(78, 205, 196); /* RGB */}
+.left {
+  align-self: flex-start;
+}
 
-.color3 {background-color: cornflowerblue; /* Named color */}
+.right {
+  align-self: flex-end;
+  transform: rotate(180deg); /* Inverte o número e naipe do canto inferior direito */
+}
 
-.color4 {background-color: hsl(42, 95%, 58%); /* HSL */}
+.middle {
+  align-self: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center; /* Centraliza verticalmente sem espalhar */
+  gap: 8px;                /* Ajusta esta folga conforme a tua preferência */
+  height: 100%;
+  font-size: 2rem;
+}
 
-.color5 {background-color: rgba(139, 92, 246, 0.9); /* Extra format */}
+/* Utilitários para virar símbolos e alinhar pares na horizontal */
+.flip {
+  transform: rotate(180deg);
+}
+
+.row {
+  display: flex;
+  gap: 15px;
+}
+
+.big{
+  font-size:5rem;
+}
             </textarea>
           </div>
         </div>
