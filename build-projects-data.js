@@ -2,74 +2,95 @@ const fs = require("fs");
 const path = require("path");
 const vm = require("vm");
 
-const ROOT = __dirname;
-const ROOTS = [
-  { baseFolder: "Certifications", categoryId: "certifications" },
-  { baseFolder: "Legacy Certifications", categoryId: "legacy" }
-];
+// ============================================================================
+// CONFIGURAÇÃO DE CAMINHOS (origem e destino)
+// ============================================================================
+const ROOT = "C:\\Users\\Andre\\Documents\\FreeCodeCamp";
+const CERT_ROOT = path.join(ROOT, "Certifications");         // Origem: pastas 1_..6_
+const LEGACY_ROOT = path.join(ROOT, "Legacy Certifications"); // Origem: pastas 1_..17_
+const OUTPUT_FILE = path.join(ROOT, "projects-data.js");      // Destino único gerado
 
-function extractArrayFromScript(filePath) {
-  const code = fs.readFileSync(filePath, "utf8");
-  const sandbox = {};
-  vm.createContext(sandbox);
-  vm.runInContext(code, sandbox, { filename: filePath });
+// Executa o `projects-data.js` de topo num sandbox isolado e devolve o array de projetos.
+function readProjects(filePath) {
+  const ctx = {};
+  ctx.window = ctx.globalThis = ctx.self = ctx;
+  vm.runInContext(fs.readFileSync(filePath, "utf8"), vm.createContext(ctx), { filename: filePath });
 
-  const arrays = Object.values(sandbox).filter(Array.isArray);
-  if (arrays.length !== 1) {
-    throw new Error(`Array ambíguo ou ausente em ${filePath}`);
-  }
-  return arrays[0];
+  const list = ctx.ALL_PROJECTS_DATA ?? ctx.PROJECTS_DATA ?? Object.values(ctx).find(Array.isArray) ?? [];
+  return Array.isArray(list) ? list.filter((p) => p && typeof p === "object") : [];
 }
 
-function walk(dir, results = []) {
-  if (!fs.existsSync(dir)) return results;
-  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-    const full = path.join(dir, entry.name);
-    if (entry.isDirectory()) {
-      walk(full, results);
-    } else if (entry.name === "projects-data.js") {
-      results.push(full);
-    }
+// Calcula métricas estritas a partir de `kind` e `wip` (sem heurísticas por texto).
+function summarize(records, { includeKinds = false } = {}) {
+  let workshops = 0, labs = 0, completed = 0, inProgress = 0, strictWip = true;
+
+  for (const p of records) {
+    if (p.kind === "workshop") workshops++;
+    else if (p.kind === "lab") labs++;
+
+    if (p.wip === false) completed++;
+    else if (p.wip === true) inProgress++;
+    else strictWip = false;
   }
-  return results;
+
+  const base = {
+    total: records.length,
+    ...(includeKinds ? { workshops, labs } : {}),
+    completed,
+    inProgress,
+    ...(includeKinds ? { hasKinds: workshops + labs > 0 } : {}),
+    isComplete: records.length > 0 && strictWip && completed === records.length
+  };
+
+  return base;
 }
 
-const merged = [];
+// Percorre pastas numeradas (1..max) e lê apenas o `projects-data.js` de topo de cada uma.
+function collectByRange(rootDir, max, prefix, options) {
+  const entries = fs.readdirSync(rootDir, { withFileTypes: true });
+  const result = {};
 
-for (const { baseFolder, categoryId } of ROOTS) {
-  const baseDir = path.join(ROOT, baseFolder);
-  const files = walk(baseDir).sort();
+  for (let n = 1; n <= max; n++) {
+    const dir = entries.find((d) => d.isDirectory() && new RegExp(`^${n}_`).test(d.name));
+    if (!dir) continue;
 
-  for (const file of files) {
-    const relDir = path.relative(ROOT, path.dirname(file)).replace(/\\/g, "/");
-    const parts = relDir.split("/");
-    const certFolder = parts.slice(0, 2).join("/"); // ex.: Certifications/1_Responsive Web Design
-    const certTitle = (parts[1] || "").replace(/^\d+_\s*/, "");
-
+    const topFile = path.join(rootDir, dir.name, "projects-data.js");
     let records = [];
-    try {
-      records = extractArrayFromScript(file);
-    } catch (err) {
-      console.error(`Aviso em ${file}: ${err.message}`);
-      continue;
+
+    if (fs.existsSync(topFile)) {
+      try {
+        records = readProjects(topFile);
+      } catch (err) {
+        console.warn(`Aviso em ${topFile}: ${err.message}`);
+      }
     }
 
-    for (const p of records) {
-      const projectPath = p.path || p.folder;
-      merged.push({
-        ...p,
-        categoryId,
-        category: p.category || certTitle,
-        certification: p.certification || certTitle,
-        sourceFolder: p.sourceFolder || certFolder,
-        path: projectPath
-          ? (projectPath.includes("/") ? projectPath : `${relDir}/${projectPath}`)
-          : relDir
-      });
-    }
+    result[`${prefix}${dir.name}`] = summarize(records, options);
   }
+
+  return result;
 }
 
-const output = `window.ALL_PROJECTS_DATA = ${JSON.stringify(merged, null, 2)};\n`;
-fs.writeFileSync(path.join(ROOT, "projects-data.js"), output, "utf8");
-console.log(`Escritos ${merged.length} registos em projects-data.js`);
+function buildAll() {
+  // 1) Gera `window.Certifications` a partir de `Certifications\<1..6>\projects-data.js`
+  const certifications = collectByRange(CERT_ROOT, 6, "Certifications/", { includeKinds: true });
+
+  // 2) Gera `window.Legacy` a partir de `Legacy Certifications\<1..17>\projects-data.js`
+  const legacy = collectByRange(LEGACY_ROOT, 17, "Legacy Certifications\\", { includeKinds: false });
+
+  // 3) Escreve ambos no destino único `projects-data.js`, com 5 linhas entre o fecho de um e o início do outro
+  const content = [
+    "// Gerado automaticamente por build-projects-data.js (não editar à mão).",
+    `window.Certifications = ${JSON.stringify(certifications, null, 2)};`,
+    "", "", "", "", // 4 linhas vazias + quebra do bloco = 5 linhas após o fecho de window.Certifications
+    `window.Legacy = ${JSON.stringify(legacy, null, 2)};`,
+    ""
+  ].join("\n");
+
+  fs.writeFileSync(OUTPUT_FILE, content, "utf8");
+  console.log(
+    `OK -> ${OUTPUT_FILE} (${Object.keys(certifications).length} certificados, ${Object.keys(legacy).length} legacys)`
+  );
+}
+
+buildAll();

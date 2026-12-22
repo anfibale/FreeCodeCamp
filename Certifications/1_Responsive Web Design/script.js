@@ -25,21 +25,26 @@
     tabLabels.set(btn, label);
   });
 
-  // Determina de forma segura se um projeto é "workshop" ou "lab"
-  const getKindSafe = (item) => {
-    if (item && (item.kind === "workshop" || item.kind === "lab")) return item.kind;
-    const hay = `${item.title || ""} ${item.folder || ""} ${item.path || ""}`.toLowerCase();
-    return hay.includes("workshop") ? "workshop" : "lab";
-  };
+  // Valida estritamente `item.kind`: devolve "workshop" ou "lab", ou null se não estiver classificado
+  const getStrictKind = (item) =>
+    item && (item.kind === "workshop" || item.kind === "lab") ? item.kind : null;
 
-  // Recalcula e atualiza os contadores numéricos em cada tab
+  // Valida estritamente `item.wip`: devolve true (em desenvolvimento), false (concluído) ou null (indefinido)
+  const getStrictWip = (item) =>
+    item && typeof item.wip === "boolean" ? item.wip : null;
+
+  // Recalcula e atualiza os contadores numéricos em cada tab com base estrita em `kind` e `wip`
   const updateFilterCounts = () => {
-    // Contadores por tipo e por estado de conclusão
+    // Contadores por tipo e por estado de conclusão (registos sem `kind`/`wip` não são forçados)
     const counts = { all: rawProjects.length, workshop: 0, lab: 0, done: 0, wip: 0 };
     for (const item of rawProjects) {
-      const k = getKindSafe(item);
-      if (k === "workshop") counts.workshop += 1; else counts.lab += 1;
-      if (item.wip) counts.wip += 1; else counts.done += 1;
+      const k = getStrictKind(item);
+      if (k === "workshop") counts.workshop += 1;
+      else if (k === "lab") counts.lab += 1;
+
+      const wip = getStrictWip(item);
+      if (wip === true) counts.wip += 1;
+      else if (wip === false) counts.done += 1;
     }
 
     // Atualiza o HTML interno de cada botão de filtro
@@ -105,19 +110,6 @@
       .join("/");
   };
 
-  // Determina o tipo do projeto considerando também o nome do módulo
-  const getProjectKind = (item) => {
-    if (item && (item.kind === "workshop" || item.kind === "lab")) return item.kind;
-    const hay = `${item.module || ""} ${item.title || ""} ${item.folder || ""} ${item.path || ""}`.toLowerCase();
-    return hay.includes("workshop") ? "workshop" : "lab";
-  };
-
-  // Configuração das faixas/trilhas principais do currículo
-  const tracks = [
-    { id: "html", key: "track:html", title: "HTML", trackFolder: "1_HTML" },
-    { id: "css", key: "track:css", title: "CSS", trackFolder: "2_CSS" }
-  ];
-
   // Cria uma secção recolhível com carregamento preguiçoso (lazy build) do conteúdo interno
   const createCollapsibleSection = ({ key, title, count, wipCount = 0, doneCount = 0, defaultCollapsed, levelClass, bodyClass, buildContent }) => {
     if (!(key in collapsedState)) collapsedState[key] = defaultCollapsed;
@@ -174,14 +166,23 @@
     sectionsContainer.innerHTML = "";
     let totalVisible = 0;
 
+    const tracks = [
+      { id: "html", key: "track:html", title: "HTML", trackFolder: "1_HTML" },
+      { id: "css", key: "track:css", title: "CSS", trackFolder: "2_CSS" }
+    ];
+
     tracks.forEach((track) => {
-      // Filtra projetos pela faixa atual e pelo filtro ativo
+      // Filtra projetos pela faixa atual e pelo filtro ativo usando apenas `kind` e `wip` explícitos
       const items = rawProjects.filter((item) => {
         if (item.track && item.track !== track.trackFolder) return false;
         if (!item.track && !String(item.path || item.folder || "").startsWith(track.trackFolder + "/")) return false;
-        if (activeFilter === "done" && item.wip) return false;
-        if (activeFilter === "wip" && !item.wip) return false;
-        if (activeFilter !== "all" && activeFilter !== "done" && activeFilter !== "wip" && getProjectKind(item) !== activeFilter) return false;
+
+        const wip = getStrictWip(item);
+        const kind = getStrictKind(item);
+
+        if (activeFilter === "done" && wip !== false) return false;
+        if (activeFilter === "wip" && wip !== true) return false;
+        if (activeFilter !== "all" && activeFilter !== "done" && activeFilter !== "wip" && kind !== activeFilter) return false;
         return true;
       });
 
@@ -211,25 +212,32 @@
         a.order !== b.order ? a.order - b.order : a.title.localeCompare(b.title, "en", { numeric: true })
       );
 
+      // Totais estritos da faixa (apenas booleanos explícitos para `wip`)
+      const trackWipCount = items.filter((i) => getStrictWip(i) === true).length;
+      const trackDoneCount = items.filter((i) => getStrictWip(i) === false).length;
+
       // Cria a secção colapsável da faixa (HTML / CSS)
       const trackSection = createCollapsibleSection({
         key: track.key,
         title: track.title,
         count: items.length,
-        wipCount: items.filter((i) => Boolean(i.wip)).length,
-        doneCount: items.filter((i) => !i.wip).length,
+        wipCount: trackWipCount,
+        doneCount: trackDoneCount,
         defaultCollapsed: false,
         levelClass: "track-section",
         bodyClass: "modules-list",
         buildContent: (trackBody) => {
           modules.forEach((mod) => {
+            const modWipCount = mod.items.filter((i) => getStrictWip(i) === true).length;
+            const modDoneCount = mod.items.filter((i) => getStrictWip(i) === false).length;
+
             // Cria a secção colapsável de cada módulo
             const modSection = createCollapsibleSection({
               key: `mod:${mod.key}`,
               title: mod.title,
               count: mod.items.length,
-              wipCount: mod.items.filter((i) => Boolean(i.wip)).length,
-              doneCount: mod.items.filter((i) => !i.wip).length,
+              wipCount: modWipCount,
+              doneCount: modDoneCount,
               defaultCollapsed: true,
               levelClass: "module-section",
               bodyClass: "projects-grid",
@@ -241,14 +249,31 @@
                   return oa !== ob ? oa - ob : String(a.title || "").localeCompare(String(b.title || ""), "en", { numeric: true });
                 });
 
-                // Cria o cartão (link) de cada projeto com badges de tipo e estado
+                // Cria o cartão (link) de cada projeto com badges explícitos para `kind` e `wip`
                 sorted.forEach((item) => {
-                  const kind = getProjectKind(item);
-                  const label = kind === "workshop" ? "Workshop" : "Lab";
+                  const kind = getStrictKind(item);
+                  const wip = getStrictWip(item);
+
+                  const cardClasses = ["project-card"];
+                  if (wip === false) cardClasses.push("project-card--complete");
+
+                  const badges = [];
+                  if (kind === "workshop") {
+                    badges.push(`<span class="project-badge project-badge--workshop">Workshop</span>`);
+                  } else if (kind === "lab") {
+                    badges.push(`<span class="project-badge project-badge--lab">Lab</span>`);
+                  }
+
+                  if (wip === true) {
+                    badges.push(`<span class="project-badge project-badge--wip">Em desenvolvimento</span>`);
+                  } else if (wip === false) {
+                    badges.push(`<span class="project-badge project-badge--done">Concluído</span>`);
+                  }
+
                   const card = document.createElement("a");
-                  card.className = item.wip ? "project-card" : "project-card project-card--complete";
+                  card.className = cardClasses.join(" ");
                   card.href = encodePath(item.path || item.folder || "");
-                  card.innerHTML = `<span class="project-title">${formatDisplayLabel(item.title)}</span><span class="project-badges"><span class="project-badge project-badge--${kind}">${label}</span>${item.wip ? `<span class="project-badge project-badge--wip">Em desenvolvimento</span>` : `<span class="project-badge project-badge--done">Concluído</span>`}</span>`;
+                  card.innerHTML = `<span class="project-title">${formatDisplayLabel(item.title)}</span><span class="project-badges">${badges.join("")}</span>`;
                   modBody.appendChild(card);
                 });
               }

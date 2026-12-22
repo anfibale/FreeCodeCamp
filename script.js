@@ -1,4 +1,4 @@
-// Chaves usadas para persistir preferências no localStorage.
+﻿// Chaves usadas para persistir preferências no localStorage.
 const STORAGE = { collapsed: "fcc-collapsed-v3", theme: "fcc-theme" };
 
 // Catálogo de secções e pastas; os itens são normalizados para { title, folder }.
@@ -41,72 +41,12 @@ const dom = {
 
 // Lista plana de pastas a carregar para métricas e pesquisa.
 const catalog = categories.flatMap((cat) =>
-  cat.items.map((item) => ({ ...item, categoryId: cat.id, sourceFolder: `${cat.baseFolder}/${item.folder}` }))
+  cat.items.map((item) => ({
+    ...item,
+    categoryId: cat.id,
+    sourceFolder: `${cat.baseFolder}/${item.folder}`
+  }))
 );
-
-// Estado em memória da UI e índices preenchidos de forma assíncrona.
-let activeFilter = "all";
-let showAllResults = false;
-let indexLoaded = false;
-const searchRecords = [];
-const metricsMap = new Map();
-
-// Leitura e escrita seguras em localStorage com fallback.
-const storage = {
-  get(key, fallback) {
-    try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; }
-  },
-  set(key, value) {
-    try { localStorage.setItem(key, JSON.stringify(value)); } catch {}
-  }
-};
-
-// Estado inicial de colapso por categoria (todas recolhidas por omissão).
-const collapsedState = storage.get(
-  STORAGE.collapsed,
-  Object.fromEntries(categories.map((c) => [c.id, true]))
-);
-
-// Chaves usadas para persistir preferências no localStorage.
-const STORAGE = { collapsed: "fcc-collapsed-v3", theme: "fcc-theme" };
-
-// Catálogo de secções e pastas; os itens são normalizados para { title, folder }.
-const categories = [
-  {
-    id: "certifications",
-    title: "Certifications",
-    baseFolder: "Certifications",
-    items: [
-      "1_Responsive Web Design", "2_JavaScript", "3_Front-End Development Libraries",
-      "4_Python", "5_Relational Database", "6_Back-End Development and APIs"
-    ].map((folder) => ({ title: folder.replace(/^\d+_\s*/, ""), folder }))
-  },
-  {
-    id: "legacy",
-    title: "Legacy Certifications",
-    baseFolder: "Legacy Certifications",
-    items: [
-      [1, "Responsive Web Design V8"], [2, "JavaScript Algorithms and Data Structures V7"],
-      [3, "Front-End Development Libraries V8"], [4, "Data Visualisation V8"],
-      [5, "Back-End Development and APIs"], [6, "Information Security and Quality Assurance"],
-      [7, "Front-End"], [8, "JavaScript Algorithms and Data Structures V8"],
-      [9, "Back-End"], [10, "Legacy Data Visualization"], [11, "Relational Database V8"],
-      [12, "Quality Assurance"], [13, "Scientific Computing with Python"],
-      [14, "Data Analysis with Python"], [15, "Information Security"],
-      [16, "Machine Learning with Python"], [17, "College Algebra with Python"]
-    ].map(([n, title]) => ({ title, folder: `${n}_${title}` }))
-  }
-];
-
-// Elementos principais da interface (secções, pesquisa, separadores e tema).
-const dom = {
-  sections: document.getElementById("sections-container"),
-  search: document.getElementById("search-input"),
-  toggle: document.getElementById("project-search-toggle"),
-  results: document.getElementById("project-search-results"),
-  theme: document.getElementById("theme-toggle"),
-  tabs: [...document.querySelectorAll(".tab-btn")]
-};
 
 // Estado em memória da UI e índices preenchidos a partir do catálogo único.
 let activeFilter = "all";
@@ -150,13 +90,16 @@ function el(tag, props = {}, ...children) {
   return node;
 }
 
-// Injeta o ficheiro único `projects-data.js` na raiz e devolve o array global criado.
+// Injeta o ficheiro único `projects-data.js` na raiz e lê `window.ALL_PROJECTS_DATA` (com fallback).
 function loadProjectRecords(src = "projects-data.js") {
   return new Promise((resolve, reject) => {
     const before = new Set(Object.values(window).filter(Array.isArray));
     const script = el("script", { src: encodePath(src) });
     script.onload = () => {
       script.remove();
+      if (Array.isArray(window.ALL_PROJECTS_DATA)) {
+        return resolve(window.ALL_PROJECTS_DATA);
+      }
       const added = [...new Set(Object.values(window).filter((v) => Array.isArray(v) && !before.has(v)))];
       added.length === 1
         ? resolve(added[0])
@@ -177,7 +120,7 @@ function summarizeProjects(records) {
     workshops: records.filter((p) => p.kind === "workshop").length,
     labs: records.filter((p) => p.kind === "lab").length,
     completed,
-    hasKinds: records.every((p) => p.kind === "workshop" || p.kind === "lab"),
+    hasKinds: workshops + labs > 0,
     isComplete: records.length > 0 && records.every((p) => typeof p.wip === "boolean") && completed === records.length
   };
 }
@@ -194,7 +137,6 @@ async function loadAllProjectData() {
     const records = await loadProjectRecords("projects-data.js");
     if (!records.length) throw new Error("projects-data.js está vazio.");
 
-    // Agrupa registos por pasta base (ex.: "Certifications/1_Responsive Web Design").
     const groupedByFolder = new Map();
     for (const p of records) {
       const folderKey = p.sourceFolder || p.baseFolder || p.certificationFolder || "";
@@ -215,23 +157,17 @@ async function loadAllProjectData() {
       });
     }
 
-    // Calcula métricas apenas para as pastas de certificações atuais configuradas.
-    for (const cat of categories) {
-      if (cat.id !== "certifications") continue;
-      for (const item of cat.items) {
-        const sourceFolder = `${cat.baseFolder}/${item.folder}`;
-        const bucket = groupedByFolder.get(sourceFolder);
-        if (bucket?.length) {
-          metricsMap.set(sourceFolder, summarizeProjects(bucket));
-        }
+    for (const item of catalog) {
+      if (item.categoryId !== "certifications") continue;
+      const bucket = groupedByFolder.get(item.sourceFolder);
+      if (bucket?.length) {
+        metricsMap.set(item.sourceFolder, summarizeProjects(bucket));
       }
     }
   } catch (err) {
-    for (const cat of categories) {
-      if (cat.id !== "certifications") continue;
-      for (const item of cat.items) {
-        metricsMap.set(`${cat.baseFolder}/${item.folder}`, { error: true });
-      }
+    for (const item of catalog) {
+      if (item.categoryId !== "certifications") continue;
+      metricsMap.set(item.sourceFolder, { error: true });
     }
     console.error(err);
   }
