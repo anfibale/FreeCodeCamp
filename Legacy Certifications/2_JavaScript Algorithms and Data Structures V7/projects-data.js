@@ -1,4 +1,4 @@
-window.FCC_LEGACY_PROJECTS = [
+window.LEGACY_PROJECTS = [
   {
     "module": "2_JavaScript Algorithms and Data Structures V7",
     "title": "1_Palindrome Checker",
@@ -30,3 +30,4 @@ window.FCC_LEGACY_PROJECTS = [
     "wip": true,
   }
 ];
+window.PROJECTS_DATA = window.LEGACY_PROJECTS;

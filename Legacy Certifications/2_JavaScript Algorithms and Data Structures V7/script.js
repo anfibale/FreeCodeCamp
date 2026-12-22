@@ -3,16 +3,31 @@ const sectionsContainer = document.getElementById("sections-container");
 const noResults = document.getElementById("no-results");
 const themeToggle = document.getElementById("theme-toggle");
 
-// Lista bruta de projetos injetada pela página da certificação legada.
-const rawProjects = Array.isArray(window.FCC_LEGACY_PROJECTS) ? window.FCC_LEGACY_PROJECTS : [];
+// Identificador da certificação legada usado como fallback de título.
 const certKey = document.body.dataset.certKey || "legacy-cert";
 
-// Comparação natural (suporta números embutidos e ignora maiúsculas/acentos base).
+// Lê a lista de projetos a partir de `window.LEGACY_PROJECTS` (com fallbacks defensivos).
+function getProjectsSource() {
+  const candidates = [
+    window.LEGACY_PROJECTS,
+    window.FCC_LEGACY_PROJECTS,
+    window.ALL_PROJECTS_DATA,
+    window.PROJECTS_DATA
+  ];
+
+  for (const source of candidates) {
+    if (Array.isArray(source)) return source;
+  }
+
+  return [];
+}
+
+// Comparação natural (suporta números embutidos e ignora diferenças básicas de caixa/acentos).
 function naturalCompare(a, b) {
   return String(a).localeCompare(String(b), undefined, { numeric: true, sensitivity: "base" });
 }
 
-// Escapa caracteres especiais para evitar quebras/XSS ao montar strings HTML.
+// Escapa caracteres especiais para evitar quebras ou injeção HTML ao montar templates.
 function escapeHtml(value) {
   return String(value ?? "")
     .replace(/&/g, "&amp;")
@@ -20,6 +35,11 @@ function escapeHtml(value) {
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;")
     .replace(/'/g, "&#39;");
+}
+
+// Normaliza separadores de caminho para compatibilidade entre Windows e POSIX.
+function normalizePath(value) {
+  return String(value || "").replace(/\\/g, "/").replace(/^\/+|\/+$/g, "");
 }
 
 // Remove o prefixo numérico inicial de um rótulo ou nome de pasta.
@@ -30,14 +50,11 @@ function formatDisplayLabel(label) {
 // Devolve o último segmento de um caminho (normalmente o nome da pasta do projeto).
 function getFolderSegment(item) {
   const source = item?.folder || item?.path || "";
-  const parts = String(source)
-    .replace(/\\/g, "/")
-    .split("/")
-    .filter(Boolean);
+  const parts = normalizePath(source).split("/").filter(Boolean);
   return parts.at(-1) || "";
 }
 
-// Extrai o número inicial da pasta do projeto para ordenação numérica real.
+// Extrai o número inicial da pasta para ordenação numérica real.
 function leadingFolderOrder(item) {
   const candidates = [
     getFolderSegment(item),
@@ -48,9 +65,11 @@ function leadingFolderOrder(item) {
   ];
 
   for (const candidate of candidates) {
-    const match = String(candidate || "").match(/(?:^|[\\/])?(\d+)[\s._-]/);
-    if (match) return Number(match[1]);
+    // Prioriza prefixos numéricos seguidos de separador (ex.: "10_Projeto").
+    const prefixedMatch = String(candidate || "").match(/(?:^|[\\/])?(\d+)[\s._-]/);
+    if (prefixedMatch) return Number(prefixedMatch[1]);
 
+    // Fallback para strings que comecem diretamente por dígitos.
     const startsWithDigits = String(candidate || "").match(/^(\d+)/);
     if (startsWithDigits) return Number(startsWithDigits[1]);
   }
@@ -58,29 +77,35 @@ function leadingFolderOrder(item) {
   return Number.POSITIVE_INFINITY;
 }
 
-// Constrói o URL relativo para o index.html do projeto codificando cada segmento.
-function buildHref(relPath) {
-  return `${String(relPath || "").replace(/\\/g, "/").replace(/\/+$/, "")}/index.html`
+// Constrói o URL relativo para `index.html` do projeto codificando cada segmento.
+function buildHref(relPath, fallbackFolder = "") {
+  const raw = normalizePath(relPath || fallbackFolder);
+  if (!raw) return "index.html";
+
+  const target = raw.endsWith("/index.html") || raw === "index.html" ? raw : `${raw}/index.html`;
+  return target
     .split("/")
     .filter(Boolean)
     .map((segment) => encodeURIComponent(segment))
     .join("/");
 }
 
-// Define classe e rótulo do badge com base no estado `wip` do projeto.
-function getWipBadge(item) {
-  const isWip = Boolean(item?.wip);
+// Avalia apenas o projeto atual (`wip === false` => concluído; caso contrário => WIP).
+function getProjectStatus(item) {
+  const isDone = item?.wip === false;
   return {
-    isWip,
-    className: isWip ? "project-badge--wip" : "project-badge--done",
-    label: isWip ? "Em desenvolvimento" : "Concluído"
+    isDone,
+    isWip: !isDone,
+    badgeClass: isDone ? "project-badge--done" : "project-badge--wip",
+    label: isDone ? "Concluído" : "Em desenvolvimento"
   };
 }
 
-// Ordena e renderiza os cartões da secção por ordem numérica da pasta e estado `wip`.
+// Ordena e renderiza os cartões clicáveis da certificação legada.
 function render() {
   if (!sectionsContainer) return;
 
+  const rawProjects = getProjectsSource();
   sectionsContainer.innerHTML = "";
 
   const sorted = rawProjects.slice().sort((a, b) => {
@@ -89,8 +114,10 @@ function render() {
     const orderA = leadingFolderOrder(a);
     const orderB = leadingFolderOrder(b);
 
+    // 1) Ordenação numérica pelo prefixo da pasta.
     if (orderA !== orderB) return orderA - orderB;
 
+    // 2) Desempate natural pelo nome da pasta e, por fim, pelo título.
     const byFolder = naturalCompare(folderA, folderB);
     if (byFolder !== 0) return byFolder;
 
@@ -115,16 +142,20 @@ function render() {
     grid.className = "projects-grid";
 
     sorted.forEach((item) => {
-      const badge = getWipBadge(item);
-      const card = document.createElement("a");
-      card.className = `project-card ${badge.isWip ? "project-card--wip" : "project-card--done"}`;
-      card.href = buildHref(item.path);
-      card.dataset.wip = String(badge.isWip);
-
+      const status = getProjectStatus(item);
+      const href = buildHref(item.path, item.folder);
       const displayTitle = formatDisplayLabel(item.title || getFolderSegment(item));
+
+      const card = document.createElement("a");
+      card.className = status.isDone
+        ? "project-card project-card--done project-card--complete"
+        : "project-card project-card--wip";
+      card.href = href;
+      card.dataset.wip = String(status.isWip);
+
       card.innerHTML = `
         <span class="project-title">${escapeHtml(displayTitle)}</span>
-        <span class="project-badge ${badge.className}">${escapeHtml(badge.label)}</span>
+        <span class="project-badge ${status.badgeClass}">${escapeHtml(status.label)}</span>
       `;
       grid.appendChild(card);
     });
@@ -139,7 +170,7 @@ function render() {
   }
 }
 
-// Sincroniza o texto do botão com o tema ativo no <body>.
+// Sincroniza o rótulo do botão de tema com o estado atual em `document.body`.
 function updateThemeButton() {
   if (!themeToggle) return;
   const isDark = document.body.classList.contains("dark-mode");
@@ -165,6 +196,14 @@ themeToggle?.addEventListener("click", () => {
   updateThemeButton();
 });
 
-// Arranque inicial.
-updateThemeButton();
-render();
+// Arranque inicial (garante renderização mesmo se o script não usar `defer`).
+function init() {
+  updateThemeButton();
+  render();
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", init, { once: true });
+} else {
+  init();
+}

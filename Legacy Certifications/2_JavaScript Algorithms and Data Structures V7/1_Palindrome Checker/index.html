@@ -3,10 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Palindrome Checker - Em desenvolvimento</title>
+  <title>Build a Greeting Bot</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body class="dark-mode">
+  <!-- Cabeçalho global do portfólio (tema e navegação) -->
   <header class="header">
     <div class="header-left">
       <div class="fcc-logo" aria-label="freeCodeCamp">
@@ -15,22 +16,95 @@
           <path d="M13.5.67s.74 2.65.74 4.8c0 2.06-1.35 3.73-3.41 3.73-2.07 0-3.63-1.67-3.63-3.73l.03-.36C5.21 7.51 4 10.62 4 14c0 4.42 3.58 8 8 8s8-3.58 8-8C20 8.61 17.41 3.8 13.5.67zM11.71 19c-1.78 0-3.22-1.4-3.22-3.14 0-1.62 1.05-2.76 2.81-3.12 1.77-.36 3.6-1.21 4.62-2.58.39 1.29.59 2.65.59 4.04 0 2.65-2.15 4.8-4.8 4.8z"/>
         </svg>
       </div>
-      <nav class="header-context">JavaScript Algorithms and Data Structures V7 / Palindrome Checker</nav>
+      <nav class="header-context" aria-label="Certificação atual">JavaScript</nav>
     </div>
+
     <div class="header-actions">
-      <a class="back-btn" href="../index.html">Voltar</a>
-      <button id="theme-toggle" class="theme-btn" type="button">☀️ Modo Claro</button>
+      <a class="back-btn" href="../../index.html">Voltar</a>
+      <button id="theme-toggle" class="theme-btn" type="button" aria-label="Alternar tema">☀️ Modo Claro</button>
     </div>
   </header>
+  
+  <div class="breadcrumb-bar">
+    <nav class="header-context" data-breadcrumb-root="Certifications" aria-label="Caminho do projeto"></nav>
+  </div>
 
-  <main class="container">
-    <section class="wip-card">
-      <span class="wip-badge">Em desenvolvimento</span>
-      <h1 class="wip-title">Palindrome Checker</h1>
-      <p class="wip-text">Este projeto encontra-se em desenvolvimento.</p>
+  <!-- Classe extra `console-container` permite alargar o contentor sem afetar outras páginas -->
+  <main class="container console-container">
+    <section class="wip-card console-card">
+      <div class="console-header">
+        <div class="console-title-group"><h2></h2><span class="project-header-badges"></span></div>
+        <div class="console-actions">
+          <button id="run-btn" class="console-btn primary" type="button">▶ Executar</button>
+          <button id="prev-breakpoint-btn" class="console-btn" type="button">⏮ Anterior breakpoint</button>
+          <button id="breakpoint-btn" class="console-btn" type="button">⏭ Próximo breakpoint</button>
+          <button id="clear-btn" class="console-btn" type="button">Limpar</button>
+        </div>
+      </div>
+
+      <!-- Grelha lado a lado: Editor à esquerda, Console à direita -->
+      <div class="console-grid">
+        <div class="console-pane">
+          <label for="code-editor" class="pane-label">Editor (JavaScript)</label>
+          <!-- Apenas um wrapper e uma calha de breakpoints (removido o duplicado) -->
+          <div class="editor-wrapper">
+            <div id="breakpoint-gutter" class="breakpoint-gutter" aria-hidden="true"></div>
+            <textarea id="code-editor" class="code-editor" spellcheck="false" readonly aria-readonly="true">
+function palindrome(str) {
+  const cleaned = str.replace(/[^a-z0-9]/gi, "").toLowerCase();
+  const reversed = cleaned.split("").reverse().join("");
+  return cleaned === reversed;
+}
+
+const testCases = [
+  { input: "eye", expected: true },
+  { input: "_eye", expected: true },
+  { input: "race car", expected: true },
+  { input: "not a palindrome", expected: false },
+  { input: "A man, a plan, a canal. Panama", expected: true },
+  { input: "never odd or even", expected: true },
+  { input: "nope", expected: false },
+  { input: "almostomla", expected: false },
+  { input: "My age is 0, 0 si ega ym.", expected: true },
+  { input: "1 eye for of 1 eye.", expected: false },
+  { input: "0_0 (: /-\ :) 0-0", expected: true },
+  { input: "five|\_/|four", expected: false },
+  { input: "2A3*3a2", expected: true },
+  { input: "2_A3*3#A2", expected: true },
+];
+
+let passed = 0;
+
+for (const { input, expected } of testCases) {
+  const result = palindrome(input);
+  console.assert(
+    typeof result === "boolean",
+    `Esperado booleano para "${input}", mas recebeu ${typeof result}`
+  );
+  console.assert(
+    result === expected,
+    `Falhou em "${input}": esperado ${expected}, obteve ${result}`
+  );
+  if (typeof result === "boolean" && result === expected) {
+    passed++;
+  }
+}
+
+console.log(`Testes concluídos: ${passed}/${testCases.length} passaram.`);
+</textarea>
+          </div>
+        </div>
+
+        <div class="console-pane">
+          <span class="pane-label">Console</span>
+          <!-- Saída isolada do runner local (não toca no console global do browser) -->
+          <div id="console-output" class="console-output" role="log" aria-live="polite"></div>
+        </div>
+      </div>
     </section>
   </main>
 
+  <!-- Rodapé global com contactos -->
   <footer class="footer">
     <section id="contact">
       <h2>Vamos Conversar?</h2>
@@ -56,6 +130,7 @@
       </div>
     </section>
   </footer>
+  <script src="../../projects-data.js"></script>
   <script src="script.js"></script>
 </body>
 </html>

@@ -76,82 +76,113 @@
 
             <!-- Código HTML inicial do flyer -->
             <textarea id="html-editor" class="code-editor" spellcheck="false" wrap="soft" aria-label="Código HTML">
-<main>
-      <section class="hero">
-        <h1>Precision wireless typing, built for long sessions.</h1>
-        <p class="subtitle">
-          Gasket-mounted aluminum chassis, hot-swappable switches, and low-latency dual-mode connectivity.
-        </p>
+<header id="header">
+      <div class="brand-group">
+        <a class="fcc-logo" href="https://www.freecodecamp.org/" target="_blank" rel="noopener noreferrer" aria-label="freeCodeCamp">
+          <span>freeCodeCamp</span>
+          <svg class="fcc-flame" viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true">
+            <path d="M13.5.67s.74 2.65.74 4.8c0 2.06-1.35 3.73-3.41 3.73-2.07 0-3.63-1.67-3.63-3.73l.03-.36C5.21 7.51 4 10.62 4 14c0 4.42 3.58 8 8 8s8-3.58 8-8C20 8.61 17.41 3.8 13.5.67zM11.71 19c-1.78 0-3.22-1.4-3.22-3.14 0-1.62 1.05-2.76 2.81-3.12 1.77-.36 3.6-1.21 4.62-2.58.39 1.29.59 2.65.59 4.04 0 2.65-2.15 4.8-4.8 4.8z" />
+          </svg>
+        </a>
 
-        <form id="form" action="https://www.freecodecamp.org/email-submit" method="post">
-          <label class="sr-only" for="email">Email address</label>
-          <input
-            id="email"
-            name="email"
-            type="email"
-            placeholder="Enter your email for launch updates"
-            required
-          />
-          <input id="submit" type="submit" value="Get Early Access" />
+        <div class="logo">
+          <img id="header-img" src="https://cdn.freecodecamp.org/testable-projects-fcc/images/product-landing-page-logo.png" alt="Logo do Produto" />
+        </div>
+      </div>
+
+      <nav id="nav-bar">
+        <ul>
+          <li><a class="nav-link" href="#features">Recursos</a></li>
+          <li><a class="nav-link" href="#how-it-works">Como Funciona</a></li>
+          <li><a class="nav-link" href="#pricing">Preços</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <div class="container">
+
+      <!-- Seção de Inscrição / Formulário -->
+      <section id="hero">
+        <h2>Obras de arte feitas à mão com perfeição</h2>
+        <form id="form" action="https://www.freecodecamp.com/email-submit" method="post">
+          <input type="email" id="email" name="email" placeholder="Digite seu endereço de e-mail" required />
+          <input type="submit" id="submit" value="INICIAR AGORA" />
         </form>
       </section>
 
-      <section id="features" class="section">
-        <h2>Features</h2>
-        <div class="feature-list">
-          <article class="feature-card">
-            <h3>Acoustic Gasket Mount</h3>
-            <p>Silicone dampeners and a polycarbonate plate soften bottom-out and cut hollow resonance.</p>
-          </article>
-          <article class="feature-card">
-            <h3>Hot-Swap PCB</h3>
-            <p>Swap 3-pin or 5-pin mechanical switches in seconds without soldering.</p>
-          </article>
-          <article class="feature-card">
-            <h3>Multi-Device Battery</h3>
-            <p>Up to 180 hours of use over 2.4 GHz or Bluetooth with USB-C fast charging.</p>
-          </article>
+      <!-- Seção de Recursos -->
+      <section id="features">
+        <div class="grid">
+          <div class="icon">🔥</div>
+          <div class="desc">
+            <h2>Materiais Premium</h2>
+            <p>Utilizamos apenas latão de alta qualidade de origem local para garantir a longevidade do seu instrumento.</p>
+          </div>
+        </div>
+        <div class="grid">
+          <div class="icon">🚚</div>
+          <div class="desc">
+            <h2>Envio Rápido</h2>
+            <p>Garantimos que você receba seu produto o mais rápido possível, assim que a fabricação for concluída.</p>
+          </div>
+        </div>
+        <div class="grid">
+          <div class="icon">🛡️</div>
+          <div class="desc">
+            <h2>Garantia de Qualidade</h2>
+            <p>Cada instrumento é inspecionado e testado rigorosamente para garantir a melhor experiência sonora.</p>
+          </div>
         </div>
       </section>
 
-      <section id="demo" class="section">
-        <h2>Sound &amp; Build Overview</h2>
-        <div class="video-wrapper">
-          <iframe
-            id="video"
-            src="https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ"
-            title="Kestrel 75 product overview"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            allowfullscreen
-          ></iframe>
+      <!-- Seção do Vídeo -->
+      <section id="how-it-works">
+        <iframe id="video" src="https://www.youtube-nocookie.com/embed/y8Yv4pnO7qc" title="Demonstração do Produto" allowfullscreen></iframe>
+      </section>
+
+      <!-- Seção de Preços -->
+      <section id="pricing">
+        <div class="product" id="tenor">
+          <div class="level">Trombone Tenor</div>
+          <h2>R$ 3.000</h2>
+          <ol>
+            <li>Ideal para iniciantes</li>
+            <li>Excelente qualidade de som</li>
+            <li>Acompanha estojo de proteção</li>
+          </ol>
+          <button class="btn">Selecionar</button>
+        </div>
+        <div class="product" id="bass">
+          <div class="level">Trombone Baixo</div>
+          <h2>R$ 4.500</h2>
+          <ol>
+            <li>Qualidade sonora imbatível</li>
+            <li>Recomendado para profissionais</li>
+            <li>Acabamento reforçado</li>
+          </ol>
+          <button class="btn">Selecionar</button>
+        </div>
+        <div class="product" id="valve">
+          <div class="level">Trombone de Pistos</div>
+          <h2>R$ 6.000</h2>
+          <ol>
+            <li>Resposta de afinação rápida</li>
+            <li>Perfeito para bandas de Jazz</li>
+            <li>Garantia estendida de 2 anos</li>
+          </ol>
+          <button class="btn">Selecionar</button>
         </div>
       </section>
 
-      <section id="pricing" class="section">
-        <h2>Configurations</h2>
-        <div class="pricing-grid">
-          <article class="price-card">
-            <h3>Barebones Kit</h3>
-            <p class="price">$129</p>
-            <p>CNC case, hot-swap PCB, stabilizers, and carrying sleeve.</p>
-          </article>
-          <article class="price-card featured">
-            <h3>Studio Edition</h3>
-            <p class="price">$179</p>
-            <p>Pre-lubed tactile switches, PBT dye-sub keycaps, and 2.4 GHz dongle.</p>
-          </article>
-          <article class="price-card">
-            <h3>Desk Bundle</h3>
-            <p class="price">$219</p>
-            <p>Studio Edition plus braided coiled cable and wrist rest.</p>
-          </article>
-        </div>
-      </section>
-    </main>
-
-    <footer id="footer">
-      <p>Kestrel Hardware — Designed for focused work.</p>
-    </footer>
+      <!-- Rodapé -->
+      <footer>
+        <ul>
+          <li><a href="#">Privacidade</a></li>
+          <li><a href="#">Termos</a></li>
+          <li><a href="#">Contato</a></li>
+        </ul>
+        <span>Direitos Autorais 2026, Original Trombones</span>
+      </footer>
             </textarea>
 
             <!-- Código CSS inicial do flyer -->

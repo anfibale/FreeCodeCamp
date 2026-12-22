@@ -76,121 +76,412 @@
 
             <!-- Código HTML inicial do flyer -->
             <textarea id="html-editor" class="code-editor" spellcheck="false" wrap="soft" aria-label="Código HTML">
-<h1 id="title">freeCodeCamp Survey Form</h1><p id="description">Thank you for taking the time to help us improve the platform.</p>
-<form id="survey-form">
-<label id="name-label" for="name">Name</label><input id="name" name="name" type="text" placeholder="Enter your name" required>
-<label id="email-label" for="email">Email</label><input id="email" name="email" type="email" placeholder="Enter your email" required>
-<label id="number-label" for="number">Age</label><input id="number" name="age" type="number" min="10" max="99" placeholder="Age">
-<label for="dropdown">Which option best describes your current role?</label><select id="dropdown" name="role"><option value="student">Student</option><option value="professional">Professional</option></select>
-<p>Would you recommend freeCodeCamp to a friend?</p><label><input name="recommend" value="definitely" type="radio">Definitely</label><label><input name="recommend" value="maybe" type="radio">Maybe</label>
-<label for="feature">What is your favorite feature?</label><select id="feature" name="feature"><option value="challenges">Challenges</option><option value="projects">Projects</option></select>
-<p>What would you like to see improved?</p><label><input name="improve" value="html" type="checkbox">HTML and CSS</label><label><input name="improve" value="javascript" type="checkbox">JavaScript</label>
-<label for="comments">Any comments or suggestions?</label><textarea id="comments" name="comments" placeholder="Enter your comments">&lt;/textarea&gt;
-<button id="submit" type="submit">Submit</button>
-</form>
+ <main class="container">
+    <div class="fcc-logo" aria-label="freeCodeCamp">
+      <span>freeCodeCamp</span>
+      <svg class="fcc-flame" viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true">
+        <path d="M13.5.67s.74 2.65.74 4.8c0 2.06-1.35 3.73-3.41 3.73-2.07 0-3.63-1.67-3.63-3.73l.03-.36C5.21 7.51 4 10.62 4 14c0 4.42 3.58 8 8 8s8-3.58 8-8C20 8.61 17.41 3.8 13.5.67zM11.71 19c-1.78 0-3.22-1.4-3.22-3.14 0-1.62 1.05-2.76 2.81-3.12 1.77-.36 3.6-1.21 4.62-2.58.39 1.29.59 2.65.59 4.04 0 2.65-2.15 4.8-4.8 4.8z"/>
+      </svg>
+    </div>
+
+    <header class="header">
+      <h1 id="title">Developer Experience Survey</h1>
+      <p id="description">Help us understand the tools, workflows, and challenges of the tech community.</p>
+    </header>
+
+    <p class="anfibale">
+      Click here 👉
+      <a class="anfibale" href="https://www.linkedin.com/in/anfibale" target="_blank" rel="noopener noreferrer">ANFIBALE</a>
+      👈 and follow me!
+    </p>
+
+    <form id="survey-form">
+      <!-- Name -->
+      <div class="form-group">
+        <label id="name-label" for="name">Full Name</label>
+        <input 
+          type="text" 
+          id="name" 
+          name="name" 
+          placeholder="Enter your name" 
+          required
+        >
+      </div>
+
+      <!-- Email -->
+      <div class="form-group">
+        <label id="email-label" for="email">Email</label>
+        <input 
+          type="email" 
+          id="email" 
+          name="email" 
+          placeholder="you@example.com" 
+          required
+        >
+      </div>
+
+      <!-- Number -->
+      <div class="form-group">
+        <label id="number-label" for="number">Years of experience (optional)</label>
+        <input 
+          type="number" 
+          id="number" 
+          name="experience" 
+          min="0" 
+          max="60" 
+          placeholder="e.g. 3"
+        >
+      </div>
+
+      <!-- Dropdown -->
+      <div class="form-group">
+        <label for="dropdown">What is your primary focus area?</label>
+        <select id="dropdown" name="role" required>
+          <option value="" disabled selected>Select an option</option>
+          <option value="frontend">Front-end Development</option>
+          <option value="backend">Back-end Development</option>
+          <option value="fullstack">Full-stack Development</option>
+          <option value="mobile">Mobile Development</option>
+          <option value="data">Data / AI</option>
+          <option value="student">Student / Career Switcher</option>
+        </select>
+      </div>
+
+      <!-- Radio Buttons (Inline) -->
+      <div class="form-group">
+        <p class="group-label">Which work model do you prefer?</p>
+        <div class="options-inline">
+          <label class="option-label">
+            <input type="radio" name="work-model" value="remote" checked> Remote
+          </label>
+          <label class="option-label">
+            <input type="radio" name="work-model" value="hybrid"> Hybrid
+          </label>
+          <label class="option-label">
+            <input type="radio" name="work-model" value="onsite"> On-site
+          </label>
+        </div>
+      </div>
+
+      <!-- Checkboxes (Inline) -->
+      <div class="form-group">
+        <p class="group-label">Which technologies do you use regularly? <span class="hint">(Check all that apply)</span></p>
+        <div class="options-inline">
+          <label class="option-label">
+            <input type="checkbox" name="tech" value="html-css"> HTML & CSS
+          </label>
+          <label class="option-label">
+            <input type="checkbox" name="tech" value="javascript"> JavaScript / TypeScript
+          </label>
+          <label class="option-label">
+            <input type="checkbox" name="tech" value="python"> Python
+          </label>
+          <label class="option-label">
+            <input type="checkbox" name="tech" value="sql"> SQL Databases
+          </label>
+          <label class="option-label">
+            <input type="checkbox" name="tech" value="git"> Git & GitHub
+          </label>
+        </div>
+      </div>
+
+      <!-- Textarea com limite de 500 caracteres -->
+      <div class="form-group">
+        <label for="comments">Any comments, suggestions, or favorite tools?</label>
+        <div class="textarea-wrapper">
+          <textarea 
+            id="comments" 
+            name="comments" 
+            rows="4" 
+            maxlength="500"
+            placeholder="Write your comments here..."
+          >&lt;/textarea&gt;
+          <span id="char-count" class="char-counter">500 characters remaining</span>
+        </div>
+      </div>
+
+      <!-- Submit Button -->
+      <div class="form-group">
+        <button type="submit" id="submit">Submit Responses</button>
+      </div>
+    </form>
+
+    <footer class="footer">
+    <section id="contact">
+      <h2>Vamos Conversar?</h2>
+      <div class="social-links" aria-label="Redes e perfis de André Leite">
+        <a class="social-link" href="https://www.linkedin.com/in/anfibale/" target="_blank" rel="noopener noreferrer" title="LinkedIn">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true">
+            <path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19ZM8.34 17.34V10.67H6.12V17.34H8.34ZM7.23 9.75C8 9.75 8.48 9.24 8.48 8.61C8.47 7.97 8 7.47 7.24 7.47C6.49 7.47 6 7.97 6 8.61C6 9.24 6.47 9.75 7.22 9.75H7.23ZM17.88 17.34V13.45C17.88 11.37 16.77 10.4 15.29 10.4C14.11 10.4 13.58 11.05 13.28 11.51V10.67H11.06C11.09 11.27 11.06 17.34 11.06 17.34H13.28V13.62C13.28 13.42 13.3 13.22 13.36 13.08C13.52 12.68 13.88 12.27 14.49 12.27C15.28 12.27 15.66 12.87 15.66 13.75V17.34H17.88Z"/>
+          </svg>
+          <span>LinkedIn</span>
+        </a>
+
+        <a id="profile-link" class="social-link" href="https://github.com/ANFIBALE" target="_blank" rel="noopener noreferrer" title="GitHub">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2C6.475 2 2 6.475 2 12C2 16.425 4.8625 20.1625 8.8375 21.4875C9.3375 21.575 9.525 21.275 9.525 21.0125C9.525 20.775 9.5125 19.9875 9.5125 19.15C7 19.6125 6.35 18.5375 6.15 17.975C6.0375 17.6875 5.55 16.8 5.125 16.5625C4.775 16.375 4.275 15.9125 5.1125 15.9C5.9 15.8875 6.4625 16.625 6.65 16.925C7.55 18.4375 8.9875 18.0125 9.5625 17.75C9.65 17.1 9.9125 16.6625 10.2 16.4125C7.975 16.1625 5.65 15.3 5.65 11.475C5.65 10.3875 6.0375 9.4875 6.675 8.7875C6.575 8.5375 6.225 7.5125 6.775 6.1375C6.775 6.1375 7.6125 5.875 9.525 7.1625C10.325 6.9375 11.175 6.825 12.025 6.825C12.875 6.825 13.725 6.9375 14.525 7.1625C16.4375 5.8625 17.275 6.1375 17.275 6.1375C17.825 7.5125 17.475 8.5375 17.375 8.7875C18.0125 9.4875 18.4 10.375 18.4 11.475C18.4 15.3125 16.0625 16.1625 13.8375 16.4125C14.2 16.725 14.5125 17.325 14.5125 18.2625C14.5125 19.6 14.5 20.675 14.5 21.0125C14.5 21.275 14.6875 21.5875 15.1875 21.4875C19.1375 20.1625 22 16.4125 22 12C22 6.475 17.525 2 12 2Z"/>
+          </svg>
+          <span>GitHub</span>
+        </a>
+
+        <a class="social-link" href="https://www.freecodecamp.org/ANFIBALE" target="_blank" rel="noopener noreferrer" title="freeCodeCamp">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true">
+            <path d="M13.5.67s.74 2.65.74 4.8c0 2.06-1.35 3.73-3.41 3.73-2.07 0-3.63-1.67-3.63-3.73l.03-.36C5.21 7.51 4 10.62 4 14c0 4.42 3.58 8 8 8s8-3.58 8-8C20 8.61 17.41 3.8 13.5.67zM11.71 19c-1.78 0-3.22-1.4-3.22-3.14 0-1.62 1.05-2.76 2.81-3.12 1.77-.36 3.6-1.21 4.62-2.58.39 1.29.59 2.65.59 4.04 0 2.65-2.15 4.8-4.8 4.8z"/>
+          </svg>
+          <span>freeCodeCamp</span>
+        </a>
+      </div>
+    </section>
+  </footer>
+  </main>
+
+  <script>
+    const textarea = document.getElementById("comments");
+    const charCount = document.getElementById("char-count");
+    const maxChars = 500;
+
+    textarea.addEventListener("input", () => {
+      const remaining = maxChars - textarea.value.length;
+      charCount.textContent = `${remaining} characters remaining`;
+
+      if (remaining <= 50) {
+        charCount.classList.add("warning");
+      } else {
+        charCount.classList.remove("warning");
+      }
+    });
+  </script>
             </textarea>
 
             <!-- Código CSS inicial do flyer -->
             <textarea id="css-editor" class="code-editor is-hidden" spellcheck="false" wrap="soft" aria-label="Código CSS">
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
 body {
-  font-family: sans-serif;
-  padding: 20px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  color: #f8fafc;
+  line-height: 1.6;
+  min-height: 100vh;
+  padding: 2rem 1rem;
 }
 
-h1 {
-  font-size: 40px;
-  margin-top: 0;
-  margin-bottom: 15px;
+.container {
+  max-width: 650px;
+  margin: 0 auto;
 }
 
-h2 {
-  font-size: 30px;
+.fcc-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  font-size: 1.35rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: #f8fafc;
+  margin-bottom: 0.75rem;
 }
 
-.established {
-  font-style: italic;
+.fcc-flame {
+  flex-shrink: 0;
+  color: #f8fafc;
 }
 
-h1, h2, p {
+.header {
   text-align: center;
+  margin-bottom: 1.5rem;
 }
 
-.menu {
-  width: 80%;
-  background-color: burlywood;
-  margin-left: auto;
-  margin-right: auto;
-  padding: 20px;
-  max-width: 500px;
+#title {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #38bdf8;
+  margin-bottom: 0.5rem;
 }
 
-img {
-  display: block;
-  margin-left: auto;
-  margin-right: auto;
-  
+#description {
+  font-size: 1.05rem;
+  color: #cbd5e1;
 }
 
-hr {
-  height: 2px;
-  background-color: brown;
-  border-color: brown;
+.anfibale {
+  text-align: center;
+  font-weight: 600;
+  font-family: "Comic Sans MS", "Comic Sans", cursive, sans-serif !important;
+  margin-bottom: 1.5rem;
 }
 
-.bottom-line {
-  margin-top: 25px;
+.anfibale a {
+  text-decoration: none;
+  color: #dc2626;
+  font-weight: 600;
+  transition: color 0.2s ease, font-weight 0.2s ease;
 }
 
-h1, h2 {
-  font-family: Impact, serif;
+.anfibale a:hover {
+  color: #f97316;
+  font-weight: 700;
 }
 
-.item p {
-  display: inline-block;
-  margin-top: 5px;
-  margin-bottom: 5px;
-  font-size: 18px;
+#survey-form {
+  background-color: rgba(30, 41, 59, 0.85);
+  border: 1px solid #334155;
+  border-radius: 12px;
+  padding: 2rem;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
 }
 
-.flavor, .dessert {
-  text-align: left;
-  width: 75%;
+.form-group {
+  margin-bottom: 1.5rem;
+  display: flex;
+  flex-direction: column;
 }
 
-.price {
-  text-align: right;
-  width: 25%;
+label,
+.group-label {
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  color: #e2e8f0;
 }
 
-/* FOOTER */
-
-footer {
-  font-size: 14px;
+.hint {
+  font-weight: 400;
+  font-size: 0.875rem;
+  color: #94a3b8;
 }
 
-address {
-  font-style: normal;
+input[type="text"],
+input[type="email"],
+input[type="number"],
+select,
+textarea {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  border: 1px solid #475569;
+  background-color: #0f172a;
+  color: #f8fafc;
+  font-size: 1rem;
+  font-family: inherit;
+  transition: border-color 0.2s, box-shadow 0.2s;
 }
 
-.address {
-  margin-bottom: 5px;
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: #38bdf8;
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.25);
 }
 
-a {
-  color: black;
+.options-inline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+  margin-top: 0.25rem;
 }
 
-a:visited {
-  color: black;
+.option-label {
+  display: inline-flex;
+  align-items: center;
+  font-weight: 400;
+  margin-bottom: 0;
+  cursor: pointer;
 }
 
-a:hover {
-  color: brown;
+input[type="radio"],
+input[type="checkbox"] {
+  width: 1.1rem;
+  height: 1.1rem;
+  margin-right: 0.5rem;
+  accent-color: #38bdf8;
+  cursor: pointer;
 }
 
-a:active {
-  color: brown;
+.textarea-wrapper {
+  display: flex;
+  flex-direction: column;
 }
+
+textarea {
+  resize: vertical;
+}
+
+.char-counter {
+  align-self: flex-end;
+  margin-top: 0.35rem;
+  font-size: 0.85rem;
+  color: #94a3b8;
+  transition: color 0.2s;
+}
+
+.char-counter.warning {
+  color: #f87171;
+  font-weight: 600;
+}
+
+#submit {
+  width: 100%;
+  padding: 0.9rem;
+  background-color: #0284c7;
+  color: #ffffff;
+  font-size: 1.05rem;
+  font-weight: 700;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.1s;
+}
+
+#submit:hover {
+  background-color: #0369a1;
+}
+
+#submit:active {
+  transform: scale(0.99);
+}
+
+.footer {
+  text-align: center;
+  margin-top: 2rem;
+  font-size: 0.85rem;
+  letter-spacing: 0.12em;
+  color: #94a3b8;
+}
+
+@media (max-width: 480px) {
+  #survey-form {
+    padding: 1.25rem;
+  }
+
+  #title {
+    font-size: 1.6rem;
+  }
+}
+
+.footer { padding: 1.5rem; border-top: 1px solid var(--border); color: var(--muted); text-align: center; }
+#contact { padding: 1rem 2rem; }
+.social-links { display: flex; flex-wrap: wrap; justify-content: center; gap: .9rem; margin-top: 1.25rem; }
+
+.social-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  padding: .65rem 1.05rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--sidebar);
+  color: var(--heading);
+  font-size: .95rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+.social-link svg { width: 20px; height: 20px; color: var(--accent); }
             </textarea>
           </div>
         </div>
