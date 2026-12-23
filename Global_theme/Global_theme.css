@@ -3,7 +3,7 @@
    ========================================================================== */
 
 /* ==========================================================================
-1. TEMA CLARO (cinza quente / papel)
+   1. TEMA CLARO (cinza quente / papel)
    ========================================================================== */
 :root {
   /* Header */
@@ -47,6 +47,7 @@
 
   /* Separadores */
   --section-border: #d6d1c7;
+  --section-border-complete: #15803d;
   --section-border-width: 3px;
   --collapse-hover-bg: rgba(28, 25, 23, 0.06);
   --count-badge-bg: #dbeafe;
@@ -94,7 +95,7 @@
 }
 
 /* ==========================================================================
-2. TEMA ESCURO
+   2. TEMA ESCURO
    ========================================================================== */
 body.dark-mode {
   /* Header */
@@ -138,6 +139,7 @@ body.dark-mode {
 
   /* Separadores */
   --section-border: #334155;
+  --section-border-complete: #22c55e;
   --section-border-width: 2px;
   --collapse-hover-bg: rgba(100, 116, 139, 0.12);
   --count-badge-bg: #1e3a8a;
@@ -184,7 +186,7 @@ body.dark-mode {
 }
 
 /* ==========================================================================
-3. ESTRUTURA COMUM (comum aos dois temas)
+   3. ESTRUTURA COMUM (comum aos dois temas)
    ========================================================================== */
 
 /* Reset e base do body */
@@ -332,7 +334,6 @@ body {
   border-radius: 8px;
 }
 
-/* Contorno único a envolver o input e o botão da seta quando há foco */
 .search-control:focus-within {
   outline: none;
   outline-offset: 2px;
@@ -425,7 +426,6 @@ body {
   background-color: var(--search-result-hover-bg);
 }
 
-/* Linha superior do resultado: título à esquerda e badges à frente/direita */
 .search-result-header {
   display: flex;
   align-items: center;
@@ -501,6 +501,13 @@ body {
   display: flex;
   align-items: center;
   gap: 0.6rem;
+  transition: border-color 0.2s ease;
+}
+
+/* Separador verde quando todas as certificações da secção estão concluídas */
+.category-section.is-complete .category-title,
+.category-section--complete .category-title {
+  border-bottom-color: var(--section-border-complete);
 }
 
 .collapse-btn {

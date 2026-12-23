@@ -1,18 +1,15 @@
-
-
-
-
-
-
-
 if (ANFIBALE) {
+  // Resolve o id da categoria correspondente a uma secção do DOM.
   const getCategoryIdFromSection = (section) => {
-    const titleText = section.querySelector(".category-title .collapse-btn > span:nth-of-type(2)")?.textContent?.trim();
+    const titleText = section
+      .querySelector(".category-title .collapse-btn > span:nth-of-type(2)")
+      ?.textContent?.trim();
     const matched = categories.find((c) => c.title.trim() === titleText);
     if (matched) return matched.id;
     return titleText?.toLowerCase().includes("legacy") ? "legacy" : "certifications";
   };
 
+  // Localiza a métrica associada ao href de um cartão.
   const getMetricForCard = (card) => {
     const href = card.getAttribute("href") || "";
     const key = normalizeKey(
@@ -23,6 +20,7 @@ if (ANFIBALE) {
     return metricsMap.get(key) || null;
   };
 
+  // Sincroniza estado visual, badge e checkbox de um cartão.
   const syncCardVisual = (card, metric, isComplete) => {
     card.classList.toggle("project-card--complete", isComplete);
 
@@ -50,14 +48,17 @@ if (ANFIBALE) {
     if (checkbox) checkbox.checked = isComplete;
   };
 
+  // Sincroniza o estado da secção (classes do separador verde e checkbox all-complete).
   const syncSectionCheckbox = (section) => {
     const sectionCheckbox = section.querySelector(".anfibale-section-toggle input[type='checkbox']");
-    if (!sectionCheckbox) return;
-
     const cards = [...section.querySelectorAll(".project-card")];
+
     if (!cards.length) {
-      sectionCheckbox.checked = false;
-      sectionCheckbox.indeterminate = false;
+      section.classList.remove("is-complete", "category-section--complete");
+      if (sectionCheckbox) {
+        sectionCheckbox.checked = false;
+        sectionCheckbox.indeterminate = false;
+      }
       return;
     }
 
@@ -68,10 +69,17 @@ if (ANFIBALE) {
 
     const allTrue = states.every(Boolean);
     const someTrue = states.some(Boolean);
-    sectionCheckbox.checked = allTrue;
-    sectionCheckbox.indeterminate = !allTrue && someTrue;
+
+    section.classList.toggle("is-complete", allTrue);
+    section.classList.toggle("category-section--complete", allTrue);
+
+    if (sectionCheckbox) {
+      sectionCheckbox.checked = allTrue;
+      sectionCheckbox.indeterminate = !allTrue && someTrue;
+    }
   };
 
+  // Injeta e liga o controlo "all-complete" em cada título de secção.
   const applySectionToggles = () => {
     const container = dom.sections;
     if (!container) return;
@@ -130,6 +138,8 @@ if (ANFIBALE) {
             if (metric) metric.isComplete = nextComplete;
             syncCardVisual(card, metric, nextComplete);
           });
+
+          syncSectionCheckbox(section);
         });
 
         label.append(checkbox, text);
@@ -140,6 +150,7 @@ if (ANFIBALE) {
     });
   };
 
+  // Injeta e liga o controlo "isComplete" em cada cartão de projeto.
   const applyIsCompleteToggles = () => {
     const container = dom.sections;
     if (!container) return;
@@ -196,6 +207,7 @@ if (ANFIBALE) {
     applySectionToggles();
   };
 
+  // Aplicação inicial e observação de re-renders no contentor de secções.
   applyIsCompleteToggles();
 
   if (dom.sections) {

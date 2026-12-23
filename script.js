@@ -1,6 +1,5 @@
 ﻿// ==========================================================================
-// Preferências, estado global e índices dinâmicos (alimentados por
-// Data/certifications-data.js e Data/all-projects-data.js)
+// Preferências, estado global e índices dinâmicos
 // ==========================================================================
 const STORAGE = { collapsed: "fcc-collapsed-v3", theme: "fcc-theme" };
 const DATA_PATHS = {
@@ -28,7 +27,7 @@ const metricsMap = new Map();
 let categories = [];
 
 // ==========================================================================
-// Helpers de armazenamento, ordenação numérica, caminhos e DOM
+// Helpers de armazenamento, caminhos, ordenação e DOM
 // ==========================================================================
 const storage = {
   get(key, fallback) {
@@ -65,18 +64,15 @@ const encodePath = (p) => String(p || "").split("/").map(encodeURIComponent).joi
 const normalizeKey = (k) => String(k || "").replace(/\\/g, "/").replace(/^\/+|\/+$/g, "");
 const normalizeKind = (kind) => String(kind || "").trim().toLowerCase();
 
-// Deteta se a página atual está dentro de `Research_project/` para ajustar links relativos.
 function isInResearchFolder() {
   return /(?:^|\/)Research_project\//i.test(window.location.pathname);
 }
 
-// Resolve caminhos de dados relativos à raiz do portal (suporta subpasta `Research_project/`).
 function resolveDataPath(relativePath) {
   const clean = String(relativePath || "").replace(/^\/+/, "");
   return isInResearchFolder() ? `../${clean}` : clean;
 }
 
-// Normaliza o destino de um link para a raiz do portal quando necessário.
 function resolvePortalHref(rawHref) {
   const href = String(rawHref || "").trim();
   if (!href) return "#";
@@ -84,7 +80,6 @@ function resolvePortalHref(rawHref) {
   return isInResearchFolder() ? `../${href.replace(/^\/+/, "")}` : href;
 }
 
-// Extrai o número inicial de "1_Nome..." para ordenação numérica; itens sem prefixo vão para o fim.
 function extractLeadingNumber(folderName) {
   const match = String(folderName || "").match(/^(\d+)_/);
   return match ? Number(match[1]) : Number.POSITIVE_INFINITY;
@@ -97,7 +92,6 @@ function compareFoldersNumerically(a, b) {
   return a.folder.localeCompare(b.folder, undefined, { numeric: true, sensitivity: "base" });
 }
 
-// Construtor auxiliar de elementos DOM com suporte a atributos, dataset, eventos e filhos.
 function el(tag, props = {}, ...children) {
   const node = document.createElement(tag);
   for (const [k, v] of Object.entries(props)) {
@@ -113,10 +107,8 @@ function el(tag, props = {}, ...children) {
 }
 
 // ==========================================================================
-// Carregamento dinâmico de Data/certifications-data.js e Data/all-projects-data.js
+// Carregamento de dados (Data/certifications-data.js e Data/all-projects-data.js)
 // ==========================================================================
-
-// Helper único para injetar e remover um `<script>`, com opção de exigir sucesso.
 function loadScript(src, { required = false } = {}) {
   return new Promise((resolve, reject) => {
     const script = el("script", { src: encodePath(src) });
@@ -133,7 +125,6 @@ function loadScript(src, { required = false } = {}) {
   });
 }
 
-// Carrega o ficheiro central de métricas por pasta (`Data/certifications-data.js`).
 async function loadCentralProjectsData(src = DATA_PATHS.certifications) {
   await loadScript(resolveDataPath(src), { required: true });
   return {
@@ -176,16 +167,9 @@ function buildSectionFromDictionary(dict, id, title, fallbackBaseFolder) {
   }
 
   items.sort(compareFoldersNumerically);
-
-  return {
-    id,
-    title,
-    baseFolder: detectedBaseFolder,
-    items
-  };
+  return { id, title, baseFolder: detectedBaseFolder, items };
 }
 
-// Orquestra o carregamento de `Data/all-projects-data.js` e `Data/certifications-data.js`.
 async function loadAllProjectData() {
   if (!window.ALL_Data) {
     const candidates = [
@@ -208,7 +192,6 @@ async function loadAllProjectData() {
     indexMetricsDictionary(certifications, "certifications");
     indexMetricsDictionary(legacy, "legacy");
 
-    // Configuração única das secções; ordena pela aparição em `window` e garante ambas no fallback.
     const sectionConfigs = [
       {
         id: "certifications",
@@ -254,11 +237,8 @@ async function loadAllProjectData() {
 }
 
 // ==========================================================================
-// Renderização de pesquisa (fonte: Data/all-projects-data.js)
+// Pesquisa (fonte: Data/all-projects-data.js)
 // ==========================================================================
-
-// Deriva os registos de pesquisa exclusivamente a partir de `window.ALL_Data`,
-// mantendo `Certifications` e `Legacy` e preservando `section`, `kind` e `wip`.
 function rebuildSearchRecords() {
   const seen = new Set();
   const next = [];
@@ -299,14 +279,9 @@ function rebuildSearchRecords() {
         const title = proj.title || cleanLabel(proj.folder || "");
         const section = proj.section || fallbackSection;
         const category = proj.category || fallbackSection;
+        const rawHref = proj.href || (proj.fullPath ? `${encodePath(proj.fullPath)}/index.html` : "");
 
-        const rawHref =
-          proj.href || (proj.fullPath ? `${encodePath(proj.fullPath)}/index.html` : "");
-
-        // Ignora apenas entradas sem destino nem metadados de projeto (ex.: cabeçalhos de secção).
-        const isSectionOnly =
-          category === "Legacy Certifications" ||
-          (!rawHref && !proj.fullPath);
+        const isSectionOnly = category === "Legacy Certifications" || (!rawHref && !proj.fullPath);
         if (isSectionOnly) continue;
 
         const searchText = [
@@ -344,16 +319,11 @@ function formatKindLabel(kind) {
   return k.charAt(0).toUpperCase() + k.slice(1);
 }
 
-// Constrói os badges de `kind` (apenas em Certifications) e estado
-// (`Em desenvolvimento` / `Concluído`) para cada resultado.
 function renderSearchBadges(record) {
   const badges = [];
-  const isCertification = record.category === "Certifications";
-
-  if (isCertification) {
+  if (record.category === "Certifications") {
     const kindKey = normalizeKind(record.kind);
     const kindLabel = formatKindLabel(kindKey);
-
     if (kindLabel) {
       const kindClass = kindKey === "lab" || kindKey === "labs"
         ? "project-badge--lab"
@@ -362,16 +332,15 @@ function renderSearchBadges(record) {
     }
   }
 
-  if (record.wip) {
-    badges.push(el("span", { class: "project-badge project-badge--wip" }, "Em desenvolvimento"));
-  } else {
-    badges.push(el("span", { class: "project-badge project-badge--done" }, "Concluído"));
-  }
+  badges.push(
+    record.wip
+      ? el("span", { class: "project-badge project-badge--wip" }, "Em desenvolvimento")
+      : el("span", { class: "project-badge project-badge--done" }, "Concluído")
+  );
 
-  return badges.length ? el("span", { class: "search-result-badges" }, ...badges) : null;
+  return el("span", { class: "search-result-badges" }, ...badges);
 }
 
-// Fecha o dropdown de pesquisa e sincroniza os estados ARIA e o botão.
 function closeSearchResults({ clearQuery = false } = {}) {
   showAllResults = false;
   if (clearQuery && dom.search) dom.search.value = "";
@@ -386,8 +355,6 @@ function closeSearchResults({ clearQuery = false } = {}) {
   }
 }
 
-// Renderiza o dropdown de pesquisa em `#project-search-results` a partir de `searchRecords`
-// (`Data/all-projects-data.js`), com título + badges no topo e `categoria - secção` em baixo.
 function renderSearchResults(query) {
   if (!dom.search || !dom.toggle || !dom.results) return 0;
 
@@ -424,7 +391,7 @@ function renderSearchResults(query) {
           "div",
           { class: "search-result-header" },
           el("span", { class: "search-result-title" }, r.title),
-          ...(badges ? [badges] : [])
+          badges
         ),
         el("span", { class: "search-result-category" }, metaLabel)
       );
@@ -437,11 +404,24 @@ function renderSearchResults(query) {
 }
 
 // ==========================================================================
-// Renderização de cards e secções (fonte: Data/certifications-data.js)
+// Cards e secções (fonte: Data/certifications-data.js)
 // ==========================================================================
+function isItemComplete(category, item) {
+  const sourceFolder = item.sourceFolder || `${category.baseFolder}/${item.folder}`;
+  const m = metricsMap.get(normalizeKey(sourceFolder));
+  if (!m || dataError) return false;
+  const total = m.total ?? 0;
+  const completed = m.completed ?? 0;
+  return Boolean(m.isComplete) || (total > 0 && completed === total);
+}
 
-// Renderiza um cartão de secção/certificado dentro da grelha de projetos usando as métricas
-// de `metricsMap` (`Data/certifications-data.js`): contagens/badges, título e estado.
+function isSectionComplete(category) {
+  if (!dataLoaded || dataError || !Array.isArray(category.items) || !category.items.length) {
+    return false;
+  }
+  return category.items.every((item) => isItemComplete(category, item));
+}
+
 function renderCard(category, item) {
   const sourceFolder = item.sourceFolder || `${category.baseFolder}/${item.folder}`;
   const isCert = category.id === "certifications";
@@ -470,7 +450,7 @@ function renderCard(category, item) {
   if (m && !dataError) {
     const completed = m.completed ?? 0;
     const total = m.total ?? 0;
-    const allDone = Boolean(m.isComplete) || (total > 0 && completed === total);
+    const allDone = isItemComplete(category, item);
     const badgeLabel = allDone && isCert
       ? "Concluído"
       : total > 0
@@ -500,8 +480,6 @@ function renderCard(category, item) {
   );
 }
 
-// Renderiza as secções filtradas em `#sections-container` (título colapsável,
-// contador e grelha de cartões alimentados por `Data/certifications-data.js`).
 function render() {
   if (!dom.sections) return;
 
@@ -526,6 +504,7 @@ function render() {
   dom.sections.replaceChildren(
     ...visibleCategories.map((cat) => {
       const collapsed = Boolean(collapsedState[cat.id]);
+      const sectionDone = isSectionComplete(cat);
       const grid = el(
         "div",
         { class: `projects-grid${collapsed ? " collapsed" : ""}` },
@@ -552,7 +531,13 @@ function render() {
 
       return el(
         "section",
-        { class: "category-section" },
+        {
+          class: [
+            "category-section",
+            sectionDone && "is-complete",
+            sectionDone && "category-section--complete"
+          ].filter(Boolean).join(" ")
+        },
         el("h2", { class: "category-title" }, toggleBtn),
         grid
       );
@@ -561,7 +546,7 @@ function render() {
 }
 
 // ==========================================================================
-// Tema (preferência guardada > tema do dispositivo) e eventos
+// Tema e eventos
 // ==========================================================================
 const systemThemeQuery = window.matchMedia("(prefers-color-scheme: dark)");
 
@@ -571,7 +556,6 @@ function getEffectiveTheme() {
   return systemThemeQuery.matches ? "dark" : "light";
 }
 
-// Atualiza a classe `dark-mode` no `body` e o texto do botão de tema.
 function syncTheme() {
   const isDark = getEffectiveTheme() === "dark";
   document.body.classList.toggle("dark-mode", isDark);
@@ -597,7 +581,6 @@ dom.search?.addEventListener("keydown", (e) => {
   }
 });
 
-// Fecha o dropdown ao clicar fora do controlo de pesquisa.
 document.addEventListener("click", (e) => {
   if (!e.target.closest(".search-control") && dom.results) {
     closeSearchResults();
@@ -633,5 +616,3 @@ rebuildSearchRecords();
 render();
 renderSearchResults(dom.search?.value || "");
 loadAllProjectData();
-
-
