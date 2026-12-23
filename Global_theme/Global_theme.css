@@ -47,6 +47,7 @@
 
   /* Separadores */
   --section-border: #d6d1c7;
+  --section-border-width: 3px;
   --collapse-hover-bg: rgba(28, 25, 23, 0.06);
   --count-badge-bg: #dbeafe;
   --count-badge-text: #1e40af;
@@ -137,6 +138,7 @@ body.dark-mode {
 
   /* Separadores */
   --section-border: #334155;
+  --section-border-width: 2px;
   --collapse-hover-bg: rgba(100, 116, 139, 0.12);
   --count-badge-bg: #1e3a8a;
   --count-badge-text: #dbeafe;
@@ -495,7 +497,7 @@ body {
   font-size: 1.35rem;
   margin-bottom: 1rem;
   padding-bottom: 0.5rem;
-  border-bottom: 2px solid var(--section-border);
+  border-bottom: var(--section-border-width) solid var(--section-border);
   display: flex;
   align-items: center;
   gap: 0.6rem;
