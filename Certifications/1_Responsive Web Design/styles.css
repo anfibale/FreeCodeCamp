@@ -1,31 +1,15 @@
 /* ==========================================================================
-   Estilos específicos do dashboard da certificação
-   Complementa `Global_theme.css` (tema, header, botões, base de cards/badges).
+   Dashboard — overrides específicos sobre Global_theme_2.css
    ========================================================================== */
 
-/* Oculta elementos colapsados, sobrepondo regras de layout */
-.collapsed {
-  display: none !important;
+:root {
+  --tree-offset: 1.15rem;
+  --tree-indent: 1.35rem;
 }
 
-/* Árvore de faixas (tracks) e módulos */
+/* Árvore: faixas -> módulos -> cartões */
 .track-section {
   margin-top: 0.35rem;
-}
-
-.track-section > .category-title {
-  border-bottom: 1px solid var(--section-border);
-  padding-bottom: 0.25rem;
-  margin-bottom: 0.2rem;
-}
-
-.track-section > .modules-list {
-  margin-left: 1.15rem;
-  padding: 0.1rem 0 0 1.35rem;
-  border-left: 1px solid var(--section-border);
-  display: flex;
-  flex-direction: column;
-  gap: 0.1rem;
 }
 
 .module-section {
@@ -33,45 +17,98 @@
   padding: 0;
 }
 
-.module-section > .category-title {
+:is(.track-section, .module-section) > .category-title {
   border-bottom: 1px solid var(--section-border);
+  margin: 0 0 0.2rem;
   padding: 0.2rem 0 0.25rem;
-  margin: 0;
 }
 
-.module-section > .projects-grid {
-  margin: 0.25rem 0 0.35rem 1.15rem;
-  padding-left: 1.35rem;
+.track-section > .category-title {
+  padding-bottom: 0.25rem;
+}
+
+:is(.track-section > .modules-list, .module-section > .projects-grid) {
+  margin: 0.1rem 0 0.35rem var(--tree-offset);
+  padding-left: var(--tree-indent);
   border-left: 1px solid var(--section-border);
   display: flex;
   flex-direction: column;
+  gap: 0.2rem;
+}
+
+.module-section > .projects-grid {
+  margin-top: 0.25rem;
   gap: 0.35rem;
 }
 
-/* Destaque verde quando faixa ou módulo está 100% concluído */
-.track-section.all-complete > .category-title,
-.module-section.all-complete > .category-title {
+/* Colapso scoped para sobrepor `display: flex` sem `!important` global */
+:is(.track-section > .modules-list, .module-section > .projects-grid):is(.collapsed, [hidden]) {
+  display: none;
+}
+
+/* Indicadores verdes quando a secção está 100% concluída */
+:is(.track-section, .module-section).all-complete > .category-title {
   border-bottom-color: var(--card-complete-border);
 }
 
-/* Adaptação de cartões para linha horizontal no dashboard */
+.track-section.all-complete > .modules-list,
+.module-section.all-complete > .projects-grid {
+  border-left-color: var(--card-complete-border);
+}
+
+/* Ajustes de cartões, estatísticas e contadores */
 .project-card {
   flex-direction: row;
   flex-wrap: wrap;
   justify-content: flex-start;
   gap: 0.75rem;
   width: 100%;
-  padding: 1.05rem 1.35rem;
   min-height: 0;
+  padding: 1.05rem 1.35rem;
 }
 
-/* Permite quebra de linha apenas nos badges compactos do dashboard */
 .project-badge {
   white-space: normal;
   text-align: center;
 }
 
-/* Contadores numéricos dentro dos tabs */
+.section-stats {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-left: 0.35rem;
+}
+
+.stat-badge,
+.tab-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.stat-badge {
+  gap: 0.25rem;
+  padding: 0.1rem 0.5rem;
+  font-size: 0.76rem;
+  border: 1px solid transparent;
+}
+
+.stat-badge--wip {
+  background: var(--badge-wip-bg);
+  border-color: var(--badge-wip-border);
+  color: var(--badge-wip-text);
+}
+
+.stat-badge--done {
+  background: var(--badge-done-bg);
+  border-color: var(--badge-done-border);
+  color: var(--badge-done-text);
+}
+
 .tab-btn {
   display: inline-flex;
   align-items: center;
@@ -79,15 +116,9 @@
 }
 
 .tab-count {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
   min-width: 1.35rem;
   padding: 0.08rem 0.42rem;
-  border-radius: 999px;
   font-size: 0.78rem;
-  font-weight: 600;
-  line-height: 1.2;
   background: var(--count-badge-bg);
   color: var(--count-badge-text);
 }
@@ -97,7 +128,7 @@
   color: var(--tab-active-text);
 }
 
-/* Cores dos filtros reutilizando variáveis do tema global */
+/* Cores de filtro (idealmente movidas para Global_theme_2.css se partilhadas) */
 .filter-tabs .tab-btn[data-filter="workshop"] {
   border-color: var(--badge-workshop-border);
   background: var(--badge-workshop-bg);
@@ -122,69 +153,30 @@
   color: var(--badge-wip-text);
 }
 
-/* Estatísticas por secção (faixa/módulo) */
-.section-stats {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  margin-left: 0.35rem;
-  flex-wrap: wrap;
-}
-
-.stat-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.25rem;
-  padding: 0.1rem 0.5rem;
-  border-radius: 999px;
-  font-size: 0.76rem;
-  font-weight: 600;
-  line-height: 1.2;
-  border: 1px solid transparent;
-}
-
-.stat-badge--wip {
-  background: var(--badge-wip-bg);
-  border-color: var(--badge-wip-border);
-  color: var(--badge-wip-text);
-}
-
-.stat-badge--done {
-  background: var(--badge-done-bg);
-  border-color: var(--badge-done-border);
-  color: var(--badge-done-text);
-}
-
-/* Layout principal com sidebar esquerda e conteúdo */
+/* Layout do dashboard e sidebar */
 .dashboard-layout {
   display: grid;
   grid-template-columns: 240px minmax(0, 1fr);
   gap: 20px;
   align-items: start;
-  width: 100%;
-  margin: 0;
   padding: 16px 16px 16px 0;
 }
 
-.dashboard-main {
+.dashboard-main,
+.cert-sidebar {
   min-width: 0;
-  width: 100%;
 }
 
 .cert-sidebar {
   display: flex;
   flex-direction: column;
   gap: 20px;
-  min-width: 0;
   position: sticky;
   top: 20px;
 }
 
-/* Painel descritivo encostado à margem esquerda */
 .cert-left-panel {
-  width: 100%;
   padding-left: 16px;
-  border-radius: 0 12px 12px 0;
 }
 
 .cert-left-title {
@@ -199,12 +191,14 @@
   color: var(--text-muted);
 }
 
-/* Cartão de diploma / QR code */
-.cert-right-panel {
-  width: 100%;
+.cert-right-panel,
+.cert-exam-meta {
   background: var(--card-bg);
   border: 1px solid var(--card-border);
   border-radius: 12px;
+}
+
+.cert-right-panel {
   padding: 16px;
   box-shadow: var(--card-shadow);
 }
@@ -222,23 +216,14 @@
   border-radius: 10px;
   border: 1.5px dashed var(--border-color);
   background: var(--bg-color);
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  display: grid;
+  place-items: center;
 }
 
-.qr-placeholder-text {
-  font-size: 0.85rem;
-  color: var(--text-muted);
-}
-
-/* Metadados do exame */
 .cert-exam-meta {
   margin-top: 14px;
   padding: 12px 14px;
   border-radius: 10px;
-  background: var(--card-bg);
-  border: 1px solid var(--card-border);
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -246,7 +231,6 @@
 
 .cert-exam-row {
   display: flex;
-  align-items: center;
   justify-content: space-between;
   gap: 10px;
   font-size: 0.88rem;
@@ -262,7 +246,6 @@
   color: var(--text-main);
 }
 
-/* Responsividade da sidebar */
 @media (max-width: 980px) {
   .dashboard-layout {
     grid-template-columns: 1fr;

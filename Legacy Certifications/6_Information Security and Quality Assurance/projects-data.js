@@ -1,27 +1,33 @@
 window.LEGACY_PROJECTS = [
   {
-    "module": "6_Information Security and Quality Assurance",
-    "title": "1_Metric-Imperial Converter",
-    "path": "1_Metric-Imperial Converter"
+    "title": "Metric-Imperial Converter",
+    "folder": "1_Metric-Imperial Converter",
+    "path": "1_Metric-Imperial Converter",
+    "wip": false
   },
   {
-    "module": "6_Information Security and Quality Assurance",
-    "title": "2_Issue Tracker",
-    "path": "2_Issue Tracker"
+    "title": "Issue Tracker",
+    "folder": "2_Issue Tracker",
+    "path": "2_Issue Tracker",
+    "wip": false
   },
   {
-    "module": "6_Information Security and Quality Assurance",
-    "title": "3_Personal Library",
-    "path": "3_Personal Library"
+    "title": "Personal Library",
+    "folder": "3_Personal Library",
+    "path": "3_Personal Library",
+    "wip": false
   },
   {
-    "module": "6_Information Security and Quality Assurance",
-    "title": "4_Stock Price Checker",
-    "path": "4_Stock Price Checker"
+    "title": "Stock Price Checker",
+    "folder": "4_Stock Price Checker",
+    "path": "4_Stock Price Checker",
+    "wip": false
   },
   {
-    "module": "6_Information Security and Quality Assurance",
-    "title": "5_Anonymous Message Board",
-    "path": "5_Anonymous Message Board"
+    "title": "Anonymous Message Board",
+    "folder": "5_Anonymous Message Board",
+    "path": "5_Anonymous Message Board",
+    "wip": false
   }
 ];
+window.PROJECTS_DATA = window.LEGACY_PROJECTS;

@@ -1,27 +1,33 @@
 window.LEGACY_PROJECTS = [
   {
-    "module": "12_Quality Assurance",
-    "title": "1_Metric-Imperial Converter",
-    "path": "1_Metric-Imperial Converter"
+    "title": "Metric-Imperial Converter",
+    "folder": "1_Metric-Imperial Converter",
+    "path": "1_Metric-Imperial Converter",
+    "wip": false
   },
   {
-    "module": "12_Quality Assurance",
-    "title": "2_Issue Tracker",
-    "path": "2_Issue Tracker"
+    "title": "Issue Tracker",
+    "folder": "2_Issue Tracker",
+    "path": "2_Issue Tracker",
+    "wip": false
   },
   {
-    "module": "12_Quality Assurance",
-    "title": "3_Personal Library",
-    "path": "3_Personal Library"
+    "title": "Personal Library",
+    "folder": "3_Personal Library",
+    "path": "3_Personal Library",
+    "wip": false
   },
   {
-    "module": "12_Quality Assurance",
-    "title": "4_Sudoku Solver",
-    "path": "4_Sudoku Solver"
+    "title": "Sudoku Solver",
+    "folder": "4_Sudoku Solver",
+    "path": "4_Sudoku Solver",
+    "wip": false
   },
   {
-    "module": "12_Quality Assurance",
-    "title": "5_American British Translator",
-    "path": "5_American British Translator"
+    "title": "American British Translator",
+    "folder": "5_American British Translator",
+    "path": "5_American British Translator",
+    "wip": false
   }
 ];
+window.PROJECTS_DATA = window.LEGACY_PROJECTS;

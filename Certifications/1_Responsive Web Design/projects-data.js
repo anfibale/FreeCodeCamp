@@ -1,4 +1,4 @@
-window.CERT_1_PROJECTS_DATA = [
+window.CERT_PROJECTS_DATA = [
   //HTML -> Basic HTML                                                   "order"  ,"kind"           ,"wip"       ,"title"
   {"track":"1_HTML","trackOrder":1,"moduleOrder":1,"module":"Basic HTML","order":1,"kind":"workshop","wip":false,"title":"Build a Curriculum Outline","folder":"1_Build a Curriculum Outline (Workshop)","path":"1_HTML/1_Basic HTML/1_Build a Curriculum Outline (Workshop)"},
   {"track":"1_HTML","trackOrder":1,"moduleOrder":1,"module":"Basic HTML","order":2,"kind":"lab","wip":false,"title":"Debug Camperbot's Profile Page","folder":"2_Debug Camperbot's Profile Page (Lab)","path":"1_HTML/1_Basic HTML/2_Debug Camperbot's Profile Page (Lab)"},
@@ -31,9 +31,6 @@ window.CERT_1_PROJECTS_DATA = [
   {"track":"1_HTML","trackOrder":1,"moduleOrder":4,"module":"Accessibility","order":5,"kind":"lab","wip":false,"title":"Build a Checkout Page","folder":"5_Build a Checkout Page (Lab)","path":"1_HTML/4_Accessibility/5_Build a Checkout Page (Lab)"},
   {"track":"1_HTML","trackOrder":1,"moduleOrder":4,"module":"Accessibility","order":6,"kind":"lab","wip":false,"title":"Design a Movie Review Page","folder":"6_Design a Movie Review Page (Lab)","path":"1_HTML/4_Accessibility/6_Design a Movie Review Page (Lab)"},
   {"track":"1_HTML","trackOrder":1,"moduleOrder":4,"module":"Accessibility","order":7,"kind":"lab","wip":false,"title":"Build a Multimedia Player","folder":"7_Build a Multimedia Player (Lab)","path":"1_HTML/4_Accessibility/7_Build a Multimedia Player (Lab)"},
-  
-  
-  
   //CSS -> Basic CSS
   {"track":"2_CSS","trackOrder":2,"moduleOrder":1,"module":"Basic CSS","order":1,"kind":"workshop","wip":false,"title":"Design a Cafe Menu","folder":"1_Design a Cafe Menu (Workshop)","path":"2_CSS/1_Basic CSS/1_Design a Cafe Menu (Workshop)"},
   {"track":"2_CSS","trackOrder":2,"moduleOrder":1,"module":"Basic CSS","order":2,"kind":"lab","wip":false,"title":"Design a Business Card","folder":"2_Design a Business Card (Lab)","path":"2_CSS/1_Basic CSS/2_Design a Business Card (Lab)"},
@@ -80,14 +77,12 @@ window.CERT_1_PROJECTS_DATA = [
   {"track":"2_CSS","trackOrder":2,"moduleOrder":13,"module":"Variables","order":1,"kind":"workshop","wip":false,"title":"Build a City Skyline","folder":"1_Build a City Skyline (Workshop)","path":"2_CSS/13_Variables/1_Build a City Skyline (Workshop)"},
   {"track":"2_CSS","trackOrder":2,"moduleOrder":13,"module":"Variables","order":2,"kind":"lab","wip":false,"title":"Build an Availability Table","folder":"2_Build an Availability Table (Lab)","path":"2_CSS/13_Variables/2_Build an Availability Table (Lab)"},
   //CSS -> Grid
-  {"track":"2_CSS","trackOrder":2,"moduleOrder":14,"module":"Grid","order":1,"kind":"workshop","wip":true,"title":"Build a Magazine","folder":"1_Build a Magazine (Workshop)","path":"2_CSS/14_Grid/1_Build a Magazine (Workshop)"},
-  {"track":"2_CSS","trackOrder":2,"moduleOrder":14,"module":"Grid","order":2,"kind":"lab","wip":true,"title":"Design a Newspaper Layout","folder":"2_Design a Newspaper Layout (Lab)","path":"2_CSS/14_Grid/2_Design a Newspaper Layout (Lab)"},
+  {"track":"2_CSS","trackOrder":2,"moduleOrder":14,"module":"Grid","order":1,"kind":"workshop","wip":false,"title":"Build a Magazine","folder":"1_Build a Magazine (Workshop)","path":"2_CSS/14_Grid/1_Build a Magazine (Workshop)"},
+  {"track":"2_CSS","trackOrder":2,"moduleOrder":14,"module":"Grid","order":2,"kind":"lab","wip":false,"title":"Design a Newspaper Layout","folder":"2_Design a Newspaper Layout (Lab)","path":"2_CSS/14_Grid/2_Design a Newspaper Layout (Lab)"},
   {"track":"2_CSS","trackOrder":2,"moduleOrder":14,"module":"Grid","order":3,"kind":"lab","wip":false,"title":"Build a Product Landing Page","folder":"3_Build a Product Landing Page (Lab)","path":"2_CSS/14_Grid/3_Build a Product Landing Page (Lab)"},
   //CSS -> Animations
-  {"track":"2_CSS","trackOrder":2,"moduleOrder":15,"module":"Animations","order":1,"kind":"workshop","wip":true,"title":"Build an Animated Ferris Wheel","folder":"1_Build an Animated Ferris Wheel (Workshop)","path":"2_CSS/15_Animations/1_Build an Animated Ferris Wheel (Workshop)"},
-  {"track":"2_CSS","trackOrder":2,"moduleOrder":15,"module":"Animations","order":2,"kind":"lab","wip":true,"title":"Build a Moon Orbit","folder":"2_Build a Moon Orbit (Lab)","path":"2_CSS/15_Animations/2_Build a Moon Orbit (Lab)"},
-  {"track":"2_CSS","trackOrder":2,"moduleOrder":15,"module":"Animations","order":3,"kind":"workshop","wip":true,"title":"Build a Flappy Penguin","folder":"3_Build a Flappy Penguin (Workshop)","path":"2_CSS/15_Animations/3_Build a Flappy Penguin (Workshop)"},
+  {"track":"2_CSS","trackOrder":2,"moduleOrder":15,"module":"Animations","order":1,"kind":"workshop","wip":false,"title":"Build an Animated Ferris Wheel","folder":"1_Build an Animated Ferris Wheel (Workshop)","path":"2_CSS/15_Animations/1_Build an Animated Ferris Wheel (Workshop)"},
+  {"track":"2_CSS","trackOrder":2,"moduleOrder":15,"module":"Animations","order":2,"kind":"lab","wip":false,"title":"Build a Moon Orbit","folder":"2_Build a Moon Orbit (Lab)","path":"2_CSS/15_Animations/2_Build a Moon Orbit (Lab)"},
+  {"track":"2_CSS","trackOrder":2,"moduleOrder":15,"module":"Animations","order":3,"kind":"workshop","wip":false,"title":"Build a Flappy Penguin","folder":"3_Build a Flappy Penguin (Workshop)","path":"2_CSS/15_Animations/3_Build a Flappy Penguin (Workshop)"},
   {"track":"2_CSS","trackOrder":2,"moduleOrder":15,"module":"Animations","order":4,"kind":"lab","wip":false,"title":"Build a Personal Portfolio","folder":"4_Build a Personal Portfolio (Lab)","path":"2_CSS/15_Animations/4_Build a Personal Portfolio (Lab)"}
 ];
-window.PROJECTS_DATA = window.CERT_1_PROJECTS_DATA;
-window.FCC_RWD_PROJECTS = window.CERT_1_PROJECTS_DATA;

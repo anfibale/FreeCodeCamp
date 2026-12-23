@@ -1,52 +1,63 @@
 window.LEGACY_PROJECTS = [
   {
-    "module": "7_Front-End",
-    "title": "1_Build a Personal Portfolio Webpage",
-    "path": "1_Build a Personal Portfolio Webpage"
+    "title": "Build a Personal Portfolio Webpage",
+    "folder": "1_Build a Personal Portfolio Webpage",
+    "path": "1_Build a Personal Portfolio Webpage",
+    "wip": false
   },
   {
-    "module": "7_Front-End",
-    "title": "2_Build a Random Quote Machine",
-    "path": "2_Build a Random Quote Machine"
+    "title": "Build a Random Quote Machine",
+    "folder": "2_Build a Random Quote Machine",
+    "path": "2_Build a Random Quote Machine",
+    "wip": false
   },
   {
-    "module": "7_Front-End",
-    "title": "3_Build a 25 + 5 Clock",
-    "path": "3_Build a 25 + 5 Clock"
+    "title": "Build a 25 + 5 Clock",
+    "folder": "3_Build a 25 + 5 Clock",
+    "path": "3_Build a 25 + 5 Clock",
+    "wip": false
   },
   {
-    "module": "7_Front-End",
-    "title": "4_Build a JavaScript Calculator",
-    "path": "4_Build a JavaScript Calculator"
+    "title": "Build a JavaScript Calculator",
+    "folder": "4_Build a JavaScript Calculator",
+    "path": "4_Build a JavaScript Calculator",
+    "wip": false
   },
   {
-    "module": "7_Front-End",
-    "title": "5_Show the Local Weather",
-    "path": "5_Show the Local Weather"
+    "title": "Show the Local Weather",
+    "folder": "5_Show the Local Weather",
+    "path": "5_Show the Local Weather",
+    "wip": false
   },
   {
-    "module": "7_Front-End",
-    "title": "6_Use the TwitchTV JSON API",
-    "path": "6_Use the TwitchTV JSON API"
+    "title": "Use the TwitchTV JSON API",
+    "folder": "6_Use the TwitchTV JSON API",
+    "path": "6_Use the TwitchTV JSON API",
+    "wip": false
   },
   {
-    "module": "7_Front-End",
-    "title": "7_Build a Tribute Page",
-    "path": "7_Build a Tribute Page"
+    "title": "Build a Tribute Page",
+    "folder": "7_Build a Tribute Page",
+    "path": "7_Build a Tribute Page",
+    "wip": false
   },
   {
-    "module": "7_Front-End",
-    "title": "8_Build a Wikipedia Viewer",
-    "path": "8_Build a Wikipedia Viewer"
+    "title": "Build a Wikipedia Viewer",
+    "folder": "8_Build a Wikipedia Viewer",
+    "path": "8_Build a Wikipedia Viewer",
+    "wip": false
   },
   {
-    "module": "7_Front-End",
-    "title": "9_Build a Tic Tac Toe Game",
-    "path": "9_Build a Tic Tac Toe Game"
+    "title": "Build a Tic Tac Toe Game",
+    "folder": "9_Build a Tic Tac Toe Game",
+    "path": "9_Build a Tic Tac Toe Game",
+    "wip": false
   },
   {
-    "module": "7_Front-End",
-    "title": "10_Build a Memory Light Game",
-    "path": "10_Build a Memory Light Game"
+    "title": "Build a Memory Light Game",
+    "folder": "10_Build a Memory Light Game",
+    "path": "10_Build a Memory Light Game",
+    "wip": false
   }
 ];
+window.PROJECTS_DATA = window.LEGACY_PROJECTS;

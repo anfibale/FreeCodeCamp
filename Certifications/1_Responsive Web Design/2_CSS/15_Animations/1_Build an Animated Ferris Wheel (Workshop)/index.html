@@ -76,52 +76,126 @@
 
             <!-- Código HTML inicial do flyer -->
             <textarea id="html-editor" class="code-editor" spellcheck="false" wrap="soft" aria-label="Código HTML">
-<h1>CSS Color Markers</h1>
-<div class="container">
-  <div class="marker red">
-    <div class="cap"></div>
-    <div class="sleeve"></div>
+<div class="wheel">
+    <span class="line"></span>
+    <span class="line"></span>
+    <span class="line"></span>
+    <span class="line"></span>
+    <span class="line"></span>
+    <span class="line"></span>
+    <div class="cabin"></div>
+    <div class="cabin"></div>
+    <div class="cabin"></div>
+    <div class="cabin"></div>
+    <div class="cabin"></div>
+    <div class="cabin"></div>
   </div>
-  <div class="marker green">
-    <div class="cap"></div>
-    <div class="sleeve"></div>
-  </div>
-  <div class="marker blue">
-    <div class="cap"></div>
-    <div class="sleeve"></div>
-  </div>
-</div>
             </textarea>
 
             <!-- Código CSS inicial do flyer -->
             <textarea id="css-editor" class="code-editor is-hidden" spellcheck="false" wrap="soft" aria-label="Código CSS">
-h1 {text-align: center;}
+.wheel {
+  border: 2px solid black;
+  border-radius: 50%;
+  margin-left: 50px;
+  position: absolute;
+  height: 55vw;
+  width: 55vw;
+  max-width: 500px;
+  max-height: 500px;
+  animation-name: wheel;
+  animation-duration: 10s;
+  animation-iteration-count: infinite;
+  animation-timing-function: linear;
+}
 
-.container {background-color: rgb(255, 255, 255);
-            padding: 10px 0;}
+.line {
+  background-color: black;
+  width: 50%;
+  height: 2px;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform-origin: 0% 0%;
+}
 
-.marker {width: 200px;
-        height: 25px;
-        margin: 10px auto;}
+.line:nth-of-type(2) {
+  transform: rotate(60deg);
+}
+.line:nth-of-type(3) {
+  transform: rotate(120deg);
+}
+.line:nth-of-type(4) {
+  transform: rotate(180deg);
+}
+.line:nth-of-type(5) {
+  transform: rotate(240deg);
+}
+.line:nth-of-type(6) {
+  transform: rotate(300deg);
+}
 
-.cap {width: 60px;
-      height: 25px;}
+.cabin {
+  background-color: red;
+  width: 20%;
+  height: 20%;
+  position: absolute;
+  border: 2px solid;
+  transform-origin: 50% 0%;
+  animation: cabins 10s ease-in-out infinite;
+}
 
-.sleeve {width: 110px;
-        height: 25px;
-        background-color: rgba(255, 255, 255, 0.5);
-        border-left: 10px double rgba(0, 0, 0, 0.75);}
+.cabin:nth-of-type(1) {
+  right: -8.5%;
+  top: 50%;
+}
+.cabin:nth-of-type(2) {
+  right: 17%;
+  top: 93.5%;
+}
+.cabin:nth-of-type(3) {
+  right: 67%;
+  top: 93.5%;
+}
+.cabin:nth-of-type(4) {
+  left: -8.5%;
+  top: 50%;
+}
+.cabin:nth-of-type(5) {
+  left: 17%;
+  top: 7%;
+}
+.cabin:nth-of-type(6) {
+  right: 17%;
+  top: 7%;
+}
 
-.cap, .sleeve {display: inline-block;}
+@keyframes wheel {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
 
-.red {background: linear-gradient(rgb(122, 74, 14), rgb(245, 62, 113), rgb(162, 27, 27));
-      box-shadow: 0 0 20px 0 rgba(83, 14, 14, 0.8);}
-
-.green {background: linear-gradient(#55680D, #71F53E, #116C31);
-        box-shadow: 0 0 20px 0 #3B7E20CC;}
-
-.blue {background: linear-gradient(hsl(186, 76%, 16%), hsl(223, 90%, 60%), hsl(240, 56%, 42%));
-      box-shadow: 0 0 20px 0 hsla(223, 59%, 31%, 0.8);}
+@keyframes cabins {
+  0% {
+    transform: rotate(0deg);
+  }
+  25% {
+    background-color: yellow;
+  }
+  50% {
+    background-color: purple;
+  }
+  75% {
+    background-color: yellow;
+  }  
+  100% {
+    transform: rotate(-360deg);
+  }
+}
             </textarea>
           </div>
         </div>

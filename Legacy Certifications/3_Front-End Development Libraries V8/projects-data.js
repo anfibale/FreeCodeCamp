@@ -1,27 +1,33 @@
 window.LEGACY_PROJECTS = [
   {
-    "module": "3_Front-End Development Libraries V8",
-    "title": "1_Build a Random Quote Machine",
-    "path": "1_Build a Random Quote Machine"
+    "title": "Build a Random Quote Machine",
+    "folder": "1_Build a Random Quote Machine",
+    "path": "1_Build a Random Quote Machine",
+    "wip": false
   },
   {
-    "module": "3_Front-End Development Libraries V8",
-    "title": "2_Build a Markdown Previewer",
-    "path": "2_Build a Markdown Previewer"
+    "title": "Build a Markdown Previewer",
+    "folder": "2_Build a Markdown Previewer",
+    "path": "2_Build a Markdown Previewer",
+    "wip": false
   },
   {
-    "module": "3_Front-End Development Libraries V8",
-    "title": "3_Build a Drum Machine",
-    "path": "3_Build a Drum Machine"
+    "title": "Build a Drum Machine",
+    "folder": "3_Build a Drum Machine",
+    "path": "3_Build a Drum Machine",
+    "wip": false
   },
   {
-    "module": "3_Front-End Development Libraries V8",
-    "title": "4_Build a JavaScript Calculator",
-    "path": "4_Build a JavaScript Calculator"
+    "title": "Build a JavaScript Calculator",
+    "folder": "4_Build a JavaScript Calculator",
+    "path": "4_Build a JavaScript Calculator",
+    "wip": false
   },
   {
-    "module": "3_Front-End Development Libraries V8",
-    "title": "5_Build a 25 + 5 Clock",
-    "path": "5_Build a 25 + 5 Clock"
+    "title": "Build a 25 + 5 Clock",
+    "folder": "5_Build a 25 + 5 Clock",
+    "path": "5_Build a 25 + 5 Clock",
+    "wip": false
   }
 ];
+window.PROJECTS_DATA = window.LEGACY_PROJECTS;

@@ -1,27 +1,33 @@
 window.LEGACY_PROJECTS = [
   {
-    "module": "14_Data Analysis with Python",
-    "title": "1_Mean-Variance-Standard Deviation Calculator",
-    "path": "1_Mean-Variance-Standard Deviation Calculator"
+    "title": "Mean-Variance-Standard Deviation Calculator",
+    "folder": "1_Mean-Variance-Standard Deviation Calculator",
+    "path": "1_Mean-Variance-Standard Deviation Calculator",
+    "wip": false
   },
   {
-    "module": "14_Data Analysis with Python",
-    "title": "2_Demographic Data Analyzer",
-    "path": "2_Demographic Data Analyzer"
+    "title": "Demographic Data Analyzer",
+    "folder": "2_Demographic Data Analyzer",
+    "path": "2_Demographic Data Analyzer",
+    "wip": false
   },
   {
-    "module": "14_Data Analysis with Python",
-    "title": "3_Medical Data Visualizer",
-    "path": "3_Medical Data Visualizer"
+    "title": "Medical Data Visualizer",
+    "folder": "3_Medical Data Visualizer",
+    "path": "3_Medical Data Visualizer",
+    "wip": false
   },
   {
-    "module": "14_Data Analysis with Python",
-    "title": "4_Page View Time Series Visualizer",
-    "path": "4_Page View Time Series Visualizer"
+    "title": "Page View Time Series Visualizer",
+    "folder": "4_Page View Time Series Visualizer",
+    "path": "4_Page View Time Series Visualizer",
+    "wip": false
   },
   {
-    "module": "14_Data Analysis with Python",
-    "title": "5_Sea Level Predictor",
-    "path": "5_Sea Level Predictor"
+    "title": "Sea Level Predictor",
+    "folder": "5_Sea Level Predictor",
+    "path": "5_Sea Level Predictor",
+    "wip": false
   }
 ];
+window.PROJECTS_DATA = window.LEGACY_PROJECTS;

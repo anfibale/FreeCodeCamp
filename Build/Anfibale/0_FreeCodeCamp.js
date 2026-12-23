@@ -1,4 +1,4 @@
-if (ANFIBALE) {
+if (typeof ANFIBALE !== "undefined" && ANFIBALE) {
   // Resolve o id da categoria correspondente a uma secção do DOM.
   const getCategoryIdFromSection = (section) => {
     const titleText = section

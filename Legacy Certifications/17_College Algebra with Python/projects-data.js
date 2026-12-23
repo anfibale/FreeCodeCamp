@@ -1,27 +1,33 @@
 window.LEGACY_PROJECTS = [
   {
-    "module": "17_College Algebra with Python",
-    "title": "1_Build a Multi-Function Calculator",
-    "path": "1_Build a Multi-Function Calculator"
+    "title": "Build a Multi-Function Calculator",
+    "folder": "1_Build a Multi-Function Calculator",
+    "path": "1_Build a Multi-Function Calculator",
+    "wip": false
   },
   {
-    "module": "17_College Algebra with Python",
-    "title": "2_Build a Graphing Calculator",
-    "path": "2_Build a Graphing Calculator"
+    "title": "Build a Graphing Calculator",
+    "folder": "2_Build a Graphing Calculator",
+    "path": "2_Build a Graphing Calculator",
+    "wip": false
   },
   {
-    "module": "17_College Algebra with Python",
-    "title": "3_Build Three Math Games",
-    "path": "3_Build Three Math Games"
+    "title": "Build Three Math Games",
+    "folder": "3_Build Three Math Games",
+    "path": "3_Build Three Math Games",
+    "wip": false
   },
   {
-    "module": "17_College Algebra with Python",
-    "title": "4_Build a Financial Calculator",
-    "path": "4_Build a Financial Calculator"
+    "title": "Build a Financial Calculator",
+    "folder": "4_Build a Financial Calculator",
+    "path": "4_Build a Financial Calculator",
+    "wip": false
   },
   {
-    "module": "17_College Algebra with Python",
-    "title": "5_Build a Data Graph Explorer",
-    "path": "5_Build a Data Graph Explorer"
+    "title": "Build a Data Graph Explorer",
+    "folder": "5_Build a Data Graph Explorer",
+    "path": "5_Build a Data Graph Explorer",
+    "wip": false
   }
 ];
+window.PROJECTS_DATA = window.LEGACY_PROJECTS;

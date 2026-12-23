@@ -1,27 +1,33 @@
 window.LEGACY_PROJECTS = [
   {
-    "module": "16_Machine Learning with Python",
-    "title": "1_Rock Paper Scissors",
-    "path": "1_Rock Paper Scissors"
+    "title": "Rock Paper Scissors",
+    "folder": "1_Rock Paper Scissors",
+    "path": "1_Rock Paper Scissors",
+    "wip": false
   },
   {
-    "module": "16_Machine Learning with Python",
-    "title": "2_Cat and Dog Image Classifier",
-    "path": "2_Cat and Dog Image Classifier"
+    "title": "Cat and Dog Image Classifier",
+    "folder": "2_Cat and Dog Image Classifier",
+    "path": "2_Cat and Dog Image Classifier",
+    "wip": false
   },
   {
-    "module": "16_Machine Learning with Python",
-    "title": "3_Book Recommendation Engine using KNN",
-    "path": "3_Book Recommendation Engine using KNN"
+    "title": "Book Recommendation Engine using KNN",
+    "folder": "3_Book Recommendation Engine using KNN",
+    "path": "3_Book Recommendation Engine using KNN",
+    "wip": false
   },
   {
-    "module": "16_Machine Learning with Python",
-    "title": "4_Linear Regression Health Costs Calculator",
-    "path": "4_Linear Regression Health Costs Calculator"
+    "title": "Linear Regression Health Costs Calculator",
+    "folder": "4_Linear Regression Health Costs Calculator",
+    "path": "4_Linear Regression Health Costs Calculator",
+    "wip": false
   },
   {
-    "module": "16_Machine Learning with Python",
-    "title": "5_Neural Network SMS Text Classifier",
-    "path": "5_Neural Network SMS Text Classifier"
+    "title": "Neural Network SMS Text Classifier",
+    "folder": "5_Neural Network SMS Text Classifier",
+    "path": "5_Neural Network SMS Text Classifier",
+    "wip": false
   }
 ];
+window.PROJECTS_DATA = window.LEGACY_PROJECTS;

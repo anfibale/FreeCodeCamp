@@ -1,27 +1,33 @@
 window.LEGACY_PROJECTS = [
   {
-    "module": "11_Relational Database V8",
-    "title": "1_Celestial Bodies Database",
-    "path": "1_Celestial Bodies Database"
+    "title": "Celestial Bodies Database",
+    "folder": "1_Celestial Bodies Database",
+    "path": "1_Celestial Bodies Database",
+    "wip": false
   },
   {
-    "module": "11_Relational Database V8",
-    "title": "2_World Cup Database",
-    "path": "2_World Cup Database"
+    "title": "World Cup Database",
+    "folder": "2_World Cup Database",
+    "path": "2_World Cup Database",
+    "wip": false
   },
   {
-    "module": "11_Relational Database V8",
-    "title": "3_Salon Appointment Scheduler",
-    "path": "3_Salon Appointment Scheduler"
+    "title": "Salon Appointment Scheduler",
+    "folder": "3_Salon Appointment Scheduler",
+    "path": "3_Salon Appointment Scheduler",
+    "wip": false
   },
   {
-    "module": "11_Relational Database V8",
-    "title": "4_Periodic Table Database",
-    "path": "4_Periodic Table Database"
+    "title": "Periodic Table Database",
+    "folder": "4_Periodic Table Database",
+    "path": "4_Periodic Table Database",
+    "wip": false
   },
   {
-    "module": "11_Relational Database V8",
-    "title": "5_Number Guessing Game",
-    "path": "5_Number Guessing Game"
+    "title": "Number Guessing Game",
+    "folder": "5_Number Guessing Game",
+    "path": "5_Number Guessing Game",
+    "wip": false
   }
 ];
+window.PROJECTS_DATA = window.LEGACY_PROJECTS;

@@ -1,27 +1,33 @@
 window.LEGACY_PROJECTS = [
   {
-    "module": "5_Back-End Development and APIs",
-    "title": "1_Timestamp Microservice",
-    "path": "1_Timestamp Microservice"
+    "title": "Timestamp Microservice",
+    "folder": "1_Timestamp Microservice",
+    "path": "1_Timestamp Microservice",
+    "wip": false
   },
   {
-    "module": "5_Back-End Development and APIs",
-    "title": "2_Request Header Parser Microservice",
-    "path": "2_Request Header Parser Microservice"
+    "title": "Request Header Parser Microservice",
+    "folder": "2_Request Header Parser Microservice",
+    "path": "2_Request Header Parser Microservice",
+    "wip": false
   },
   {
-    "module": "5_Back-End Development and APIs",
-    "title": "3_URL Shortener Microservice",
-    "path": "3_URL Shortener Microservice"
+    "title": "URL Shortener Microservice",
+    "folder": "3_URL Shortener Microservice",
+    "path": "3_URL Shortener Microservice",
+    "wip": false
   },
   {
-    "module": "5_Back-End Development and APIs",
-    "title": "4_Exercise Tracker",
-    "path": "4_Exercise Tracker"
+    "title": "Exercise Tracker",
+    "folder": "4_Exercise Tracker",
+    "path": "4_Exercise Tracker",
+    "wip": false
   },
   {
-    "module": "5_Back-End Development and APIs",
-    "title": "5_File Metadata Microservice",
-    "path": "5_File Metadata Microservice"
+    "title": "File Metadata Microservice",
+    "folder": "5_File Metadata Microservice",
+    "path": "5_File Metadata Microservice",
+    "wip": false
   }
 ];
+window.PROJECTS_DATA = window.LEGACY_PROJECTS;

@@ -1,27 +1,33 @@
 window.LEGACY_PROJECTS = [
   {
-    "module": "13_Scientific Computing with Python",
-    "title": "1_Arithmetic Formatter",
-    "path": "1_Arithmetic Formatter"
+    "title": "Arithmetic Formatter",
+    "folder": "1_Arithmetic Formatter",
+    "path": "1_Arithmetic Formatter",
+    "wip": false
   },
   {
-    "module": "13_Scientific Computing with Python",
-    "title": "2_Time Calculator",
-    "path": "2_Time Calculator"
+    "title": "Time Calculator",
+    "folder": "2_Time Calculator",
+    "path": "2_Time Calculator",
+    "wip": false
   },
   {
-    "module": "13_Scientific Computing with Python",
-    "title": "3_Budget App",
-    "path": "3_Budget App"
+    "title": "Budget App",
+    "folder": "3_Budget App",
+    "path": "3_Budget App",
+    "wip": false
   },
   {
-    "module": "13_Scientific Computing with Python",
-    "title": "4_Polygon Area Calculator",
-    "path": "4_Polygon Area Calculator"
+    "title": "Polygon Area Calculator",
+    "folder": "4_Polygon Area Calculator",
+    "path": "4_Polygon Area Calculator",
+    "wip": false
   },
   {
-    "module": "13_Scientific Computing with Python",
-    "title": "5_Probability Calculator",
-    "path": "5_Probability Calculator"
+    "title": "Probability Calculator",
+    "folder": "5_Probability Calculator",
+    "path": "5_Probability Calculator",
+    "wip": false
   }
 ];
+window.PROJECTS_DATA = window.LEGACY_PROJECTS;

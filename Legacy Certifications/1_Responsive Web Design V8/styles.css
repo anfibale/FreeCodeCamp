@@ -1,471 +1,262 @@
 /* ==========================================================================
-   Variáveis de tema (claro por omissão; escuro em body.dark-mode)
+   Dashboard — overrides específicos sobre Global_theme_2.css
    ========================================================================== */
+
 :root {
-  --bg-color: #f4f6f9;
-  --card-bg: #ffffff;
-  --bg-sidebar: #f8fafc;
-  --text-main: #1e293b;
-  --text-heading: #0f172a;
-  --text-muted: #64748b;
-  --accent: #2563eb;
-  --accent-hover: #1d4ed8;
-  --border-color: #e2e8f0;
-  --badge-bg: #e0e7ff;
-  --badge-text: #1e40af;
-  --wip-bg: #92400e;
-  --wip-text: #ffffff;
-  --wip-border: #b45309;
-  --done-bg: rgba(22, 163, 74, 0.16);
-  --done-text: #14532d;
-  --done-border: rgba(22, 163, 74, 0.55);
-  --done-card-border: #16a34a;
-  --done-card-border-hover: #22c55e;
-  --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.08), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+  --tree-offset: 1.15rem;
+  --tree-indent: 1.35rem;
 }
 
-body.dark-mode {
-  --bg-color: #0f172a;
-  --card-bg: #1e293b;
-  --bg-sidebar: #0f172a;
-  --text-main: #f1f5f9;
-  --text-heading: #f8fafc;
-  --text-muted: #94a3b8;
-  --accent: #3b82f6;
-  --accent-hover: #60a5fa;
-  --border-color: #334155;
-  --badge-bg: #1e3a8a;
-  --badge-text: #dbeafe;
-  --wip-bg: #3a2314;
-  --wip-text: #ffffff;
-  --wip-border: #b4690e;
-  --done-bg: rgba(21, 128, 61, 0.35);
-  --done-text: #ffffff;
-  --done-border: rgba(34, 197, 94, 0.65);
-  --done-card-border: #16a34a;
-  --done-card-border-hover: #22c55e;
-  --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.4);
+/* Árvore: faixas -> módulos -> cartões */
+.track-section {
+  margin-top: 0.35rem;
 }
 
-/* ==========================================================================
-   Reset e base
-   ========================================================================== */
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
+.module-section {
   margin: 0;
   padding: 0;
 }
 
-body {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  background-color: var(--bg-color);
-  color: var(--text-main);
-  min-height: 100vh;
+:is(.track-section, .module-section) > .category-title {
+  border-bottom: 1px solid var(--section-border);
+  margin: 0 0 0.2rem;
+  padding: 0.2rem 0 0.25rem;
+}
+
+.track-section > .category-title {
+  padding-bottom: 0.25rem;
+}
+
+:is(.track-section > .modules-list, .module-section > .projects-grid) {
+  margin: 0.1rem 0 0.35rem var(--tree-offset);
+  padding-left: var(--tree-indent);
+  border-left: 1px solid var(--section-border);
   display: flex;
   flex-direction: column;
-  transition: background-color 0.25s ease, color 0.25s ease;
+  gap: 0.2rem;
 }
 
-.hidden {
-  display: none;
-}
-
-/* ==========================================================================
-   Cabeçalho e ações
-   ========================================================================== */
-.header {
-  background-color: var(--card-bg);
-  border-bottom: 1px solid var(--border-color);
-  padding: 1.5rem 2rem;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 1rem;
-  box-shadow: var(--shadow);
-}
-
-.header-left {
-  display: flex;
-  align-items: center;
-  min-width: 0;
-}
-
-.fcc-logo {
-  display: flex;
-  align-items: center;
-  justify-content: center;
+.module-section > .projects-grid {
+  margin-top: 0.25rem;
   gap: 0.35rem;
-  font-size: 1.35rem;
-  font-weight: 500;
-  letter-spacing: 0.02em;
-  color: var(--text-heading);
-  white-space: nowrap;
 }
 
-.fcc-flame {
-  flex-shrink: 0;
-  color: var(--text-heading);
-}
-
-.header-context {
-  margin-left: 16px;
-  padding-left: 16px;
-  border-left: 1px solid var(--border-color);
-  font-size: 0.98rem;
-  font-weight: 600;
-  color: var(--text-muted);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.header-actions {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.65rem;
-  margin-left: auto;
-  flex-shrink: 0;
-}
-
-.back-btn,
-.back-link,
-.theme-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.4rem;
-  width: 150px;
-  height: 40px;
-  padding: 0 0.75rem;
-  white-space: nowrap;
-  text-decoration: none;
-  font-family: inherit;
-  background-color: var(--bg-color);
-  color: var(--text-main);
-  border: 1px solid var(--border-color);
-  border-radius: 8px;
-  cursor: pointer;
-  font-size: 0.9rem;
-  font-weight: 500;
-  line-height: 1;
-  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
-}
-
-.back-btn:hover,
-.back-link:hover,
-.theme-btn:hover {
-  border-color: var(--accent);
-}
-
-/* ==========================================================================
-   Layout principal e controlos
-   ========================================================================== */
-.container {
-  max-width: 1150px;
-  width: 100%;
-  margin: 2rem auto;
-  padding: 0 1.5rem;
-  flex: 1;
-}
-
-.controls {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: 1rem;
-  margin-bottom: 2rem;
-}
-
-#search-input {
-  flex: 1;
-  min-width: 240px;
-  max-width: 420px;
-  padding: 0.75rem 1rem;
-  font-size: 1rem;
-  border: 1px solid var(--border-color);
-  border-radius: 8px;
-  background-color: var(--card-bg);
-  color: var(--text-main);
-  outline: none;
-  transition: border-color 0.2s ease;
-}
-
-#search-input:focus {
-  border-color: var(--accent);
-}
-
-.filter-tabs {
-  display: flex;
-  gap: 0.5rem;
-  flex-wrap: wrap;
-}
-
-.tab-btn {
-  background-color: var(--card-bg);
-  color: var(--text-main);
-  border: 1px solid var(--border-color);
-  padding: 0.6rem 1rem;
-  border-radius: 8px;
-  cursor: pointer;
-  font-size: 0.9rem;
-  font-weight: 500;
-  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
-}
-
-.tab-btn:hover {
-  border-color: var(--accent);
-}
-
-.tab-btn.active {
-  background-color: var(--accent);
-  color: #ffffff;
-  border-color: var(--accent);
-}
-
-/* ==========================================================================
-   Secções, colapso e grelha de projetos
-   ========================================================================== */
-.category-section {
-  margin-bottom: 2.5rem;
-}
-
-.category-title {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  font-size: 1.35rem;
-  margin-bottom: 1rem;
-  padding-bottom: 0.5rem;
-  border-bottom: 2px solid var(--border-color);
-}
-
-.collapse-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  background: transparent;
-  border: none;
-  color: inherit;
-  font: inherit;
-  cursor: pointer;
-  padding: 0.15rem 0.25rem;
-  border-radius: 6px;
-}
-
-.collapse-arrow {
-  display: inline-block;
-  font-size: 0.95rem;
-  transition: transform 0.2s ease;
-}
-
-.collapse-btn[aria-expanded="false"] .collapse-arrow {
-  transform: rotate(-90deg);
-}
-
-.count-badge {
-  font-size: 0.8rem;
-  background-color: var(--badge-bg);
-  color: var(--badge-text);
-  padding: 0.2rem 0.6rem;
-  border-radius: 999px;
-  font-weight: 600;
-  white-space: nowrap;
-}
-
-.projects-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 1.25rem;
-}
-
-.projects-grid.collapsed {
+/* Colapso scoped para sobrepor `display: flex` sem `!important` global */
+:is(.track-section > .modules-list, .module-section > .projects-grid):is(.collapsed, [hidden]) {
   display: none;
 }
 
-/* Cartão clicável centrado (título em cima, badge pílula em baixo) */
+/* Indicadores verdes quando a secção está 100% concluída */
+:is(.track-section, .module-section).all-complete > .category-title {
+  border-bottom-color: var(--card-complete-border);
+}
+
+.track-section.all-complete > .modules-list,
+.module-section.all-complete > .projects-grid {
+  border-left-color: var(--card-complete-border);
+}
+
+/* Ajustes de cartões, estatísticas e contadores */
 .project-card {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: flex-start;
   gap: 0.75rem;
-  text-decoration: none;
-  color: var(--text-heading);
-  background-color: var(--card-bg);
-  border: 1px solid var(--border-color);
-  border-radius: 14px;
-  padding: 1.5rem 1.35rem;
-  min-height: 126px;
-  box-shadow: var(--shadow);
-  transition: transform 0.2s ease, border-color 0.2s ease;
-}
-
-.project-card:hover {
-  transform: translateY(-3px);
-  border-color: var(--accent);
-}
-
-/* Borda verde quando o projeto individual está concluído */
-.project-card--done,
-.project-card--complete {
-  border-color: var(--done-card-border);
-}
-
-.project-card--done:hover,
-.project-card--complete:hover {
-  border-color: var(--done-card-border-hover);
-}
-
-/* Mantém a borda neutra em projetos WIP (com realce de acento no hover) */
-.project-card--wip {
-  border-color: var(--border-color);
-}
-
-.project-card--wip:hover {
-  border-color: var(--accent);
-}
-
-.project-title {
-  font-size: 1.08rem;
-  font-weight: 700;
-  line-height: 1.3;
-  color: var(--text-heading);
+  width: 100%;
+  min-height: 0;
+  padding: 1.05rem 1.35rem;
 }
 
 .project-badge {
+  white-space: normal;
+  text-align: center;
+}
+
+.section-stats {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-left: 0.35rem;
+}
+
+.stat-badge,
+.tab-count {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 0.3rem 0.9rem;
   border-radius: 999px;
-  font-size: 0.85rem;
   font-weight: 600;
   line-height: 1.2;
-  white-space: nowrap;
+}
+
+.stat-badge {
+  gap: 0.25rem;
+  padding: 0.1rem 0.5rem;
+  font-size: 0.76rem;
   border: 1px solid transparent;
 }
 
-.project-card .project-badge--wip {
-  background-color: var(--wip-bg);
-  border-color: var(--wip-border);
-  color: var(--wip-text);
+.stat-badge--wip {
+  background: var(--badge-wip-bg);
+  border-color: var(--badge-wip-border);
+  color: var(--badge-wip-text);
 }
 
-.project-card .project-badge--done {
-  background-color: var(--done-bg);
-  border-color: var(--done-border);
-  color: var(--done-text);
+.stat-badge--done {
+  background: var(--badge-done-bg);
+  border-color: var(--badge-done-border);
+  color: var(--badge-done-text);
 }
 
-.no-results {
-  text-align: center;
-  color: var(--text-muted);
-  margin-top: 2.5rem;
-  font-size: 1.05rem;
-}
-
-/* ==========================================================================
-   Rodapé e contacto
-   ========================================================================== */
-.footer {
-  text-align: center;
-  padding: 1.5rem;
-  color: var(--text-muted);
-  font-size: 0.85rem;
-  border-top: 1px solid var(--border-color);
-  background-color: var(--card-bg);
-}
-
-#contact {
-  padding: 1rem 2rem;
-  text-align: center;
-}
-
-#contact h2 {
-  color: var(--text-heading);
-  margin-bottom: 0.5rem;
-}
-
-.social-links {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.9rem;
-  margin-top: 1.25rem;
-  width: 100%;
-}
-
-.social-link {
+.tab-btn {
   display: inline-flex;
   align-items: center;
-  gap: 0.55rem;
-  padding: 0.65rem 1.05rem;
-  border-radius: 8px;
-  background-color: var(--bg-sidebar);
-  border: 1px solid var(--border-color);
-  color: var(--text-heading);
-  text-decoration: none;
+  gap: 0.45rem;
+}
+
+.tab-count {
+  min-width: 1.35rem;
+  padding: 0.08rem 0.42rem;
+  font-size: 0.78rem;
+  background: var(--count-badge-bg);
+  color: var(--count-badge-text);
+}
+
+.tab-btn.active .tab-count {
+  background: rgba(255, 255, 255, 0.24);
+  color: var(--tab-active-text);
+}
+
+/* Cores de filtro (idealmente movidas para Global_theme_2.css se partilhadas) */
+.filter-tabs .tab-btn[data-filter="workshop"] {
+  border-color: var(--badge-workshop-border);
+  background: var(--badge-workshop-bg);
+  color: var(--badge-workshop-text);
+}
+
+.filter-tabs .tab-btn[data-filter="lab"] {
+  border-color: var(--badge-lab-border);
+  background: var(--badge-lab-bg);
+  color: var(--badge-lab-text);
+}
+
+.filter-tabs .tab-btn[data-filter="done"] {
+  border-color: var(--badge-done-border);
+  background: var(--badge-done-bg);
+  color: var(--badge-done-text);
+}
+
+.filter-tabs .tab-btn[data-filter="wip"] {
+  border-color: var(--badge-wip-border);
+  background: var(--badge-wip-bg);
+  color: var(--badge-wip-text);
+}
+
+/* Layout do dashboard e sidebar */
+.dashboard-layout {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+  padding: 16px 16px 16px 0;
+}
+
+.dashboard-main,
+.cert-sidebar {
+  min-width: 0;
+}
+
+.cert-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  position: sticky;
+  top: 20px;
+}
+
+.cert-left-panel {
+  padding-left: 16px;
+}
+
+.cert-left-title {
+  margin: 0 0 8px;
+  font-size: 1rem;
+}
+
+.cert-left-text {
+  margin: 0 0 10px;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+.cert-right-panel,
+.cert-exam-meta {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
+}
+
+.cert-right-panel {
+  padding: 16px;
+  box-shadow: var(--card-shadow);
+}
+
+.cert-qr-label {
+  margin: 0 0 12px;
   font-size: 0.95rem;
-  font-weight: 500;
-  transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+  font-weight: 600;
+  text-align: center;
 }
 
-.social-link svg {
-  width: 20px;
-  height: 20px;
-  flex-shrink: 0;
-  color: var(--accent);
+.qr-placeholder {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 10px;
+  border: 1.5px dashed var(--border-color);
+  background: var(--bg-color);
+  display: grid;
+  place-items: center;
 }
 
-.social-link:hover {
-  transform: translateY(-2px);
-  border-color: var(--accent);
-  background-color: rgba(56, 189, 248, 0.08);
-  color: var(--accent);
+.cert-exam-meta {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
 
-/* ==========================================================================
-   Responsividade
-   ========================================================================== */
-@media (max-width: 720px) {
-  .header-context {
-    display: none;
-  }
+.cert-exam-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 0.88rem;
 }
 
-@media (max-width: 600px) {
-  .header {
-    padding: 1rem 1.25rem;
+.cert-exam-label {
+  color: var(--text-muted);
+}
+
+.cert-exam-value {
+  font-weight: 600;
+  text-align: right;
+  color: var(--text-main);
+}
+
+@media (max-width: 980px) {
+  .dashboard-layout {
+    grid-template-columns: 1fr;
+    padding: 16px;
   }
 
-  .container {
-    margin: 1.25rem auto;
-    padding: 0 1rem;
+  .cert-sidebar {
+    position: static;
   }
 
-  .header-actions {
-    width: 100%;
-    justify-content: space-between;
-  }
-
-  .header-actions .back-btn,
-  .header-actions .back-link,
-  .header-actions .theme-btn {
-    flex: 1;
-    width: auto;
-  }
-
-  .filter-tabs {
-    width: 100%;
-  }
-
-  .tab-btn {
-    flex: 1;
-    text-align: center;
+  .cert-right-panel {
+    max-width: 280px;
   }
 }

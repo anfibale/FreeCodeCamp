@@ -1,27 +1,33 @@
 window.LEGACY_PROJECTS = [
   {
-    "module": "8_JavaScript Algorithms and Data Structures V8",
-    "title": "1_Build a Palindrome Checker",
-    "path": "1_Build a Palindrome Checker"
+    "title": "Build a Palindrome Checker",
+    "folder": "1_Build a Palindrome Checker",
+    "path": "1_Build a Palindrome Checker",
+    "wip": false
   },
   {
-    "module": "8_JavaScript Algorithms and Data Structures V8",
-    "title": "2_Build a Roman Numeral Converter",
-    "path": "2_Build a Roman Numeral Converter"
+    "title": "Build a Roman Numeral Converter",
+    "folder": "2_Build a Roman Numeral Converter",
+    "path": "2_Build a Roman Numeral Converter",
+    "wip": false
   },
   {
-    "module": "8_JavaScript Algorithms and Data Structures V8",
-    "title": "3_Build a Telephone Number Validator",
-    "path": "3_Build a Telephone Number Validator"
+    "title": "Build a Telephone Number Validator",
+    "folder": "3_Build a Telephone Number Validator",
+    "path": "3_Build a Telephone Number Validator",
+    "wip": false
   },
   {
-    "module": "8_JavaScript Algorithms and Data Structures V8",
-    "title": "4_Build a Cash Register",
-    "path": "4_Build a Cash Register"
+    "title": "Build a Cash Register",
+    "folder": "4_Build a Cash Register",
+    "path": "4_Build a Cash Register",
+    "wip": false
   },
   {
-    "module": "8_JavaScript Algorithms and Data Structures V8",
-    "title": "5_Build an RPG Creature Search App",
-    "path": "5_Build an RPG Creature Search App"
+    "title": "Build an RPG Creature Search App",
+    "folder": "5_Build an RPG Creature Search App",
+    "path": "5_Build an RPG Creature Search App",
+    "wip": false
   }
 ];
+window.PROJECTS_DATA = window.LEGACY_PROJECTS;

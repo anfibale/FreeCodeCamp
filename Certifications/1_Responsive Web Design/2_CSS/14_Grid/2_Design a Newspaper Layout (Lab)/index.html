@@ -76,10 +76,156 @@
 
             <!-- Código HTML inicial -->
             <textarea id="html-editor" class="code-editor" spellcheck="false" wrap="soft" aria-label="Código HTML">
-</textarea>
+<main class="newspaper-layout">
+  <header class="title">
+    <h1>The Morning Chronicle</h1>
+  </header>
+
+  <article class="feature-article">
+    <h2>Urban Rooftop Gardens Reshape City Skylines</h2>
+    <p>Across major metropolitan areas, unused concrete rooftops are being transformed into thriving green spaces. City planners and local residents are partnering to cultivate fresh produce, reduce urban heat islands, and create quiet retreats high above the bustling streets below.</p>
+  </article>
+
+  <figure class="cover-image">
+    <img src="https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?auto=format&fit=crop&w=800&q=80" alt="Lush green botanical garden overlooking the city">
+  </figure>
+
+  <article class="secondary-article">
+      <h2>Historic Library Unveils Restored Reading Room</h2>
+      <p>Following a two-year architectural restoration, the central library has reopened its grand reading hall. Original oak paneling, brass desk lamps, and restored stained-glass skylights welcome a new generation of readers, researchers, and curious visitors.</p>
+  </article>
+
+  <article class="small-article1">
+    <h3>Weekend Transit Upgrades</h3>
+    <p>New electric express buses will begin operating along the coastal corridor this Saturday, cutting peak commute times by nearly twenty minutes.</p>
+  </article>
+
+  <article class="small-article2">
+    <h3>Local Artisan Market Opens</h3>
+    <p>Over forty independent bakers, ceramicists, and growers will gather in the town square each Sunday morning through the end of the season.</p>
+  </article>
+
+  <article class="small-article3">
+    <h3>Stargazing at the Observatory</h3>
+    <p>Amateur astronomers are invited to a free evening viewing session this Friday, weather permitting, featuring guided tours of the winter constellations.</p>
+  </article>
+</main>
+            </textarea>
 
             <!-- Código CSS inicial -->
             <textarea id="css-editor" class="code-editor is-hidden" spellcheck="false" wrap="soft" aria-label="Código CSS">
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: #ebe6dc;
+  color: #1c1917;
+  font-family: Georgia, "Times New Roman", serif;
+  line-height: 1.6;
+  padding: 2rem 1rem;
+}
+
+.newspaper-layout {
+  display: grid;
+  grid-template-areas:
+    "title title title"
+    "feature-article feature-article cover-image"
+    "secondary-article secondary-article cover-image"
+    "small-article1 small-article2 small-article3";
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: auto 1fr 1fr 1fr;
+  gap: 1.25rem;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 2rem;
+  background-color: #f9f7f2;
+  border: 1px solid #d6cfc2;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+.title {
+  grid-area: title;
+  text-align: center;
+  padding: 1rem 0 1.25rem;
+  border-top: 4px solid #1c1917;
+  border-bottom: 2px solid #1c1917;
+}
+
+.title h1 {
+  font-size: clamp(2rem, 4vw, 3.25rem);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.feature-article {
+  grid-area: feature-article;
+  padding: 1.25rem;
+  background-color: #f2ede3;
+  border-left: 4px solid #7c2d12;
+}
+
+.secondary-article {
+  grid-area: secondary-article;
+  padding: 1.25rem;
+  border-top: 1px solid #c9c0b1;
+  border-bottom: 1px solid #c9c0b1;
+}
+
+.cover-image {
+  grid-area: cover-image;
+  display: flex;
+  align-items: stretch;
+  overflow: hidden;
+  border: 1px solid #c9c0b1;
+}
+
+.cover-image img {
+  max-width: 100%;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.small-article1 {
+  grid-area: small-article1;
+}
+
+.small-article2 {
+  grid-area: small-article2;
+}
+
+.small-article3 {
+  grid-area: small-article3;
+}
+
+.small-article1,
+.small-article2,
+.small-article3 {
+  padding: 1.25rem;
+  background-color: #f4f1ea;
+  border-top: 3px solid #1c1917;
+}
+
+h2 {
+  font-size: 1.65rem;
+  margin-bottom: 0.65rem;
+  line-height: 1.25;
+}
+
+h3 {
+  font-size: 1.15rem;
+  margin-bottom: 0.5rem;
+  line-height: 1.3;
+}
+
+p {
+  font-size: 0.98rem;
+  color: #36322f;
+}
 </textarea>
           </div>
         </div>
