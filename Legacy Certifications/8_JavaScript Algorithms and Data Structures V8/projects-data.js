@@ -1,4 +1,4 @@
-window.FCC_LEGACY_PROJECTS = [
+window.LEGACY_PROJECTS = [
   {
     "module": "8_JavaScript Algorithms and Data Structures V8",
     "title": "1_Build a Palindrome Checker",

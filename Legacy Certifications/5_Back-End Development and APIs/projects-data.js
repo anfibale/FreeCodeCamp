@@ -1,4 +1,4 @@
-window.FCC_LEGACY_PROJECTS = [
+window.LEGACY_PROJECTS = [
   {
     "module": "5_Back-End Development and APIs",
     "title": "1_Timestamp Microservice",

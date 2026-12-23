@@ -1,4 +1,4 @@
-window.FCC_LEGACY_PROJECTS = [
+window.LEGACY_PROJECTS = [
   {
     "module": "7_Front-End",
     "title": "1_Build a Personal Portfolio Webpage",

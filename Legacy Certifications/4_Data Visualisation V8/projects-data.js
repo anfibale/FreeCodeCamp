@@ -1,4 +1,4 @@
-window.FCC_LEGACY_PROJECTS = [
+window.LEGACY_PROJECTS = [
   {
     "module": "4_Data Visualisation V8",
     "title": "1_Visualize Data with a Bar Chart",

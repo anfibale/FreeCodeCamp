@@ -1,4 +1,4 @@
-window.FCC_LEGACY_PROJECTS = [
+window.LEGACY_PROJECTS = [
   {
     "module": "17_College Algebra with Python",
     "title": "1_Build a Multi-Function Calculator",

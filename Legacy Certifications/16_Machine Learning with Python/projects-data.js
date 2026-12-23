@@ -1,4 +1,4 @@
-window.FCC_LEGACY_PROJECTS = [
+window.LEGACY_PROJECTS = [
   {
     "module": "16_Machine Learning with Python",
     "title": "1_Rock Paper Scissors",

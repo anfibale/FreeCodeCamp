@@ -1,4 +1,4 @@
-window.FCC_LEGACY_PROJECTS = [
+window.LEGACY_PROJECTS = [
   {
     "module": "14_Data Analysis with Python",
     "title": "1_Mean-Variance-Standard Deviation Calculator",

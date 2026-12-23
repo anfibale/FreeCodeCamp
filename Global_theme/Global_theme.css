@@ -1,4 +1,8 @@
 /* ==========================================================================
+   Conteúdo - Tema claro/escuro e estrutura comum
+   ========================================================================== */
+
+/* ==========================================================================
 1. TEMA CLARO (cinza quente / papel)
    ========================================================================== */
 :root {
@@ -200,8 +204,8 @@ body {
   transition: background-color 0.25s ease, color 0.25s ease;
 }
 
-/* Foco acessível por teclado */
-:where(a, button, input, select, textarea, [tabindex]):focus-visible { /* + select/textarea */
+/* Foco acessível por teclado (exclui filhos de .search-control, tratados em conjunto) */
+:where(a, button, input, select, textarea, [tabindex]):not(.search-control *):focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
@@ -323,6 +327,18 @@ body {
   max-width: 420px;
   position: relative;
   display: flex;
+  border-radius: 8px;
+}
+
+/* Contorno único a envolver o input e o botão da seta quando há foco */
+.search-control:focus-within {
+  outline: none;
+  outline-offset: 2px;
+}
+
+.search-control:focus-within #search-input,
+.search-control:focus-within .search-toggle {
+  border-color: var(--search-focus-border);
 }
 
 #search-input {
@@ -339,11 +355,9 @@ body {
   transition: border-color 0.2s ease;
 }
 
-#search-input:focus {
-  border-color: var(--search-focus-border);
-}
-
-#search-input:focus-visible { /* mantém destaque de borda ao navegar por teclado */
+#search-input:focus,
+#search-input:focus-visible {
+  outline: none;
   border-color: var(--search-focus-border);
 }
 
@@ -359,13 +373,16 @@ body {
   color: var(--search-text);
   cursor: pointer;
   font-size: 1.15rem;
+  outline: none;
   transition: border-color 0.2s ease, color 0.2s ease;
 }
 
 .search-toggle:hover,
+.search-toggle:focus,
 .search-toggle:focus-visible {
+  outline: none;
   border-color: var(--search-focus-border);
-  color: var(--search-focus-border); /* removido outline: none para preservar anel de foco */
+  color: var(--search-focus-border);
 }
 
 .search-toggle span {
@@ -394,7 +411,7 @@ body {
 .search-result {
   display: flex;
   flex-direction: column;
-  gap: 0.2rem;
+  gap: 0.25rem;
   padding: 0.65rem 0.75rem;
   border-radius: 7px;
   color: var(--search-text);
@@ -403,17 +420,36 @@ body {
 
 .search-result:hover,
 .search-result:focus-visible {
-  background-color: var(--search-result-hover-bg); /* removido outline: none para preservar anel de foco */
+  background-color: var(--search-result-hover-bg);
+}
+
+/* Linha superior do resultado: título à esquerda e badges à frente/direita */
+.search-result-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  width: 100%;
 }
 
 .search-result-title {
   font-weight: 600;
+  min-width: 0;
 }
 
 .search-result-category,
 .search-result-status {
   color: var(--search-muted);
   font-size: 0.8rem;
+}
+
+.search-result-badges {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-left: auto;
+  flex-shrink: 0;
 }
 
 .search-result-status {
@@ -440,7 +476,7 @@ body {
 }
 
 .tab-btn:hover,
-.tab-btn:focus-visible { /* espelha borda do hover no teclado */
+.tab-btn:focus-visible {
   border-color: var(--tab-hover-border);
 }
 
@@ -539,7 +575,7 @@ body {
 }
 
 .project-card:hover,
-.project-card:focus-visible { /* elevação e borda também no teclado */
+.project-card:focus-visible {
   transform: translateY(-3px);
   border-color: var(--card-hover-border);
 }
@@ -551,7 +587,7 @@ body {
 }
 
 .project-card--complete:hover,
-.project-card--complete:focus-visible { /* mantém borda de concluído no foco */
+.project-card--complete:focus-visible {
   border-color: var(--card-complete-hover-border);
 }
 
@@ -595,12 +631,12 @@ body {
 
 .project-badge--done {
   border-color: var(--badge-done-border);
-  border-width: var(--badge-done-border-width); /* respeita espessura do badge concluído */
+  border-width: var(--badge-done-border-width);
   background: var(--badge-done-bg);
   color: var(--badge-done-text);
 }
 
-.project-card .project-badge--wip {
+.project-badge--wip {
   background: var(--badge-wip-bg);
   border-color: var(--badge-wip-border);
   color: var(--badge-wip-text);
@@ -675,7 +711,7 @@ body {
 }
 
 .social-link:hover,
-.social-link:focus-visible { /* espelha estado hover no teclado */
+.social-link:focus-visible {
   transform: translateY(-2px);
   border-color: var(--social-hover-border);
   background-color: var(--social-hover-bg);

@@ -1,4 +1,4 @@
-window.FCC_LEGACY_PROJECTS = [
+window.LEGACY_PROJECTS = [
   {
     "module": "10_Legacy Data Visualization",
     "title": "1_Build a Markdown Previewer",

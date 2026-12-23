@@ -1,4 +1,4 @@
-// Gerado automaticamente por build-projects-data.js (não editar à mão).
+// Gerado automaticamente por build-certifications-data.js (não editar à mão).
 window.Certifications = {
   "Certifications/1_Responsive Web Design": {
     "total": 67,
@@ -55,6 +55,7 @@ window.Certifications = {
     "isComplete": false
   }
 };
+
 
 
 

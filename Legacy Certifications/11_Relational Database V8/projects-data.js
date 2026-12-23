@@ -1,4 +1,4 @@
-window.FCC_LEGACY_PROJECTS = [
+window.LEGACY_PROJECTS = [
   {
     "module": "11_Relational Database V8",
     "title": "1_Celestial Bodies Database",

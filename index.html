@@ -1,12 +1,14 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>freeCodeCamp - Certifications and Projects</title>
-  <link rel="stylesheet" href="styles.css" />
+  <!-- Tema global centralizado  -->
+  <link rel="stylesheet" href="./Global_theme/Global_theme.css">
 </head>
 <body class="dark-mode">
+  <!-- Cabeçalho principal e alternância de tema -->
   <header class="header">
     <div class="header-left">
       <div class="fcc-logo" aria-label="freeCodeCamp">
@@ -23,12 +25,14 @@
     </div>
   </header>
 
+  <!-- Conteúdo principal: pesquisa, filtros e secções geradas por script.js -->
   <main class="container">
     <div class="controls">
       <div class="search-control">
         <input
           type="text"
           id="search-input"
+          class="search-control"
           placeholder="Pesquisar projeto pelo nome..."
           aria-label="Pesquisar projeto pelo nome"
           role="combobox"
@@ -40,6 +44,7 @@
         <button
           id="project-search-toggle"
           class="search-toggle"
+          class="search-control"
           type="button"
           aria-label="Mostrar todos os projetos"
           aria-controls="project-search-results"
@@ -55,6 +60,7 @@
           aria-label="Projetos encontrados"
         ></div>
       </div>
+
       <div class="filter-tabs" role="tablist" aria-label="Filtrar categoria">
         <button class="tab-btn active" type="button" data-filter="all">Todas</button>
         <button class="tab-btn" type="button" data-filter="certifications">Certifications</button>
@@ -65,6 +71,7 @@
     <div id="sections-container"></div>
   </main>
 
+  <!-- Rodapé e ligações de contacto -->
   <footer class="footer">
     <section id="contact">
       <h2>Vamos Conversar?</h2>

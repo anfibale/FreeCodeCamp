@@ -1,4 +1,4 @@
-window.FCC_LEGACY_PROJECTS = [
+window.LEGACY_PROJECTS = [
   {
     "module": "13_Scientific Computing with Python",
     "title": "1_Arithmetic Formatter",

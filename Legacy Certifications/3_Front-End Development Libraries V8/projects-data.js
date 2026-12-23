@@ -1,4 +1,4 @@
-window.FCC_LEGACY_PROJECTS = [
+window.LEGACY_PROJECTS = [
   {
     "module": "3_Front-End Development Libraries V8",
     "title": "1_Build a Random Quote Machine",

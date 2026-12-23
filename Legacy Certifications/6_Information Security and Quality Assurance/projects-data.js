@@ -1,4 +1,4 @@
-window.FCC_LEGACY_PROJECTS = [
+window.LEGACY_PROJECTS = [
   {
     "module": "6_Information Security and Quality Assurance",
     "title": "1_Metric-Imperial Converter",
