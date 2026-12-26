@@ -63,13 +63,14 @@
   height: 100%;
   overflow-x: hidden;
   overflow-y: auto;
-  padding: 0.85rem;
+  padding: 0.85rem 1rem;
   border: 2px solid var(--accent);
   border-radius: 16px;
   background-color: var(--card-bg);
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
+  gap: 0.75rem;
 }
 
 /* Coluna central: altura preservada sem transbordo horizontal */
@@ -88,78 +89,50 @@
 }
 
 /* ==========================================================================
-   COLUNA ESQUERDA: STEP ATUAL, FEEDBACK E RODAPE VERIFICAR/SUBMETER
+   COLUNA ESQUERDA: CABECALHO DO STEP, ENUNCIADO, FEEDBACK E RODAPE
    ========================================================================== */
 
 /* Lista vertical do step ativo */
 .step-list {
   display: flex;
   flex-direction: column;
+  gap: 0.75rem;
 }
 
-.step-item {
+/* Cabecalho do step alinhado ao padrao de .tc-header */
+.step-heading {
+  margin: 0;
+  padding-bottom: 0.65rem;
   border-bottom: 1px solid var(--border-color);
-}
-
-.step-item:last-child {
-  border-bottom: 0;
-}
-
-/* Botao do separador: seta + titulo */
-.step-tab {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  gap: 0.45rem;
-  padding: 0.6rem 0.35rem;
-  border: 0;
-  background: transparent;
-  color: var(--text-heading);
-  font-size: 0.85rem;
+  font-size: 1.05rem;
   font-weight: 700;
-  text-align: left;
-  cursor: pointer;
+  color: var(--text-heading);
+  text-align: center;
 }
 
-.step-tab:hover,
-.step-tab[aria-expanded="true"],
-.step-tab.active {
-  color: var(--accent);
-}
-
-.step-caret {
-  display: inline-block;
-  flex-shrink: 0;
-  font-size: 0.72rem;
-  color: var(--text-muted);
-  transition: transform 0.15s ease;
-}
-
-.step-tab[aria-expanded="true"] .step-caret,
-.step-tab.active .step-caret {
-  transform: rotate(90deg);
-  color: var(--accent);
-}
-
-/* Exibe o painel apenas quando nao tem o atributo HTML `hidden` */
-.step-panel:not([hidden]) {
+/* Painel do enunciado do step atual */
+.step-panel {
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
-  padding: 0.25rem 0.35rem 0.75rem 1.15rem;
-  font-size: 0.8rem;
-  line-height: 1.45;
+  gap: 0.55rem;
+  padding: 0.1rem 0.2rem 0.5rem;
+  font-size: 0.82rem;
+  line-height: 1.5;
   color: var(--text-main);
   overflow-wrap: anywhere;
 }
 
+.step-panel p {
+  margin: 0;
+}
+
 .step-code {
-  padding: 0.4rem 0.55rem;
+  padding: 0.45rem 0.6rem;
   border-radius: 6px;
   background: var(--bg-color);
   border: 1px solid var(--border-color);
   font-family: Consolas, "Fira Code", monospace;
-  font-size: 0.75rem;
+  font-size: 0.76rem;
   overflow-x: auto;
 }
 

@@ -1,6 +1,6 @@
 // script.js
 // Executavel: nao (script de cliente executado pelo navegador via index.html)
-// Motor do editor: #challenge-test mostra apenas o step atual + "Passed"/"try again" acima de submeter
+// Motor do editor: #challenge-test mostra o titulo do step centrado + enunciado + "Passed"/"try again" acima de submeter
 document.addEventListener("DOMContentLoaded", () => {
   // ---------------- ALTERNANCIA DE TEMA (Global_theme.css) ----------------
   const themeToggleBtn = document.getElementById("theme-toggle");
@@ -216,7 +216,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   renderProjectBadges();
 
-  // ---------------- SECCAO #challenge-test: APENAS O STEP ATUAL ----------------
+  // ---------------- SECCAO #challenge-test: TITULO CENTRADO + ENUNCIADO ----------------
   function renderDescriptionNodes(description = "") {
     const fragment = document.createDocumentFragment();
     const blocks = String(description)
@@ -246,48 +246,23 @@ document.addEventListener("DOMContentLoaded", () => {
     return fragment;
   }
 
-  // Renderiza exclusivamente o step atual dentro de #challenge-test
+  // Renderiza o step atual como cabecalho centrado + enunciado (sem separador/acordeao)
   function renderCurrentChallengeStep(stepNumber) {
     if (!stepListEl) return;
     const stepData = getChallengeStep(stepNumber);
     if (!stepData) return;
 
     const currentStep = String(stepData.Step ?? stepNumber ?? "1");
-    const tabId = `step-tab-${currentStep}`;
-    const panelId = `step-panel-${currentStep}`;
 
     stepListEl.replaceChildren();
 
-    const wrapper = document.createElement("div");
-    wrapper.className = "step-item";
-
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "step-tab active";
-    btn.setAttribute("role", "tab");
-    btn.setAttribute("aria-selected", "true");
-    btn.setAttribute("aria-expanded", "true");
-    btn.setAttribute("aria-controls", panelId);
-    btn.id = tabId;
-    btn.dataset.step = currentStep;
-
-    const caret = document.createElement("span");
-    caret.className = "step-caret";
-    caret.setAttribute("aria-hidden", "true");
-    caret.textContent = "▸";
-
-    const title = document.createElement("span");
-    title.className = "step-title";
-    title.textContent = `Step ${currentStep}`;
-
-    btn.append(caret, title);
+    const heading = document.createElement("h2");
+    heading.className = "step-heading";
+    heading.dataset.step = currentStep;
+    heading.textContent = `Step ${currentStep}`;
 
     const panel = document.createElement("div");
-    panel.id = panelId;
     panel.className = "step-panel active";
-    panel.setAttribute("role", "tabpanel");
-    panel.setAttribute("aria-labelledby", tabId);
-    panel.hidden = false;
 
     if (stepData.Description) {
       panel.appendChild(renderDescriptionNodes(stepData.Description));
@@ -298,8 +273,7 @@ document.addEventListener("DOMContentLoaded", () => {
       panel.appendChild(emptyMsg);
     }
 
-    wrapper.append(btn, panel);
-    stepListEl.appendChild(wrapper);
+    stepListEl.append(heading, panel);
   }
 
   // ---------------- FEEDBACK ACIMA DE SUBMETER (APENAS "Passed" / "try again") ----------------
