@@ -24,7 +24,6 @@ document.addEventListener("DOMContentLoaded", () => {
   const challengeSection = document.getElementById("challenge-test");
   const stepListEl = challengeSection?.querySelector(".step-list");
   const stepFeedbackEl = document.getElementById("step-feedback");
-  const checkListEl = document.querySelector("#check-test .check-list");
   const btnRunTest = document.getElementById("btn-run-test");
 
   const challengeTitleEl = document.querySelector("#test-console .tc-title");
@@ -319,61 +318,6 @@ document.addEventListener("DOMContentLoaded", () => {
     stepFeedbackEl.textContent = status === "passed" ? "Passed" : "try again";
   }
 
-  // ---------------- COLUNA DIREITA: LINHAS DE VERIFICACAO ----------------
-  function renderChallengeChecks() {
-    const steps = getChallengeSteps();
-    if (!steps.length || !checkListEl) return;
-
-    checkListEl.replaceChildren();
-
-    steps.forEach((item, index) => {
-      const stepNumber = String(item.Step ?? index + 1);
-      const isDone = item.Status === true;
-
-      const row = document.createElement("div");
-      row.className = "check-row";
-      row.dataset.step = stepNumber;
-      row.dataset.status = isDone ? "passed" : "";
-
-      const label = document.createElement("span");
-      label.className = "check-label";
-      label.textContent = `Step ${stepNumber} - "`;
-
-      const status = document.createElement("span");
-      status.className = "check-status";
-      status.setAttribute("aria-live", "polite");
-      status.textContent = isDone ? "Passed" : "";
-
-      const quote = document.createElement("span");
-      quote.className = "check-quote";
-      quote.textContent = '"';
-
-      row.append(label, status, quote);
-      checkListEl.appendChild(row);
-    });
-  }
-
-  function setCheckStepStatus(stepNumber, status) {
-    const row = document.querySelector(`#check-test .check-row[data-step="${stepNumber}"]`);
-    const statusEl = row?.querySelector(".check-status");
-    if (row && statusEl) {
-      if (status === "passed") {
-        row.dataset.status = "passed";
-        statusEl.textContent = "Passed";
-      } else if (status === "retry") {
-        row.dataset.status = "retry";
-        statusEl.textContent = "try again";
-      } else {
-        row.dataset.status = "";
-        statusEl.textContent = "";
-      }
-    }
-
-    if (String(stepNumber) === String(activeStepNumber)) {
-      renderStepFeedback(status);
-    }
-  }
-
   // ---------------- ESTADO / MENSAGENS DO RODAPE ----------------
   function setEditorStatus(message = "", variant = "") {
     if (!editorStatusEl) return;
@@ -454,11 +398,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (ver.passed && getEditorsSnapshot(stepData) !== ver.snapshot) {
       ver.passed = false;
       ver.snapshot = null;
-      if (!ver.submitted) {
-        setCheckStepStatus(stepNumber, "");
-      } else {
-        renderStepFeedback("");
-      }
+      renderStepFeedback("");
       setEditorStatus("codigo alterado - volta a clicar em Verificar", "is-warning");
       syncTestButtonUI();
     }
@@ -853,12 +793,12 @@ document.addEventListener("DOMContentLoaded", () => {
       if (passed) {
         ver.passed = true;
         ver.snapshot = currentSnapshot;
-        setCheckStepStatus(stepNumber, "passed");
+        renderStepFeedback("passed");
         setEditorStatus("teste ok - clica em submeter para avancar", "");
       } else {
         ver.passed = false;
         ver.snapshot = null;
-        setCheckStepStatus(stepNumber, "retry");
+        renderStepFeedback("retry");
         setEditorStatus("teste falhou - tenta novamente", "is-warning");
       }
       syncTestButtonUI();
@@ -868,7 +808,6 @@ document.addEventListener("DOMContentLoaded", () => {
     // 2) Ja passou e codigo inalterado -> submete e avanca para o proximo step
     ver.submitted = true;
     if (stepData) stepData.Status = true;
-    setCheckStepStatus(stepNumber, "passed");
 
     const steps = getChallengeSteps();
     const currentIdx = steps.findIndex((item) => String(item.Step) === stepNumber);
@@ -884,7 +823,6 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   // ---------------- INICIALIZACAO ----------------
-  renderChallengeChecks();
   applyStepConfig(getChallengeSteps()[0]?.Step ?? "1");
   runCode({ shouldFocusOutput: false });
-});
+});.

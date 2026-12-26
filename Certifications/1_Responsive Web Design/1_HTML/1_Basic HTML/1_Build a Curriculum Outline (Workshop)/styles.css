@@ -1,5 +1,5 @@
 /* styles.css */
-/* Executavel: nao (folha de estilos exclusiva da pagina do editor de 3 colunas) */
+/* Executavel: nao (folha de estilos exclusiva da pagina do editor de 2 colunas) */
 /* Reutiliza variaveis e componentes base de Global_theme.css sem duplicar regras */
 
 /* Garante que o atributo HTML `hidden` vence estados visuais como `.active` */
@@ -42,10 +42,10 @@
   display: none;
 }
 
-/* Grelha principal: laterais recuadas e coluna central alargada */
+/* Grelha principal: coluna esquerda (+50% de 0.35fr) e coluna central ampliada */
 .container-challenge {
   display: grid;
-  grid-template-columns: minmax(0, 0.35fr) minmax(0, 2.3fr) minmax(0, 0.35fr);
+  grid-template-columns: minmax(0, 0.525fr) minmax(0, 2.475fr);
   gap: 0.9rem;
   align-items: stretch;
   width: min(1720px, 100%);
@@ -57,9 +57,8 @@
   box-sizing: border-box;
 }
 
-/* Colunas laterais: altura preservada com scroll apenas vertical */
-.container-challenge .challenge-test,
-.container-challenge .check-test {
+/* Coluna lateral esquerda: altura preservada com scroll apenas vertical */
+.container-challenge .challenge-test {
   min-width: 0;
   height: 100%;
   overflow-x: hidden;
@@ -89,10 +88,10 @@
 }
 
 /* ==========================================================================
-   COLUNA ESQUERDA: SEPARADORES DE STEPS EMPILHADOS (SEM BADGES)
+   COLUNA ESQUERDA: STEP ATUAL, FEEDBACK E RODAPE VERIFICAR/SUBMETER
    ========================================================================== */
 
-/* Lista vertical de separadores (1 por linha, estilo acordeao) */
+/* Lista vertical do step ativo */
 .step-list {
   display: flex;
   flex-direction: column;
@@ -190,45 +189,7 @@
   color: #ef4444;
 }
 
-/* ==========================================================================
-   COLUNA DIREITA: VERIFICACOES (STEP # - "") + RODAPE VERIFICAR/SUBMETER
-   ========================================================================== */
-
-.check-list {
-  display: flex;
-  flex-direction: column;
-  flex: 1 1 auto;
-  min-height: 0;
-}
-
-.check-row {
-  display: flex;
-  align-items: center;
-  padding: 0.55rem 0.35rem;
-  border-bottom: 1px solid var(--border-color);
-  font-family: Consolas, "Fira Code", monospace;
-  font-size: 0.8rem;
-  color: var(--text-heading);
-  white-space: nowrap;
-}
-
-.check-row:last-child {
-  border-bottom: 0;
-}
-
-.check-status {
-  font-weight: 700;
-}
-
-.check-row[data-status="passed"] .check-status {
-  color: #16a34a;
-}
-
-.check-row[data-status="retry"] .check-status {
-  color: #ef4444;
-}
-
-/* Rodape fixo na base da coluna onde o botao estiver (coluna esquerda) */
+/* Rodape fixo na base da coluna esquerda */
 .check-footer {
   margin-top: 0.35rem;
   padding-top: 0.65rem;
@@ -610,12 +571,11 @@
     width: auto;
     margin: 0;
     padding: 0.75rem 0.85rem;
-    grid-template-columns: minmax(0, 0.35fr) minmax(0, 2.3fr) minmax(0, 0.35fr);
+    grid-template-columns: minmax(0, 0.525fr) minmax(0, 2.475fr);
   }
 
   .container-challenge .challenge-test,
-  .container-challenge .test-console,
-  .container-challenge .check-test {
+  .container-challenge .test-console {
     height: 100%;
     min-height: 160px;
   }
@@ -630,8 +590,7 @@
   }
 
   .container-challenge .challenge-test,
-  .container-challenge .test-console,
-  .container-challenge .check-test {
+  .container-challenge .test-console {
     height: auto;
     overflow-y: auto;
   }

@@ -1,6 +1,6 @@
 <!-- index.html -->
 <!-- Executavel: nao (documento HTML carregado no navegador com challenge-data.js e script.js) -->
-<!-- Interface do editor de 3 colunas com step atual, estado acima de submeter, console/preview e verificacao -->
+<!-- Interface do editor de 2 colunas com step atual, estado acima de submeter e console/preview -->
 <!DOCTYPE html>
 <html lang="pt">
 <head>
@@ -36,7 +36,7 @@
     </div>
   </header>
 
-  <!-- ==================== CONTEUDO PRINCIPAL (3 COLUNAS) ==================== -->
+  <!-- ==================== CONTEUDO PRINCIPAL (2 COLUNAS) ==================== -->
   <main class="container-challenge">
     <!-- Coluna esquerda: step atual (preenchido via JS) + estado acima de Verificar/submeter -->
     <section id="challenge-test" class="challenge-test" aria-label="Enunciado do desafio">
@@ -49,7 +49,7 @@
       </div>
     </section>
 
-    <!-- Coluna central: editor de codigo, console e preview -->
+    <!-- Coluna principal: editor de codigo, console e preview -->
     <section id="test-console" class="test-console">
       <!-- Cabecalho do console com titulo dinamico e badges preenchidos via JS -->
       <div class="tc-header">
@@ -155,11 +155,6 @@
           </form>
         </div>
       </div>
-    </section>
-
-    <!-- Coluna direita: linhas de verificacao (preenchidas via JS) -->
-    <section id="check-test" class="check-test" aria-label="Verificacoes do desafio">
-      <div class="check-list"></div>
     </section>
   </main>
 
