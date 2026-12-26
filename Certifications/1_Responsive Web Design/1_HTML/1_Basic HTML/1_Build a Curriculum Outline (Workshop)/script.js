@@ -825,4 +825,4 @@ document.addEventListener("DOMContentLoaded", () => {
   // ---------------- INICIALIZACAO ----------------
   applyStepConfig(getChallengeSteps()[0]?.Step ?? "1");
   runCode({ shouldFocusOutput: false });
-});.
+});
