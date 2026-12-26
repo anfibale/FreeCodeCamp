@@ -1,147 +1,50 @@
+<!-- index.html -->
+<!-- Executavel: nao (documento HTML carregado no navegador com challenge-data.js e script.js) -->
+<!-- Interface do editor de 3 colunas com acordeao dinamico, console/preview e verificacao por step -->
 <!DOCTYPE html>
 <html lang="pt">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Editor JS HTML CSS JSX PY</title>
-  <!-- Folha de estilos global (5 níveis acima para a pasta FreeCodeCamp) -->
+  <!-- Folha de estilos global (5 niveis acima para a pasta FreeCodeCamp) -->
   <link rel="stylesheet" href="../../../../../Global_theme/Global_theme.css">
-  <!-- Folha de estilos exclusiva desta página do editor -->
+  <!-- Folha de estilos exclusiva desta pagina do editor -->
   <link rel="stylesheet" href="styles.css">
 </head>
-<!-- A classe 'dark-mode' ativa o tema escuro por defeito; é alternada via JS -->
+<!-- A classe 'dark-mode' ativa o tema escuro por defeito; e alternada via JS -->
 <body class="dark-mode">
-  <!-- ==================== CABEÇALHO PRINCIPAL ==================== -->
+  <!-- ==================== CABECALHO PRINCIPAL ==================== -->
   <header class="header">
-    <!-- Grupo esquerdo: logótipo da plataforma e contexto atual -->
+    <!-- Grupo esquerdo: logotipo da plataforma e contexto atual -->
     <div class="header-left">
       <div class="fcc-logo" aria-label="freeCodeCamp">
-        <!-- Ícone da chama em SVG inline (oculto a leitores de ecrã por ser decorativo) -->
+        <!-- Icone da chama em SVG inline (oculto a leitores de ecra por ser decorativo) -->
         <svg class="fcc-flame" viewBox="0 0 24 24" width="55" height="55" fill="currentColor" aria-hidden="true">
           <path d="M13.5.67s.74 2.65.74 4.8c0 2.06-1.35 3.73-3.41 3.73-2.07 0-3.63-1.67-3.63-3.73l.03-.36C5.21 7.51 4 10.62 4 14c0 4.42 3.58 8 8 8s8-3.58 8-8C20 8.61 17.41 3.8 13.5.67zM11.71 19c-1.78 0-3.22-1.4-3.22-3.14 0-1.62 1.05-2.76 2.81-3.12 1.77-.36 3.6-1.21 4.62-2.58.39 1.29.59 2.65.59 4.04 0 2.65-2.15 4.8-4.8 4.8z"/>
         </svg>
       </div>
-      <!-- Etiqueta textual da certificação/contexto atual -->
+      <!-- Etiqueta textual da certificacao/contexto atual -->
       <span class="header-context">Responsive Web Design</span>
     </div>
 
-    <!-- Grupo direito: controlos globais do cabeçalho -->
+    <!-- Grupo direito: controlos globais do cabecalho -->
     <div class="header-actions">
-      <!-- Botão para alternar entre modo claro e escuro -->
+      <!-- Botao para alternar entre modo claro e escuro -->
       <button id="theme-toggle" class="theme-btn" type="button" aria-label="Alternar tema">☀️ Modo Claro</button>
     </div>
   </header>
 
-  <!-- ==================== CONTEÚDO PRINCIPAL (3 COLUNAS) ==================== -->
+  <!-- ==================== CONTEUDO PRINCIPAL (3 COLUNAS) ==================== -->
   <main class="container-challenge">
-    <!-- Coluna esquerda: acordeão vertical de separadores (Step 1..11) -->
+    <!-- Coluna esquerda: acordeao vertical de separadores (preenchido via challenge-data.js) -->
     <section id="challenge-test" class="challenge-test" aria-label="Enunciado do desafio">
-      <div class="step-list" role="tablist" aria-label="Passos do desafio">
-        <div class="step-item">
-          <button type="button" class="step-tab active" role="tab" aria-selected="true" aria-expanded="true" aria-controls="step-panel-1" id="step-tab-1" data-step="1">
-            <span class="step-caret" aria-hidden="true">▸</span>
-            <span class="step-title">Step 1</span>
-          </button>
-          <div id="step-panel-1" class="step-panel" role="tabpanel" aria-labelledby="step-tab-1">
-            <p>HTML stands for HyperText Markup Language. It's the code that defines the structure and content of a webpage. This is your code editor, where you'll write HTML.</p>
-            <p>Find line 1 in the editor and type this text:</p>
-            <pre class="step-code"><code>Welcome to freeCodeCamp</code></pre>
-            <p>When you are done, click the "check your code" button to see if it's correct.</p>
-          </div>
-        </div>
-
-        <div class="step-item">
-          <button type="button" class="step-tab" role="tab" aria-selected="false" aria-expanded="false" aria-controls="step-panel-2" id="step-tab-2" data-step="2">
-            <span class="step-caret" aria-hidden="true">▸</span>
-            <span class="step-title">Step 2</span>
-          </button>
-          <div id="step-panel-2" class="step-panel" role="tabpanel" aria-labelledby="step-tab-2" hidden></div>
-        </div>
-
-        <div class="step-item">
-          <button type="button" class="step-tab" role="tab" aria-selected="false" aria-expanded="false" aria-controls="step-panel-3" id="step-tab-3" data-step="3">
-            <span class="step-caret" aria-hidden="true">▸</span>
-            <span class="step-title">Step 3</span>
-          </button>
-          <div id="step-panel-3" class="step-panel" role="tabpanel" aria-labelledby="step-tab-3" hidden></div>
-        </div>
-
-        <div class="step-item">
-          <button type="button" class="step-tab" role="tab" aria-selected="false" aria-expanded="false" aria-controls="step-panel-4" id="step-tab-4" data-step="4">
-            <span class="step-caret" aria-hidden="true">▸</span>
-            <span class="step-title">Step 4</span>
-          </button>
-          <div id="step-panel-4" class="step-panel" role="tabpanel" aria-labelledby="step-tab-4" hidden></div>
-        </div>
-
-        <div class="step-item">
-          <button type="button" class="step-tab" role="tab" aria-selected="false" aria-expanded="false" aria-controls="step-panel-5" id="step-tab-5" data-step="5">
-            <span class="step-caret" aria-hidden="true">▸</span>
-            <span class="step-title">Step 5</span>
-          </button>
-          <div id="step-panel-5" class="step-panel" role="tabpanel" aria-labelledby="step-tab-5" hidden></div>
-        </div>
-
-        <div class="step-item">
-          <button type="button" class="step-tab" role="tab" aria-selected="false" aria-expanded="false" aria-controls="step-panel-6" id="step-tab-6" data-step="6">
-            <span class="step-caret" aria-hidden="true">▸</span>
-            <span class="step-title">Step 6</span>
-          </button>
-          <div id="step-panel-6" class="step-panel" role="tabpanel" aria-labelledby="step-tab-6" hidden></div>
-        </div>
-
-        <div class="step-item">
-          <button type="button" class="step-tab" role="tab" aria-selected="false" aria-expanded="false" aria-controls="step-panel-7" id="step-tab-7" data-step="7">
-            <span class="step-caret" aria-hidden="true">▸</span>
-            <span class="step-title">Step 7</span>
-          </button>
-          <div id="step-panel-7" class="step-panel" role="tabpanel" aria-labelledby="step-tab-7" hidden></div>
-        </div>
-
-        <div class="step-item">
-          <button type="button" class="step-tab" role="tab" aria-selected="false" aria-expanded="false" aria-controls="step-panel-8" id="step-tab-8" data-step="8">
-            <span class="step-caret" aria-hidden="true">▸</span>
-            <span class="step-title">Step 8</span>
-          </button>
-          <div id="step-panel-8" class="step-panel" role="tabpanel" aria-labelledby="step-tab-8" hidden></div>
-        </div>
-
-        <div class="step-item">
-          <button type="button" class="step-tab" role="tab" aria-selected="false" aria-expanded="false" aria-controls="step-panel-9" id="step-tab-9" data-step="9">
-            <span class="step-caret" aria-hidden="true">▸</span>
-            <span class="step-title">Step 9</span>
-          </button>
-          <div id="step-panel-9" class="step-panel" role="tabpanel" aria-labelledby="step-tab-9" hidden></div>
-        </div>
-
-        <div class="step-item">
-          <button type="button" class="step-tab" role="tab" aria-selected="false" aria-expanded="false" aria-controls="step-panel-10" id="step-tab-10" data-step="10">
-            <span class="step-caret" aria-hidden="true">▸</span>
-            <span class="step-title">Step 10</span>
-          </button>
-          <div id="step-panel-10" class="step-panel" role="tabpanel" aria-labelledby="step-tab-10" hidden></div>
-        </div>
-
-        <div class="step-item">
-          <button type="button" class="step-tab" role="tab" aria-selected="false" aria-expanded="false" aria-controls="step-panel-11" id="step-tab-11" data-step="11">
-            <span class="step-caret" aria-hidden="true">▸</span>
-            <span class="step-title">Step 11</span>
-          </button>
-          <div id="step-panel-11" class="step-panel" role="tabpanel" aria-labelledby="step-tab-11" hidden>
-            <p>Finally, JavaScript makes your webpage interactive — it lets you tell the page what to do when someone clicks a button, submits a form, or many other things.</p>
-            <p>For the last step of the workshop, add another h3 and p element to the page describing JavaScript.</p>
-            <p>First, add an h3 element with the text:</p>
-            <pre class="step-code"><code>Introduction to JavaScript</code></pre>
-            <p>Then, below that h3 element, add a p element with the following text:</p>
-            <pre class="step-code"><code>JavaScript adds interactivity to a webpage</code></pre>
-          </div>
-        </div>
-      </div>
+      <div class="step-list" role="tablist" aria-label="Passos do desafio"></div>
     </section>
 
-    <!-- Coluna central: editor de código, console e preview -->
+    <!-- Coluna central: editor de codigo, console e preview -->
     <section id="test-console" class="test-console">
-      <!-- Cabeçalho do console com título dinâmico e badges preenchidos via JS -->
+      <!-- Cabecalho do console com titulo dinamico e badges preenchidos via JS -->
       <div class="tc-header">
         <div class="tc-title-group">
           <h1 class="tc-title">Editor Web</h1>
@@ -154,19 +57,19 @@
         <!-- Painel esquerdo: Editor HTML / CSS / JS / JSX / PY -->
         <div class="tc-pane tc-pane--editor">
           <div class="tc-pane-header">
-            <!-- Separadores estáticos com suporte a `hidden` por desafio -->
-            <div class="tc-tabs" role="tablist" aria-label="Selecionar código">
+            <!-- Separadores estaticos filtrados por step (Editors.* === true) via JS -->
+            <div class="tc-tabs" role="tablist" aria-label="Selecionar codigo">
               <button type="button" class="tc-tab active" data-editor-tab="html" role="tab" aria-selected="true" aria-controls="code-editor">HTML</button>
               <button type="button" class="tc-tab" data-editor-tab="css" role="tab" aria-selected="false" aria-controls="code-editor">CSS</button>
               <button type="button" class="tc-tab" data-editor-tab="js" role="tab" aria-selected="false" aria-controls="code-editor">JS</button>
               <button type="button" class="tc-tab" data-editor-tab="jsx" role="tab" aria-selected="false" aria-controls="code-editor">JSX</button>
               <button type="button" class="tc-tab" data-editor-tab="py" role="tab" aria-selected="false" aria-controls="code-editor">PY</button>
             </div>
-            <!-- Etiqueta dinâmica que indica qual o editor ativo -->
+            <!-- Etiqueta dinamica que indica qual o editor ativo -->
             <span class="tc-pane-label" id="active-editor-label">Editor (HTML)</span>
           </div>
 
-          <!-- Área do editor com coluna de numeração de linhas sincronizada -->
+          <!-- Area do editor com coluna de numeracao de linhas sincronizada -->
           <div class="editor-wrapper">
             <div class="line-numbers" id="line-numbers" aria-hidden="true">1</div>
             <textarea
@@ -176,11 +79,11 @@
               autocomplete="off"
               autocorrect="off"
               autocapitalize="off"
-              aria-label="Editor de código"
+              aria-label="Editor de codigo"
             ></textarea>
           </div>
 
-          <!-- Rodapé do editor: mensagem de erro/validação à esquerda e botão Executar à direita -->
+          <!-- Rodape do editor: mensagem de erro/validacao a esquerda e botao Executar a direita -->
           <div class="tc-footer-bar tc-editor-footer">
             <span
               id="editor-status"
@@ -197,27 +100,27 @@
           </div>
         </div>
 
-        <!-- Painel direito: Console (predefinido) e Preview -->
+        <!-- Painel direito: Console e Preview (filtrados por step via Outputs.* === true) -->
         <div class="tc-pane tc-pane--output" data-output-pane>
           <div class="tc-pane-header">
-            <!-- Ordem dos separadores: Preview e Console (espelhado via CSS para ficar à direita) -->
-            <div class="tc-tabs" role="tablist" aria-label="Selecionar saída">
+            <!-- Ordem dos separadores: Preview e Console (espelhado via CSS para ficar a direita) -->
+            <div class="tc-tabs" role="tablist" aria-label="Selecionar saida">
               <button type="button" class="tc-tab" data-output-tab="preview" role="tab" aria-selected="false" aria-controls="preview-view">Preview</button>
               <button type="button" class="tc-tab active" data-output-tab="console" role="tab" aria-selected="true" aria-controls="console-view">Console</button>
             </div>
-            <!-- Etiqueta dinâmica que indica qual a vista de saída ativa -->
+            <!-- Etiqueta dinamica que indica qual a vista de saida ativa -->
             <span class="tc-pane-label" id="active-output-label">Console</span>
           </div>
 
-          <!-- Área de visualização alternável entre Console e Preview -->
+          <!-- Area de visualizacao alternavel entre Console e Preview -->
           <div class="tc-output-body">
             <!-- Vista do Console: lista de logs, avisos, erros e resultados -->
-            <div id="console-view" class="tc-view active" role="region" aria-label="Saída do console">
+            <div id="console-view" class="tc-view active" role="region" aria-label="Saida do console">
               <div id="console-logs" class="console-logs"></div>
             </div>
 
-            <!-- Vista de Preview: iframe isolado com sandbox para segurança -->
-            <div id="preview-view" class="tc-view" role="region" aria-label="Pré-visualização">
+            <!-- Vista de Preview: iframe isolado com sandbox para seguranca -->
+            <div id="preview-view" class="tc-view" role="region" aria-label="Pre-visualizacao">
               <iframe
                 id="preview-frame"
                 class="preview-frame"
@@ -227,7 +130,7 @@
             </div>
           </div>
 
-          <!-- Barra inferior: input de comandos JS, Enviar e Limpar à direita -->
+          <!-- Barra inferior: input de comandos JS, Enviar e Limpar a direita -->
           <form id="user-input-form" class="tc-input-bar" autocomplete="off">
             <span class="tc-prompt" aria-hidden="true">&gt;</span>
             <input
@@ -239,7 +142,7 @@
             >
             <div class="tc-input-actions">
               <button type="submit" class="tc-btn tc-btn--primary tc-btn--sm">Enviar</button>
-              <!-- Limpa apenas o histórico de mensagens do console -->
+              <!-- Limpa apenas o historico de mensagens do console -->
               <button type="button" class="tc-btn tc-btn--sm" id="btn-clear">Limpar</button>
             </div>
           </form>
@@ -247,52 +150,23 @@
       </div>
     </section>
 
-    <!-- Coluna direita: 11 linhas de verificação (Step # - "") -->
-    <section id="check-test" class="check-test" aria-label="Verificações do desafio">
-      <div class="check-list">
-        <div class="check-row" data-step="1" data-status="">
-          <span class="check-label">Step 1 - "</span><span class="check-status" aria-live="polite"></span><span class="check-quote">"</span>
-        </div>
-        <div class="check-row" data-step="2" data-status="">
-          <span class="check-label">Step 2 - "</span><span class="check-status" aria-live="polite"></span><span class="check-quote">"</span>
-        </div>
-        <div class="check-row" data-step="3" data-status="">
-          <span class="check-label">Step 3 - "</span><span class="check-status" aria-live="polite"></span><span class="check-quote">"</span>
-        </div>
-        <div class="check-row" data-step="4" data-status="">
-          <span class="check-label">Step 4 - "</span><span class="check-status" aria-live="polite"></span><span class="check-quote">"</span>
-        </div>
-        <div class="check-row" data-step="5" data-status="">
-          <span class="check-label">Step 5 - "</span><span class="check-status" aria-live="polite"></span><span class="check-quote">"</span>
-        </div>
-        <div class="check-row" data-step="6" data-status="">
-          <span class="check-label">Step 6 - "</span><span class="check-status" aria-live="polite"></span><span class="check-quote">"</span>
-        </div>
-        <div class="check-row" data-step="7" data-status="">
-          <span class="check-label">Step 7 - "</span><span class="check-status" aria-live="polite"></span><span class="check-quote">"</span>
-        </div>
-        <div class="check-row" data-step="8" data-status="">
-          <span class="check-label">Step 8 - "</span><span class="check-status" aria-live="polite"></span><span class="check-quote">"</span>
-        </div>
-        <div class="check-row" data-step="9" data-status="">
-          <span class="check-label">Step 9 - "</span><span class="check-status" aria-live="polite"></span><span class="check-quote">"</span>
-        </div>
-        <div class="check-row" data-step="10" data-status="">
-          <span class="check-label">Step 10 - "</span><span class="check-status" aria-live="polite"></span><span class="check-quote">"</span>
-        </div>
-        <div class="check-row" data-step="11" data-status="">
-          <span class="check-label">Step 11 - "</span><span class="check-status" aria-live="polite"></span><span class="check-quote">"</span>
-        </div>
+    <!-- Coluna direita: linhas de verificacao (preenchidas via JS) + botao Verificar/submeter -->
+    <section id="check-test" class="check-test" aria-label="Verificacoes do desafio">
+      <div class="check-list"></div>
+      <div class="check-footer">
+        <button type="button" id="btn-run-test" class="tc-btn tc-btn--primary check-action-btn">
+          Verificar
+        </button>
       </div>
     </section>
   </main>
 
-  <!-- ==================== RODAPÉ ==================== -->
+  <!-- ==================== RODAPE ==================== -->
   <footer class="footer">
     <section id="contact">
       <h2>Vamos Conversar?</h2>
-      <!-- Ligações para redes e perfis -->
-      <div class="social-links" aria-label="Redes e perfis de André Leite">
+      <!-- Ligacoes para redes e perfis -->
+      <div class="social-links" aria-label="Redes e perfis de Andre Leite">
         <!-- LinkedIn -->
         <a class="social-link" href="https://www.linkedin.com/in/anfibale/" target="_blank" rel="noopener noreferrer" title="LinkedIn">
           <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true">
@@ -320,7 +194,9 @@
 
   <!-- Dados globais de projetos (opcional; ajusta o nome/caminho se diferir) -->
   <script src="../../../../../Data/all-projects-data.js"></script>
-  <!-- Script principal do console -->
+  <!-- Dados dos passos do desafio (deve carregar antes de script.js) -->
+  <script src="challenge-data.js"></script>
+  <!-- Script principal do editor e verificacao -->
   <script src="script.js"></script>
 </body>
 </html>

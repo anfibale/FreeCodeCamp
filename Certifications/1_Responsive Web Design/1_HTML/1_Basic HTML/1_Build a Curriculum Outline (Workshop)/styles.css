@@ -1,7 +1,6 @@
-/* ==========================================================================
-   styles.css - Overrides e estilos exclusivos da página do editor (3 colunas)
-   Reutiliza variáveis, reset e badges do Global_theme.css sem duplicar base.
-   ========================================================================== */
+/* styles.css */
+/* Executavel: nao (folha de estilos exclusiva da pagina do editor de 3 colunas) */
+/* Reutiliza variaveis e componentes base de Global_theme.css sem duplicar regras */
 
 /* Garante que o atributo HTML `hidden` vence estados visuais como `.active` */
 [hidden] {
@@ -18,7 +17,7 @@
   overflow: hidden;
 }
 
-/* Ajusta o ícone e o botão do cabeçalho para caberem na altura reduzida */
+/* Ajusta o icone e o botao do cabecalho para caberem na altura reduzida */
 .header .fcc-flame {
   width: 32px;
   height: 32px;
@@ -32,7 +31,7 @@
   font-size: 0.78rem;
 }
 
-/* Centra o conteúdo do rodapé e esconde o título extra para manter a barra baixa */
+/* Centra o conteudo do rodape e esconde o titulo extra para manter a barra baixa */
 .footer {
   display: flex;
   align-items: center;
@@ -72,7 +71,7 @@
   box-sizing: border-box;
 }
 
-/* Coluna direita em coluna flexível */
+/* Coluna direita em coluna flexivel para fixar o rodape Verificar/submeter */
 .container-challenge .check-test {
   display: flex;
   flex-direction: column;
@@ -97,7 +96,7 @@
    COLUNA ESQUERDA: SEPARADORES DE STEPS EMPILHADOS (SEM BADGES)
    ========================================================================== */
 
-/* Lista vertical de separadores (1 por linha, estilo acordeão) */
+/* Lista vertical de separadores (1 por linha, estilo acordeao) */
 .step-list {
   display: flex;
   flex-direction: column;
@@ -111,7 +110,7 @@
   border-bottom: 0;
 }
 
-/* Botão do separador: seta + título, sem badges à direita */
+/* Botao do separador: seta + titulo */
 .step-tab {
   width: 100%;
   display: flex;
@@ -147,7 +146,7 @@
   color: var(--accent);
 }
 
-/* Só exibe o painel quando não tem o atributo HTML `hidden` */
+/* Exibe o painel apenas quando nao tem o atributo HTML `hidden` */
 .step-panel:not([hidden]) {
   display: flex;
   flex-direction: column;
@@ -169,13 +168,20 @@
   overflow-x: auto;
 }
 
+.step-empty {
+  color: var(--text-muted);
+  font-style: italic;
+}
+
 /* ==========================================================================
-   COLUNA DIREITA: 11 LINHAS DE VERIFICAÇÃO (STEP # - "")
+   COLUNA DIREITA: VERIFICACOES (STEP # - "") + RODAPE VERIFICAR/SUBMETER
    ========================================================================== */
 
 .check-list {
   display: flex;
   flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
 }
 
 .check-row {
@@ -205,8 +211,32 @@
   color: #ef4444;
 }
 
+/* Rodape fixo na base da coluna direita */
+.check-footer {
+  margin-top: auto;
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--border-color);
+  display: flex;
+}
+
+.check-action-btn {
+  width: 100%;
+}
+
+/* Estado visual quando o teste passou e o botao muda para "submeter" */
+.check-action-btn.is-ready-submit {
+  background-color: #16a34a;
+  border-color: #16a34a;
+  color: #ffffff;
+}
+
+.check-action-btn.is-ready-submit:hover {
+  background-color: #15803d;
+  border-color: #15803d;
+}
+
 /* ==========================================================================
-   CABEÇALHO E AÇÕES DO CONSOLE
+   CABECALHO E ACOES DO CONSOLE
    ========================================================================== */
 
 .tc-header {
@@ -235,7 +265,7 @@
   text-align: center;
 }
 
-/* Contentor dos badges dinâmicos gerados via JS */
+/* Contentor dos badges dinamicos gerados via JS */
 .project-header-badges {
   display: inline-flex;
   align-items: center;
@@ -243,7 +273,7 @@
   gap: 0.4rem;
 }
 
-/* Botões específicos do console (Executar, Limpar, Enviar) */
+/* Botoes especificos do console (Executar, Limpar, Enviar, Verificar/submeter) */
 .tc-btn {
   font-family: inherit;
   font-size: 0.82rem;
@@ -278,7 +308,7 @@
 }
 
 /* ==========================================================================
-   PAINÉIS: EDITOR (ESQUERDA) | CONSOLE & PREVIEW (DIREITA)
+   PAINEIS: EDITOR (ESQUERDA) | CONSOLE & PREVIEW (DIREITA)
    ========================================================================== */
 
 .tc-grid {
@@ -301,7 +331,7 @@
   transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
 }
 
-/* Destaque visual quando a execução salta para o painel de saída */
+/* Destaque visual quando a execucao salta para o painel de saida */
 .tc-pane--output.is-focused {
   border-color: var(--accent);
   box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 35%, transparent);
@@ -318,7 +348,7 @@
   border-bottom: 1px solid var(--border-color);
 }
 
-/* Espelha o cabeçalho do painel direito para simetria com o editor */
+/* Espelha o cabecalho do painel direito para simetria com o editor */
 .tc-grid .tc-pane:last-child .tc-pane-header {
   flex-direction: row-reverse;
 }
@@ -361,7 +391,7 @@
 }
 
 /* ==========================================================================
-   EDITOR COM NUMERAÇÃO DE LINHAS E QUEBRA SEM SCROLL HORIZONTAL
+   EDITOR COM NUMERACAO DE LINHAS E QUEBRA SEM SCROLL HORIZONTAL
    ========================================================================== */
 
 .editor-wrapper {
@@ -371,7 +401,7 @@
   overflow: hidden;
 }
 
-/* Mantém a coluna de números fixa e alinhada ao scroll do editor */
+/* Mantem a coluna de numeros fixa e alinhada ao scroll do editor */
 .line-numbers {
   width: 38px;
   flex-shrink: 0;
@@ -409,7 +439,7 @@
   overflow-y: auto;
 }
 
-/* Barra inferior do editor: mensagem à esquerda e botão Executar à direita */
+/* Barra inferior do editor: mensagem a esquerda e botao Executar a direita */
 .tc-footer-bar.tc-editor-footer {
   display: flex;
   align-items: center;
@@ -422,7 +452,7 @@
   box-sizing: border-box;
 }
 
-/* Mensagem de estado/erro à esquerda do botão Executar */
+/* Mensagem de estado/erro a esquerda do botao Executar */
 .tc-editor-status {
   margin-right: auto;
   min-width: 0;
@@ -442,7 +472,7 @@
 }
 
 /* ==========================================================================
-   SAÍDA (CONSOLE E PREVIEW) + INPUT INTERATIVO
+   SAIDA (CONSOLE E PREVIEW) + INPUT INTERATIVO
    ========================================================================== */
 
 .tc-output-body {
@@ -519,7 +549,7 @@
   box-sizing: border-box;
 }
 
-/* Agrupa Enviar e Limpar à direita na barra do console */
+/* Agrupa Enviar e Limpar a direita na barra do console */
 .tc-input-actions {
   display: inline-flex;
   align-items: center;

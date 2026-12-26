@@ -1,6 +1,6 @@
-// ============================================================================
-// .JS — Dados dos 11 passos do desafio (Step 1..11) para #challenge-test e #check-test
-// ============================================================================
+// challenge-data.js
+// Executavel: nao (ficheiro de dados estaticos consumido por index.html e script.js)
+// Dados dos 11 passos do desafio (Step 1..11) para #challenge-test, #check-test e validacao
 window.CHALLENGE = [
   {
     Type: "Workshop",
