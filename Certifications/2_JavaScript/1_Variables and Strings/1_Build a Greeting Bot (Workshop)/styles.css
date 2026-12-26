@@ -1,149 +1,65 @@
 /* ==========================================================================
-   VARIÁVEIS E BASE
+   1. TOKENS LOCAIS (específicos da consola e do editor)
    ========================================================================== */
 :root {
-  --bg: #f4f6f9;
-  --card: #fff;
-  --sidebar: #f8fafc;
-  --main: #1e293b;
-  --heading: #0f172a;
-  --muted: #64748b;
-  --accent: #2563eb;
-  --border: #e2e8f0;
-  --badge: #fef3c7;
-  --badge-text: #92400e;
-  --shadow: 0 4px 6px -1px rgb(0 0 0 / .08), 0 2px 4px -2px rgb(0 0 0 / .05);
+  --console-sidebar: var(--search-bg, #faf9f6);
+  --console-output-bg: #0b1120;
+  --console-output-text: #e2e8f0;
+  --console-line-border: rgb(148 163 184 / 0.12);
+  --console-error-text: #fca5a5;
+  --console-input-bg: #0f172a;
+  --console-input-border: rgb(148 163 184 / 0.25);
+
+  --breakpoint-color: #ef4444;
+  --breakpoint-active-color: #22c55e;
+
+  --console-badge-done-bg: rgb(16 185 129 / 0.18);
+  --console-badge-done-border: rgb(16 185 129 / 0.45);
+  --console-badge-done-text: #ffffff;
+  --console-badge-wip-bg: rgb(245 158 11 / 0.18);
+  --console-badge-wip-border: rgb(251 191 36 / 0.45);
+  --console-badge-wip-text: #ffffff;
 }
 
 body.dark-mode {
-  --bg: #0f172a;
-  --card: #1e293b;
-  --sidebar: #0f172a;
-  --main: #f1f5f9;
-  --heading: #f8fafc;
-  --muted: #94a3b8;
-  --accent: #3b82f6;
-  --border: #334155;
-  --badge: rgb(245 158 11 / .16);
-  --badge-text: #fbbf24;
-  --shadow: 0 4px 6px -1px rgb(0 0 0 / .4);
+  --console-sidebar: var(--card-bg, #1e293b);
 }
 
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
+/* ==========================================================================
+   2. NAVEGAÇÃO SECUNDÁRIA (breadcrumb)
+   ========================================================================== */
+.breadcrumb-bar {
+  width: 100%;
+  padding: 0.45rem 2rem;
+}
+
+.breadcrumb-bar .header-context {
   margin: 0;
   padding: 0;
-}
-
-body {
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  background: var(--bg);
-  color: var(--main);
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  transition: background-color .25s ease, color .25s ease;
+  border: 0;
+  font-size: 0.875rem;
 }
 
 /* ==========================================================================
-   HEADER
-   ========================================================================== */
-.header,
-.footer {
-  background: var(--card);
-  border-color: var(--border);
-}
-
-.header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 1rem;
-  padding: 1.5rem 2rem;
-  border-bottom: 1px solid var(--border);
-  box-shadow: var(--shadow);
-}
-
-.header-left,
-.fcc-logo,
-.header-actions,
-.back-btn,
-.theme-btn {
-  display: flex;
-  align-items: center;
-}
-
-.header-left { min-width: 0; }
-.fcc-logo {
-  gap: .35rem;
-  color: var(--heading);
-  font-size: 1.35rem;
-  font-weight: 500;
-  white-space: nowrap;
-}
-
-.header-context {
-  margin-left: 16px;
-  padding-left: 16px;
-  border-left: 1px solid var(--border);
-  color: var(--muted);
-  font-size: .98rem;
-  font-weight: 600;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.header-actions {
-  gap: .65rem;
-  margin-left: auto;
-}
-
-.back-btn,
-.theme-btn {
-  width: 150px;
-  height: 40px;
-  justify-content: center;
-  gap: .4rem;
-  padding: 0 .75rem;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  background: var(--bg);
-  color: var(--main);
-  font-size: .9rem;
-  font-weight: 500;
-  text-decoration: none;
-  cursor: pointer;
-}
-
-.back-btn:hover,
-.theme-btn:hover { border-color: var(--accent); }
-
-/* ==========================================================================
-   CONTEÚDO PRINCIPAL
+   3. ESTRUTURA DO CARTÃO E CABEÇALHO INTERNO
    ========================================================================== */
 .container {
-  width: 100%;
-  max-width: 900px;
-  flex: 1;
   display: flex;
   align-items: center;
   justify-content: center;
-  margin: 3rem auto;
-  padding: 0 1.5rem;
+  margin-top: 3rem;
 }
 
-.container.console-container { max-width: min(1320px, 96vw); }
+.container.console-container {
+  max-width: min(1320px, 96vw);
+}
 
 .wip-card,
 .console-card {
   width: 100%;
-  border: 1px solid var(--border);
+  border: 1px solid var(--border-color);
   border-radius: 14px;
-  background: var(--card);
+  background-color: var(--card-bg);
   box-shadow: var(--shadow);
 }
 
@@ -153,79 +69,105 @@ body {
   text-align: left;
 }
 
-.console-header,
-.console-title-group,
-.project-header-badges,
+/* Linha superior: Anterior à esquerda, título+badges centrados, Próximo à direita */
+.console-header {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 0.85rem;
+}
+
+.console-title-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  text-align: center;
+  min-width: 0;
+}
+
+.console-title-group h2 {
+  color: var(--text-heading);
+  font-size: 1.35rem;
+  line-height: 1.25;
+}
+
+.project-header-badges {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+/* Comandos de execução centrados por baixo do título */
 .console-actions {
   display: flex;
   align-items: center;
+  justify-content: center;
   flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
 }
 
-.console-header {
-  justify-content: space-between;
-  gap: 1rem;
-  margin-bottom: 1rem;
-}
-
-.console-title-group { gap: .65rem; }
-.project-header-badges { gap: .5rem; }
-.console-actions { gap: .5rem; }
-.console-title-group h2 { color: var(--heading); font-size: 1.25rem; }
-
+/* ==========================================================================
+   4. GRELHA, EDITOR E CONSOLA INTERATIVA
+   ========================================================================== */
 .console-grid {
   width: 100%;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1rem;
-  align-items: start;
+  align-items: stretch;
 }
 
 .console-pane,
 .editor-wrapper,
+.console-box,
 .code-editor,
 .console-output {
   min-width: 0;
   max-width: 100%;
 }
 
-.console-pane { display: flex; flex-direction: column; }
+.console-pane {
+  display: flex;
+  flex-direction: column;
+}
+
 .pane-label {
-  margin-bottom: .4rem;
-  color: var(--muted);
-  font-size: .8rem;
+  margin-bottom: 0.4rem;
+  color: var(--text-muted);
+  font-size: 0.8rem;
   font-weight: 600;
 }
 
-/* ==========================================================================
-   EDITOR E CONSOLA
-   ========================================================================== */
+/* Moldura do editor + calha de números de linha */
 .editor-wrapper {
-  min-height: 460px;
   position: relative;
   display: flex;
-  width: 100%;
-  overflow: hidden;
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  background: var(--sidebar);
-}
-
-.code-editor,
-.console-output {
+  flex: 1;
   width: 100%;
   min-height: 460px;
-  padding: .9rem;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: .9rem;
-  line-height: 1.5;
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  background-color: var(--console-sidebar);
 }
 
 .code-editor {
   flex: 1;
+  width: 100%;
+  min-height: 460px;
+  padding: 0.9rem;
   border: 0;
-  background: var(--sidebar);
-  color: var(--heading);
+  background-color: var(--console-sidebar);
+  color: var(--text-heading);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.9rem;
+  line-height: 1.5;
   resize: none;
   overflow: hidden;
   white-space: pre-wrap;
@@ -233,28 +175,78 @@ body {
   field-sizing: content;
 }
 
-.console-output {
-  overflow-y: auto;
-  border: 1px solid var(--border);
+/* Caixa da consola: saída em cima e input fixo em baixo */
+.console-box {
+  flex: 1;
+  min-height: 460px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--border-color);
   border-radius: 10px;
-  background: #0b1120;
-  color: #e2e8f0;
+  background-color: var(--console-output-bg);
+  color: var(--console-output-text);
+}
+
+.console-output {
+  flex: 1;
+  padding: 0.9rem;
+  overflow-y: auto;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.9rem;
+  line-height: 1.5;
   white-space: pre-wrap;
   word-break: break-word;
 }
 
 .console-line {
-  padding: .15rem 0;
-  border-bottom: 1px solid rgb(148 163 184 / .12);
+  padding: 0.15rem 0;
+  border-bottom: 1px solid var(--console-line-border);
 }
-.console-line.error { color: #fca5a5; }
 
+.console-line.error {
+  color: var(--console-error-text);
+}
+
+/* Área de introdução de texto no fundo da consola */
+.console-input-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 0.85rem;
+  border-top: 1px solid var(--console-input-border);
+  background-color: var(--console-input-bg);
+}
+
+.console-prompt {
+  color: var(--accent);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-weight: 700;
+  user-select: none;
+}
+
+.console-input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: var(--console-output-text);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.9rem;
+  outline: none;
+}
+
+.console-input::placeholder {
+  color: var(--text-muted);
+}
+
+/* Números de linha e breakpoints */
 .line-numbers-gutter {
   position: relative;
   flex: 0 0 3.1rem;
-  padding-right: .7rem;
-  border-right: 1px solid var(--border);
-  color: var(--muted);
+  padding-right: 0.7rem;
+  border-right: 1px solid var(--border-color);
+  color: var(--text-muted);
   font-family: ui-monospace, monospace;
   text-align: right;
   pointer-events: none;
@@ -263,98 +255,99 @@ body {
 
 .line-number-item {
   position: absolute;
-  right: .7rem;
+  right: 0.7rem;
   transform: translateY(-50%);
   line-height: 1;
   font-variant-numeric: tabular-nums;
 }
 
 .line-number-item.is-breakpoint {
-  color: #ef4444;
+  color: var(--breakpoint-color);
   font-size: 1.18em;
   font-weight: 800;
 }
 
 .line-number-item.is-breakpoint.is-hit,
-.line-number-item.is-breakpoint.is-active { color: #22c55e; }
-
-.breakpoint-gutter,
-.bp-dot { display: none; }
-
-/* ==========================================================================
-   BADGES, BOTÕES E BREADCRUMB
-   ========================================================================== */
-.project-badge {
-  display: inline-flex;
-  align-items: center;
-  padding: .22rem .72rem;
-  border: 1px solid transparent;
-  border-radius: 999px;
-  font-size: .85rem;
-  font-weight: 700;
-  line-height: 1.2;
-  white-space: nowrap;
+.line-number-item.is-breakpoint.is-active {
+  color: var(--breakpoint-active-color);
 }
 
-.project-badge--workshop { border-color: rgb(56 189 248 / .42); background: rgb(14 165 233 / .16); color: #38bdf8; }
-.project-badge--lab { border-color: rgb(52 211 153 / .42); background: rgb(16 185 129 / .14); color: #34d399; }
-.project-badge--done { border-color: rgb(16 185 129 / .42); background: rgb(16 185 129 / .14); color: #fff; }
-.project-badge--wip { border-color: rgb(251 191 36 / .42); background: rgb(245 158 11 / .16); color: #fff; }
+.breakpoint-gutter,
+.bp-dot {
+  display: none;
+}
 
+/* ==========================================================================
+   5. BOTÕES E AJUSTES DE BADGES
+   ========================================================================== */
 .console-btn {
   min-height: 38px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: .45rem .9rem;
-  border: 1px solid var(--border);
+  padding: 0.45rem 0.9rem;
+  border: 1px solid var(--border-color);
   border-radius: 8px;
-  background: var(--sidebar);
-  color: var(--heading);
+  background-color: var(--console-sidebar);
+  color: var(--text-heading);
   font-weight: 500;
+  text-decoration: none;
   cursor: pointer;
 }
 
-.console-btn.primary { border-color: var(--accent); background: var(--accent); color: #fff; }
+.nav-project-btn {
+  min-width: 105px;
+}
+
+.console-btn.primary {
+  border-color: var(--accent);
+  background-color: var(--accent);
+  color: #ffffff;
+}
+
 .console-btn:not(:disabled):hover,
-.console-btn:not(:disabled):focus-visible { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
-.console-btn:disabled { opacity: .45; cursor: not-allowed; }
-.breadcrumb-bar { width: 100%; padding: .45rem 2rem; }
-.breadcrumb-bar .header-context { margin: 0; padding: 0; border: 0; font-size: .875rem; }
+.console-btn:not(:disabled):focus-visible {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+
+.console-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.console-card .project-badge--done {
+  border-color: var(--console-badge-done-border);
+  background: var(--console-badge-done-bg);
+  color: var(--console-badge-done-text);
+}
+
+.console-card .project-badge--wip {
+  border-color: var(--console-badge-wip-border);
+  background: var(--console-badge-wip-bg);
+  color: var(--console-badge-wip-text);
+}
 
 /* ==========================================================================
-   FOOTER E RESPONSIVO
+   6. RESPONSIVIDADE
    ========================================================================== */
-.footer {
-  padding: 1.5rem;
-  border-top: 1px solid var(--border);
-  color: var(--muted);
-  text-align: center;
+@media (max-width: 820px) {
+  .console-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .console-header {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .console-title-group {
+    grid-column: 1 / -1;
+    order: -1;
+  }
 }
 
-#contact { padding: 1rem 2rem; }
-.social-links { display: flex; flex-wrap: wrap; justify-content: center; gap: .9rem; margin-top: 1.25rem; }
-.social-link {
-  display: inline-flex;
-  align-items: center;
-  gap: .55rem;
-  padding: .65rem 1.05rem;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  background: var(--sidebar);
-  color: var(--heading);
-  font-size: .95rem;
-  font-weight: 500;
-  text-decoration: none;
-}
-.social-link svg { width: 20px; height: 20px; color: var(--accent); }
-
-@media (max-width: 820px) { .console-grid { grid-template-columns: 1fr; } }
 @media (max-width: 720px) {
-  .header-context { display: none; }
-  .breadcrumb-bar .header-context { display: block; }
-}
-@media (max-width: 600px) {
-  .header-actions { width: 100%; justify-content: space-between; }
-  .back-btn, .theme-btn { width: auto; flex: 1; }
+  .breadcrumb-bar .header-context {
+    display: block;
+  }
 }

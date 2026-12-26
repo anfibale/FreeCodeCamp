@@ -3,8 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Build a Greeting Bot</title>
-  <link rel="stylesheet" href="styles.css" />
+  <title>Build a JavaScript Trivia Bot</title>
+  <!-- Tema global primeiro, depois estilos locais da consola -->
+<link rel="stylesheet" href="../../../../Global_theme/Global_theme.css">
+  <!-- Folha de estilos específica do dashboard da certificação -->
+  <link rel="stylesheet" href="./styles.css" />
 </head>
 <body class="dark-mode">
   <!-- Cabeçalho global do portfólio (tema e navegação) -->
@@ -24,7 +27,7 @@
       <button id="theme-toggle" class="theme-btn" type="button" aria-label="Alternar tema">☀️ Modo Claro</button>
     </div>
   </header>
-  
+
   <div class="breadcrumb-bar">
     <nav class="header-context" data-breadcrumb-root="Certifications" aria-label="Caminho do projeto"></nav>
   </div>
@@ -32,62 +35,72 @@
   <!-- Classe extra `console-container` permite alargar o contentor sem afetar outras páginas -->
   <main class="container console-container">
     <section class="wip-card console-card">
+      <!-- Cabeçalho interno: Anterior | Título + badges centrados | Próximo -->
       <div class="console-header">
-        <div class="console-title-group"><h2></h2><span class="project-header-badges"></span></div>
-        <div class="console-actions">
-          <button id="run-btn" class="console-btn primary" type="button">▶ Executar</button>
-          <button id="prev-breakpoint-btn" class="console-btn" type="button">⏮ Anterior breakpoint</button>
-          <button id="breakpoint-btn" class="console-btn" type="button">⏭ Próximo breakpoint</button>
-          <button id="clear-btn" class="console-btn" type="button">Limpar</button>
+        <button id="prev-project-btn" class="console-btn nav-project-btn" type="button" disabled>Anterior</button>
+
+        <div class="console-title-group">
+          <h2></h2>
+          <span class="project-header-badges"></span>
         </div>
+
+        <button id="next-project-btn" class="console-btn nav-project-btn" type="button" disabled>Próximo</button>
+      </div>
+
+      <!-- Comandos de execução centrados por baixo do título -->
+      <div class="console-actions" role="group" aria-label="Controlos de execução">
+        <button id="run-btn" class="console-btn primary" type="button">▶ Executar</button>
+        <button id="prev-breakpoint-btn" class="console-btn" type="button">⏮ Anterior breakpoint</button>
+        <button id="breakpoint-btn" class="console-btn" type="button">⏭ Próximo breakpoint</button>
+        <button id="clear-btn" class="console-btn" type="button">Limpar</button>
       </div>
 
       <!-- Grelha lado a lado: Editor à esquerda, Console à direita -->
       <div class="console-grid">
         <div class="console-pane">
           <label for="code-editor" class="pane-label">Editor (JavaScript)</label>
-          <!-- Apenas um wrapper e uma calha de breakpoints (removido o duplicado) -->
           <div class="editor-wrapper">
             <div id="breakpoint-gutter" class="breakpoint-gutter" aria-hidden="true"></div>
             <textarea id="code-editor" class="code-editor" spellcheck="false" readonly aria-readonly="true">
-console.log("Hi there!");
-console.log("I am excited to talk to you.");
-let bot;
-bot = "teacherBot";
+console.log("Hello! I'm your coding fun fact guide!");
 
-let botLocation = "the universe";
+const botName = "TriviaBot";
+const botLocation = "the Cloud";
+const favoriteLanguage = "JavaScript";
 
-console.log("Allow me to introduce myself.");
+console.log(`My name is ${botName} and I live on ${botLocation}.`);
+console.log(`My favorite programming language is ${favoriteLanguage}.`);
 
-const botIntroduction = "My name is " + bot + ".";
-console.log(botIntroduction);
+let codingFact = `${favoriteLanguage} was created in just 10 days in 1995.`;
+console.log(codingFact);
 
-const botLocationSentence = "I live in " + botLocation + ".";
-console.log(botLocationSentence);
+codingFact = `${favoriteLanguage} can run both in the browser and on servers via Node.js.`;
+console.log(codingFact);
 
-bot = "professorBot";
+codingFact = `In ${favoriteLanguage}, arrays and functions are both objects under the hood.`;
+console.log(codingFact);
 
-const nicknameIntroduction = "My nickname is " + bot + ".";
-console.log(nicknameIntroduction);
-
-bot = "awesomeTeacherBot";
-
-const newNicknameGreeting = "I love my nickname but I wish people would call me " + bot + ".";
-console.log(newNicknameGreeting);
-
-const favoriteSubject = "Computer Science";
-
-const favoriteSubjectSentence = "My favorite subject is " + favoriteSubject + ".";
-console.log(favoriteSubjectSentence);
-
-console.log("Well, it was nice to talk to you. Have a nice day!");</textarea>
+console.log(`It was fun sharing these facts with you. Goodbye! - ${botName} from ${botLocation}.`);</textarea>
           </div>
         </div>
 
         <div class="console-pane">
-          <span class="pane-label">Console</span>
-          <!-- Saída isolada do runner local (não toca no console global do browser) -->
-          <div id="console-output" class="console-output" role="log" aria-live="polite"></div>
+          <label for="console-input" class="pane-label">Console</label>
+          <!-- Caixa de consola: saída em cima + área de introdução interativa em baixo -->
+          <div class="console-box">
+            <div id="console-output" class="console-output" role="log" aria-live="polite"></div>
+            <div class="console-input-bar">
+              <span class="console-prompt" aria-hidden="true">&gt;</span>
+              <input
+                id="console-input"
+                class="console-input"
+                type="text"
+                placeholder="Escreve um comando ou entrada (Enter para enviar)..."
+                autocomplete="off"
+                spellcheck="false"
+              />
+            </div>
+          </div>
         </div>
       </div>
     </section>

@@ -3,31 +3,31 @@ window.LEGACY_PROJECTS = [
     "title": "Metric-Imperial Converter",
     "folder": "1_Metric-Imperial Converter",
     "path": "1_Metric-Imperial Converter",
-    "wip": false
+    "wip": true
   },
   {
     "title": "Issue Tracker",
     "folder": "2_Issue Tracker",
     "path": "2_Issue Tracker",
-    "wip": false
+    "wip": true
   },
   {
     "title": "Personal Library",
     "folder": "3_Personal Library",
     "path": "3_Personal Library",
-    "wip": false
+    "wip": true
   },
   {
     "title": "Stock Price Checker",
     "folder": "4_Stock Price Checker",
     "path": "4_Stock Price Checker",
-    "wip": false
+    "wip": true
   },
   {
     "title": "Anonymous Message Board",
     "folder": "5_Anonymous Message Board",
     "path": "5_Anonymous Message Board",
-    "wip": false
+    "wip": true
   }
 ];
 window.PROJECTS_DATA = window.LEGACY_PROJECTS;
