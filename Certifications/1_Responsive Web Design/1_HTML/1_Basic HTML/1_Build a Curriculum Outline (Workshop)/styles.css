@@ -1,6 +1,6 @@
 /* styles.css */
 /* Executavel: nao (folha de estilos exclusiva da pagina do editor de 2 colunas) */
-/* Reutiliza variaveis e componentes base de Global_theme.css sem duplicar regras */
+/* Reutiliza variaveis, reset, badges e .hidden de Global_theme.css sem duplicar regras */
 
 /* Garante que o atributo HTML `hidden` vence estados visuais como `.active` */
 [hidden] {
@@ -51,6 +51,23 @@
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
+}
+
+/* Alerta visual de falha: 0.5s vermelho / 0.5s contorno normal (grossura fixa 2px) */
+@keyframes sectionFailPulse {
+  0%, 49.99% {
+    border-color: #ef4444;
+    border-width: 2px;
+  }
+  50%, 100% {
+    border-color: var(--accent);
+    border-width: 2px;
+  }
+}
+
+.container-challenge .challenge-test.is-fail-pulse,
+.container-challenge .test-console.is-fail-pulse {
+  animation: sectionFailPulse 1s steps(1, end) infinite;
 }
 
 /* ==========================================================================
@@ -186,7 +203,7 @@
   text-align: center;
 }
 
-/* Contentor dos badges dinamicos gerados via JS */
+/* Contentor dos badges dinamicos gerados via JS (estilos dos badges vem de Global_theme.css) */
 .project-header-badges {
   display: inline-flex;
   align-items: center;
@@ -194,7 +211,7 @@
   gap: 0.4rem;
 }
 
-/* Botoes especificos do console (Executar, Limpar, Enviar, Verificar/submeter) */
+/* Botoes especificos do console (Executar, Reset, Limpar, Enviar, Verificar/submeter) */
 .tc-btn {
   font-family: inherit;
   font-size: 0.82rem;
@@ -312,10 +329,11 @@
 }
 
 /* ==========================================================================
-   EDITOR COM NUMERACAO DE LINHAS E QUEBRA SEM SCROLL HORIZONTAL
+   EDITOR COM NUMERACAO DE LINHAS, POP-UP INFERIOR E QUEBRA SEM SCROLL HORIZONTAL
    ========================================================================== */
 
 .editor-wrapper {
+  position: relative;
   flex: 1;
   min-height: 0;
   display: flex;
@@ -360,11 +378,58 @@
   overflow-y: auto;
 }
 
-/* Barra inferior do editor: mensagem a esquerda e botao Executar a direita */
+/* Pop-up semitransparente no fundo do editor para facilitar leitura sem tapar o codigo */
+.editor-error-popup {
+  position: absolute;
+  left: 48px;
+  right: 0.65rem;
+  bottom: 0.55rem;
+  z-index: 10;
+  padding: 0.5rem 0.75rem;
+  border-radius: 8px;
+  border: 2px solid rgba(239, 68, 68, 0.85);
+  background-color: rgba(15, 23, 42, 0.78);
+  backdrop-filter: blur(4px);
+  color: #fecaca;
+  font-family: Consolas, "Fira Code", monospace;
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.35;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.32);
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+.editor-error-popup.is-open {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.editor-error-popup.is-warning {
+  border-color: rgba(245, 158, 11, 0.88);
+  background-color: rgba(69, 26, 3, 0.76);
+  color: #fde68a;
+}
+
+.editor-error-popup.is-error {
+  border-color: rgba(239, 68, 68, 0.9);
+  background-color: rgba(127, 29, 29, 0.78);
+  color: #fecaca;
+}
+
+.editor-error-popup.is-info {
+  border-color: rgba(59, 130, 246, 0.88);
+  background-color: rgba(15, 23, 42, 0.78);
+  color: #bfdbfe;
+}
+
+/* Barra inferior do editor: estado sempre a esquerda; Reset + Executar a direita */
 .tc-footer-bar.tc-editor-footer {
   display: flex;
   align-items: center;
-  justify-content: flex-end;
+  justify-content: space-between;
   gap: 0.6rem;
   min-height: 41px;
   padding: 0.45rem 0.6rem;
@@ -373,12 +438,14 @@
   box-sizing: border-box;
 }
 
-/* Mensagem de estado/erro a esquerda do botao Executar */
+/* Mensagem de estado/erro sempre alinhada ao limite esquerdo do editor */
 .tc-editor-status {
-  margin-right: auto;
+  flex: 1 1 auto;
+  margin-right: 0;
   min-width: 0;
   font-size: 0.78rem;
   font-weight: 600;
+  text-align: left;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -390,6 +457,14 @@
 
 .tc-editor-status.is-warning {
   color: #d97706;
+}
+
+/* Agrupa os botoes Reset e Executar a direita no rodape do editor */
+.tc-editor-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-shrink: 0;
 }
 
 /* ==========================================================================

@@ -283,9 +283,11 @@ body {
   }
 }
 
-/* Grupo de botões do cabeçalho (ex.: alternar tema) */
+/* Grupo de botões do cabeçalho (ex.: voltar e alternar tema) */
 .header-actions {
-  display: inline-flex;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
   align-items: center;
   gap: 0.65rem;
   margin-left: auto;
@@ -300,7 +302,7 @@ body {
   align-items: center;
   justify-content: center;
   gap: 0.4rem;
-  width: auto;
+  width: 100%;
   min-width: 0;
   height: 32px;
   padding: 0.25rem 0.65rem;
@@ -803,7 +805,6 @@ body {
   .header-actions .back-btn,
   .header-actions .back-link,
   .header-actions .theme-btn {
-    width: auto;
     padding: 0.25rem 0.5rem;
   }
 

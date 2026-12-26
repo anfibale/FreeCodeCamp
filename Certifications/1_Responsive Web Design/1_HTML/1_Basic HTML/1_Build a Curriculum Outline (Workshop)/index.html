@@ -1,6 +1,6 @@
 <!-- index.html -->
 <!-- Executavel: nao (documento HTML carregado no navegador com challenge-data.js e script.js) -->
-<!-- Interface do editor de 2 colunas com step atual, estado acima de submeter e console/preview -->
+<!-- Interface do editor de 2 colunas com step atual, estado acima de submeter, pop-up no editor e console/preview -->
 <!DOCTYPE html>
 <html lang="pt">
 <head>
@@ -76,7 +76,7 @@
             <span class="tc-pane-label" id="active-editor-label">Editor (HTML)</span>
           </div>
 
-          <!-- Area do editor com coluna de numeracao de linhas sincronizada -->
+          <!-- Area do editor com coluna de numeracao de linhas sincronizada e pop-up inferior -->
           <div class="editor-wrapper">
             <div class="line-numbers" id="line-numbers" aria-hidden="true">1</div>
             <textarea
@@ -88,22 +88,51 @@
               autocapitalize="off"
               aria-label="Editor de codigo"
             ></textarea>
+
+            <!-- Pop-up semitransparente para erros, avisos e mensagens de estado do passo -->
+            <div
+              id="editor-error-popup"
+              class="editor-error-popup"
+              role="alert"
+              aria-live="assertive"
+              hidden
+            ></div>
           </div>
 
-          <!-- Rodape do editor: mensagem de erro/validacao a esquerda e botao Executar a direita -->
+          <!-- Rodape do editor: botao quadrado Reset + "Reset Step" a esquerda; Executar a direita -->
           <div class="tc-footer-bar tc-editor-footer">
+            <div class="tc-reset-group">
+              <button
+                type="button"
+                class="tc-btn tc-btn--icon-square"
+                id="btn-reset-step"
+                aria-label="Reset Step"
+                data-tooltip="Reset Step"
+                hidden
+              >
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+                  <path d="M3 3v5h5" />
+                </svg>
+              </button>
+              <span id="reset-step-label" class="tc-reset-label" hidden>Reset Step</span>
+            </div>
+
             <span
               id="editor-status"
               class="tc-editor-status"
               role="status"
               aria-live="polite"
             ></span>
-            <button
-              type="button"
-              class="tc-btn tc-btn--primary tc-btn--sm"
-              id="btn-run"
-              data-focus-target="output"
-            >▶ Executar</button>
+
+            <div class="tc-editor-actions">
+              <button
+                type="button"
+                class="tc-btn tc-btn--primary tc-btn--sm"
+                id="btn-run"
+                data-focus-target="output"
+              >&#9654; Executar</button>
+            </div>
           </div>
         </div>
 
