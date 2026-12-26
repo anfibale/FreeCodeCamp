@@ -1,6 +1,6 @@
 <!-- index.html -->
 <!-- Executavel: nao (documento HTML carregado no navegador com challenge-data.js e script.js) -->
-<!-- Interface do editor de 3 colunas com acordeao dinamico, console/preview e verificacao por step -->
+<!-- Interface do editor de 3 colunas com step atual, estado acima de submeter, console/preview e verificacao -->
 <!DOCTYPE html>
 <html lang="pt">
 <head>
@@ -30,6 +30,7 @@
 
     <!-- Grupo direito: controlos globais do cabecalho -->
     <div class="header-actions">
+      <a class="theme-btn" href="../../../index.html">Voltar</a>
       <!-- Botao para alternar entre modo claro e escuro -->
       <button id="theme-toggle" class="theme-btn" type="button" aria-label="Alternar tema">☀️ Modo Claro</button>
     </div>
@@ -37,9 +38,15 @@
 
   <!-- ==================== CONTEUDO PRINCIPAL (3 COLUNAS) ==================== -->
   <main class="container-challenge">
-    <!-- Coluna esquerda: acordeao vertical de separadores (preenchido via challenge-data.js) -->
+    <!-- Coluna esquerda: step atual (preenchido via JS) + estado acima de Verificar/submeter -->
     <section id="challenge-test" class="challenge-test" aria-label="Enunciado do desafio">
       <div class="step-list" role="tablist" aria-label="Passos do desafio"></div>
+      <div id="step-feedback" class="step-feedback" aria-live="polite" hidden></div>
+      <div class="check-footer">
+        <button type="button" id="btn-run-test" class="tc-btn tc-btn--primary check-action-btn">
+          Verificar
+        </button>
+      </div>
     </section>
 
     <!-- Coluna central: editor de codigo, console e preview -->
@@ -150,14 +157,9 @@
       </div>
     </section>
 
-    <!-- Coluna direita: linhas de verificacao (preenchidas via JS) + botao Verificar/submeter -->
+    <!-- Coluna direita: linhas de verificacao (preenchidas via JS) -->
     <section id="check-test" class="check-test" aria-label="Verificacoes do desafio">
       <div class="check-list"></div>
-      <div class="check-footer">
-        <button type="button" id="btn-run-test" class="tc-btn tc-btn--primary check-action-btn">
-          Verificar
-        </button>
-      </div>
     </section>
   </main>
 

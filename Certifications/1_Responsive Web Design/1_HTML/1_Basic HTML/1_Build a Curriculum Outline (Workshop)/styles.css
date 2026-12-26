@@ -69,10 +69,6 @@
   border-radius: 16px;
   background-color: var(--card-bg);
   box-sizing: border-box;
-}
-
-/* Coluna direita em coluna flexivel para fixar o rodape Verificar/submeter */
-.container-challenge .check-test {
   display: flex;
   flex-direction: column;
 }
@@ -173,6 +169,27 @@
   font-style: italic;
 }
 
+/* Feedback do step ativo logo acima do botao Verificar/submeter */
+.step-feedback:not([hidden]) {
+  margin-top: auto;
+  padding: 0.65rem 0.35rem 0.35rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.step-feedback[data-status="passed"] {
+  color: #16a34a;
+}
+
+.step-feedback[data-status="retry"] {
+  color: #ef4444;
+}
+
 /* ==========================================================================
    COLUNA DIREITA: VERIFICACOES (STEP # - "") + RODAPE VERIFICAR/SUBMETER
    ========================================================================== */
@@ -211,12 +228,17 @@
   color: #ef4444;
 }
 
-/* Rodape fixo na base da coluna direita */
+/* Rodape fixo na base da coluna onde o botao estiver (coluna esquerda) */
 .check-footer {
-  margin-top: auto;
+  margin-top: 0.35rem;
   padding-top: 0.65rem;
   border-top: 1px solid var(--border-color);
   display: flex;
+}
+
+/* Se o feedback estiver oculto, empurra o rodape para o fundo */
+.step-feedback[hidden] + .check-footer {
+  margin-top: auto;
 }
 
 .check-action-btn {

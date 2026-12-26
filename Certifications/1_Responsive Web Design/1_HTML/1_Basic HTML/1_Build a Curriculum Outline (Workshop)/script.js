@@ -1,6 +1,6 @@
 // script.js
 // Executavel: nao (script de cliente executado pelo navegador via index.html)
-// Motor do editor de 3 colunas: acordeao dinamico, filtros por step, execucao isolada e verificacao/submissao
+// Motor do editor: #challenge-test mostra apenas o step atual + "Passed"/"try again" acima de submeter
 document.addEventListener("DOMContentLoaded", () => {
   // ---------------- ALTERNANCIA DE TEMA (Global_theme.css) ----------------
   const themeToggleBtn = document.getElementById("theme-toggle");
@@ -23,6 +23,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // ---------------- REFERENCIAS DO DOM ----------------
   const challengeSection = document.getElementById("challenge-test");
   const stepListEl = challengeSection?.querySelector(".step-list");
+  const stepFeedbackEl = document.getElementById("step-feedback");
   const checkListEl = document.querySelector("#check-test .check-list");
   const btnRunTest = document.getElementById("btn-run-test");
 
@@ -216,7 +217,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   renderProjectBadges();
 
-  // ---------------- RENDERIZACAO DINAMICA DOS STEPS (COLUNAS ESQUERDA E DIREITA) ----------------
+  // ---------------- SECCAO #challenge-test: APENAS O STEP ATUAL ----------------
   function renderDescriptionNodes(description = "") {
     const fragment = document.createDocumentFragment();
     const blocks = String(description)
@@ -246,111 +247,130 @@ document.addEventListener("DOMContentLoaded", () => {
     return fragment;
   }
 
-  function renderChallengeSteps() {
+  // Renderiza exclusivamente o step atual dentro de #challenge-test
+  function renderCurrentChallengeStep(stepNumber) {
+    if (!stepListEl) return;
+    const stepData = getChallengeStep(stepNumber);
+    if (!stepData) return;
+
+    const currentStep = String(stepData.Step ?? stepNumber ?? "1");
+    const tabId = `step-tab-${currentStep}`;
+    const panelId = `step-panel-${currentStep}`;
+
+    stepListEl.replaceChildren();
+
+    const wrapper = document.createElement("div");
+    wrapper.className = "step-item";
+
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "step-tab active";
+    btn.setAttribute("role", "tab");
+    btn.setAttribute("aria-selected", "true");
+    btn.setAttribute("aria-expanded", "true");
+    btn.setAttribute("aria-controls", panelId);
+    btn.id = tabId;
+    btn.dataset.step = currentStep;
+
+    const caret = document.createElement("span");
+    caret.className = "step-caret";
+    caret.setAttribute("aria-hidden", "true");
+    caret.textContent = "▸";
+
+    const title = document.createElement("span");
+    title.className = "step-title";
+    title.textContent = `Step ${currentStep}`;
+
+    btn.append(caret, title);
+
+    const panel = document.createElement("div");
+    panel.id = panelId;
+    panel.className = "step-panel active";
+    panel.setAttribute("role", "tabpanel");
+    panel.setAttribute("aria-labelledby", tabId);
+    panel.hidden = false;
+
+    if (stepData.Description) {
+      panel.appendChild(renderDescriptionNodes(stepData.Description));
+    } else {
+      const emptyMsg = document.createElement("p");
+      emptyMsg.className = "step-empty";
+      emptyMsg.textContent = "Enunciado ainda nao preenchido neste passo.";
+      panel.appendChild(emptyMsg);
+    }
+
+    wrapper.append(btn, panel);
+    stepListEl.appendChild(wrapper);
+  }
+
+  // ---------------- FEEDBACK ACIMA DE SUBMETER (APENAS "Passed" / "try again") ----------------
+  function renderStepFeedback(status) {
+    if (!stepFeedbackEl) return;
+
+    if (status !== "passed" && status !== "retry") {
+      stepFeedbackEl.hidden = true;
+      stepFeedbackEl.dataset.status = "";
+      stepFeedbackEl.textContent = "";
+      return;
+    }
+
+    stepFeedbackEl.hidden = false;
+    stepFeedbackEl.dataset.status = status;
+    stepFeedbackEl.textContent = status === "passed" ? "Passed" : "try again";
+  }
+
+  // ---------------- COLUNA DIREITA: LINHAS DE VERIFICACAO ----------------
+  function renderChallengeChecks() {
     const steps = getChallengeSteps();
-    if (!steps.length) return;
+    if (!steps.length || !checkListEl) return;
 
-    // Coluna esquerda: acordeao vertical empilhado
-    if (stepListEl) {
-      stepListEl.replaceChildren();
+    checkListEl.replaceChildren();
 
-      steps.forEach((item, index) => {
-        const stepNumber = String(item.Step ?? index + 1);
-        const isFirst = index === 0;
-        const tabId = `step-tab-${stepNumber}`;
-        const panelId = `step-panel-${stepNumber}`;
+    steps.forEach((item, index) => {
+      const stepNumber = String(item.Step ?? index + 1);
+      const isDone = item.Status === true;
 
-        const wrapper = document.createElement("div");
-        wrapper.className = "step-item";
+      const row = document.createElement("div");
+      row.className = "check-row";
+      row.dataset.step = stepNumber;
+      row.dataset.status = isDone ? "passed" : "";
 
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = isFirst ? "step-tab active" : "step-tab";
-        btn.setAttribute("role", "tab");
-        btn.setAttribute("aria-selected", String(isFirst));
-        btn.setAttribute("aria-expanded", String(isFirst));
-        btn.setAttribute("aria-controls", panelId);
-        btn.id = tabId;
-        btn.dataset.step = stepNumber;
+      const label = document.createElement("span");
+      label.className = "check-label";
+      label.textContent = `Step ${stepNumber} - "`;
 
-        const caret = document.createElement("span");
-        caret.className = "step-caret";
-        caret.setAttribute("aria-hidden", "true");
-        caret.textContent = "▸";
+      const status = document.createElement("span");
+      status.className = "check-status";
+      status.setAttribute("aria-live", "polite");
+      status.textContent = isDone ? "Passed" : "";
 
-        const title = document.createElement("span");
-        title.className = "step-title";
-        title.textContent = `Step ${stepNumber}`;
+      const quote = document.createElement("span");
+      quote.className = "check-quote";
+      quote.textContent = '"';
 
-        btn.append(caret, title);
-
-        const panel = document.createElement("div");
-        panel.id = panelId;
-        panel.className = isFirst ? "step-panel active" : "step-panel";
-        panel.setAttribute("role", "tabpanel");
-        panel.setAttribute("aria-labelledby", tabId);
-        panel.hidden = !isFirst;
-
-        if (item.Description) {
-          panel.appendChild(renderDescriptionNodes(item.Description));
-        } else {
-          const emptyMsg = document.createElement("p");
-          emptyMsg.className = "step-empty";
-          emptyMsg.textContent = "Enunciado ainda nao preenchido neste passo.";
-          panel.appendChild(emptyMsg);
-        }
-
-        wrapper.append(btn, panel);
-        stepListEl.appendChild(wrapper);
-      });
-    }
-
-    // Coluna direita: linhas de verificacao empilhadas
-    if (checkListEl) {
-      checkListEl.replaceChildren();
-
-      steps.forEach((item, index) => {
-        const stepNumber = String(item.Step ?? index + 1);
-        const isDone = item.Status === true;
-
-        const row = document.createElement("div");
-        row.className = "check-row";
-        row.dataset.step = stepNumber;
-        row.dataset.status = isDone ? "passed" : "";
-
-        const label = document.createElement("span");
-        label.className = "check-label";
-        label.textContent = `Step ${stepNumber} - "`;
-
-        const status = document.createElement("span");
-        status.className = "check-status";
-        status.setAttribute("aria-live", "polite");
-        status.textContent = isDone ? "Passed" : "";
-
-        const quote = document.createElement("span");
-        quote.className = "check-quote";
-        quote.textContent = '"';
-
-        row.append(label, status, quote);
-        checkListEl.appendChild(row);
-      });
-    }
+      row.append(label, status, quote);
+      checkListEl.appendChild(row);
+    });
   }
 
   function setCheckStepStatus(stepNumber, status) {
     const row = document.querySelector(`#check-test .check-row[data-step="${stepNumber}"]`);
     const statusEl = row?.querySelector(".check-status");
-    if (!row || !statusEl) return;
+    if (row && statusEl) {
+      if (status === "passed") {
+        row.dataset.status = "passed";
+        statusEl.textContent = "Passed";
+      } else if (status === "retry") {
+        row.dataset.status = "retry";
+        statusEl.textContent = "try again";
+      } else {
+        row.dataset.status = "";
+        statusEl.textContent = "";
+      }
+    }
 
-    if (status === "passed") {
-      row.dataset.status = "passed";
-      statusEl.textContent = "Passed";
-    } else if (status === "retry") {
-      row.dataset.status = "retry";
-      statusEl.textContent = "try again";
-    } else {
-      row.dataset.status = "";
-      statusEl.textContent = "";
+    if (String(stepNumber) === String(activeStepNumber)) {
+      renderStepFeedback(status);
     }
   }
 
@@ -436,6 +456,8 @@ document.addEventListener("DOMContentLoaded", () => {
       ver.snapshot = null;
       if (!ver.submitted) {
         setCheckStepStatus(stepNumber, "");
+      } else {
+        renderStepFeedback("");
       }
       setEditorStatus("codigo alterado - volta a clicar em Verificar", "is-warning");
       syncTestButtonUI();
@@ -455,7 +477,6 @@ document.addEventListener("DOMContentLoaded", () => {
       (key) => normalizeCode(expectedEditors[key] || "").length > 0
     );
 
-    // Fallback para steps sem solucao preenchida no challenge-data.js
     if (!hasExpectedSolution) {
       return activeKeys.some(
         (key) => normalizeCode(codeState[key.toLowerCase()] || "").length > 0
@@ -538,6 +559,9 @@ document.addEventListener("DOMContentLoaded", () => {
     const stepData = getChallengeStep(stepNumber);
     activeStepNumber = String(stepData?.Step ?? stepNumber ?? "1");
 
+    renderCurrentChallengeStep(activeStepNumber);
+    renderStepFeedback("");
+
     const editorsCfg = stepData?.Editors || {};
     const outputsCfg = stepData?.Outputs || {};
 
@@ -594,73 +618,11 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function openStepByNumber(stepNumber) {
-    const targetTab = challengeSection?.querySelector(`.step-tab[data-step="${stepNumber}"]`);
-    if (!targetTab) return;
-
-    const tabs = Array.from(challengeSection.querySelectorAll(".step-tab"));
-    tabs.forEach((otherTab) => {
-      const panelId = otherTab.getAttribute("aria-controls");
-      const panel = panelId ? document.getElementById(panelId) : null;
-      otherTab.classList.remove("active");
-      otherTab.setAttribute("aria-selected", "false");
-      otherTab.setAttribute("aria-expanded", "false");
-      if (panel) {
-        panel.classList.remove("active");
-        panel.hidden = true;
-      }
-    });
-
-    const panelId = targetTab.getAttribute("aria-controls");
-    const panel = panelId ? document.getElementById(panelId) : null;
-    targetTab.classList.add("active");
-    targetTab.setAttribute("aria-selected", "true");
-    targetTab.setAttribute("aria-expanded", "true");
-    if (panel) {
-      panel.classList.add("active");
-      panel.hidden = false;
-    }
-
     applyStepConfig(stepNumber);
     runCode({ shouldFocusOutput: false });
   }
 
-  // ---------------- EVENTOS DO ACORDEAO E EDITOR ----------------
-  challengeSection?.addEventListener("click", (event) => {
-    const tab = event.target.closest(".step-tab");
-    if (!tab || !challengeSection.contains(tab)) return;
-
-    const stepNum = tab.dataset.step || tab.id.replace("step-tab-", "");
-    const isOpen = tab.getAttribute("aria-expanded") === "true";
-
-    const tabs = Array.from(challengeSection.querySelectorAll(".step-tab"));
-    tabs.forEach((otherTab) => {
-      const panelId = otherTab.getAttribute("aria-controls");
-      const panel = panelId ? document.getElementById(panelId) : null;
-      otherTab.classList.remove("active");
-      otherTab.setAttribute("aria-selected", "false");
-      otherTab.setAttribute("aria-expanded", "false");
-      if (panel) {
-        panel.classList.remove("active");
-        panel.hidden = true;
-      }
-    });
-
-    if (!isOpen) {
-      const panelId = tab.getAttribute("aria-controls");
-      const panel = panelId ? document.getElementById(panelId) : null;
-      tab.classList.add("active");
-      tab.setAttribute("aria-selected", "true");
-      tab.setAttribute("aria-expanded", "true");
-      if (panel) {
-        panel.classList.add("active");
-        panel.hidden = false;
-      }
-    }
-
-    applyStepConfig(stepNum);
-    runCode({ shouldFocusOutput: false });
-  });
-
+  // ---------------- EVENTOS DO EDITOR ----------------
   if (editorTextarea && lineNumbersEl) {
     editorTextarea.addEventListener("scroll", () => {
       lineNumbersEl.scrollTop = editorTextarea.scrollTop;
@@ -922,7 +884,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   // ---------------- INICIALIZACAO ----------------
-  renderChallengeSteps();
+  renderChallengeChecks();
   applyStepConfig(getChallengeSteps()[0]?.Step ?? "1");
   runCode({ shouldFocusOutput: false });
 });
