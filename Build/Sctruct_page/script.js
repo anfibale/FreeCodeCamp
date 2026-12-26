@@ -1,8 +1,3 @@
-// Fonte única opcional de projetos externos (mantida para compatibilidade com o projeto)
-const rawProjects = Array.isArray(window.CERT_PROJECTS_DATA)
-  ? window.CERT_PROJECTS_DATA
-  : [];
-
 document.addEventListener("DOMContentLoaded", () => {
   // ---------------- ALTERNÂNCIA DE TEMA (Global_theme.css) ----------------
   const themeToggleBtn = document.getElementById("theme-toggle");
@@ -23,13 +18,59 @@ document.addEventListener("DOMContentLoaded", () => {
     updateThemeButton();
   }
 
+  // ---------------- TÍTULO DINÂMICO A PARTIR DO NOME DA PASTA ----------------
+  const challengeTitleEl = document.querySelector("#test-console .tc-title");
+
+  // Extrai o nome limpo da pasta do desafio (ex.: "1_Build a Curriculum Outline (Workshop)" -> "Build a Curriculum Outline")
+  function getChallengeTitleFromPath() {
+    const candidates = [window.location.pathname, document.referrer];
+
+    for (const raw of candidates) {
+      if (!raw) continue;
+      let decoded = raw;
+      try {
+        decoded = decodeURIComponent(raw);
+      } catch {
+        decoded = raw;
+      }
+
+      const cleanPath = decoded.split(/[?#]/)[0].replace(/\\/g, "/");
+      const parts = cleanPath.split("/").filter(Boolean);
+      if (parts.length === 0) continue;
+
+      const lastPart = parts[parts.length - 1];
+      const folderName = /\.[a-z0-9]+$/i.test(lastPart)
+        ? parts[parts.length - 2]
+        : lastPart;
+
+      if (!folderName) continue;
+
+      const normalized = folderName
+        .replace(/^\d+[_\-\s]+/, "")
+        .replace(/\s*\([^)]*\)\s*$/, "")
+        .replace(/[_-]+/g, " ")
+        .trim();
+
+      if (normalized && normalized.toLowerCase() !== "sctruct page") {
+        return normalized;
+      }
+    }
+
+    return "Editor Web";
+  }
+
+  if (challengeTitleEl) {
+    challengeTitleEl.textContent = getChallengeTitleFromPath();
+  }
+
   // ---------------- ESTADO INICIAL DO EDITOR ----------------
-  // Guarda o código de cada separador (HTML, CSS, JS e JSX) em memória
+  // Guarda o código de cada separador (HTML, CSS, JS, JSX e PY) em memória
   const codeState = {
     html: `<div class="card">\n  <h2>Olá, mundo!</h2>\n  <p id="msg">Clica no botão para testar.</p>\n  <button id="btn-test">Testar JS</button>\n</div>`,
     css: `body {\n  font-family: system-ui, sans-serif;\n  display: grid;\n  place-items: center;\n  min-height: 100vh;\n  margin: 0;\n  background: #f1f5f9;\n}\n\n.card {\n  background: #ffffff;\n  padding: 1.5rem 2rem;\n  border-radius: 10px;\n  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);\n  text-align: center;\n}\n\nbutton {\n  background: #2563eb;\n  color: #fff;\n  border: none;\n  padding: 0.45rem 0.9rem;\n  border-radius: 6px;\n  cursor: pointer;\n}`,
     js: `let count = 0;\nconst btn = document.getElementById("btn-test");\nconst msg = document.getElementById("msg");\n\nconsole.log("App iniciada!");\n\nif (btn) {\n  btn.addEventListener("click", () => {\n    count++;\n    msg.textContent = \`Clicaste \${count} vez(es)!\`;\n    console.log(\`Clique #\${count}\`);\n  });\n}`,
-    jsx: `function App() {\n  return (\n    <div className="card">\n      <h2>Olá, JSX!</h2>\n    </div>\n  );\n}`
+    jsx: `function App() {\n  return (\n    <div className="card">\n      <h2>Olá, JSX!</h2>\n    </div>\n  );\n}`,
+    py: `def saudar(nome: str) -> str:\n    return f"Olá, {nome}!"\n\nprint(saudar("Python"))`
   };
 
   // Legendas apresentadas no cabeçalho do editor para cada linguagem
@@ -37,7 +78,8 @@ document.addEventListener("DOMContentLoaded", () => {
     html: "Editor (HTML)",
     css: "Editor (CSS)",
     js: "Editor (JavaScript)",
-    jsx: "Editor (JSX)"
+    jsx: "Editor (JSX)",
+    py: "Editor (Python)"
   };
 
   // ---------------- REFERÊNCIAS DO DOM ----------------
@@ -61,7 +103,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const userInputForm = document.getElementById("user-input-form");
   const userInputEl = document.getElementById("user-input");
 
-  let activeEditorTab = "html";
+  let activeEditorTab = null;
 
   // ---------------- ESPELHO PARA NUMERAÇÃO COM QUEBRA DE LINHA ----------------
   // Mede quantas linhas visuais cada linha lógica ocupa com o mesmo wrap do textarea
@@ -127,6 +169,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // Guarda alterações no estado e atualiza a numeração ao digitar
     editorTextarea.addEventListener("input", () => {
+      if (!activeEditorTab) return;
       codeState[activeEditorTab] = editorTextarea.value;
       updateLineNumbers();
     });
@@ -142,7 +185,9 @@ document.addEventListener("DOMContentLoaded", () => {
         "  " +
         editorTextarea.value.substring(end);
       editorTextarea.selectionStart = editorTextarea.selectionEnd = start + 2;
-      codeState[activeEditorTab] = editorTextarea.value;
+      if (activeEditorTab) {
+        codeState[activeEditorTab] = editorTextarea.value;
+      }
       updateLineNumbers();
     });
   }
@@ -150,7 +195,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // Recalcula as quebras visuais ao redimensionar a janela
   window.addEventListener("resize", updateLineNumbers);
 
-  // ---------------- ALTERNÂNCIA DO EDITOR (HTML/CSS/JS/JSX) ----------------
+  // ---------------- ALTERNÂNCIA DO EDITOR (HTML/CSS/JS/JSX/PY) ----------------
   // Troca o separador ativo respeitando o atributo estático `hidden`
   function switchEditorTab(tab) {
     const visibleTabs = Array.from(editorTabs).filter((btn) => !btn.hidden);
@@ -160,7 +205,7 @@ document.addEventListener("DOMContentLoaded", () => {
       ? tab
       : visibleTabs[0].dataset.editorTab;
 
-    if (editorTextarea && activeEditorTab) {
+    if (editorTextarea && activeEditorTab && codeState[activeEditorTab] !== undefined) {
       codeState[activeEditorTab] = editorTextarea.value;
     }
 
@@ -203,6 +248,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const isConsole = targetTab === "console";
     if (consoleView) consoleView.classList.toggle("active", isConsole);
     if (previewView) previewView.classList.toggle("active", !isConsole);
+    if (userInputForm) userInputForm.hidden = !isConsole;
     if (activeOutputLabel) {
       activeOutputLabel.textContent = isConsole ? "Console" : "Preview";
     }
@@ -267,7 +313,7 @@ document.addEventListener("DOMContentLoaded", () => {
   function runCode() {
     if (!previewFrame) return;
 
-    if (editorTextarea && activeEditorTab) {
+    if (editorTextarea && activeEditorTab && codeState[activeEditorTab] !== undefined) {
       codeState[activeEditorTab] = editorTextarea.value;
     }
 
@@ -337,7 +383,7 @@ document.addEventListener("DOMContentLoaded", () => {
 </html>`;
   }
 
-  // Liga os botões principais do cabeçalho do console
+  // Liga os botões principais do cabeçalho/secção direita
   if (btnRun) btnRun.addEventListener("click", runCode);
   if (btnClear) btnClear.addEventListener("click", clearConsole);
 

@@ -1,6 +1,6 @@
 /* ==========================================================================
-   Console.css - Estilos exclusivos da página do editor (3 colunas)
-   Não repete variáveis, reset nem componentes base do Global_theme.css.
+   styles.css - Overrides e estilos exclusivos da página do editor (3 colunas)
+   Não duplica variáveis, reset nem componentes base do Global_theme.css.
    ========================================================================== */
 
 /* Garante que o atributo HTML `hidden` vence estados visuais como `.active` */
@@ -8,7 +8,7 @@
   display: none !important;
 }
 
-/* Altura unificada do cabeçalho e do rodapé (~40% mais baixa que o padrão visual) */
+/* Override local: reduz header e footer em ~40% e unifica a altura em 46px */
 .header,
 .footer {
   --bar-height: 46px;
@@ -72,6 +72,12 @@
   box-sizing: border-box;
 }
 
+/* Coluna direita em coluna flexível para ancorar as ações no fundo */
+.container-challenge .check-test {
+  display: flex;
+  flex-direction: column;
+}
+
 /* Coluna central: altura preservada sem transbordo horizontal */
 .container-challenge .test-console {
   min-width: 0;
@@ -95,7 +101,7 @@
 .tc-header {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
   flex-wrap: wrap;
   gap: 0.5rem;
   padding-bottom: 0.65rem;
@@ -105,17 +111,25 @@
 .tc-title-group {
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 0.5rem;
+  width: 100%;
 }
 
 .tc-title {
   font-size: 1.05rem;
   font-weight: 700;
   color: var(--text-heading);
+  text-align: center;
 }
 
-.tc-actions {
+/* Ancora o bloco de ações (Executar / Limpar) no fundo da secção direita */
+.check-test .tc-actions {
+  margin-top: auto;
+  padding-top: 0.75rem;
   display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
   gap: 0.45rem;
 }
 
@@ -186,6 +200,11 @@
   border-bottom: 1px solid var(--border-color);
 }
 
+/* Espelha o cabeçalho do painel direito para ficar simétrico ao do editor */
+.tc-grid .tc-pane:last-child .tc-pane-header {
+  flex-direction: row-reverse;
+}
+
 .tc-pane-label {
   font-size: 0.72rem;
   color: var(--text-muted);
@@ -193,7 +212,7 @@
   white-space: nowrap;
 }
 
-/* Separadores compactos internos (HTML/CSS/JS/JSX e Console/Preview) */
+/* Separadores compactos internos (HTML/CSS/JS/JSX/PY e Preview/Console) */
 .tc-tabs {
   display: flex;
   gap: 0.25rem;
@@ -338,7 +357,7 @@
   background-color: #ffffff;
 }
 
-/* Barra inferior de comandos JS no contexto do preview */
+/* Barra inferior de comandos JS no contexto do console */
 .tc-input-bar {
   display: flex;
   align-items: center;

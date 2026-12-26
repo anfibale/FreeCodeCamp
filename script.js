@@ -26,9 +26,18 @@ const searchRecords = [];
 const metricsMap = new Map();
 let categories = [];
 
+// Estado de colapso em memória (não persiste entre recarregamentos da página):
+// "certifications" abre expandido (false) e "legacy" abre recolhido (true).
+const collapsedState = {
+  certifications: false,
+  legacy: true
+};
+
 // ==========================================================================
 // Helpers de armazenamento, caminhos, ordenação e DOM
 // ==========================================================================
+
+// Invólucro seguro para localStorage (evita falhas em modo privado/restrito).
 const storage = {
   get(key, fallback) {
     try {
@@ -57,22 +66,30 @@ const storage = {
   }
 };
 
-const collapsedState = storage.get(STORAGE.collapsed, {});
-
+// Remove prefixo numérico de ordenação (ex.: "01_Nome" -> "Nome").
 const cleanLabel = (s) => String(s || "").replace(/^\d+_\s*/, "");
+
+// Codifica cada segmento de caminho preservando as barras "/".
 const encodePath = (p) => String(p || "").split("/").map(encodeURIComponent).join("/");
+
+// Normaliza chaves de pasta para barras "/" sem barras nas extremidades.
 const normalizeKey = (k) => String(k || "").replace(/\\/g, "/").replace(/^\/+|\/+$/g, "");
+
+// Normaliza o tipo de projeto (workshop, lab, etc.).
 const normalizeKind = (kind) => String(kind || "").trim().toLowerCase();
 
+// Deteta se a página está dentro da subpasta Research_project.
 function isInResearchFolder() {
   return /(?:^|\/)Research_project\//i.test(window.location.pathname);
 }
 
+// Resolve caminhos de ficheiros de dados consoante o diretório atual.
 function resolveDataPath(relativePath) {
   const clean = String(relativePath || "").replace(/^\/+/, "");
   return isInResearchFolder() ? `../${clean}` : clean;
 }
 
+// Resolve hiperligações do portal mantendo URLs absolutos ou relativos intactos.
 function resolvePortalHref(rawHref) {
   const href = String(rawHref || "").trim();
   if (!href) return "#";
@@ -80,11 +97,13 @@ function resolvePortalHref(rawHref) {
   return isInResearchFolder() ? `../${href.replace(/^\/+/, "")}` : href;
 }
 
+// Extrai o número inicial de uma pasta para ordenação numérica.
 function extractLeadingNumber(folderName) {
   const match = String(folderName || "").match(/^(\d+)_/);
   return match ? Number(match[1]) : Number.POSITIVE_INFINITY;
 }
 
+// Comparador numérico/alfabético para pastas de projetos.
 function compareFoldersNumerically(a, b) {
   const numA = extractLeadingNumber(a.folder);
   const numB = extractLeadingNumber(b.folder);
@@ -92,13 +111,19 @@ function compareFoldersNumerically(a, b) {
   return a.folder.localeCompare(b.folder, undefined, { numeric: true, sensitivity: "base" });
 }
 
+// Construtor declarativo de elementos DOM com atributos, dataset, eventos e filhos.
 function el(tag, props = {}, ...children) {
   const node = document.createElement(tag);
   for (const [k, v] of Object.entries(props)) {
     if (k === "class") node.className = v;
     else if (k === "dataset") Object.assign(node.dataset, v);
     else if (k.startsWith("on")) node.addEventListener(k.slice(2).toLowerCase(), v);
-    else node.setAttribute(k, v);
+    else if (typeof v === "boolean") {
+      // Atributos booleanos HTML (como `hidden`) só são definidos quando verdadeiros.
+      if (v) node.setAttribute(k, "");
+    } else if (v != null) {
+      node.setAttribute(k, v);
+    }
   }
   for (const ch of children.flat()) {
     if (ch != null) node.append(ch instanceof Node ? ch : document.createTextNode(String(ch)));
@@ -109,6 +134,8 @@ function el(tag, props = {}, ...children) {
 // ==========================================================================
 // Carregamento de dados (Data/certifications-data.js e Data/all-projects-data.js)
 // ==========================================================================
+
+// Carrega um script externo de forma assíncrona e remove a tag após concluir.
 function loadScript(src, { required = false } = {}) {
   return new Promise((resolve, reject) => {
     const script = el("script", { src: encodePath(src) });
@@ -125,6 +152,7 @@ function loadScript(src, { required = false } = {}) {
   });
 }
 
+// Carrega o dicionário central de certificações e legados.
 async function loadCentralProjectsData(src = DATA_PATHS.certifications) {
   await loadScript(resolveDataPath(src), { required: true });
   return {
@@ -133,6 +161,7 @@ async function loadCentralProjectsData(src = DATA_PATHS.certifications) {
   };
 }
 
+// Indexa métricas por chave normalizada para consulta rápida na renderização.
 function indexMetricsDictionary(dict, categoryId) {
   if (!dict || typeof dict !== "object") return;
   for (const [k, v] of Object.entries(dict)) {
@@ -142,6 +171,7 @@ function indexMetricsDictionary(dict, categoryId) {
   }
 }
 
+// Converte um dicionário de métricas numa secção ordenada de itens.
 function buildSectionFromDictionary(dict, id, title, fallbackBaseFolder) {
   if (!dict || typeof dict !== "object") return null;
 
@@ -170,6 +200,12 @@ function buildSectionFromDictionary(dict, id, title, fallbackBaseFolder) {
   return { id, title, baseFolder: detectedBaseFolder, items };
 }
 
+// Define o estado de colapso padrão por categoria (Certifications aberto; restantes fechados).
+function getDefaultCollapsed(categoryId) {
+  return categoryId !== "certifications";
+}
+
+// Orquestra o carregamento de todos os conjuntos de dados e atualiza a interface.
 async function loadAllProjectData() {
   if (!window.ALL_Data) {
     const candidates = [
@@ -209,6 +245,7 @@ async function loadAllProjectData() {
       }
     ];
 
+    // Respeita a ordem em que os objetos globais foram registados em `window`.
     const windowKeys = Object.keys(window);
     const orderedConfigs = [...sectionConfigs].sort((a, b) => {
       const idxA = Math.min(...a.keys.map((k) => windowKeys.indexOf(k)).filter((i) => i >= 0), Infinity);
@@ -220,10 +257,9 @@ async function loadAllProjectData() {
       .map((cfg) => buildSectionFromDictionary(cfg.dict, cfg.id, cfg.title, cfg.baseFolder))
       .filter(Boolean);
 
+    // Garante o estado inicial pedido em cada abertura (certifications aberto, legacy fechado).
     for (const cat of categories) {
-      if (!(cat.id in collapsedState)) {
-        collapsedState[cat.id] = true;
-      }
+      collapsedState[cat.id] = getDefaultCollapsed(cat.id);
     }
   } catch (err) {
     dataError = true;
@@ -239,6 +275,8 @@ async function loadAllProjectData() {
 // ==========================================================================
 // Pesquisa (fonte: Data/all-projects-data.js)
 // ==========================================================================
+
+// Reconstrói a lista deduplicada de projetos pesquisáveis.
 function rebuildSearchRecords() {
   const seen = new Set();
   const next = [];
@@ -281,6 +319,7 @@ function rebuildSearchRecords() {
         const category = proj.category || fallbackSection;
         const rawHref = proj.href || (proj.fullPath ? `${encodePath(proj.fullPath)}/index.html` : "");
 
+        // Ignora entradas de secção sem destino navegável.
         const isSectionOnly = category === "Legacy Certifications" || (!rawHref && !proj.fullPath);
         if (isSectionOnly) continue;
 
@@ -311,6 +350,7 @@ function rebuildSearchRecords() {
   searchRecords.push(...next);
 }
 
+// Formata o rótulo legível do tipo de projeto.
 function formatKindLabel(kind) {
   const k = normalizeKind(kind);
   if (!k) return "";
@@ -319,6 +359,7 @@ function formatKindLabel(kind) {
   return k.charAt(0).toUpperCase() + k.slice(1);
 }
 
+// Renderiza os badges de tipo e estado de cada resultado da pesquisa.
 function renderSearchBadges(record) {
   const badges = [];
   if (record.category === "Certifications") {
@@ -341,6 +382,7 @@ function renderSearchBadges(record) {
   return el("span", { class: "search-result-badges" }, ...badges);
 }
 
+// Fecha a lista suspensa e repõe os atributos ARIA do combobox/botão.
 function closeSearchResults({ clearQuery = false } = {}) {
   showAllResults = false;
   if (clearQuery && dom.search) dom.search.value = "";
@@ -355,6 +397,7 @@ function closeSearchResults({ clearQuery = false } = {}) {
   }
 }
 
+// Filtra e renderiza os resultados da pesquisa em tempo real ou a lista completa.
 function renderSearchResults(query) {
   if (!dom.search || !dom.toggle || !dom.results) return 0;
 
@@ -406,6 +449,8 @@ function renderSearchResults(query) {
 // ==========================================================================
 // Cards e secções (fonte: Data/certifications-data.js)
 // ==========================================================================
+
+// Verifica se uma certificação/secção está totalmente concluída.
 function isItemComplete(category, item) {
   const sourceFolder = item.sourceFolder || `${category.baseFolder}/${item.folder}`;
   const m = metricsMap.get(normalizeKey(sourceFolder));
@@ -415,6 +460,7 @@ function isItemComplete(category, item) {
   return Boolean(m.isComplete) || (total > 0 && completed === total);
 }
 
+// Verifica se todos os itens de uma categoria estão concluídos.
 function isSectionComplete(category) {
   if (!dataLoaded || dataError || !Array.isArray(category.items) || !category.items.length) {
     return false;
@@ -422,6 +468,7 @@ function isSectionComplete(category) {
   return category.items.every((item) => isItemComplete(category, item));
 }
 
+// Renderiza o cartão individual de cada certificação/curso.
 function renderCard(category, item) {
   const sourceFolder = item.sourceFolder || `${category.baseFolder}/${item.folder}`;
   const isCert = category.id === "certifications";
@@ -480,6 +527,7 @@ function renderCard(category, item) {
   );
 }
 
+// Renderiza as secções visíveis de acordo com o filtro ativo e o estado de colapso.
 function render() {
   if (!dom.sections) return;
 
@@ -503,11 +551,18 @@ function render() {
 
   dom.sections.replaceChildren(
     ...visibleCategories.map((cat) => {
-      const collapsed = Boolean(collapsedState[cat.id]);
+      const defaultCollapsed = getDefaultCollapsed(cat.id);
+      const collapsed = Object.prototype.hasOwnProperty.call(collapsedState, cat.id)
+        ? Boolean(collapsedState[cat.id])
+        : defaultCollapsed;
       const sectionDone = isSectionComplete(cat);
+
       const grid = el(
         "div",
-        { class: `projects-grid${collapsed ? " collapsed" : ""}` },
+        {
+          class: `projects-grid${collapsed ? " collapsed" : ""}`,
+          hidden: collapsed
+        },
         ...cat.items.map((item) => renderCard(cat, item))
       );
 
@@ -519,9 +574,9 @@ function render() {
           "aria-expanded": String(!collapsed),
           onClick: () => {
             const next = grid.classList.toggle("collapsed");
+            grid.hidden = next;
             toggleBtn.setAttribute("aria-expanded", String(!next));
             collapsedState[cat.id] = next;
-            storage.set(STORAGE.collapsed, collapsedState);
           }
         },
         el("span", { class: "collapse-arrow", "aria-hidden": "true" }, "▾"),
@@ -550,12 +605,14 @@ function render() {
 // ==========================================================================
 const systemThemeQuery = window.matchMedia("(prefers-color-scheme: dark)");
 
+// Determina o tema efetivo (preferência guardada ou preferência do sistema).
 function getEffectiveTheme() {
   const saved = storage.getRaw(STORAGE.theme);
   if (saved === "dark" || saved === "light") return saved;
   return systemThemeQuery.matches ? "dark" : "light";
 }
 
+// Sincroniza a classe `dark-mode` no <body> e o texto do botão de tema.
 function syncTheme() {
   const isDark = getEffectiveTheme() === "dark";
   document.body.classList.toggle("dark-mode", isDark);
@@ -564,29 +621,34 @@ function syncTheme() {
   }
 }
 
+// Pesquisa ao digitar.
 dom.search?.addEventListener("input", () => {
   showAllResults = false;
   renderSearchResults(dom.search.value);
 });
 
+// Alterna a lista suspensa completa de projetos.
 dom.toggle?.addEventListener("click", () => {
   showAllResults = !showAllResults;
   if (showAllResults && dom.search) dom.search.value = "";
   renderSearchResults(dom.search?.value || "");
 });
 
+// Fecha e limpa a pesquisa com Escape.
 dom.search?.addEventListener("keydown", (e) => {
   if (e.key === "Escape") {
     closeSearchResults({ clearQuery: true });
   }
 });
 
+// Fecha a lista suspensa ao clicar fora do controlo de pesquisa.
 document.addEventListener("click", (e) => {
   if (!e.target.closest(".search-control") && dom.results) {
     closeSearchResults();
   }
 });
 
+// Filtra as secções apresentadas pelos separadores superiores.
 dom.tabs.forEach((btn) => {
   btn.addEventListener("click", () => {
     dom.tabs.forEach((b) => b.classList.toggle("active", b === btn));
@@ -595,12 +657,14 @@ dom.tabs.forEach((btn) => {
   });
 });
 
+// Alterna e guarda a preferência de tema claro/escuro.
 dom.theme?.addEventListener("click", () => {
   const nextTheme = document.body.classList.contains("dark-mode") ? "light" : "dark";
   storage.setRaw(STORAGE.theme, nextTheme);
   syncTheme();
 });
 
+// Reage a alterações de tema do sistema quando não há escolha manual guardada.
 systemThemeQuery.addEventListener("change", () => {
   const saved = storage.getRaw(STORAGE.theme);
   if (saved !== "dark" && saved !== "light") {

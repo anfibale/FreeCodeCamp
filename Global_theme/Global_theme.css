@@ -236,7 +236,7 @@ body {
 .header-left {
   display: flex;
   align-items: center;
-  min-width: 0; /* Permite truncagem em flex items */
+  min-width: 0;
 }
 
 /* Ícone do logótipo (contentor e SVG da chama) */
@@ -322,7 +322,7 @@ body {
   width: 100%;
   margin: 2rem auto;
   padding: 0 1.5rem;
-  flex: 1; /* Ocupa o espaço vertical disponível antes do footer */
+  flex: 1;
 }
 
 /* Linha de controlos: pesquisa à esquerda e filtros à direita */
@@ -337,18 +337,18 @@ body {
 
 /* Wrapper combinado de input + botão dropdown + lista suspensa */
 .search-control {
-  flex: 1;
+  flex: 1 1 280px;
   min-width: 240px;
   max-width: 420px;
   position: relative;
   display: flex;
+  align-items: stretch;
   border-radius: 8px;
 }
 
-/* Remove outline externo do wrapper e destaca input + botão em conjunto */
+/* Destaca input + botão em conjunto quando há foco interno */
 .search-control:focus-within {
   outline: none;
-  outline-offset: 2px;
 }
 
 .search-control:focus-within #search-input,
@@ -358,7 +358,7 @@ body {
 
 /* Campo de texto da pesquisa (sem borda direita para encaixar no botão) */
 #search-input {
-  flex: 1;
+  flex: 1 1 auto;
   min-width: 0;
   padding: 0.75rem 1rem;
   font-size: 1rem;
@@ -367,6 +367,7 @@ body {
   border-radius: 8px 0 0 8px;
   background-color: var(--search-bg);
   color: var(--search-text);
+  text-overflow: ellipsis;
   outline: none;
   transition: border-color 0.2s ease;
 }
@@ -377,13 +378,13 @@ body {
   border-color: var(--search-focus-border);
 }
 
-/* Botão lateral para abrir/fechar a lista de projetos */
-.search-toggle {
+/* Botão lateral fixo para abrir/fechar a lista de projetos */
+.search-control > .search-toggle {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  flex: 0 0 46px;
   width: 46px;
-  flex-shrink: 0;
   border: 1px solid var(--search-border);
   border-radius: 0 8px 8px 0;
   background-color: var(--search-bg);
@@ -394,9 +395,9 @@ body {
   transition: border-color 0.2s ease, color 0.2s ease;
 }
 
-.search-toggle:hover,
-.search-toggle:focus,
-.search-toggle:focus-visible {
+.search-control > .search-toggle:hover,
+.search-control > .search-toggle:focus,
+.search-control > .search-toggle:focus-visible {
   outline: none;
   border-color: var(--search-focus-border);
   color: var(--search-focus-border);

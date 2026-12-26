@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Editor JS HTML CSS JSX</title>
+  <title>Editor JS HTML CSS JSX PY</title>
   <!-- Folha de estilos global com variáveis de tema (claro/escuro) e layout base -->
   <link rel="stylesheet" href="../../Global_theme/Global_theme.css">
-  <!-- Folha de estilos específica desta página do editor -->
-  <link rel="stylesheet" href="Console.css">
+  <!-- Folha de estilos exclusiva desta página do editor -->
+  <link rel="stylesheet" href="styles.css">
 </head>
 <!-- A classe 'dark-mode' ativa o tema escuro por defeito; é alternada via JS -->
 <body class="dark-mode">
@@ -41,23 +41,17 @@
 
     <!-- Coluna central: editor de código, console e preview -->
     <section id="test-console" class="test-console">
-      <!-- Cabeçalho do console com título e botões de ação principais -->
+      <!-- Cabeçalho do console com título dinâmico centrado -->
       <div class="tc-header">
         <div class="tc-title-group">
           <h1 class="tc-title">Editor Web</h1>
           <span class="project-badge project-badge--lab">Lab</span>
         </div>
-        <div class="tc-actions">
-          <!-- Executa o código atual no iframe de pré-visualização -->
-          <button type="button" class="tc-btn tc-btn--primary" id="btn-run">▶ Executar</button>
-          <!-- Limpa apenas o histórico de mensagens do console -->
-          <button type="button" class="tc-btn" id="btn-clear">Limpar</button>
-        </div>
       </div>
 
       <!-- Grelha interna de 2 colunas: Editor (esquerda) | Console e Preview (direita) -->
       <div class="tc-grid">
-        <!-- Painel esquerdo: Editor HTML / CSS / JS / JSX -->
+        <!-- Painel esquerdo: Editor HTML / CSS / JS / JSX / PY -->
         <div class="tc-pane">
           <div class="tc-pane-header">
             <!-- Separadores estáticos com suporte a `hidden` por desafio -->
@@ -66,6 +60,7 @@
               <button type="button" class="tc-tab" data-editor-tab="css" role="tab" aria-selected="false">CSS</button>
               <button type="button" class="tc-tab" data-editor-tab="js" role="tab" aria-selected="false">JS</button>
               <button type="button" class="tc-tab" data-editor-tab="jsx" role="tab" aria-selected="false">JSX</button>
+              <button type="button" class="tc-tab" data-editor-tab="py" role="tab" aria-selected="false">PY</button>
             </div>
             <!-- Etiqueta dinâmica que indica qual o editor ativo -->
             <span class="tc-pane-label" id="active-editor-label">Editor (HTML)</span>
@@ -86,13 +81,13 @@
           </div>
         </div>
 
-        <!-- Painel direito: Console e Preview -->
+        <!-- Painel direito: Console (predefinido) e Preview -->
         <div class="tc-pane">
           <div class="tc-pane-header">
-            <!-- Separadores para alternar entre logs de texto e iframe visual -->
+            <!-- Ordem dos separadores: Preview e Console (espelhado via CSS para ficar à direita) -->
             <div class="tc-tabs" role="tablist" aria-label="Selecionar saída">
-              <button type="button" class="tc-tab active" data-output-tab="console" role="tab" aria-selected="true">Console</button>
               <button type="button" class="tc-tab" data-output-tab="preview" role="tab" aria-selected="false">Preview</button>
+              <button type="button" class="tc-tab active" data-output-tab="console" role="tab" aria-selected="true">Console</button>
             </div>
             <!-- Etiqueta dinâmica que indica qual a vista de saída ativa -->
             <span class="tc-pane-label" id="active-output-label">Console</span>
@@ -132,15 +127,22 @@
       </div>
     </section>
 
-    <!-- Coluna direita: verificações e testes automáticos -->
+    <!-- Coluna direita: verificações e testes automáticos + ações no fundo -->
     <section id="check-test" class="check-test">
       <!-- Verificações / testes -->
+      <div class="tc-actions">
+        <!-- Executa o código atual no iframe de pré-visualização -->
+        <button type="button" class="tc-btn tc-btn--primary" id="btn-run">▶ Executar</button>
+        <!-- Limpa apenas o histórico de mensagens do console -->
+        <button type="button" class="tc-btn" id="btn-clear">Limpar</button>
+      </div>
     </section>
   </main>
 
   <!-- INÍCIO DO FOOTER -->
   <footer class="footer">
     <section id="contact">
+      <h2>Vamos Conversar?</h2>
       <!-- Ligações para redes e perfis -->
       <div class="social-links" aria-label="Redes e perfis de André Leite">
         <!-- LinkedIn -->
@@ -170,7 +172,7 @@
   <!-- FIM DO FOOTER -->
 
   <!-- Script principal do console (essencial para ligar os eventos dos botões) -->
-  <script src="Console.js"></script>
+  <script src="script.js"></script>
 </body>
 <!-- FIM DO BODY -->
 </html>

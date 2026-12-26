@@ -1,0 +1,808 @@
+/* ==========================================================================
+   Global_theme.css - Tema claro/escuro e estrutura comum
+   ========================================================================== */
+
+/* ==========================================================================
+   1. TEMA CLARO (cinza quente / papel) - variáveis padrão em :root
+   ========================================================================== */
+:root {
+  /* Altura partilhada entre header e footer */
+  --bar-height: 96px;
+
+  /* Header: fundo, borda, sombra e tipografia */
+  --header-bg: #f5f3ef;
+  --header-border: #d6d1c7;
+  --header-shadow: 0 4px 10px -2px rgba(28, 25, 23, 0.08);
+  --header-text: #1c1917;
+  --header-muted: #57534e;
+  --header-btn-bg: #e7e3da;
+  --header-btn-text: #1c1917;
+  --header-btn-border: #cfc8bc;
+  --header-btn-hover-border: #2563eb;
+
+  /* Body: superfícies, textos, destaque e sombras gerais */
+  --bg-color: #ebe8e2;
+  --text-main: #292524;
+  --text-heading: #1c1917;
+  --text-muted: #57534e;
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --border-color: #d6d1c7;
+  --shadow: 0 4px 10px -2px rgba(28, 25, 23, 0.08);
+
+  /* Pesquisa: input, botão dropdown e lista de resultados */
+  --search-bg: #faf9f6;
+  --search-text: #1c1917;
+  --search-border: #cfc8bc;
+  --search-focus-border: #2563eb;
+  --search-dropdown-bg: #faf9f6;
+  --search-result-hover-bg: #eeeae3;
+  --search-muted: #57534e;
+
+  /* Filtros: separadores inativos e ativos */
+  --tab-bg: #f5f3ef;
+  --tab-text: #292524;
+  --tab-border: #cfc8bc;
+  --tab-hover-border: #2563eb;
+  --tab-active-bg: #2563eb;
+  --tab-active-text: #ffffff;
+  --tab-active-border: #2563eb;
+
+  /* Separadores de secção e contador */
+  --section-border: #d6d1c7;
+  --section-border-complete: #15803d;
+  --section-border-width: 3px;
+  --collapse-hover-bg: rgba(28, 25, 23, 0.06);
+  --count-badge-bg: #dbeafe;
+  --count-badge-text: #1e40af;
+
+  /* Cards de certificações / projetos */
+  --card-bg: #faf9f6;
+  --card-text: #1c1917;
+  --card-border: #d6d1c7;
+  --card-shadow: 0 10px 24px -8px rgba(28, 25, 23, 0.16), 0 3px 8px -3px rgba(28, 25, 23, 0.08);
+  --card-hover-border: #2563eb;
+  --card-complete-border: #15803d;
+  --card-complete-hover-border: #166534;
+  --card-complete-border-width: 1.5px;
+  --card-complete-shadow: 0 0 0 1px rgba(21, 128, 61, 0.25), var(--card-shadow);
+  --card-counts-text: #57534e;
+
+  /* Badges (workshops, labs, concluído e em curso) */
+  --badge-workshop-bg: #dbeafe;
+  --badge-workshop-border: #93c5fd;
+  --badge-workshop-text: #1e40af;
+  --badge-lab-bg: #dcfce7;
+  --badge-lab-border: #86efac;
+  --badge-lab-text: #166534;
+  --badge-done-bg: rgba(22, 163, 74, 0.7);
+  --badge-done-border: var(--card-complete-border);
+  --badge-done-border-width: 1.5px;
+  --badge-done-text: #ffffff;
+  --badge-wip-bg: #7c2d12;
+  --badge-wip-border: #3a2314;
+  --badge-wip-text: #ffffff;
+
+  /* Footer e botões de redes sociais */
+  --footer-bg: #f5f3ef;
+  --footer-border: #d6d1c7;
+  --footer-text: #57534e;
+  --contact-heading: #1c1917;
+  --social-bg: #ebe8e2;
+  --social-border: #cfc8bc;
+  --social-text: #1c1917;
+  --social-icon: #2563eb;
+  --social-hover-bg: rgba(37, 99, 235, 0.08);
+  --social-hover-border: #2563eb;
+  --social-hover-text: #1d4ed8;
+}
+
+/* ==========================================================================
+   2. TEMA ESCURO - sobrescreve variáveis quando body.dark-mode está ativo
+   ========================================================================== */
+body.dark-mode {
+  /* Header */
+  --header-bg: #1e293b;
+  --header-border: #334155;
+  --header-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.4);
+  --header-text: #f8fafc;
+  --header-muted: #94a3b8;
+  --header-btn-bg: #0f172a;
+  --header-btn-text: #f1f5f9;
+  --header-btn-border: #334155;
+  --header-btn-hover-border: #3b82f6;
+
+  /* Body */
+  --bg-color: #0f172a;
+  --text-main: #f1f5f9;
+  --text-heading: #f8fafc;
+  --text-muted: #94a3b8;
+  --accent: #3b82f6;
+  --accent-hover: #60a5fa;
+  --border-color: #334155;
+  --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.4);
+
+  /* Pesquisa */
+  --search-bg: #1e293b;
+  --search-text: #f1f5f9;
+  --search-border: #334155;
+  --search-focus-border: #3b82f6;
+  --search-dropdown-bg: #1e293b;
+  --search-result-hover-bg: #0f172a;
+  --search-muted: #94a3b8;
+
+  /* Filtros */
+  --tab-bg: #1e293b;
+  --tab-text: #f1f5f9;
+  --tab-border: #334155;
+  --tab-hover-border: #3b82f6;
+  --tab-active-bg: #3b82f6;
+  --tab-active-text: #ffffff;
+  --tab-active-border: #3b82f6;
+
+  /* Separadores */
+  --section-border: #334155;
+  --section-border-complete: #22c55e;
+  --section-border-width: 2px;
+  --collapse-hover-bg: rgba(100, 116, 139, 0.12);
+  --count-badge-bg: #1e3a8a;
+  --count-badge-text: #dbeafe;
+
+  /* Cards */
+  --card-bg: #1e293b;
+  --card-text: #f1f5f9;
+  --card-border: #334155;
+  --card-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.4);
+  --card-hover-border: #3b82f6;
+  --card-complete-border: #16a34a;
+  --card-complete-hover-border: #22c55e;
+  --card-complete-border-width: 1.5px;
+  --card-complete-shadow: var(--card-shadow);
+  --card-counts-text: #94a3b8;
+
+  /* Badges */
+  --badge-workshop-bg: rgba(14, 116, 144, 0.25);
+  --badge-workshop-border: rgba(56, 189, 248, 0.45);
+  --badge-workshop-text: #7dd3fc;
+  --badge-lab-bg: rgba(21, 128, 61, 0.28);
+  --badge-lab-border: rgba(34, 197, 94, 0.55);
+  --badge-lab-text: #86efac;
+  --badge-done-bg: rgba(22, 163, 74, 0.18);
+  --badge-done-border: rgba(22, 163, 74, 0.45);
+  --badge-done-text: #fff;
+  --badge-wip-bg: #3a2314;
+  --badge-wip-border: #b4690e;
+  --badge-wip-text: #ffffff;
+
+  /* Footer */
+  --footer-bg: #1e293b;
+  --footer-border: #334155;
+  --footer-text: #94a3b8;
+  --contact-heading: #f8fafc;
+  --social-bg: #0f172a;
+  --social-border: #334155;
+  --social-text: #f8fafc;
+  --social-icon: #3b82f6;
+  --social-hover-bg: rgba(56, 189, 248, 0.08);
+  --social-hover-border: #3b82f6;
+  --social-hover-text: #3b82f6;
+}
+
+/* ==========================================================================
+   3. ESTRUTURA COMUM (comum aos dois temas)
+   ========================================================================== */
+
+/* Reset universal para eliminar margens/paddings padrão e incluir bordas no tamanho */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Layout em coluna para empurrar o footer para o fundo em ecrãs altos */
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* Foco visível por teclado (filhos de .search-control são tratados em conjunto) */
+:where(a, button, input, select, textarea, [tabindex]):not(.search-control *):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Cabeçalho principal com marca à esquerda e ações à direita */
+.header {
+  min-height: var(--bar-height);
+  background-color: var(--header-bg);
+  border-bottom: 1px solid var(--header-border);
+  padding: 0 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  box-shadow: var(--header-shadow);
+}
+
+/* Contentor do logótipo e contexto atual */
+.header-left {
+  display: flex;
+  align-items: center;
+  min-width: 0; /* Permite truncagem em flex items */
+}
+
+/* Ícone do logótipo (contentor e SVG da chama) */
+.fcc-logo,
+.fcc-flame {
+  color: var(--header-text);
+}
+
+.fcc-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Impede o SVG da chama de encolher em espaços apertados */
+.fcc-flame {
+  flex-shrink: 0;
+}
+
+/* Separador vertical e etiqueta do contexto (ex.: "Currículo") */
+.header-context {
+  margin-left: 16px;
+  padding-left: 16px;
+  border-left: 1px solid var(--header-border);
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: var(--header-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Esconde o contexto em ecrãs médios/pequenos para poupar largura */
+@media (max-width: 720px) {
+  .header-context {
+    display: none;
+  }
+}
+
+/* Grupo de botões do cabeçalho (ex.: alternar tema) */
+.header-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+/* Estilo base partilhado por botões de navegação e alternância de tema */
+.back-btn,
+.back-link,
+.theme-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  width: 150px;
+  height: 40px;
+  padding: 0 0.75rem;
+  white-space: nowrap;
+  text-decoration: none;
+  font-family: inherit;
+  background-color: var(--header-btn-bg);
+  color: var(--header-btn-text);
+  border: 1px solid var(--header-btn-border);
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 500;
+  line-height: 1;
+  transition: all 0.2s ease;
+}
+
+.back-btn:hover,
+.back-link:hover,
+.theme-btn:hover {
+  border-color: var(--header-btn-hover-border);
+}
+
+/* Contentor central fluido com largura máxima */
+.container {
+  max-width: 1150px;
+  width: 100%;
+  margin: 2rem auto;
+  padding: 0 1.5rem;
+  flex: 1; /* Ocupa o espaço vertical disponível antes do footer */
+}
+
+/* Linha de controlos: pesquisa à esquerda e filtros à direita */
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+/* Wrapper combinado de input + botão dropdown + lista suspensa */
+.search-control {
+  flex: 1;
+  min-width: 240px;
+  max-width: 420px;
+  position: relative;
+  display: flex;
+  border-radius: 8px;
+}
+
+/* Remove outline externo do wrapper e destaca input + botão em conjunto */
+.search-control:focus-within {
+  outline: none;
+  outline-offset: 2px;
+}
+
+.search-control:focus-within #search-input,
+.search-control:focus-within .search-toggle {
+  border-color: var(--search-focus-border);
+}
+
+/* Campo de texto da pesquisa (sem borda direita para encaixar no botão) */
+#search-input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.75rem 1rem;
+  font-size: 1rem;
+  border: 1px solid var(--search-border);
+  border-right: 0;
+  border-radius: 8px 0 0 8px;
+  background-color: var(--search-bg);
+  color: var(--search-text);
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+#search-input:focus,
+#search-input:focus-visible {
+  outline: none;
+  border-color: var(--search-focus-border);
+}
+
+/* Botão lateral para abrir/fechar a lista de projetos */
+.search-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  flex-shrink: 0;
+  border: 1px solid var(--search-border);
+  border-radius: 0 8px 8px 0;
+  background-color: var(--search-bg);
+  color: var(--search-text);
+  cursor: pointer;
+  font-size: 1.15rem;
+  outline: none;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.search-toggle:hover,
+.search-toggle:focus,
+.search-toggle:focus-visible {
+  outline: none;
+  border-color: var(--search-focus-border);
+  color: var(--search-focus-border);
+}
+
+/* Rotação da seta quando a lista está expandida */
+.search-toggle span {
+  transition: transform 0.2s ease;
+}
+
+.search-toggle--expanded span {
+  transform: rotate(180deg);
+}
+
+/* Lista suspensa de resultados da pesquisa */
+.search-results {
+  position: absolute;
+  top: calc(100% + 0.4rem);
+  right: 0;
+  left: 0;
+  z-index: 20;
+  max-height: min(60vh, 24rem);
+  overflow-y: auto;
+  padding: 0.35rem;
+  border: 1px solid var(--search-border);
+  border-radius: 10px;
+  background-color: var(--search-dropdown-bg);
+  box-shadow: var(--shadow);
+}
+
+/* Cada item clicável da lista de resultados */
+.search-result {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.65rem 0.75rem;
+  border-radius: 7px;
+  color: var(--search-text);
+  text-decoration: none;
+}
+
+.search-result:hover,
+.search-result:focus-visible {
+  background-color: var(--search-result-hover-bg);
+}
+
+/* Linha superior de cada resultado (título e badges) */
+.search-result-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  width: 100%;
+}
+
+.search-result-title {
+  font-weight: 600;
+  min-width: 0;
+}
+
+.search-result-category,
+.search-result-status {
+  color: var(--search-muted);
+  font-size: 0.8rem;
+}
+
+.search-result-badges {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+.search-result-status {
+  padding: 0.65rem 0.75rem;
+}
+
+/* Grupo de botões de filtro por categoria */
+.filter-tabs {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.tab-btn {
+  background-color: var(--tab-bg);
+  color: var(--tab-text);
+  border: 1px solid var(--tab-border);
+  padding: 0.6rem 1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.tab-btn:hover,
+.tab-btn:focus-visible {
+  border-color: var(--tab-hover-border);
+}
+
+/* Estado ativo do filtro selecionado */
+.tab-btn.active {
+  background-color: var(--tab-active-bg);
+  color: var(--tab-active-text);
+  border-color: var(--tab-active-border);
+}
+
+/* Secção de categoria (Certifications / Legacy Certifications) */
+.category-section {
+  margin-bottom: 2.5rem;
+}
+
+/* Cabeçalho da secção com linha inferior configurável */
+.category-title {
+  font-size: 1.35rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: var(--section-border-width) solid var(--section-border);
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  transition: border-color 0.2s ease;
+}
+
+/* Destaque verde quando todas as certificações da secção estão concluídas */
+.category-section.is-complete .category-title,
+.category-section--complete .category-title {
+  border-bottom-color: var(--section-border-complete);
+}
+
+/* Botão invisível que ocupa o título para recolher/expandir a grelha */
+.collapse-btn {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 0.6rem;
+  background: transparent;
+  border: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  padding: 0.15rem 0.25rem;
+  border-radius: 6px;
+  text-align: left;
+  transition: opacity 0.2s ease, background-color 0.2s ease;
+}
+
+.collapse-btn:hover {
+  background-color: var(--collapse-hover-bg);
+}
+
+/* Seta indicadora de colapso */
+.collapse-arrow {
+  display: inline-block;
+  font-size: 0.95rem;
+  transition: transform 0.2s ease;
+}
+
+.collapse-btn[aria-expanded="false"] .collapse-arrow {
+  transform: rotate(-90deg);
+}
+
+/* Etiqueta numérica ao lado do nome da categoria */
+.count-badge {
+  font-size: 0.8rem;
+  background-color: var(--count-badge-bg);
+  color: var(--count-badge-text);
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+/* Grelha responsiva de cartões */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.25rem;
+}
+
+/* Ocultação de grelhas colapsadas ou elementos com .hidden */
+.projects-grid.collapsed,
+.projects-grid[hidden],
+.hidden {
+  display: none;
+}
+
+/* Cartão base de projeto/certificação */
+.project-card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  text-decoration: none;
+  color: var(--card-text);
+  background-color: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
+  padding: 1.35rem 1.25rem;
+  min-height: 76px;
+  box-shadow: var(--card-shadow);
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+/* Variante do cartão quando apresenta métricas/badges empilhados */
+.project-card--with-metrics {
+  flex-direction: column;
+  gap: 0.55rem;
+  padding: 1rem 1.25rem;
+  min-height: 108px;
+}
+
+.project-card:hover,
+.project-card:focus-visible {
+  transform: translateY(-3px);
+  border-color: var(--card-hover-border);
+}
+
+/* Cartão concluído */
+.project-card--complete {
+  border-color: var(--card-complete-border);
+  border-width: var(--card-complete-border-width);
+  box-shadow: var(--card-complete-shadow);
+}
+
+.project-card--complete:hover,
+.project-card--complete:focus-visible {
+  border-color: var(--card-complete-hover-border);
+}
+
+/* Texto secundário de contagens dentro do cartão */
+.project-counts {
+  color: var(--card-counts-text);
+  font-size: 0.8rem;
+  line-height: 1.25;
+}
+
+/* Contentor horizontal para os badges do cartão */
+.project-badges {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+/* Badge base em formato pílula (cor de borda definida pelas variantes) */
+.project-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.22rem 0.65rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+/* Variantes de cor dos badges */
+.project-badge--workshop {
+  border-color: var(--badge-workshop-border);
+  background: var(--badge-workshop-bg);
+  color: var(--badge-workshop-text);
+}
+
+.project-badge--lab {
+  border-color: var(--badge-lab-border);
+  background: var(--badge-lab-bg);
+  color: var(--badge-lab-text);
+}
+
+.project-badge--done {
+  border-color: var(--badge-done-border);
+  border-width: var(--badge-done-border-width);
+  background: var(--badge-done-bg);
+  color: var(--badge-done-text);
+}
+
+.project-badge--wip {
+  background: var(--badge-wip-bg);
+  border-color: var(--badge-wip-border);
+  color: var(--badge-wip-text);
+}
+
+/* Título principal do cartão */
+.project-title {
+  font-size: 1.02rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+/* Mensagem quando a pesquisa/filtro não devolve itens */
+.no-results {
+  text-align: center;
+  color: var(--text-muted);
+  margin-top: 2.5rem;
+  font-size: 1.05rem;
+}
+
+/* Rodapé global com altura alinhada à do header */
+.footer {
+  min-height: var(--bar-height);
+  text-align: center;
+  padding: 0.75rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--footer-text);
+  font-size: 0.85rem;
+  border-top: 1px solid var(--footer-border);
+  background-color: var(--footer-bg);
+}
+
+/* Bloco de contacto dentro do footer */
+#contact {
+  padding: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  text-align: center;
+}
+
+#contact h2 {
+  color: var(--contact-heading);
+  margin-bottom: 0;
+  font-size: 1rem;
+  line-height: 1.2;
+}
+
+/* Lista de ligações sociais */
+.social-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.65rem;
+  margin-top: 0;
+  width: 100%;
+}
+
+/* Botão individual de rede social */
+.social-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.45rem 0.9rem;
+  border-radius: 8px;
+  background-color: var(--social-bg);
+  border: 1px solid var(--social-border);
+  color: var(--social-text);
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.social-link svg {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  color: var(--social-icon);
+}
+
+.social-link:hover,
+.social-link:focus-visible {
+  transform: translateY(-2px);
+  border-color: var(--social-hover-border);
+  background-color: var(--social-hover-bg);
+  color: var(--social-hover-text);
+}
+
+/* Ajustes para ecrãs até 600px (mobile) */
+@media (max-width: 600px) {
+  .header,
+  .footer {
+    padding: 0.75rem 1.25rem;
+  }
+
+  .container {
+    margin: 1.25rem auto;
+    padding: 0 1rem;
+  }
+
+  .header-actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .header-actions .back-btn,
+  .header-actions .back-link,
+  .header-actions .theme-btn {
+    flex: 1;
+    width: auto;
+  }
+
+  .filter-tabs {
+    width: 100%;
+  }
+
+  .tab-btn {
+    flex: 1;
+    text-align: center;
+  }
+}
