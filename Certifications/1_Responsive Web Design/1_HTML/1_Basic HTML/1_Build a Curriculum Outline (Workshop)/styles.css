@@ -7,41 +7,6 @@
   display: none !important;
 }
 
-/* Override local: reduz header e footer em ~40% e unifica a altura em 46px */
-.header,
-.footer {
-  --bar-height: 46px;
-  height: var(--bar-height);
-  padding-top: 0;
-  padding-bottom: 0;
-  overflow: hidden;
-}
-
-/* Ajusta o icone e o botao do cabecalho para caberem na altura reduzida */
-.header .fcc-flame {
-  width: 32px;
-  height: 32px;
-}
-
-/* Anula width/height fixos do Global_theme.css (.theme-btn) na barra de 46px */
-.header .theme-btn {
-  width: auto;
-  height: 32px;
-  padding: 0.25rem 0.65rem;
-  font-size: 0.78rem;
-}
-
-/* Centra o conteudo do rodape e esconde o titulo extra para manter a barra baixa */
-.footer {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.footer h2 {
-  display: none;
-}
-
 /* Grelha principal: coluna esquerda (+50% de 0.35fr) e coluna central ampliada */
 .container-challenge {
   display: grid;
@@ -49,7 +14,7 @@
   gap: 0.9rem;
   align-items: stretch;
   width: min(1720px, 100%);
-  height: calc(100dvh - 92px);
+  height: calc(100dvh - (var(--bar-height) * 2));
   margin: 0 auto;
   padding: 0.85rem 1rem;
   flex: 1 0 auto;
