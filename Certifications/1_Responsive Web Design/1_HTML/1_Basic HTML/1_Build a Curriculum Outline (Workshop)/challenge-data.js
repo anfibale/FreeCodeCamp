@@ -6,7 +6,7 @@ window.CHALLENGE = [
     Type: "Workshop",
     Step: "1",
     Description:
-      "HTML stands for HyperText Markup Language. It's the code that defines the structure and content of a webpage. This is your code editor, where you'll write HTML.\n\nFind line 1 in the editor and type this text:\n\nWelcome to freeCodeCamp\nWhen you are done, click the \"check your code\" button to see if it's correct.",
+      "HTML stands for HyperText Markup Language. It's the code that defines the structure and content of a webpage. This is your code editor, where you'll write HTML.\n\nFind line 1 in the editor and type this text:\n\nWelcome to freeCodeCamp\n\nWhen you are done, click the \"check your code\" button to see if it's correct.",
     Editors: { HTML: true, CSS: false, JS: false, JSX: false, PY: false },
     Outputs: { Preview: true, Console: false },
     Status: false,
