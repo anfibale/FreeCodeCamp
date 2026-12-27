@@ -1,6 +1,6 @@
 /* styles.css */
 /* Executavel: nao (folha de estilos exclusiva da pagina do editor de 2 colunas) */
-/* Reutiliza variaveis, reset, badges e .hidden de Global_theme.css sem duplicar regras */
+/* Reutiliza variaveis e componentes base de Global_theme.css sem duplicar regras */
 
 /* Garante que o atributo HTML `hidden` vence estados visuais como `.active` */
 [hidden] {
@@ -53,26 +53,51 @@
   gap: 0.75rem;
 }
 
-/* Alerta visual de falha: 0.5s vermelho / 0.5s contorno normal (grossura fixa 2px) */
-@keyframes sectionFailPulse {
-  0%, 49.99% {
-    border-color: #ef4444;
-    border-width: 2px;
-  }
-  50%, 100% {
-    border-color: var(--accent);
-    border-width: 2px;
-  }
-}
-
-.container-challenge .challenge-test.is-fail-pulse,
-.container-challenge .test-console.is-fail-pulse {
-  animation: sectionFailPulse 1s steps(1, end) infinite;
-}
-
 /* ==========================================================================
-   COLUNA ESQUERDA: CABECALHO DO STEP, ENUNCIADO, FEEDBACK E RODAPE
+   COLUNA ESQUERDA: SELETOR DE STEPS, CABECALHO E ENUNCIADO
    ========================================================================== */
+
+/* Barra do seletor de passos */
+.step-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid var(--border-color);
+}
+
+/* Grelha de botoes numericos (1..N) para saltar diretamente para um step */
+.step-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  justify-content: center;
+}
+
+.step-chip {
+  min-width: 28px;
+  height: 28px;
+  padding: 0 0.4rem;
+  border-radius: 6px;
+  border: 1px solid var(--header-btn-border);
+  background-color: var(--header-btn-bg);
+  color: var(--header-btn-text);
+  font-family: inherit;
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+.step-chip:hover {
+  border-color: var(--accent);
+}
+
+.step-chip.is-active {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
 
 /* Lista vertical do step ativo */
 .step-list {
@@ -123,56 +148,6 @@
   font-style: italic;
 }
 
-/* Feedback do step ativo logo acima do botao Verificar/submeter */
-.step-feedback:not([hidden]) {
-  margin-top: auto;
-  padding: 0.65rem 0.35rem 0.35rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  font-size: 1.25rem;
-  font-weight: 700;
-  line-height: 1.2;
-}
-
-.step-feedback[data-status="passed"] {
-  color: #16a34a;
-}
-
-.step-feedback[data-status="retry"] {
-  color: #ef4444;
-}
-
-/* Rodape fixo na base da coluna esquerda */
-.check-footer {
-  margin-top: 0.35rem;
-  padding-top: 0.65rem;
-  border-top: 1px solid var(--border-color);
-  display: flex;
-}
-
-/* Se o feedback estiver oculto, empurra o rodape para o fundo */
-.step-feedback[hidden] + .check-footer {
-  margin-top: auto;
-}
-
-.check-action-btn {
-  width: 100%;
-}
-
-/* Estado visual quando o teste passou e o botao muda para "submeter" */
-.check-action-btn.is-ready-submit {
-  background-color: #16a34a;
-  border-color: #16a34a;
-  color: #ffffff;
-}
-
-.check-action-btn.is-ready-submit:hover {
-  background-color: #15803d;
-  border-color: #15803d;
-}
-
 /* ==========================================================================
    CABECALHO E ACOES DO CONSOLE
    ========================================================================== */
@@ -203,7 +178,7 @@
   text-align: center;
 }
 
-/* Contentor dos badges dinamicos gerados via JS (estilos dos badges vem de Global_theme.css) */
+/* Contentor dos badges dinamicos gerados via JS */
 .project-header-badges {
   display: inline-flex;
   align-items: center;
@@ -211,7 +186,7 @@
   gap: 0.4rem;
 }
 
-/* Botoes especificos do console (Executar, Reset, Limpar, Enviar, Verificar/submeter) */
+/* Botoes especificos do console (Executar, Limpar, Enviar) */
 .tc-btn {
   font-family: inherit;
   font-size: 0.82rem;
@@ -222,10 +197,10 @@
   background-color: var(--header-btn-bg);
   color: var(--header-btn-text);
   cursor: pointer;
-  transition: border-color 0.2s ease, background-color 0.2s ease;
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease, opacity 0.2s ease;
 }
 
-.tc-btn:hover {
+.tc-btn:hover:not(:disabled) {
   border-color: var(--accent);
 }
 
@@ -235,9 +210,20 @@
   color: #ffffff;
 }
 
-.tc-btn--primary:hover {
+.tc-btn--primary:hover:not(:disabled) {
   background-color: var(--accent-hover);
   border-color: var(--accent-hover);
+}
+
+/* Estado cinzento e bloqueado para o botao Executar quando nao ha JS/JSX/PY ativo */
+.tc-btn.is-disabled-muted,
+.tc-btn:disabled {
+  background-color: #475569;
+  border-color: #64748b;
+  color: #cbd5e1;
+  opacity: 0.65;
+  cursor: not-allowed;
+  pointer-events: none;
 }
 
 .tc-btn--sm {
@@ -317,7 +303,7 @@
   transition: all 0.15s ease;
 }
 
-.tc-tab:hover {
+.tc-tab:hover:not(:disabled) {
   color: var(--text-main);
   border-color: var(--tab-hover-border);
 }
@@ -328,12 +314,23 @@
   border-color: var(--tab-active-border);
 }
 
+/* Quando apenas 1 editor ou 1 saida esta ativo, aparece a cinzento e sem clique */
+.tc-tab.is-locked-single,
+.tc-tab.is-locked-single.active,
+.tc-tab:disabled {
+  background-color: #475569;
+  color: #cbd5e1;
+  border-color: #64748b;
+  opacity: 0.7;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
 /* ==========================================================================
-   EDITOR COM NUMERACAO DE LINHAS, POP-UP INFERIOR E QUEBRA SEM SCROLL HORIZONTAL
+   EDITOR COM NUMERACAO DE LINHAS E QUEBRA SEM SCROLL HORIZONTAL
    ========================================================================== */
 
 .editor-wrapper {
-  position: relative;
   flex: 1;
   min-height: 0;
   display: flex;
@@ -378,93 +375,17 @@
   overflow-y: auto;
 }
 
-/* Pop-up semitransparente no fundo do editor para facilitar leitura sem tapar o codigo */
-.editor-error-popup {
-  position: absolute;
-  left: 48px;
-  right: 0.65rem;
-  bottom: 0.55rem;
-  z-index: 10;
-  padding: 0.5rem 0.75rem;
-  border-radius: 8px;
-  border: 2px solid rgba(239, 68, 68, 0.85);
-  background-color: rgba(15, 23, 42, 0.78);
-  backdrop-filter: blur(4px);
-  color: #fecaca;
-  font-family: Consolas, "Fira Code", monospace;
-  font-size: 0.8rem;
-  font-weight: 600;
-  line-height: 1.35;
-  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.32);
-  pointer-events: none;
-  opacity: 0;
-  transform: translateY(6px);
-  transition: opacity 0.18s ease, transform 0.18s ease;
-}
-
-.editor-error-popup.is-open {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.editor-error-popup.is-warning {
-  border-color: rgba(245, 158, 11, 0.88);
-  background-color: rgba(69, 26, 3, 0.76);
-  color: #fde68a;
-}
-
-.editor-error-popup.is-error {
-  border-color: rgba(239, 68, 68, 0.9);
-  background-color: rgba(127, 29, 29, 0.78);
-  color: #fecaca;
-}
-
-.editor-error-popup.is-info {
-  border-color: rgba(59, 130, 246, 0.88);
-  background-color: rgba(15, 23, 42, 0.78);
-  color: #bfdbfe;
-}
-
-/* Barra inferior do editor: estado sempre a esquerda; Reset + Executar a direita */
+/* Barra inferior do editor: botao Executar a direita */
 .tc-footer-bar.tc-editor-footer {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
   gap: 0.6rem;
   min-height: 41px;
   padding: 0.45rem 0.6rem;
   background-color: var(--search-bg);
   border-top: 1px solid var(--border-color);
   box-sizing: border-box;
-}
-
-/* Mensagem de estado/erro sempre alinhada ao limite esquerdo do editor */
-.tc-editor-status {
-  flex: 1 1 auto;
-  margin-right: 0;
-  min-width: 0;
-  font-size: 0.78rem;
-  font-weight: 600;
-  text-align: left;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.tc-editor-status.is-error {
-  color: #ef4444;
-}
-
-.tc-editor-status.is-warning {
-  color: #d97706;
-}
-
-/* Agrupa os botoes Reset e Executar a direita no rodape do editor */
-.tc-editor-actions {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  flex-shrink: 0;
 }
 
 /* ==========================================================================

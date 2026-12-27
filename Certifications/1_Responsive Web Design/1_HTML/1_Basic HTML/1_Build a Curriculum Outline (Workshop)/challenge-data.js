@@ -1,12 +1,9 @@
-// challenge-data.js
-// Executavel: nao (ficheiro de dados estaticos consumido por index.html e script.js)
-// Dados dos 11 passos do workshop (Step 1..11) com solucoes por linha para validacao e reset por loop
 window.CHALLENGE = [
   {
     Type: "Workshop",
     Step: "1",
     Description:
-      "HTML stands for HyperText Markup Language. It's the code that defines the structure and content of a webpage. This is your code editor, where you'll write HTML.\n\nFind line 1 in the editor and type this text:\n\nWelcome to freeCodeCamp\n\nWhen you are done, click the \"check your code\" button to see if it's correct.",
+      "HTML significa HyperText Markup Language (Linguagem de Marcação de Hipertexto). É o código que define a estrutura e o conteúdo de uma página web. Este é o seu editor de código, onde vai escrever HTML.\n\nEncontre a linha 1 no editor e escreva este texto:\n\nWelcome to freeCodeCamp\n\n",
     Editors: { HTML: true, CSS: false, JS: false, JSX: false, PY: false },
     Outputs: { Preview: true, Console: false },
     Status: false,
@@ -28,7 +25,7 @@ window.CHALLENGE = [
     Type: "Workshop",
     Step: "2",
     Description:
-      "HTML is made up of elements. The first one you will use is the h1 element:\n\n<h1>Welcome to freeCodeCamp</h1>\nIt starts with an opening tag (<h1>), ends with a closing tag (</h1>), and has the text it will display in between the tags.\n\nTurn your Welcome to freeCodeCamp text into an h1 element by adding an opening tag in front of it, and a closing tag after it.",
+      "O HTML é composto por elementos. O primeiro que vai usar é o h1.\nComeça com uma tag de abertura \n\n<h1>\n\n, termina com uma tag de fecho \n\n</h1>\n\n e tem o texto que será exibido entre as tags.",
     Editors: { HTML: true, CSS: false, JS: false, JSX: false, PY: false },
     Outputs: { Preview: true, Console: false },
     Status: false,
@@ -50,7 +47,7 @@ window.CHALLENGE = [
     Type: "Workshop",
     Step: "3",
     Description:
-      "Notice that the HTML you write in the editor shows up in the preview. In this workshop, you will write the HTML for a partial curriculum webpage.\n\nBelow your h1 element, type the following on the empty line:\n\nFull-Stack Curriculum",
+      "Repare que o HTML que escreve no editor aparece na pré-visualização.\nNeste workshop, vai escrever o HTML para uma página web parcial de um currículo.\n\nAbaixo do seu elemento h1, escreva o seguinte na linha vazia:\n\nFull-Stack Curriculum",
     Editors: { HTML: true, CSS: false, JS: false, JSX: false, PY: false },
     Outputs: { Preview: true, Console: false },
     Status: false,
@@ -72,7 +69,7 @@ window.CHALLENGE = [
     Type: "Workshop",
     Step: "4",
     Description:
-      "An h1 element is the main heading of a webpage and you should only use one per page. h2 elements represent subheadings. You can have multiple per page and they look like this:\n\n<h2>This is a subheading.</h2>\nTurn the Full-Stack Curriculum text into an h2 element by surrounding it with opening and closing h2 tags.",
+      "Um elemento h1 é o título principal de uma página web e deve usar apenas um por página.\n\nOs elementos h2 representam subtítulos. Pode ter vários por página e têm este aspeto:\n\n<h2>\n\nThis is a subheading.\n\n</h2>\n\nTransforme o texto Full-Stack Curriculum num elemento h2, envolvendo-o com tags h2 de abertura e fecho.",
     Editors: { HTML: true, CSS: false, JS: false, JSX: false, PY: false },
     Outputs: { Preview: true, Console: false },
     Status: false,
@@ -94,7 +91,7 @@ window.CHALLENGE = [
     Type: "Workshop",
     Step: "5",
     Description:
-      "Below the other two lines of text, add:\n\nLearn the skills to become a full-stack developer",
+      "Abaixo das outras duas linhas de texto, adicione:\n\nLearn the skills to become a full-stack developer",
     Editors: { HTML: true, CSS: false, JS: false, JSX: false, PY: false },
     Outputs: { Preview: true, Console: false },
     Status: false,
@@ -117,7 +114,7 @@ window.CHALLENGE = [
     Type: "Workshop",
     Step: "6",
     Description:
-      "When you need to add a paragraph to a webpage, you can use the p element like this:\n\n<p>This is a paragraph element.</p>\nTurn Learn the skills to become a full-stack developer into a paragraph element.",
+      "Quando precisa de adicionar um parágrafo a uma página web, pode usar o elemento p assim:\n\n<p>\n\nThis is a paragraph element.\n\n</p>\n\nTransforme Learn the skills to become a full-stack developer num elemento de parágrafo.",
     Editors: { HTML: true, CSS: false, JS: false, JSX: false, PY: false },
     Outputs: { Preview: true, Console: false },
     Status: false,
@@ -143,7 +140,7 @@ window.CHALLENGE = [
     Type: "Workshop",
     Step: "7",
     Description:
-      "There are six heading elements in HTML: h1 through h6. They're used to show the importance of sections on your webpage, with h1 being the most important and h6 the least.\n\nBelow your p element, add an h3 heading with the text:\n\nIntroduction to HTML",
+      "Existem seis elementos de título em HTML: do h1 ao h6. São usados para mostrar a importância das secções na sua página web, sendo h1 o mais importante e h6 o menos importante.\n\nAbaixo do seu elemento p, adicione um título h3 com o texto:\n\nIntroduction to HTML",
     Editors: { HTML: true, CSS: false, JS: false, JSX: false, PY: false },
     Outputs: { Preview: true, Console: false },
     Status: false,
@@ -167,7 +164,7 @@ window.CHALLENGE = [
     Type: "Workshop",
     Step: "8",
     Description:
-      "Notice that each heading looks a little different in the preview. Same with the paragraph.\n\nNext, add another p element that displays the following text:\n\nHTML represents the content and structure of a webpage",
+      "Repare que cada título tem um aspeto ligeiramente diferente na pré-visualização. O mesmo acontece com o parágrafo.\n\nDe seguida, adicione outro elemento p que exiba o seguinte texto:\n\nHTML represents the content and structure of a webpage",
     Editors: { HTML: true, CSS: false, JS: false, JSX: false, PY: false },
     Outputs: { Preview: true, Console: false },
     Status: false,
@@ -193,7 +190,7 @@ window.CHALLENGE = [
     Type: "Workshop",
     Step: "9",
     Description:
-      "You're getting the hang of it. Next, add another h3 element at the bottom of the editor with the text: Introduction to CSS",
+      "Está a apanhar o jeito. De seguida, adicione outro elemento h3 no final do editor com o texto: Introduction to CSS",
     Editors: { HTML: true, CSS: false, JS: false, JSX: false, PY: false },
     Outputs: { Preview: true, Console: false },
     Status: false,
@@ -217,7 +214,7 @@ window.CHALLENGE = [
     Type: "Workshop",
     Step: "10",
     Description:
-      "While HTML defines the structure and content of a webpage, CSS is used to add style — things like colors, fonts, spacing, and layout.\n\nBelow the h3 you just added, add another paragraph element with the text: CSS is used to style a webpage",
+      "Enquanto o HTML define a estrutura e o conteúdo de uma página web, o CSS é usado para adicionar estilo — coisas como cores, tipos de letra, espaçamento e layout.\n\nAbaixo do h3 que acabou de adicionar, adicione outro elemento de parágrafo com o texto: CSS is used to style a webpage",
     Editors: { HTML: true, CSS: false, JS: false, JSX: false, PY: false },
     Outputs: { Preview: true, Console: false },
     Status: false,
@@ -240,7 +237,7 @@ window.CHALLENGE = [
     Type: "Workshop",
     Step: "11",
     Description:
-      "Finally, JavaScript makes your webpage interactive — it lets you tell the page what to do when someone clicks a button, submits a form, or many other things.\n\nFor the last step of the workshop, add another h3 and p element to the page describing JavaScript.\n\nFirst, add an h3 element with the text:\nIntroduction to JavaScript\nThen, below that h3 element, add a p element with the following text:\nJavaScript adds interactivity to a webpage",
+      "Por fim, o JavaScript torna a sua página web interativa — permite-lhe dizer à página o que fazer quando alguém clica num botão, submete um formulário ou muitas outras coisas.\n\nPara o último passo do workshop, adicione outro elemento h3 e um elemento p à página a descrever o JavaScript.\n\nPrimeiro, adicione um elemento h3 com o texto:\nIntroduction to JavaScript\nDepois, abaixo desse elemento h3, adicione um elemento p com o seguinte texto:\nJavaScript adds interactivity to a webpage",
     Editors: { HTML: true, CSS: false, JS: false, JSX: false, PY: false },
     Outputs: { Preview: true, Console: false },
     Status: false,

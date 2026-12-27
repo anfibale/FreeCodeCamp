@@ -66,25 +66,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  // ---------------- VERIFICAÇÕES (COLUNA DIREITA: Step # - "") ----------------
-  // Atualiza o estado de uma linha ("", "passed" -> "Passed", "retry" -> "try again")
-  function setCheckStepStatus(stepNumber, status) {
-    const row = document.querySelector(`#check-test .check-row[data-step="${stepNumber}"]`);
-    const statusEl = row?.querySelector(".check-status");
-    if (!row || !statusEl) return;
-
-    if (status === "passed") {
-      row.dataset.status = "passed";
-      statusEl.textContent = "Passed";
-    } else if (status === "retry") {
-      row.dataset.status = "retry";
-      statusEl.textContent = "try again";
-    } else {
-      row.dataset.status = "";
-      statusEl.textContent = "";
-    }
-  }
-
   // ---------------- ESTADO INICIAL DO EDITOR ----------------
   // Mantém HTML vazio na abertura para corresponder ao exemplo visual; CSS/JS/JSX ficam prontos
   const codeState = {
@@ -106,7 +87,6 @@ document.addEventListener("DOMContentLoaded", () => {
   const lineNumbersEl = document.getElementById("line-numbers");
   const activeEditorLabel = document.getElementById("active-editor-label");
   const activeOutputLabel = document.getElementById("active-output-label");
-  const editorStatusEl = document.getElementById("editor-status");
   const outputPaneEl = document.querySelector("[data-output-pane]");
 
   const editorTabs = Array.from(document.querySelectorAll("[data-editor-tab]"));
@@ -136,14 +116,6 @@ document.addEventListener("DOMContentLoaded", () => {
   let activeOutputTab = null;
   let focusTimeoutId = null;
 
-  // ---------------- ESTADO DE VALIDAÇÃO / ERRO NO RODAPÉ ----------------
-  function setEditorStatus(message = "", variant = "") {
-    if (!editorStatusEl) return;
-    editorStatusEl.textContent = message;
-    editorStatusEl.classList.remove("is-error", "is-warning");
-    if (variant) editorStatusEl.classList.add(variant);
-  }
-
   // Destaca o painel de saída ("salta para a frente") após execução válida
   function focusOutputPane() {
     if (!outputPaneEl) return;
@@ -165,22 +137,22 @@ document.addEventListener("DOMContentLoaded", () => {
   function validateActiveCode(tab, code) {
     const trimmed = code.trim();
     if (!trimmed) {
-      return { ok: false, message: "código não válido", variant: "is-warning" };
+      return { ok: false };
     }
 
     if (tab === "jsx") {
-      return { ok: false, message: "código não válido", variant: "is-warning" };
+      return { ok: false };
     }
 
     if (tab === "js") {
       try {
         new Function(code);
       } catch {
-        return { ok: false, message: "código não válido", variant: "is-error" };
+        return { ok: false };
       }
     }
 
-    return { ok: true, message: "", variant: "" };
+    return { ok: true };
   }
 
   // ---------------- NUMERAÇÃO DE LINHAS ----------------
@@ -198,7 +170,6 @@ document.addEventListener("DOMContentLoaded", () => {
   editorTextarea?.addEventListener("input", () => {
     if (!activeEditorTab) return;
     codeState[activeEditorTab] = editorTextarea.value;
-    setEditorStatus("");
     updateLineNumbers();
   });
 
@@ -216,7 +187,6 @@ document.addEventListener("DOMContentLoaded", () => {
     if (activeEditorTab) {
       codeState[activeEditorTab] = editorTextarea.value;
     }
-    setEditorStatus("");
     updateLineNumbers();
   });
 
@@ -226,7 +196,6 @@ document.addEventListener("DOMContentLoaded", () => {
     if (availableTabs.length === 0) {
       if (editorTextarea) editorTextarea.value = "";
       if (activeEditorLabel) activeEditorLabel.textContent = "Sem editor";
-      setEditorStatus("");
       updateLineNumbers();
       return;
     }
@@ -255,7 +224,6 @@ document.addEventListener("DOMContentLoaded", () => {
       editorTextarea.value = codeState[nextTab] ?? "";
       editorTextarea.scrollTop = 0;
     }
-    setEditorStatus("");
     updateLineNumbers();
   }
 
@@ -332,7 +300,6 @@ document.addEventListener("DOMContentLoaded", () => {
     appendLog(event.data.type, event.data.message);
 
     if (event.data.type === "error") {
-      setEditorStatus("erro de execução", "is-error");
       switchOutputTab("console");
       focusOutputPane();
     }
@@ -346,7 +313,6 @@ document.addEventListener("DOMContentLoaded", () => {
       codeState[activeEditorTab] = editorTextarea.value;
     }
     clearConsole();
-    setEditorStatus("");
 
     const currentTab = activeEditorTab || "html";
     const currentCode = codeState[currentTab] ?? "";
@@ -359,7 +325,6 @@ document.addEventListener("DOMContentLoaded", () => {
         "Nota: o separador JSX está visível, mas este preview executa apenas HTML/CSS/JS puro."
       );
       if (shouldFocusOutput) {
-        setEditorStatus("código não válido", "is-warning");
         switchOutputTab("console");
         focusOutputPane();
       }
@@ -369,9 +334,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const validation = validateActiveCode(currentTab, currentCode);
     if (!validation.ok) {
-      if (shouldFocusOutput) {
-        setEditorStatus(validation.message, validation.variant);
-      }
       previewFrame.srcdoc = `<!DOCTYPE html><html lang="pt"><head><meta charset="UTF-8" /></head><body></body></html>`;
       return;
     }

@@ -1,11 +1,12 @@
 // script.js
 // Executavel: nao (script de cliente executado pelo navegador via index.html)
-// Motor do editor: validacao por linha/loop, reset deterministico (Step 2+), pop-up no editor,
-// pulso de falha (max 10s), pressao longa (3s) em Executar e redirecionamento no ultimo step
+// Motor do editor: #challenge-test mostra seletor de steps (1..N) + titulo centrado + enunciado,
+// e aplica estado cinzento/desativado dinamico aos tabs de editor, saida e botao Executar.
 document.addEventListener("DOMContentLoaded", () => {
   // ---------------- ALTERNANCIA DE TEMA (Global_theme.css) ----------------
   const themeToggleBtn = document.getElementById("theme-toggle");
 
+  // Atualiza o rotulo do botao conforme a classe ativa no <body>
   function updateThemeButton() {
     if (!themeToggleBtn) return;
     const isDark = document.body.classList.contains("dark-mode");
@@ -22,21 +23,16 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // ---------------- REFERENCIAS DO DOM ----------------
   const challengeSection = document.getElementById("challenge-test");
-  const testConsoleSection = document.getElementById("test-console");
+  const stepPickerEl = document.getElementById("step-picker");
   const stepListEl = challengeSection?.querySelector(".step-list");
-  const stepFeedbackEl = document.getElementById("step-feedback");
-  const btnRunTest = document.getElementById("btn-run-test");
-  const backLinkEl = document.querySelector(".header-actions a.theme-btn[href]");
 
   const challengeTitleEl = document.querySelector("#test-console .tc-title");
   const badgesContainerEl = document.querySelector("#test-console .project-header-badges");
 
   const editorTextarea = document.getElementById("code-editor");
   const lineNumbersEl = document.getElementById("line-numbers");
-  const editorErrorPopupEl = document.getElementById("editor-error-popup");
   const activeEditorLabel = document.getElementById("active-editor-label");
   const activeOutputLabel = document.getElementById("active-output-label");
-  const editorStatusEl = document.getElementById("editor-status");
   const outputPaneEl = document.querySelector("[data-output-pane]");
 
   const editorTabs = Array.from(document.querySelectorAll("[data-editor-tab]"));
@@ -49,19 +45,17 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const btnRun = document.getElementById("btn-run");
   const btnClear = document.getElementById("btn-clear");
-  const btnResetStep = document.getElementById("btn-reset-step");
-  const resetStepLabelEl = document.getElementById("reset-step-label");
 
   const userInputForm = document.getElementById("user-input-form");
   const userInputEl = document.getElementById("user-input");
 
-  // ---------------- ESTADO DO EDITOR E VERIFICACAO ----------------
+  // ---------------- ESTADO DO EDITOR ----------------
   const codeState = {
-    html: `<!-- let's start! -->`,
-    css: `/* let's start! */`,
-    js: `// let's start!`,
-    jsx: `{/* let's start! */}`,
-    py: `# let's start!`
+    html: "",
+    css: "",
+    js: "",
+    jsx: "",
+    py: ""
   };
 
   const editorLabels = {
@@ -72,166 +66,20 @@ document.addEventListener("DOMContentLoaded", () => {
     py: "Editor (Python)"
   };
 
-  const EDITOR_KEYS = ["HTML", "CSS", "JS", "JSX", "PY"];
-  const FAIL_PULSE_DURATION_MS = 10000;
-  const ERROR_POPUP_DURATION_MS = 4500;
-  const RUN_LONG_PRESS_MS = 3000;
-  const FINISH_REDIRECT_DELAY_MS = 900;
-
-  // Estado por step: { passed, submitted, snapshot }
-  const stepVerificationState = Object.create(null);
-
-  let activeStepNumber = "1";
+  let activeStepIndex = 0;
   let activeEditorTab = null;
   let focusTimeoutId = null;
-  let failPulseTimeoutId = null;
-  let errorPopupTimeoutId = null;
-  let finishRedirectTimeoutId = null;
-  let hasInteractedInCurrentStep = false;
-
-  // Controlo de pressao longa (3s) no botao Executar
-  let runLongPressTimerId = null;
-  let runCountdownIntervalId = null;
-  let runLongPressTriggered = false;
-  let runPointerActive = false;
-
-  // ---------------- REDIRECIONAMENTO DO BOTAO VOLTAR ----------------
-  function getBackUrl() {
-    const rawHref = backLinkEl?.getAttribute("href")?.trim();
-    if (!rawHref) return "../../../index.html";
-    try {
-      return new URL(rawHref, window.location.href).href;
-    } catch {
-      return rawHref;
-    }
-  }
-
-  function redirectAfterWorkshopCompletion() {
-    clearTimeout(finishRedirectTimeoutId);
-    const targetUrl = getBackUrl();
-    finishRedirectTimeoutId = setTimeout(() => {
-      window.location.assign(targetUrl);
-    }, FINISH_REDIRECT_DELAY_MS);
-  }
-
-  // ---------------- BOTAO RESET STEP (APENAS STEP 2+ APOS INTERACAO) ----------------
-  function canResetCurrentStep() {
-    const steps = getChallengeSteps();
-    const currentStep = String(
-      getChallengeStep(activeStepNumber)?.Step ?? activeStepNumber ?? "1"
-    );
-    const idx = steps.findIndex((item) => String(item.Step) === currentStep);
-    return idx > 0 && currentStep !== "1";
-  }
-
-  function setResetButtonVisibility(visible) {
-    const shouldShow = Boolean(visible) && canResetCurrentStep();
-    if (btnResetStep) btnResetStep.hidden = !shouldShow;
-    if (resetStepLabelEl) resetStepLabelEl.hidden = !shouldShow;
-  }
-
-  function markEditorInteraction() {
-    if (!activeEditorTab) return;
-    hasInteractedInCurrentStep = true;
-    setResetButtonVisibility(true);
-  }
-
-  // ---------------- POP-UP SEMITRANSPARENTE NO FUNDO DO EDITOR ----------------
-  function hideEditorErrorPopup() {
-    clearTimeout(errorPopupTimeoutId);
-    errorPopupTimeoutId = null;
-    if (!editorErrorPopupEl) return;
-    editorErrorPopupEl.classList.remove("is-open", "is-error", "is-warning", "is-info");
-    editorErrorPopupEl.hidden = true;
-    editorErrorPopupEl.textContent = "";
-  }
-
-  function showEditorErrorPopup(
-    message,
-    variant = "is-info",
-    durationMs = ERROR_POPUP_DURATION_MS
-  ) {
-    if (!editorErrorPopupEl || !message) return;
-    clearTimeout(errorPopupTimeoutId);
-
-    editorErrorPopupEl.classList.remove("is-error", "is-warning", "is-info");
-    if (variant) editorErrorPopupEl.classList.add(variant);
-
-    editorErrorPopupEl.textContent = message;
-    editorErrorPopupEl.hidden = false;
-    void editorErrorPopupEl.offsetWidth;
-    editorErrorPopupEl.classList.add("is-open");
-
-    if (durationMs > 0) {
-      errorPopupTimeoutId = setTimeout(() => {
-        hideEditorErrorPopup();
-      }, durationMs);
-    }
-  }
-
-  // ---------------- PULSO DE CONTORNO EM CASO DE FALHA (MAX 10S) ----------------
-  function stopFailPulse() {
-    clearTimeout(failPulseTimeoutId);
-    failPulseTimeoutId = null;
-    challengeSection?.classList.remove("is-fail-pulse");
-    testConsoleSection?.classList.remove("is-fail-pulse");
-  }
-
-  function startFailPulse() {
-    stopFailPulse();
-    void challengeSection?.offsetWidth;
-    void testConsoleSection?.offsetWidth;
-    challengeSection?.classList.add("is-fail-pulse");
-    testConsoleSection?.classList.add("is-fail-pulse");
-
-    failPulseTimeoutId = setTimeout(() => {
-      stopFailPulse();
-    }, FAIL_PULSE_DURATION_MS);
-  }
 
   // ---------------- UTILITARIOS DE DADOS E CAMINHO ----------------
   function getChallengeSteps() {
     return Array.isArray(window.CHALLENGE) ? window.CHALLENGE : [];
   }
 
-  function getChallengeStep(stepNumber) {
+  function getChallengeStepByIndex(index) {
     const steps = getChallengeSteps();
-    return (
-      steps.find((item) => String(item.Step) === String(stepNumber)) ||
-      steps[0] ||
-      null
-    );
-  }
-
-  function normalizeCode(str = "") {
-    return String(str).replace(/\r\n/g, "\n").trim();
-  }
-
-  function normalizeLineEntries(solutionEntry) {
-    if (!solutionEntry) return [];
-    const list = Array.isArray(solutionEntry) ? solutionEntry : [solutionEntry];
-    return list
-      .filter((item) => item && typeof item === "object" && typeof item.value === "string")
-      .map((item) => ({
-        line: Math.max(1, Number.parseInt(item.line, 10) || 1),
-        value: item.value.replace(/\r\n/g, "\n")
-      }));
-  }
-
-  function applyLineEntriesToCode(currentCode, entries) {
-    const lines = String(currentCode ?? "")
-      .replace(/\r\n/g, "\n")
-      .split("\n");
-
-    entries.forEach(({ line, value }) => {
-      const idx = line - 1;
-      while (lines.length <= idx) {
-        lines.push("");
-      }
-      lines[idx] = value;
-    });
-
-    return lines.join("\n");
+    if (!steps.length) return null;
+    const safeIndex = Math.max(0, Math.min(index, steps.length - 1));
+    return steps[safeIndex];
   }
 
   function getPathSegments(rawPath) {
@@ -358,6 +206,105 @@ document.addEventListener("DOMContentLoaded", () => {
 
   renderProjectBadges();
 
+  // ---------------- CONSTRUCAO DA SOLUCAO ACUMULADA POR STEP ----------------
+  // Extrai o mapa de solucoes por editor aceitando `Solutions.Editors` ou `Solutions` direto
+  function extractEditorsSolutions(stepObj) {
+    const sol = stepObj?.Solutions;
+    if (!sol || typeof sol !== "object") return {};
+    if (sol.Editors && typeof sol.Editors === "object") return sol.Editors;
+    return sol;
+  }
+
+  // Aplica uma entrada de solucao (string completa, array ou { line, value }) ao buffer de linhas
+  function applyEditorSolutionEntry(lines, entry) {
+    if (entry === null || entry === undefined || entry === "") return;
+
+    if (typeof entry === "string") {
+      const splitLines = entry.replace(/\r\n/g, "\n").split("\n");
+      lines.length = 0;
+      splitLines.forEach((l) => lines.push(l));
+      return;
+    }
+
+    if (Array.isArray(entry)) {
+      entry.forEach((item) => applyEditorSolutionEntry(lines, item));
+      return;
+    }
+
+    if (typeof entry === "object") {
+      const val = entry.value ?? entry.code ?? entry.text ?? entry.content;
+      if (val !== undefined) {
+        const lineNum = Math.max(1, parseInt(entry.line ?? entry.row ?? 1, 10) || 1);
+        const idx = lineNum - 1;
+        while (lines.length <= idx) {
+          lines.push("");
+        }
+        lines[idx] = String(val);
+        return;
+      }
+
+      if (Array.isArray(entry.lines)) {
+        entry.lines.forEach((l, i) => {
+          lines[i] = String(l ?? "");
+        });
+      }
+    }
+  }
+
+  // Acumula todas as solucoes desde o Step 1 ate ao passo selecionado
+  function buildCodeStateUpToStep(targetIndex) {
+    const steps = getChallengeSteps();
+    const keys = ["HTML", "CSS", "JS", "JSX", "PY"];
+    const lineBuffers = {
+      html: [],
+      css: [],
+      js: [],
+      jsx: [],
+      py: []
+    };
+
+    const limit = Math.min(targetIndex, steps.length - 1);
+    for (let i = 0; i <= limit; i += 1) {
+      const editorsSol = extractEditorsSolutions(steps[i]);
+      keys.forEach((key) => {
+        const lower = key.toLowerCase();
+        const entry = editorsSol[key] ?? editorsSol[lower];
+        if (entry !== undefined && entry !== "") {
+          applyEditorSolutionEntry(lineBuffers[lower], entry);
+        }
+      });
+    }
+
+    return {
+      html: lineBuffers.html.join("\n"),
+      css: lineBuffers.css.join("\n"),
+      js: lineBuffers.js.join("\n"),
+      jsx: lineBuffers.jsx.join("\n"),
+      py: lineBuffers.py.join("\n")
+    };
+  }
+
+  // ---------------- SELETOR DE STEPS (COLUNA ESQUERDA) ----------------
+  function renderStepPicker() {
+    if (!stepPickerEl) return;
+    const steps = getChallengeSteps();
+    stepPickerEl.replaceChildren();
+
+    steps.forEach((stepItem, idx) => {
+      const label = String(stepItem.Step ?? idx + 1);
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "step-chip";
+      btn.textContent = label;
+      btn.setAttribute("role", "tab");
+      btn.setAttribute("aria-label", `Ir para Step ${label}`);
+      btn.setAttribute("aria-selected", String(idx === activeStepIndex));
+      btn.classList.toggle("is-active", idx === activeStepIndex);
+      btn.addEventListener("click", () => goToStep(idx));
+      stepPickerEl.appendChild(btn);
+    });
+  }
+
   // ---------------- SECCAO #challenge-test: TITULO CENTRADO + ENUNCIADO ----------------
   function renderDescriptionNodes(description = "") {
     const fragment = document.createDocumentFragment();
@@ -388,13 +335,10 @@ document.addEventListener("DOMContentLoaded", () => {
     return fragment;
   }
 
-  function renderCurrentChallengeStep(stepNumber) {
-    if (!stepListEl) return;
-    const stepData = getChallengeStep(stepNumber);
-    if (!stepData) return;
+  function renderCurrentChallengeStep(stepData, index) {
+    if (!stepListEl || !stepData) return;
 
-    const currentStep = String(stepData.Step ?? stepNumber ?? "1");
-
+    const currentStep = String(stepData.Step ?? index + 1);
     stepListEl.replaceChildren();
 
     const heading = document.createElement("h2");
@@ -417,30 +361,6 @@ document.addEventListener("DOMContentLoaded", () => {
     stepListEl.append(heading, panel);
   }
 
-  // ---------------- FEEDBACK ACIMA DE SUBMETER (APENAS "Passed" / "try again") ----------------
-  function renderStepFeedback(status) {
-    if (!stepFeedbackEl) return;
-
-    if (status !== "passed" && status !== "retry") {
-      stepFeedbackEl.hidden = true;
-      stepFeedbackEl.dataset.status = "";
-      stepFeedbackEl.textContent = "";
-      return;
-    }
-
-    stepFeedbackEl.hidden = false;
-    stepFeedbackEl.dataset.status = status;
-    stepFeedbackEl.textContent = status === "passed" ? "Passed" : "try again";
-  }
-
-  // ---------------- ESTADO / MENSAGENS DO RODAPE ----------------
-  function setEditorStatus(message = "", variant = "") {
-    if (!editorStatusEl) return;
-    editorStatusEl.textContent = message;
-    editorStatusEl.classList.remove("is-error", "is-warning");
-    if (variant) editorStatusEl.classList.add(variant);
-  }
-
   function focusOutputPane() {
     if (!outputPaneEl) return;
     outputPaneEl.classList.remove("is-focused");
@@ -458,151 +378,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  function transportValidatedCode(stepData) {
-    syncCodeStateFromEditor();
-    const enabled = stepData?.Editors || {};
-
-    EDITOR_KEYS.forEach((key) => {
-      if (enabled[key] === true) {
-        const lowerKey = key.toLowerCase();
-        codeState[lowerKey] = String(codeState[lowerKey] ?? "").replace(/\r\n/g, "\n");
-      }
-    });
-  }
-
-  // ---------------- RECONSTRUCAO POR LOOP (STEP 1..TARGET-1) ----------------
-  function buildCodeFromSolutionsUpTo(targetStepNumber) {
-    const steps = getChallengeSteps();
-    const targetIdx = steps.findIndex((item) => String(item.Step) === String(targetStepNumber));
-    const nextCode = {
-      html: "",
-      css: "",
-      js: "",
-      jsx: "",
-      py: ""
-    };
-
-    if (targetIdx <= 0) {
-      return nextCode;
-    }
-
-    for (let i = 0; i < targetIdx; i += 1) {
-      const solutions = steps[i]?.Solutions?.Editors || {};
-      EDITOR_KEYS.forEach((key) => {
-        const lowerKey = key.toLowerCase();
-        const raw = solutions[key];
-        const entries = normalizeLineEntries(raw);
-
-        if (entries.length) {
-          nextCode[lowerKey] = applyLineEntriesToCode(nextCode[lowerKey], entries);
-        } else if (typeof raw === "string" && raw.trim().length > 0) {
-          nextCode[lowerKey] = raw.replace(/\r\n/g, "\n");
-        }
-      });
-    }
-
-    return nextCode;
-  }
-
-  function resetCurrentStepFromLoop() {
-    if (!canResetCurrentStep()) return;
-
-    const stepData = getChallengeStep(activeStepNumber);
-    const stepNumber = String(stepData?.Step ?? activeStepNumber ?? "1");
-    const reconstructed = buildCodeFromSolutionsUpTo(stepNumber);
-
-    Object.assign(codeState, reconstructed);
-
-    if (editorTextarea && activeEditorTab) {
-      editorTextarea.value = codeState[activeEditorTab] ?? "";
-      editorTextarea.scrollTop = 0;
-    }
-
-    const ver = getStepVerState(stepNumber);
-    ver.passed = false;
-    ver.snapshot = null;
-
-    hasInteractedInCurrentStep = false;
-    setResetButtonVisibility(false);
-
-    stopFailPulse();
-    renderStepFeedback("");
-    syncTestButtonUI();
-    updateLineNumbers();
-    setEditorStatus("");
-    showEditorErrorPopup(
-      `Step ${stepNumber} reposto a partir das solucoes anteriores`,
-      "is-info"
-    );
-    runCode({ shouldFocusOutput: false });
-  }
-
-  // ---------------- VALIDACAO EM MASSA DE TODOS OS STEPS (3S HOLD) ----------------
-  function validateAllStepsFromLoop() {
-    const steps = getChallengeSteps();
-    if (!steps.length) return;
-
-    const reconstructed = {
-      html: "",
-      css: "",
-      js: "",
-      jsx: "",
-      py: ""
-    };
-
-    for (let i = 0; i < steps.length; i += 1) {
-      const stepItem = steps[i];
-      const stepNumber = String(stepItem.Step ?? i + 1);
-      const solutions = stepItem?.Solutions?.Editors || {};
-
-      EDITOR_KEYS.forEach((key) => {
-        const lowerKey = key.toLowerCase();
-        const raw = solutions[key];
-        const entries = normalizeLineEntries(raw);
-
-        if (entries.length) {
-          reconstructed[lowerKey] = applyLineEntriesToCode(reconstructed[lowerKey], entries);
-        } else if (typeof raw === "string" && raw.trim().length > 0) {
-          reconstructed[lowerKey] = raw.replace(/\r\n/g, "\n");
-        }
-      });
-
-      stepItem.Status = true;
-      const ver = getStepVerState(stepNumber);
-      ver.passed = true;
-      ver.submitted = true;
-      ver.snapshot = null;
-    }
-
-    Object.assign(codeState, reconstructed);
-
-    const lastStepNumber = String(steps[steps.length - 1].Step ?? steps.length);
-    applyStepConfig(lastStepNumber);
-
-    steps.forEach((stepItem) => {
-      const stepNumber = String(stepItem.Step);
-      const ver = getStepVerState(stepNumber);
-      ver.passed = true;
-      ver.submitted = true;
-      ver.snapshot = getEditorsSnapshot(stepItem);
-    });
-
-    if (editorTextarea && activeEditorTab) {
-      editorTextarea.value = codeState[activeEditorTab] ?? "";
-      editorTextarea.scrollTop = 0;
-    }
-
-    updateLineNumbers();
-    renderStepFeedback("passed");
-    syncTestButtonUI();
-    runCode({ shouldFocusOutput: false });
-    setEditorStatus("");
-    showEditorErrorPopup(
-      `Todos os ${steps.length} steps validados por loop`,
-      "is-info"
-    );
-  }
-
   // ---------------- NUMERACAO DE LINHAS ----------------
   function updateLineNumbers() {
     if (!editorTextarea || !lineNumbersEl) return;
@@ -611,104 +386,20 @@ document.addEventListener("DOMContentLoaded", () => {
     lineNumbersEl.scrollTop = editorTextarea.scrollTop;
   }
 
-  // ---------------- VERIFICACAO / SUBMISSAO POR STEP ----------------
-  function getEditorsSnapshot(stepData) {
-    const enabled = stepData?.Editors || {};
-    const snapshotObj = {};
-
-    EDITOR_KEYS.forEach((key) => {
-      if (enabled[key] === true) {
-        snapshotObj[key] = normalizeCode(codeState[key.toLowerCase()] || "");
-      }
-    });
-
-    return JSON.stringify(snapshotObj);
-  }
-
-  function getStepVerState(stepNumber) {
-    const key = String(stepNumber);
-    if (!stepVerificationState[key]) {
-      const stepData = getChallengeStep(key);
-      stepVerificationState[key] = {
-        passed: false,
-        submitted: Boolean(stepData?.Status === true),
-        snapshot: null
-      };
-    }
-    return stepVerificationState[key];
-  }
-
-  function syncTestButtonUI() {
-    if (!btnRunTest) return;
-    const stepData = getChallengeStep(activeStepNumber);
-    const stepNumber = String(stepData?.Step ?? activeStepNumber ?? "1");
-    const ver = getStepVerState(stepNumber);
-
-    const canSubmit = ver.passed && getEditorsSnapshot(stepData) === ver.snapshot;
-    btnRunTest.textContent = canSubmit ? "submeter" : "Verificar";
-    btnRunTest.classList.toggle("is-ready-submit", canSubmit);
-  }
-
-  function invalidateCurrentStepVerification() {
-    stopFailPulse();
-    hideEditorErrorPopup();
-
-    const stepData = getChallengeStep(activeStepNumber);
-    const stepNumber = String(stepData?.Step ?? activeStepNumber ?? "1");
-    const ver = getStepVerState(stepNumber);
-
-    if (ver.passed && getEditorsSnapshot(stepData) !== ver.snapshot) {
-      ver.passed = false;
-      ver.snapshot = null;
-      renderStepFeedback("");
-      setEditorStatus("");
-      showEditorErrorPopup("codigo alterado - volta a clicar em Verificar", "is-warning");
-      syncTestButtonUI();
-    }
-  }
-
-  function evaluateStepTest(stepData) {
-    if (!stepData) return false;
-    syncCodeStateFromEditor();
-
-    const expectedEditors = stepData.Solutions?.Editors || {};
-    const enabledEditors = stepData.Editors || {};
-    const activeKeys = EDITOR_KEYS.filter((key) => enabledEditors[key] === true);
-
-    const hasAnySolution = activeKeys.some((key) => {
-      const raw = expectedEditors[key];
-      return normalizeLineEntries(raw).length > 0 || normalizeCode(raw || "").length > 0;
-    });
-
-    if (!hasAnySolution) {
-      return activeKeys.some(
-        (key) => normalizeCode(codeState[key.toLowerCase()] || "").length > 0
-      );
-    }
-
-    return activeKeys.every((key) => {
-      const actualRaw = String(codeState[key.toLowerCase()] || "").replace(/\r\n/g, "\n");
-      const rawSolution = expectedEditors[key];
-      const entries = normalizeLineEntries(rawSolution);
-
-      if (entries.length) {
-        const lines = actualRaw.split("\n");
-        return entries.every(({ line, value }) => {
-          const actualLine = String(lines[line - 1] ?? "").trim();
-          return actualLine === String(value).trim();
-        });
-      }
-
-      const expected = normalizeCode(rawSolution || "");
-      if (!expected) return true;
-      return normalizeCode(actualRaw) === expected;
-    });
-  }
-
-  // ---------------- FILTRO DE EDITORES E SAIDAS POR STEP ----------------
+  // ---------------- FILTRO DE EDITORES, SAIDAS E BOTAO EXECUTAR ----------------
   function isOutputTabAvailable(tabName) {
     const btn = outputTabs.find((el) => el.dataset.outputTab === tabName);
     return Boolean(btn && !btn.hidden);
+  }
+
+  function syncRunButtonState(editorsCfg = {}) {
+    if (!btnRun) return;
+    const usesExecutableEditor = Boolean(
+      editorsCfg.JS || editorsCfg.JSX || editorsCfg.PY
+    );
+    btnRun.disabled = !usesExecutableEditor;
+    btnRun.classList.toggle("is-disabled-muted", !usesExecutableEditor);
+    btnRun.setAttribute("aria-disabled", String(!usesExecutableEditor));
   }
 
   function switchEditorTab(tab) {
@@ -737,7 +428,6 @@ document.addEventListener("DOMContentLoaded", () => {
       editorTextarea.scrollTop = 0;
     }
 
-    setEditorStatus("");
     updateLineNumbers();
   }
 
@@ -770,32 +460,52 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  function applyStepConfig(stepNumber) {
-    stopFailPulse();
-    hideEditorErrorPopup();
-    hasInteractedInCurrentStep = false;
-    setResetButtonVisibility(false);
+  function applyStepConfig(index) {
+    const steps = getChallengeSteps();
+    if (!steps.length) {
+      renderCurrentChallengeStep(
+        { Step: "1", Description: "Sem passos carregados." },
+        0
+      );
+      syncRunButtonState({});
+      return;
+    }
 
-    const stepData = getChallengeStep(stepNumber);
-    activeStepNumber = String(stepData?.Step ?? stepNumber ?? "1");
+    activeStepIndex = Math.max(0, Math.min(index, steps.length - 1));
+    const stepData = getChallengeStepByIndex(activeStepIndex);
 
-    renderCurrentChallengeStep(activeStepNumber);
-    renderStepFeedback("");
+    // Recalcula o estado dos editores para o step atual antes de sincronizar separadores
+    const built = buildCodeStateUpToStep(activeStepIndex);
+    codeState.html = built.html;
+    codeState.css = built.css;
+    codeState.js = built.js;
+    codeState.jsx = built.jsx;
+    codeState.py = built.py;
+
+    renderStepPicker();
+    renderCurrentChallengeStep(stepData, activeStepIndex);
 
     const editorsCfg = stepData?.Editors || {};
     const outputsCfg = stepData?.Outputs || {};
 
     const editorMap = {
-      html: editorsCfg.HTML,
-      css: editorsCfg.CSS,
-      js: editorsCfg.JS,
-      jsx: editorsCfg.JSX,
-      py: editorsCfg.PY
+      html: Boolean(editorsCfg.HTML),
+      css: Boolean(editorsCfg.CSS),
+      js: Boolean(editorsCfg.JS),
+      jsx: Boolean(editorsCfg.JSX),
+      py: Boolean(editorsCfg.PY)
     };
 
+    // Se apenas 1 editor estiver a true, o botao fica cinzento e desativado (mantido no DOM)
+    const enabledEditorCount = Object.values(editorMap).filter(Boolean).length;
+    const lockSingleEditorTab = enabledEditorCount === 1;
+
     editorTabs.forEach((btn) => {
-      const enabled = Boolean(editorMap[btn.dataset.editorTab]);
+      const enabled = editorMap[btn.dataset.editorTab];
       btn.hidden = !enabled;
+      btn.disabled = !enabled || lockSingleEditorTab;
+      btn.classList.toggle("is-locked-single", enabled && lockSingleEditorTab);
+      btn.setAttribute("aria-disabled", String(!enabled || lockSingleEditorTab));
       if (!enabled) {
         btn.classList.remove("active");
         btn.setAttribute("aria-selected", "false");
@@ -804,23 +514,30 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const firstEnabledEditor = editorTabs.find((btn) => !btn.hidden);
     if (firstEnabledEditor) {
+      activeEditorTab = null;
       switchEditorTab(firstEnabledEditor.dataset.editorTab);
     } else if (editorTextarea) {
       activeEditorTab = null;
       editorTextarea.value = "";
       if (activeEditorLabel) activeEditorLabel.textContent = "Sem editor";
-      setEditorStatus("");
       updateLineNumbers();
     }
 
     const outputMap = {
-      preview: outputsCfg.Preview,
-      console: outputsCfg.Console
+      preview: Boolean(outputsCfg.Preview),
+      console: Boolean(outputsCfg.Console)
     };
 
+    // Se apenas 1 saida estiver a true, o botao fica cinzento e desativado (mantido no DOM)
+    const enabledOutputCount = Object.values(outputMap).filter(Boolean).length;
+    const lockSingleOutputTab = enabledOutputCount === 1;
+
     outputTabs.forEach((btn) => {
-      const enabled = Boolean(outputMap[btn.dataset.outputTab]);
+      const enabled = outputMap[btn.dataset.outputTab];
       btn.hidden = !enabled;
+      btn.disabled = !enabled || lockSingleOutputTab;
+      btn.classList.toggle("is-locked-single", enabled && lockSingleOutputTab);
+      btn.setAttribute("aria-disabled", String(!enabled || lockSingleOutputTab));
       if (!enabled) {
         btn.classList.remove("active");
         btn.setAttribute("aria-selected", "false");
@@ -834,11 +551,11 @@ document.addEventListener("DOMContentLoaded", () => {
       switchOutputTab("");
     }
 
-    syncTestButtonUI();
+    syncRunButtonState(editorsCfg);
   }
 
-  function openStepByNumber(stepNumber) {
-    applyStepConfig(stepNumber);
+  function goToStep(index) {
+    applyStepConfig(index);
     runCode({ shouldFocusOutput: false });
   }
 
@@ -849,41 +566,32 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     editorTextarea.addEventListener("input", () => {
-      markEditorInteraction();
       syncCodeStateFromEditor();
-      setEditorStatus("");
       updateLineNumbers();
-      invalidateCurrentStepVerification();
     });
 
     editorTextarea.addEventListener("keydown", (event) => {
-      if (event.key !== "Tab") {
-        markEditorInteraction();
-        return;
-      }
+      if (event.key !== "Tab") return;
       event.preventDefault();
-      markEditorInteraction();
       const start = editorTextarea.selectionStart;
       const end = editorTextarea.selectionEnd;
       editorTextarea.value =
         editorTextarea.value.slice(0, start) + "  " + editorTextarea.value.slice(end);
       editorTextarea.selectionStart = editorTextarea.selectionEnd = start + 2;
       syncCodeStateFromEditor();
-      setEditorStatus("");
       updateLineNumbers();
-      invalidateCurrentStepVerification();
     });
   }
 
   editorTabs.forEach((btn) => {
     btn.addEventListener("click", () => {
-      if (!btn.hidden) switchEditorTab(btn.dataset.editorTab);
+      if (!btn.hidden && !btn.disabled) switchEditorTab(btn.dataset.editorTab);
     });
   });
 
   outputTabs.forEach((btn) => {
     btn.addEventListener("click", () => {
-      if (!btn.hidden) switchOutputTab(btn.dataset.outputTab);
+      if (!btn.hidden && !btn.disabled) switchOutputTab(btn.dataset.outputTab);
     });
   });
 
@@ -909,9 +617,6 @@ document.addEventListener("DOMContentLoaded", () => {
     appendLog(data.type, data.message);
 
     if (data.type === "error") {
-      const msg = data.message || "erro de execucao";
-      setEditorStatus("");
-      showEditorErrorPopup(msg, "is-error");
       if (isOutputTabAvailable("console")) {
         switchOutputTab("console");
       }
@@ -923,56 +628,35 @@ document.addEventListener("DOMContentLoaded", () => {
     return /\b(console\.(log|warn|error|info|table|dir)|prompt|confirm|alert|readline)\s*\(/i.test(code);
   }
 
-  function stripStarterComment(tab, code) {
-    const patterns = {
-      html: /^\s*<!--\s*let's start!\s*-->\s*/i,
-      css: /^\s*\/\*\s*let's start!\s*\*\/\s*/i,
-      js: /^\s*\/\/\s*let's start![^\n]*\n?/i,
-      jsx: /^\s*\{\s*\/\*\s*let's start!\s*\*\/\s*\}\s*/i,
-      py: /^\s*#\s*let's start![^\n]*\n?/i
-    };
-    const rx = patterns[tab];
-    return rx ? code.replace(rx, "") : code;
-  }
-
   function validateActiveCode(tab, code) {
-    const withoutComment = stripStarterComment(tab, code).trim();
-    if (!withoutComment) {
-      return { ok: false, message: "codigo nao valido", variant: "is-warning" };
-    }
-    if (tab === "jsx" || tab === "py") {
-      return { ok: false, message: "codigo nao valido", variant: "is-warning" };
-    }
+    if (!String(code).trim()) return { ok: false };
+    if (tab === "jsx" || tab === "py") return { ok: false };
     if (tab === "js") {
       try {
         new Function(code);
       } catch {
-        return { ok: false, message: "codigo nao valido", variant: "is-error" };
+        return { ok: false };
       }
     }
-    return { ok: true, message: "", variant: "" };
+    return { ok: true };
   }
 
   function runCode({ shouldFocusOutput = false } = {}) {
     if (!previewFrame) return;
     syncCodeStateFromEditor();
     clearConsole();
-    setEditorStatus("");
-    hideEditorErrorPopup();
 
     const currentTab = activeEditorTab || "html";
     const currentCode = codeState[currentTab] ?? "";
 
     if (currentTab === "jsx" || currentTab === "py") {
-      if (stripStarterComment(currentTab, currentCode).trim()) {
+      if (String(currentCode).trim()) {
         appendLog(
           "warn",
           `Nota: o preview executa apenas o separador ativo em HTML, CSS ou JS puro (${currentTab.toUpperCase()} nao e compilado aqui).`
         );
       }
       if (shouldFocusOutput) {
-        setEditorStatus("");
-        showEditorErrorPopup("codigo nao valido", "is-warning");
         if (isOutputTabAvailable("console")) switchOutputTab("console");
         focusOutputPane();
       }
@@ -982,10 +666,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const validation = validateActiveCode(currentTab, currentCode);
     if (!validation.ok) {
-      if (shouldFocusOutput) {
-        setEditorStatus("");
-        showEditorErrorPopup(validation.message, validation.variant || "is-warning");
-      }
       previewFrame.srcdoc = `<!DOCTYPE html><html lang="pt"><head><meta charset="UTF-8" /></head><body></body></html>`;
       return;
     }
@@ -1053,77 +733,10 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  function clearRunLongPressTimers() {
-    clearTimeout(runLongPressTimerId);
-    clearInterval(runCountdownIntervalId);
-    runLongPressTimerId = null;
-    runCountdownIntervalId = null;
-    runPointerActive = false;
-  }
-
-  if (btnRun) {
-    btnRun.addEventListener("pointerdown", (event) => {
-      if (event.pointerType === "mouse" && event.button !== 0) return;
-
-      clearRunLongPressTimers();
-      runPointerActive = true;
-      runLongPressTriggered = false;
-
-      const startedAt = Date.now();
-      showEditorErrorPopup("Segura 3s para validar todos os steps...", "is-info", 0);
-
-      runCountdownIntervalId = setInterval(() => {
-        if (!runPointerActive) return;
-        const remainingSec = Math.max(
-          1,
-          Math.ceil((RUN_LONG_PRESS_MS - (Date.now() - startedAt)) / 1000)
-        );
-        showEditorErrorPopup(
-          `Segura ${remainingSec}s para validar todos os steps...`,
-          "is-info",
-          0
-        );
-      }, 250);
-
-      runLongPressTimerId = setTimeout(() => {
-        runLongPressTriggered = true;
-        clearRunLongPressTimers();
-        validateAllStepsFromLoop();
-      }, RUN_LONG_PRESS_MS);
-    });
-
-    const cancelRunLongPress = () => {
-      if (!runPointerActive) return;
-      clearRunLongPressTimers();
-      if (!runLongPressTriggered) {
-        hideEditorErrorPopup();
-      }
-    };
-
-    btnRun.addEventListener("pointerleave", cancelRunLongPress);
-    btnRun.addEventListener("pointercancel", cancelRunLongPress);
-
-    btnRun.addEventListener("pointerup", () => {
-      const wasLongPress = runLongPressTriggered;
-      clearRunLongPressTimers();
-      if (wasLongPress) {
-        runLongPressTriggered = false;
-        return;
-      }
-      runCode({ shouldFocusOutput: true });
-    });
-
-    // Suporte de teclado: Enter/Space executa normalmente
-    btnRun.addEventListener("keydown", (event) => {
-      if (event.key === "Enter" || event.key === " ") {
-        event.preventDefault();
-        runCode({ shouldFocusOutput: true });
-      }
-    });
-  }
-
+  btnRun?.addEventListener("click", () => {
+    if (!btnRun.disabled) runCode({ shouldFocusOutput: false });
+  });
   btnClear?.addEventListener("click", clearConsole);
-  btnResetStep?.addEventListener("click", resetCurrentStepFromLoop);
 
   if (userInputForm && userInputEl) {
     userInputForm.addEventListener("submit", (event) => {
@@ -1136,71 +749,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // ---------------- ACAO DO BOTAO VERIFICAR / SUBMETER ----------------
-  btnRunTest?.addEventListener("click", () => {
-    syncCodeStateFromEditor();
-
-    const stepData = getChallengeStep(activeStepNumber);
-    const stepNumber = String(stepData?.Step ?? activeStepNumber ?? "1");
-    const ver = getStepVerState(stepNumber);
-    const currentSnapshot = getEditorsSnapshot(stepData);
-    const isValidPass = ver.passed && ver.snapshot === currentSnapshot;
-
-    // 1) Se ainda nao passou (ou se o codigo mudou apos passar), corre o teste
-    if (!isValidPass) {
-      const passed = evaluateStepTest(stepData);
-      if (passed) {
-        stopFailPulse();
-        hideEditorErrorPopup();
-        ver.passed = true;
-        ver.snapshot = currentSnapshot;
-        renderStepFeedback("passed");
-        setEditorStatus("");
-        showEditorErrorPopup("teste ok - clica em submeter para avancar", "is-info");
-      } else {
-        ver.passed = false;
-        ver.snapshot = null;
-        renderStepFeedback("retry");
-        setEditorStatus("");
-        showEditorErrorPopup("teste falhou - tenta novamente", "is-warning");
-        startFailPulse();
-      }
-      syncTestButtonUI();
-      return;
-    }
-
-    // 2) Ja passou e codigo inalterado -> transporta codigo validado, submete e avanca
-    stopFailPulse();
-    hideEditorErrorPopup();
-    transportValidatedCode(stepData);
-    ver.submitted = true;
-    if (stepData) stepData.Status = true;
-
-    const steps = getChallengeSteps();
-    const currentIdx = steps.findIndex((item) => String(item.Step) === stepNumber);
-    const nextStep = currentIdx >= 0 ? steps[currentIdx + 1] : null;
-
-    if (nextStep) {
-      const nextStepNumber = String(nextStep.Step);
-      const nextVer = getStepVerState(nextStepNumber);
-      nextVer.passed = false;
-      nextVer.snapshot = null;
-
-      openStepByNumber(nextStepNumber);
-      setEditorStatus("");
-      showEditorErrorPopup(
-        `Step ${stepNumber} submetido - codigo transportado para Step ${nextStepNumber}`,
-        "is-info"
-      );
-    } else {
-      syncTestButtonUI();
-      setEditorStatus("");
-      showEditorErrorPopup("Workshop concluido! A redirecionar...", "is-info", FINISH_REDIRECT_DELAY_MS + 400);
-      redirectAfterWorkshopCompletion();
-    }
-  });
-
   // ---------------- INICIALIZACAO ----------------
-  applyStepConfig(getChallengeSteps()[0]?.Step ?? "1");
+  applyStepConfig(0);
   runCode({ shouldFocusOutput: false });
 });
