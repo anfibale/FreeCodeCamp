@@ -1,13 +1,13 @@
-// .js
 // Ficheiro: Certifications/2_JavaScript/Painel/script.js
 // Finalidade: Motor do editor em 2 colunas para a faixa 2_JavaScript.
 // Comportamento:
-//   - Abre sempre no ultimo step e reconstrói o código/consola acumulado ao navegar entre steps.
-//   - Fora do último step, esconde o contador BP x/y, desativa a navegação por BP e remove cores verdes.
-//   - Delega a lógica de breakpoints (console.* e destaque na consola) ao módulo ./BP.js.
+//   - Abre sempre no ultimo step e reconstroi o codigo/consola acumulado ao navegar entre steps.
+//   - Fora do ultimo step, esconde o contador BP x/y, desativa a navegacao por BP e remove cores verdes.
+//   - Delega a logica de breakpoints (console.* e destaque na consola) ao modulo ./BP.js.
 
 document.addEventListener("DOMContentLoaded", () => {
   // ==================== Tema ====================
+  // Sincroniza o botao de alternancia de tema com a classe `dark-mode` no <body>.
   const themeToggleBtn = document.getElementById("theme-toggle");
 
   function updateThemeButton() {
@@ -67,6 +67,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // ==================== Estado ====================
   const TRACK_NAME = "2_JavaScript";
+  // Buffers de codigo por linguagem para o step atual.
   const codeState = { html: "", css: "", js: "", jsx: "", py: "" };
 
   const editorLabels = {
@@ -77,6 +78,7 @@ document.addEventListener("DOMContentLoaded", () => {
     py: "Editor (Python)"
   };
 
+  // Fallback local caso o catalogo de projetos nao esteja disponivel.
   const FALLBACK_JS_FOLDERS = [
     "1_Variables and Strings/1_Build a Greeting Bot (Workshop)",
     "1_Variables and Strings/2_Build a JavaScript Trivia Bot (Lab)"
@@ -89,13 +91,16 @@ document.addEventListener("DOMContentLoaded", () => {
   let focusTimeoutId = null;
   let challengeFileHandle = null;
 
+  // Estado dos breakpoints (apenas ativos no ultimo step).
   let breakpointsList = [];
   let activeBreakpointIdx = -1;
   const bpLogState = { logCounter: 0 };
 
+  // Fila sequencial para evitar corridas ao recarregar o iframe.
   let currentRunId = 0;
   let runQueue = Promise.resolve();
 
+  // Estado do arrasto da barra de scroll customizada dos steps.
   let isDraggingThumb = false;
   let dragStartY = 0;
   let dragStartScrollTop = 0;
@@ -116,6 +121,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // ==================== Scroll customizado ====================
+  // Mantem o polegar customizado sincronizado com a area de enunciado.
   function syncStepScrollIndicator() {
     if (!stepScrollAreaEl || !stepScrollTrackEl || !stepScrollThumbEl) return;
     const { scrollTop, scrollHeight, clientHeight } = stepScrollAreaEl;
@@ -252,6 +258,7 @@ document.addEventListener("DOMContentLoaded", () => {
     return "";
   }
 
+  // Carrega scripts em serie para respeitar dependencias de dados.
   function loadScriptSequential(urls) {
     const list = Array.isArray(urls) ? urls.filter(Boolean) : [];
     const tryIndex = (idx) =>
@@ -468,6 +475,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
+  // Reconstrói o estado acumulado de codigo desde o step 0 ate `targetIndex`.
   function buildCodeStateUpToStep(targetIndex) {
     const steps = getChallengeSteps();
     const keys = ["HTML", "CSS", "JS", "JSX", "PY"];
@@ -573,6 +581,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const lineSummary = entries.length === 1 ? `linha ${entries[0].line}` : `linhas ${entries[0].line}-${entries[entries.length - 1].line}`;
     setSaveStatus(`A guardar Step ${stepLabel} (${tabKey}, ${lineSummary})...`);
 
+    // 1) Tenta gravacao via servidor local.
     try {
       const res = await fetch("/api/save-challenge", {
         method: "POST",
@@ -587,6 +596,7 @@ document.addEventListener("DOMContentLoaded", () => {
       // Sem servidor local.
     }
 
+    // 2) Fallback para File System Access API (Chromium).
     if ("showOpenFilePicker" in window) {
       try {
         if (!challengeFileHandle) {
@@ -612,6 +622,7 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     }
 
+    // 3) Ultimo recurso: transferencia do ficheiro atualizado.
     if (window.CHALLENGE_RAW_SOURCE) {
       triggerDownload("project-data.js", updateChallengeSourceForStep(String(window.CHALLENGE_RAW_SOURCE), stepLabel, tabKey, entries));
       setSaveStatus(`Transferido project-data.js (Step ${stepLabel}, ${lineSummary}).`, "is-ok");
@@ -693,6 +704,7 @@ document.addEventListener("DOMContentLoaded", () => {
     return bpApi.buildCodeBreakpoints(codeState[activeEditorTab || "js"], activeEditorTab);
   }
 
+  // Atualiza contador BP x/y, botoes Anterior/Proximo, consola e numeracao de linhas.
   function updateBreakpointUi() {
     const onLast = isLastStepActive();
     const total = breakpointsList.length;
@@ -739,6 +751,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // ==================== Editor, linhas e abas ====================
+  // Elemento oculto usado para medir a altura real de linhas com quebra (wrap).
   function ensureLineMeasureElement() {
     if (!editorTextarea || !editorWrapperEl) return null;
     if (!lineMeasureEl) {
@@ -943,7 +956,7 @@ document.addEventListener("DOMContentLoaded", () => {
     switchOutputTab(firstEnabledOutput ? firstEnabledOutput.dataset.outputTab : "");
   }
 
-  // Navega para um step, reconstruindo o código/consola acumulado; BP só ativa no último step.
+  // Navega para um step, reconstruindo o codigo/consola acumulado; BP so ativa no ultimo step.
   async function goToStep(index) {
     const steps = getChallengeSteps();
     if (!steps.length) return;
@@ -1023,10 +1036,11 @@ document.addEventListener("DOMContentLoaded", () => {
   function appendLog(type, text) {
     if (!consoleLogsEl || !consoleView) return;
     const bpApi = window.ChallengeBP;
+    const isConsoleBpType = type === "info" || type === "warn" || type === "error";
     const entry =
       bpApi && typeof bpApi.createLogEntry === "function"
         ? bpApi.createLogEntry(type, text, {
-            state: bpLogState,
+            logCounter: bpLogState.logCounter,
             activeBp: getActiveBreakpoint(),
             isLastStep: isLastStepActive()
           })
@@ -1037,6 +1051,10 @@ document.addEventListener("DOMContentLoaded", () => {
             return el;
           })();
 
+    if (isConsoleBpType) {
+      bpLogState.logCounter += 1;
+    }
+
     consoleLogsEl.appendChild(entry);
     consoleView.scrollTop = consoleView.scrollHeight;
   }
@@ -1046,6 +1064,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (consoleLogsEl) consoleLogsEl.replaceChildren();
   }
 
+  // Recebe logs e comandos avaliados enviados pelo iframe isolado.
   window.addEventListener("message", (event) => {
     if (!previewFrame || event.source !== previewFrame.contentWindow) return;
     const data = event.data;
@@ -1195,6 +1214,7 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
+    // Abre sempre no ultimo step para apresentar o estado acumulado e os BPs ativos.
     const lastIdx = getLastStepIndex();
     await goToStep(lastIdx);
   }

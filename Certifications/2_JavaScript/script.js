@@ -2,7 +2,7 @@
 // Ficheiro: 2_JavaScript/script.js
 // Finalidade: Logica do menu (dashboard) da certificacao JavaScript — carrega
 // `CERT_PROJECTS_DATA`, calcula contadores, gere filtros, colapsa/expande
-// modulos e encaminha cada cartao para `./Painel/index.html?project=...`.
+// modulos e encaminha cada cartao para `./Painel/painel.html?project=...`.
 
 // ============================================================================
 // 1. DADOS E REFERENCIAS DO DOM
@@ -59,7 +59,7 @@ if (sectionsContainer) {
       .split("/")
       .map(encodeURIComponent)
       .join("/");
-    return `./Painel/index.html?project=${encodedProject}`;
+    return `./Painel/painel.html?project=${encodedProject}`;
   };
 
   const buildSectionStatsHtml = (wipCount = 0, doneCount = 0) => {

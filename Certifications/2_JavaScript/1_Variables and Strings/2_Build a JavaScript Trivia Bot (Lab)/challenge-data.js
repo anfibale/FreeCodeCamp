@@ -6,26 +6,26 @@
 window.CHALLENGE = [
   
     {
-Type: "Lab",
+    Type: "Lab",
     Step: "1",
-    Description: "",
-    Editors: { HTML: true, CSS: true, JS: true, JSX: false, PY: false },
+    Description: "You should log \"Hello! I'm your coding fun fact guide!\" to the console.",
+    Editors: { HTML: false, CSS: false, JS: true, JSX: false, PY: false },
     Editable: true,
-    Outputs: { Preview: true, Console: true },
+    Outputs: { Preview: false, Console: true },
     ConsoleInput: true,
     Status: false,
     Solutions: {
       Editors: {
         HTML: { line: "1", value: "" },
         CSS: "",
-        JS: "",
+        JS: [
+            { line: "1", value: "console.log(\"Hello! I'm your coding fun fact guide!\");" },
+            { line: "2", value: "console.log(\"Hello! I'm your coding fun fact guide!\");" }
+          ],
         JSX: "",
         PY: ""
       },
-      Outputs: {
-        Preview: "",
-        Console: ""
-      }
+      Outputs: { Preview: false, Console: true }
     }
   }
 ];
