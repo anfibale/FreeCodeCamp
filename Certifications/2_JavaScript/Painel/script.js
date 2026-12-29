@@ -3,8 +3,10 @@
 // Finalidade: Motor do editor de 2 colunas para a faixa 2_JavaScript — aguarda
 // `window.CHALLENGE_DATA_READY`, le `?project=`, navega entre steps de
 // `window.CHALLENGE`, acumula solucoes ate ao step ativo, aplica `Editable` por
-// step, gere editores/saidas/Executar/iframe, controla Anterior/Proximo entre
-// projetos e permite guardar o delta (1 entrada por linha) em `challenge-data.js`.
+// step (incluindo esconder/mostrar a barra de guardar), aplica `ConsoleInput`
+// por step no input/Enviar da consola, gere editores/saidas/Executar/iframe,
+// controla Anterior/Proximo entre projetos e permite guardar o delta
+// (1 entrada por linha) em `challenge-data.js`.
 
 document.addEventListener("DOMContentLoaded", () => {
   // ==========================================================================
@@ -35,6 +37,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const stepScrollAreaEl = challengeSection?.querySelector(".step-scroll-area");
   const stepScrollTrackEl = challengeSection?.querySelector(".step-scroll-track");
   const stepScrollThumbEl = challengeSection?.querySelector(".step-scroll-thumb");
+  const stepSaveBarEl = challengeSection?.querySelector(".step-save-bar");
   const btnSaveSolution = document.getElementById("btn-save-solution");
   const saveSolutionStatusEl = document.getElementById("save-solution-status");
 
@@ -64,6 +67,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const userInputForm = document.getElementById("user-input-form");
   const userInputEl = document.getElementById("user-input");
+  const btnSendInput = userInputForm?.querySelector('button[type="submit"]');
 
   // ==========================================================================
   // 3. ESTADO DA APLICACAO E FALLBACKS
@@ -88,6 +92,7 @@ document.addEventListener("DOMContentLoaded", () => {
   let activeStepIndex = 0;
   let activeEditorTab = null;
   let activeStepEditable = true;
+  let activeConsoleInputEnabled = true;
   let focusTimeoutId = null;
   let challengeFileHandle = null;
 
@@ -194,6 +199,35 @@ document.addEventListener("DOMContentLoaded", () => {
   function isStepEditable(stepData) {
     if (!stepData || typeof stepData.Editable !== "boolean") return true;
     return stepData.Editable;
+  }
+
+  function isConsoleInputEnabled(stepData) {
+    if (!stepData) return true;
+    if (typeof stepData.ConsoleInput === "boolean") return stepData.ConsoleInput;
+    if (stepData.Outputs && typeof stepData.Outputs.ConsoleInput === "boolean") {
+      return stepData.Outputs.ConsoleInput;
+    }
+    return true;
+  }
+
+  function applyConsoleInputState(enabled) {
+    activeConsoleInputEnabled = Boolean(enabled);
+
+    if (userInputEl) {
+      userInputEl.disabled = !activeConsoleInputEnabled;
+      userInputEl.setAttribute("aria-disabled", String(!activeConsoleInputEnabled));
+      if (!activeConsoleInputEnabled) {
+        userInputEl.value = "";
+      }
+    }
+
+    if (btnSendInput) {
+      btnSendInput.disabled = !activeConsoleInputEnabled;
+      btnSendInput.classList.toggle("is-disabled-muted", !activeConsoleInputEnabled);
+      btnSendInput.setAttribute("aria-disabled", String(!activeConsoleInputEnabled));
+    }
+
+    userInputForm?.classList.toggle("is-input-disabled", !activeConsoleInputEnabled);
   }
 
   function normalizeRelPath(raw) {
@@ -461,8 +495,6 @@ document.addEventListener("DOMContentLoaded", () => {
     };
   }
 
-  // Compara o codigo atual com a base acumulada dos steps anteriores (0..stepIndex-1)
-  // e devolve um array de entradas { line, value } (1 por linha alterada/acrescentada).
   function computeStepDeltaEntries(stepIndex, editorKey, currentCode) {
     const lower = String(editorKey || "js").toLowerCase();
     const prevState = stepIndex > 0 ? buildCodeStateUpToStep(stepIndex - 1) : {
@@ -523,7 +555,6 @@ document.addEventListener("DOMContentLoaded", () => {
       .replace(/\n/g, "\\n");
   }
 
-  // Formata 1 linha como objeto simples e >1 linhas como array JS valido (1 por linha)
   function formatEditorSolutionLiteral(entries, indent = "          ") {
     const safeEntries = Array.isArray(entries) && entries.length
       ? entries
@@ -567,6 +598,8 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   async function saveCurrentStepSolution() {
+    if (!activeStepEditable) return;
+
     syncCodeStateFromEditor();
 
     const stepData = getChallengeStepByIndex(activeStepIndex);
@@ -806,6 +839,20 @@ document.addEventListener("DOMContentLoaded", () => {
     lineNumbersEl.scrollTop = editorTextarea.scrollTop;
   }
 
+  function applySaveBarEditableState(editable) {
+    const canSave = Boolean(editable);
+    if (stepSaveBarEl) {
+      stepSaveBarEl.hidden = !canSave;
+    }
+    if (btnSaveSolution) {
+      btnSaveSolution.disabled = !canSave;
+    }
+    if (!canSave) {
+      setSaveStatus("");
+    }
+    requestAnimationFrame(syncStepScrollIndicator);
+  }
+
   function applyEditorEditableState(editable) {
     activeStepEditable = Boolean(editable);
     const readOnly = !activeStepEditable;
@@ -815,6 +862,7 @@ document.addEventListener("DOMContentLoaded", () => {
       editorTextarea.setAttribute("aria-readonly", String(readOnly));
     }
     editorWrapperEl?.classList.toggle("is-readonly", readOnly);
+    applySaveBarEditableState(activeStepEditable);
   }
 
   function focusOutputPane() {
@@ -893,6 +941,7 @@ document.addEventListener("DOMContentLoaded", () => {
     consoleView?.classList.toggle("active", isConsole);
     previewView?.classList.toggle("active", !isConsole);
     if (userInputForm) userInputForm.hidden = !isConsole;
+    applyConsoleInputState(activeConsoleInputEnabled);
     if (activeOutputLabel) activeOutputLabel.textContent = isConsole ? "Console" : "Preview";
   }
 
@@ -904,6 +953,7 @@ document.addEventListener("DOMContentLoaded", () => {
         0
       );
       applyEditorEditableState(false);
+      applyConsoleInputState(false);
       syncRunButtonState({});
       return;
     }
@@ -921,6 +971,7 @@ document.addEventListener("DOMContentLoaded", () => {
     renderStepPicker();
     renderCurrentChallengeStep(stepData, activeStepIndex);
     applyEditorEditableState(isStepEditable(stepData));
+    applyConsoleInputState(isConsoleInputEnabled(stepData));
     setSaveStatus("");
 
     const editorsCfg = stepData?.Editors || {};
@@ -1167,6 +1218,7 @@ document.addEventListener("DOMContentLoaded", () => {
   if (userInputForm && userInputEl) {
     userInputForm.addEventListener("submit", (event) => {
       event.preventDefault();
+      if (!activeConsoleInputEnabled) return;
       const command = userInputEl.value.trim();
       if (!command) return;
       appendLog("cmd", `> ${command}`);

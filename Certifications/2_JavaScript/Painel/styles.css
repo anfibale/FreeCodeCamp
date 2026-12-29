@@ -26,7 +26,7 @@
 .container-challenge .test-console {
   min-width: 0;
   height: 100%;
-  padding: 0.85rem 0.15rem;
+  padding: 0.85rem 1rem;
   border: 2px solid var(--accent);
   border-radius: 16px;
   background-color: var(--card-bg);
@@ -52,8 +52,6 @@
   flex-direction: column;
   gap: 0.5rem;
   padding-bottom: 0.65rem;
-  padding-left: 1rem;
-  padding-right: 1rem;
   border-bottom: 1px solid var(--border-color);
   flex-shrink: 0;
 }
@@ -172,7 +170,7 @@
   z-index: 1;
   margin: 0;
   padding: 0.15rem 0 0.65rem;
-  border-bottom: 0px solid var(--border-color);
+  border-bottom: 1px solid var(--border-color);
   background-color: var(--card-bg);
   font-size: 1.05rem;
   font-weight: 700;
@@ -215,8 +213,6 @@
   flex-shrink: 0;
   margin-top: auto;
   padding-top: 0.75rem;
-  padding-left: 1rem;
-  padding-right: 1rem;
   border-top: 1px solid var(--border-color);
   display: flex;
   flex-direction: column;
@@ -446,8 +442,54 @@
   pointer-events: none;
 }
 
+/* ==================== SCROLL UNIFORMIZADO (EDITOR, CONSOLE, PREVIEW) ==================== */
+.code-textarea,
+.tc-view,
+#preview-view {
+  scrollbar-width: thin;
+  scrollbar-color: var(--accent) transparent;
+}
+
+.code-textarea::-webkit-scrollbar,
+.tc-view::-webkit-scrollbar,
+#preview-view::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+  background: transparent;
+}
+
+.code-textarea::-webkit-scrollbar-track,
+.tc-view::-webkit-scrollbar-track,
+#preview-view::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.code-textarea::-webkit-scrollbar-thumb,
+.tc-view::-webkit-scrollbar-thumb,
+#preview-view::-webkit-scrollbar-thumb {
+  background-color: var(--accent);
+  border-radius: 999px;
+}
+
+.code-textarea::-webkit-scrollbar-thumb:hover,
+.tc-view::-webkit-scrollbar-thumb:hover,
+#preview-view::-webkit-scrollbar-thumb:hover {
+  background-color: var(--accent-hover);
+}
+
+.code-textarea::-webkit-scrollbar-button,
+.tc-view::-webkit-scrollbar-button,
+#preview-view::-webkit-scrollbar-button,
+.code-textarea::-webkit-scrollbar-corner,
+.tc-view::-webkit-scrollbar-corner,
+#preview-view::-webkit-scrollbar-corner {
+  display: none;
+  background: transparent;
+}
+
 /* ==================== EDITOR E SAIDA ==================== */
 .editor-wrapper {
+  position: relative;
   flex: 1;
   min-height: 0;
   display: flex;
@@ -471,7 +513,14 @@
   border-right: 1px solid var(--border-color);
   user-select: none;
   overflow: hidden;
-  white-space: pre;
+  box-sizing: border-box;
+}
+
+.line-number-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-end;
+  box-sizing: border-box;
 }
 
 .code-textarea {
@@ -493,6 +542,7 @@
   word-break: break-word;
   overflow-x: hidden;
   overflow-y: auto;
+  box-sizing: border-box;
 }
 
 .code-textarea:read-only {
