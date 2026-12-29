@@ -3,14 +3,16 @@
 // Finalidade: Define os passos do workshop/lab em window.CHALLENGE (Editors, Outputs, Editable e Solutions).
 
 window.CHALLENGE = [
-  {
-    Type: "Lab",
+  
+    {
+Type: "Lab",
     Step: "1",
-    Editable: true,
     Description:
       "4_Build a Personal Portfolio (Lab)",
     Editors: { HTML: true, CSS: false, JS: false, JSX: false, PY: false },
+    Editable: true,
     Outputs: { Preview: true, Console: false },
+    ConsoleInput: true,
     Status: false,
     Solutions: {
       Editors: {

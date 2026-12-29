@@ -3,14 +3,16 @@
 // Finalidade: Define os passos do workshop/lab em window.CHALLENGE (Editors, Outputs, Editable e Solutions).
 
 window.CHALLENGE = [
-  {
-    Type: "Workshop",
+  
+    {
+Type: "Workshop",
     Step: "1",
-    Editable: true,
     Description:
       "1_Design a Registration Form (Workshop)",
     Editors: { HTML: true, CSS: false, JS: false, JSX: false, PY: false },
+    Editable: true,
     Outputs: { Preview: true, Console: false },
+    ConsoleInput: true,
     Status: false,
     Solutions: {
       Editors: {

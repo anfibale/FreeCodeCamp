@@ -1,16 +1,18 @@
-﻿// .js
+// .js
 // Ficheiro: challenge-data.js
 // Pasta: 3_Build a Sorting Visualizer (Lab)
 // Finalidade: Define os passos do workshop/lab em window.CHALLENGE (Editors, Outputs, Editable e Solutions).
 
 window.CHALLENGE = [
-  {
-    Type: "Lab",
+  
+    {
+Type: "Lab",
     Step: "1",
-    Editable: true,
     Description: "",
     Editors: { HTML: true, CSS: true, JS: true, JSX: false, PY: false },
+    Editable: true,
     Outputs: { Preview: true, Console: true },
+    ConsoleInput: true,
     Status: false,
     Solutions: {
       Editors: {
