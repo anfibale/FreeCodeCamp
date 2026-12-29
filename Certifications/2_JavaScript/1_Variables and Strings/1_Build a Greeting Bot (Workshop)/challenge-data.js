@@ -8,7 +8,7 @@ window.CHALLENGE = [
   Type: "Workshop",
     Step: "1",
     Editable: false,
-    Description: "In this workshop you will learn how to work with JavaScript fundamentals by building a greeting bot.\n\nIn this first step, you will want to output a message to the console from the greeting bot.\n\nRemember that you learned about console.log() and strings in previous lessons.\n\nHere is a reminder of how to use console.log() with strings:\n\nconsole.log(\"Hello, World!\");\n\nAdd a console.log() statement that outputs the string \"Hi there!\" to the console. Don't forget your quotes around the message!",
+    Description: "In this workshop you will learn how to work with JavaScript fundamentals by building a greeting bot.\n\nIn this first step, you will want to output a message to the console from the greeting bot.\n\nHere is a reminder of how to use console.log() with strings:\n\nconsole.log(\"Hello, World!\");\n\nAdd a console.log() statement that outputs the string \"Hi there!\" to the console. Don't forget your quotes around the message!",
     Editors: { HTML: false, CSS: false, JS: true, JSX: false, PY: false },
     Outputs: { Preview: false, Console: true },
     Status: false,
@@ -16,7 +16,7 @@ window.CHALLENGE = [
       Editors: {
         HTML: { line: "1", value: "" },
         CSS: { line: "1", value: "" },
-        JS: { line: "1", value: "console.log(\"Hi there!\")" },
+        JS: { line: "1", value: "console.log(\"Hi there!\");" },
         JSX: { line: "1", value: "" },
         PY: { line: "1", value: "" }
       },

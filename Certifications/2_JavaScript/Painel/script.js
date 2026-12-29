@@ -1,17 +1,13 @@
 // .js
-// Ficheiro: 2_JavaScript/Painel/script.js
-// Finalidade: Motor do editor de 2 colunas para a faixa 2_JavaScript — aguarda
-// `window.CHALLENGE_DATA_READY`, le `?project=`, navega entre steps de
-// `window.CHALLENGE`, acumula solucoes ate ao step ativo, aplica `Editable` por
-// step (incluindo esconder/mostrar a barra de guardar), aplica `ConsoleInput`
-// por step no input/Enviar da consola, gere editores/saidas/Executar/iframe,
-// controla Anterior/Proximo entre projetos e permite guardar o delta
-// (1 entrada por linha) em `challenge-data.js`.
+// Ficheiro: Certifications/2_JavaScript/Painel/script.js
+// Finalidade: Motor do editor em 2 colunas para a faixa 2_JavaScript.
+// Comportamento:
+//   - Abre sempre no ultimo step e reconstrói o código/consola acumulado ao navegar entre steps.
+//   - Fora do último step, esconde o contador BP x/y, desativa a navegação por BP e remove cores verdes.
+//   - Delega a lógica de breakpoints (console.* e destaque na consola) ao módulo ./BP.js.
 
 document.addEventListener("DOMContentLoaded", () => {
-  // ==========================================================================
-  // 1. ALTERNANCIA DE TEMA (Global_theme.css)
-  // ==========================================================================
+  // ==================== Tema ====================
   const themeToggleBtn = document.getElementById("theme-toggle");
 
   function updateThemeButton() {
@@ -28,9 +24,9 @@ document.addEventListener("DOMContentLoaded", () => {
     updateThemeButton();
   }
 
-  // ==========================================================================
-  // 2. REFERENCIAS DO DOM
-  // ==========================================================================
+  // ==================== Referencias DOM ====================
+  const headerContextEl = document.querySelector(".header-context");
+
   const challengeSection = document.getElementById("challenge-test");
   const stepPickerEl = document.getElementById("step-picker");
   const stepListEl = challengeSection?.querySelector(".step-list");
@@ -43,7 +39,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const challengeTitleEl = document.querySelector("#test-console .tc-title");
   const badgesContainerEl = document.querySelector("#test-console .project-header-badges");
-
   const btnPrevProject = document.getElementById("btn-prev-project");
   const btnNextProject = document.getElementById("btn-next-project");
 
@@ -53,7 +48,6 @@ document.addEventListener("DOMContentLoaded", () => {
   const activeEditorLabel = document.getElementById("active-editor-label");
   const activeOutputLabel = document.getElementById("active-output-label");
   const outputPaneEl = document.querySelector("[data-output-pane]");
-
   const editorTabs = Array.from(document.querySelectorAll("[data-editor-tab]"));
   const outputTabs = Array.from(document.querySelectorAll("[data-output-tab]"));
 
@@ -62,16 +56,16 @@ document.addEventListener("DOMContentLoaded", () => {
   const consoleLogsEl = document.getElementById("console-logs");
   const previewFrame = document.getElementById("preview-frame");
 
-  const btnRun = document.getElementById("btn-run");
+  const bpStatusEl = document.getElementById("bp-status");
+  const btnBpPrev = document.getElementById("btn-bp-prev");
+  const btnBpNext = document.getElementById("btn-bp-next");
   const btnClear = document.getElementById("btn-clear");
 
   const userInputForm = document.getElementById("user-input-form");
   const userInputEl = document.getElementById("user-input");
   const btnSendInput = userInputForm?.querySelector('button[type="submit"]');
 
-  // ==========================================================================
-  // 3. ESTADO DA APLICACAO E FALLBACKS
-  // ==========================================================================
+  // ==================== Estado ====================
   const TRACK_NAME = "2_JavaScript";
   const codeState = { html: "", css: "", js: "", jsx: "", py: "" };
 
@@ -83,7 +77,6 @@ document.addEventListener("DOMContentLoaded", () => {
     py: "Editor (Python)"
   };
 
-  // Fallback minimo caso nao exista lista global de projetos carregada
   const FALLBACK_JS_FOLDERS = [
     "1_Variables and Strings/1_Build a Greeting Bot (Workshop)",
     "1_Variables and Strings/2_Build a JavaScript Trivia Bot (Lab)"
@@ -96,68 +89,68 @@ document.addEventListener("DOMContentLoaded", () => {
   let focusTimeoutId = null;
   let challengeFileHandle = null;
 
-  // Estado do arrastar do indicador customizado da coluna esquerda
+  let breakpointsList = [];
+  let activeBreakpointIdx = -1;
+  const bpLogState = { logCounter: 0 };
+
+  let currentRunId = 0;
+  let runQueue = Promise.resolve();
+
   let isDraggingThumb = false;
   let dragStartY = 0;
   let dragStartScrollTop = 0;
-
-  // Elemento auxiliar escondido para medir a altura real de cada linha com wrap
   let lineMeasureEl = null;
 
-  // ==========================================================================
-  // 4. INDICADOR CUSTOMIZADO DE SCROLL (ESQUERDA, SEM SETAS)
-  // ==========================================================================
+  function getLastStepIndex() {
+    const steps = getChallengeSteps();
+    return steps.length > 0 ? steps.length - 1 : 0;
+  }
+
+  function isLastStepActive() {
+    return activeStepIndex === getLastStepIndex();
+  }
+
+  function getActiveBreakpoint() {
+    if (!isLastStepActive() || activeBreakpointIdx < 0) return null;
+    return breakpointsList[activeBreakpointIdx] || null;
+  }
+
+  // ==================== Scroll customizado ====================
   function syncStepScrollIndicator() {
     if (!stepScrollAreaEl || !stepScrollTrackEl || !stepScrollThumbEl) return;
-
     const { scrollTop, scrollHeight, clientHeight } = stepScrollAreaEl;
     const maxScroll = scrollHeight - clientHeight;
-
     if (maxScroll <= 1 || clientHeight <= 0) {
       stepScrollTrackEl.classList.remove("is-visible");
       stepScrollThumbEl.style.height = "0px";
       stepScrollThumbEl.style.transform = "translateY(0px)";
       return;
     }
-
     stepScrollTrackEl.classList.add("is-visible");
-
     const trackHeight = stepScrollTrackEl.clientHeight;
-    const minThumbHeight = 28;
-    const thumbHeight = Math.max(
-      minThumbHeight,
-      Math.min(trackHeight, (clientHeight / scrollHeight) * trackHeight)
-    );
+    const thumbHeight = Math.max(28, Math.min(trackHeight, (clientHeight / scrollHeight) * trackHeight));
     const maxThumbTop = Math.max(0, trackHeight - thumbHeight);
-    const thumbTop = (scrollTop / maxScroll) * maxThumbTop;
-
     stepScrollThumbEl.style.height = `${thumbHeight}px`;
-    stepScrollThumbEl.style.transform = `translateY(${thumbTop}px)`;
+    stepScrollThumbEl.style.transform = `translateY(${(scrollTop / maxScroll) * maxThumbTop}px)`;
   }
 
   function setupCustomStepScrollbar() {
     if (!stepScrollAreaEl || !stepScrollTrackEl || !stepScrollThumbEl) return;
-
     stepScrollAreaEl.addEventListener("scroll", syncStepScrollIndicator, { passive: true });
     window.addEventListener("resize", syncStepScrollIndicator);
-
     if (typeof ResizeObserver === "function") {
       const ro = new ResizeObserver(syncStepScrollIndicator);
       ro.observe(stepScrollAreaEl);
       if (stepListEl) ro.observe(stepListEl);
     }
-
     stepScrollTrackEl.addEventListener("mousedown", (event) => {
       if (event.target === stepScrollThumbEl) return;
       const rect = stepScrollTrackEl.getBoundingClientRect();
       const thumbHeight = stepScrollThumbEl.offsetHeight || 28;
       const maxThumbTop = Math.max(1, rect.height - thumbHeight);
-      const clickY = event.clientY - rect.top - thumbHeight / 2;
-      const ratio = Math.max(0, Math.min(1, clickY / maxThumbTop));
-      const maxScroll = Math.max(0, stepScrollAreaEl.scrollHeight - stepScrollAreaEl.clientHeight);
-      stepScrollAreaEl.scrollTop = ratio * maxScroll;
+      const ratio = Math.max(0, Math.min(1, (event.clientY - rect.top - thumbHeight / 2) / maxThumbTop));
+      stepScrollAreaEl.scrollTop = ratio * Math.max(0, stepScrollAreaEl.scrollHeight - stepScrollAreaEl.clientHeight);
     });
-
     stepScrollThumbEl.addEventListener("mousedown", (event) => {
       event.preventDefault();
       isDraggingThumb = true;
@@ -165,17 +158,14 @@ document.addEventListener("DOMContentLoaded", () => {
       dragStartScrollTop = stepScrollAreaEl.scrollTop;
       stepScrollThumbEl.classList.add("is-dragging");
     });
-
     window.addEventListener("mousemove", (event) => {
       if (!isDraggingThumb) return;
       const trackHeight = stepScrollTrackEl.clientHeight;
       const thumbHeight = stepScrollThumbEl.offsetHeight || 28;
       const maxThumbTop = Math.max(1, trackHeight - thumbHeight);
       const maxScroll = Math.max(0, stepScrollAreaEl.scrollHeight - stepScrollAreaEl.clientHeight);
-      const deltaY = event.clientY - dragStartY;
-      stepScrollAreaEl.scrollTop = dragStartScrollTop + (deltaY / maxThumbTop) * maxScroll;
+      stepScrollAreaEl.scrollTop = dragStartScrollTop + ((event.clientY - dragStartY) / maxThumbTop) * maxScroll;
     });
-
     window.addEventListener("mouseup", () => {
       if (!isDraggingThumb) return;
       isDraggingThumb = false;
@@ -183,9 +173,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // ==========================================================================
-  // 5. UTILITARIOS DE DADOS, CAMINHO, METADADOS E NAVEGACAO
-  // ==========================================================================
+  // ==================== Dados e caminhos ====================
   function getChallengeSteps() {
     return Array.isArray(window.CHALLENGE) ? window.CHALLENGE : [];
   }
@@ -197,8 +185,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function isStepEditable(stepData) {
-    if (!stepData || typeof stepData.Editable !== "boolean") return true;
-    return stepData.Editable;
+    return !stepData || typeof stepData.Editable !== "boolean" ? true : stepData.Editable;
   }
 
   function isConsoleInputEnabled(stepData) {
@@ -212,21 +199,16 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function applyConsoleInputState(enabled) {
     activeConsoleInputEnabled = Boolean(enabled);
-
     if (userInputEl) {
       userInputEl.disabled = !activeConsoleInputEnabled;
       userInputEl.setAttribute("aria-disabled", String(!activeConsoleInputEnabled));
-      if (!activeConsoleInputEnabled) {
-        userInputEl.value = "";
-      }
+      if (!activeConsoleInputEnabled) userInputEl.value = "";
     }
-
     if (btnSendInput) {
       btnSendInput.disabled = !activeConsoleInputEnabled;
       btnSendInput.classList.toggle("is-disabled-muted", !activeConsoleInputEnabled);
       btnSendInput.setAttribute("aria-disabled", String(!activeConsoleInputEnabled));
     }
-
     userInputForm?.classList.toggle("is-input-disabled", !activeConsoleInputEnabled);
   }
 
@@ -241,24 +223,27 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function getPathSegments(rawPath) {
     if (!rawPath) return [];
-    let decoded = rawPath;
     try {
-      decoded = decodeURIComponent(rawPath);
+      return decodeURIComponent(rawPath).split(/[?#]/)[0].replace(/\\/g, "/").split("/").filter(Boolean);
     } catch {
-      decoded = rawPath;
+      return rawPath.split(/[?#]/)[0].replace(/\\/g, "/").split("/").filter(Boolean);
     }
-    return decoded.split(/[?#]/)[0].replace(/\\/g, "/").split("/").filter(Boolean);
+  }
+
+  function formatSegmentLabel(segment) {
+    return decodeURIComponent(String(segment || ""))
+      .replace(/\s*\([^)]*\)\s*$/, "")
+      .replace(/^\d+[_\-\s]+/, "")
+      .replace(/[_-]+/g, " ")
+      .trim();
   }
 
   function getCurrentProjectRelPath() {
     const params = new URLSearchParams(window.location.search);
     const paramProject = normalizeRelPath(params.get("project") || "");
     if (paramProject) {
-      return paramProject.startsWith(`${TRACK_NAME}/`)
-        ? paramProject.slice(`${TRACK_NAME}/`.length)
-        : paramProject;
+      return paramProject.startsWith(`${TRACK_NAME}/`) ? paramProject.slice(`${TRACK_NAME}/`.length) : paramProject;
     }
-
     const parts = getPathSegments(window.location.pathname);
     const trackIdx = parts.lastIndexOf(TRACK_NAME);
     if (trackIdx !== -1 && parts.length > trackIdx + 2) {
@@ -267,51 +252,67 @@ document.addEventListener("DOMContentLoaded", () => {
     return "";
   }
 
+  function loadScriptSequential(urls) {
+    const list = Array.isArray(urls) ? urls.filter(Boolean) : [];
+    const tryIndex = (idx) =>
+      new Promise((resolve) => {
+        if (idx >= list.length) return resolve(false);
+        const script = document.createElement("script");
+        script.src = list[idx];
+        script.async = false;
+        script.onload = () => resolve(true);
+        script.onerror = () => {
+          script.remove();
+          resolve(tryIndex(idx + 1));
+        };
+        document.head.appendChild(script);
+      });
+    return tryIndex(0);
+  }
+
+  async function loadProjectAssets() {
+    const relProject = getCurrentProjectRelPath();
+    const encodedProject = relProject ? relProject.split("/").map(encodeURIComponent).join("/") : "";
+    await loadScriptSequential(["../projects-data.js"]);
+    if (encodedProject) {
+      await loadScriptSequential([
+        `../${encodedProject}/project-data.js`,
+        `../${encodedProject}/challenge-data.js`
+      ]);
+    }
+    if (window.CHALLENGE_DATA_READY && typeof window.CHALLENGE_DATA_READY.then === "function") {
+      try {
+        await window.CHALLENGE_DATA_READY;
+      } catch {
+        // Ignora rejeicao externa.
+      }
+    }
+  }
+
   function collectProjectsList() {
     const allData = window.ALL_Data;
     if (allData && typeof allData === "object") {
       return [
-        ...(Array.isArray(allData.CERTIFICATIONS_ALL_PROJECTS_DATA)
-          ? allData.CERTIFICATIONS_ALL_PROJECTS_DATA
-          : []),
-        ...(Array.isArray(allData.LEGACY_ALL_PROJECTS_DATA)
-          ? allData.LEGACY_ALL_PROJECTS_DATA
-          : [])
+        ...(Array.isArray(allData.CERTIFICATIONS_ALL_PROJECTS_DATA) ? allData.CERTIFICATIONS_ALL_PROJECTS_DATA : []),
+        ...(Array.isArray(allData.LEGACY_ALL_PROJECTS_DATA) ? allData.LEGACY_ALL_PROJECTS_DATA : [])
       ];
     }
-    return (
-      window.CERT_PROJECTS_DATA ||
-      window.JS_PROJECTS_DATA ||
-      window.CERT_2_PROJECTS_DATA ||
-      window.PROJECTS_DATA ||
-      []
-    );
+    return window.CERT_PROJECTS_DATA || window.JS_PROJECTS_DATA || window.CERT_2_PROJECTS_DATA || window.PROJECTS_DATA || [];
   }
 
   function findCurrentProjectMeta() {
     const currentRel = getCurrentProjectRelPath();
     const projects = collectProjectsList();
-
     const jsProjects = Array.isArray(projects)
       ? projects
           .filter((item) => {
             const fullPath = normalizeRelPath(item?.path || item?.folder || "");
-            return (
-              !item?.track ||
-              item.track === TRACK_NAME ||
-              fullPath.startsWith(`${TRACK_NAME}/`)
-            );
+            return !item?.track || item.track === TRACK_NAME || fullPath.startsWith(`${TRACK_NAME}/`);
           })
           .map((item) => {
             const fullPath = normalizeRelPath(item.path || item.folder || "");
-            const relPath = fullPath.startsWith(`${TRACK_NAME}/`)
-              ? fullPath.slice(`${TRACK_NAME}/`.length)
-              : fullPath;
-            return {
-              ...item,
-              relPath,
-              folder: item.folder || relPath.split("/").pop() || ""
-            };
+            const relPath = fullPath.startsWith(`${TRACK_NAME}/`) ? fullPath.slice(`${TRACK_NAME}/`.length) : fullPath;
+            return { ...item, relPath, folder: item.folder || relPath.split("/").pop() || "" };
           })
       : [];
 
@@ -339,8 +340,31 @@ document.addEventListener("DOMContentLoaded", () => {
         order: idx + 1
       };
     });
-
     return { currentRel, matched: null, siblings };
+  }
+
+  function deriveHeaderContext() {
+    const params = new URLSearchParams(window.location.search);
+    const rawParam = normalizeRelPath(params.get("project") || "");
+    const { currentRel, matched } = findCurrentProjectMeta();
+    const sourcePath = normalizeRelPath(window.CHALLENGE_PATH || matched?.path || rawParam || currentRel || "");
+    const parts = sourcePath.split("/").filter(Boolean);
+    const certIdx = parts.indexOf("Certifications");
+    const relParts = certIdx !== -1 ? parts.slice(certIdx + 1) : parts;
+
+    const startsWithTrack = relParts[0] && /^2_JavaScript$/i.test(relParts[0]);
+    const rawCert = startsWithTrack ? relParts[0] : matched?.certification || TRACK_NAME;
+    const rawArea = startsWithTrack ? relParts[1] || "" : relParts[0] || matched?.module || "";
+
+    const certLabel = formatSegmentLabel(rawCert);
+    const areaLabel = formatSegmentLabel(rawArea);
+    return certLabel && areaLabel ? `${certLabel} · ${areaLabel}` : `${formatSegmentLabel(TRACK_NAME)} · ${areaLabel || certLabel}`;
+  }
+
+  function updateHeaderContext() {
+    const label = deriveHeaderContext();
+    if (headerContextEl) headerContextEl.textContent = label;
+    document.title = `${label} — freeCodeCamp`;
   }
 
   function updateChallengeTitle() {
@@ -350,36 +374,23 @@ document.addEventListener("DOMContentLoaded", () => {
       challengeTitleEl.textContent = matched.title;
       return;
     }
-    const folderName = currentRel.split("/").pop() || "";
-    const normalized = folderName
-      .replace(/^\d+[_\-\s]+/, "")
-      .replace(/\s*\([^)]*\)\s*$/, "")
-      .replace(/[_-]+/g, " ")
-      .trim();
-    challengeTitleEl.textContent = normalized || "Editor JavaScript";
+    challengeTitleEl.textContent = formatSegmentLabel(currentRel.split("/").pop() || "") || "Editor JavaScript";
   }
 
   function renderProjectBadges() {
     if (!badgesContainerEl) return;
     const { currentRel, matched } = findCurrentProjectMeta();
     badgesContainerEl.replaceChildren();
-
-    const kindRaw =
-      matched?.kind ||
-      (/\(lab\)$/i.test(currentRel) ? "lab" : /\(workshop\)$/i.test(currentRel) ? "workshop" : "");
-
+    const kindRaw = matched?.kind || (/\(lab\)$/i.test(currentRel) ? "lab" : /\(workshop\)$/i.test(currentRel) ? "workshop" : "");
     if (kindRaw === "workshop" || kindRaw === "lab") {
       const kindBadge = document.createElement("span");
       kindBadge.className = `project-badge project-badge--${kindRaw}`;
       kindBadge.textContent = kindRaw === "lab" ? "Lab" : "Workshop";
       badgesContainerEl.appendChild(kindBadge);
     }
-
     if (typeof matched?.wip === "boolean") {
       const statusBadge = document.createElement("span");
-      statusBadge.className = `project-badge ${
-        matched.wip ? "project-badge--wip" : "project-badge--done"
-      }`;
+      statusBadge.className = `project-badge ${matched.wip ? "project-badge--wip" : "project-badge--done"}`;
       statusBadge.textContent = matched.wip ? "Em desenvolvimento" : "Concluido";
       badgesContainerEl.appendChild(statusBadge);
     }
@@ -398,16 +409,12 @@ document.addEventListener("DOMContentLoaded", () => {
   function setupProjectNavigation() {
     const { currentRel, siblings } = findCurrentProjectMeta();
     const currentFolder = currentRel.split("/").pop() || "";
-    const currentIndex = siblings.findIndex(
-      (item) => item.relPath === currentRel || item.folder === currentFolder
-    );
-
+    const currentIndex = siblings.findIndex((item) => item.relPath === currentRel || item.folder === currentFolder);
     if (currentIndex === -1) {
       setNavButtonState(btnPrevProject, "", "Anterior");
       setNavButtonState(btnNextProject, "", "Proximo");
       return;
     }
-
     setNavButtonState(btnPrevProject, siblings[currentIndex - 1]?.relPath || "", "Anterior");
     setNavButtonState(btnNextProject, siblings[currentIndex + 1]?.relPath || "", "Proximo");
   }
@@ -422,35 +429,28 @@ document.addEventListener("DOMContentLoaded", () => {
   btnPrevProject?.addEventListener("click", () => {
     if (!btnPrevProject.disabled) navigateToProject(btnPrevProject.dataset.targetProject);
   });
-
   btnNextProject?.addEventListener("click", () => {
     if (!btnNextProject.disabled) navigateToProject(btnNextProject.dataset.targetProject);
   });
 
-  // ==========================================================================
-  // 6. CONSTRUCAO DA SOLUCAO ACUMULADA E CALCULO DE DELTA (1 ENTRADA / LINHA)
-  // ==========================================================================
+  // ==================== Acumulacao e guardar ====================
   function extractEditorsSolutions(stepObj) {
     const sol = stepObj?.Solutions;
     if (!sol || typeof sol !== "object") return {};
-    if (sol.Editors && typeof sol.Editors === "object") return sol.Editors;
-    return sol;
+    return sol.Editors && typeof sol.Editors === "object" ? sol.Editors : sol;
   }
 
   function applyEditorSolutionEntry(lines, entry) {
     if (entry === null || entry === undefined || entry === "") return;
-
     if (typeof entry === "string") {
       lines.length = 0;
       entry.replace(/\r\n/g, "\n").split("\n").forEach((l) => lines.push(l));
       return;
     }
-
     if (Array.isArray(entry)) {
       entry.forEach((item) => applyEditorSolutionEntry(lines, item));
       return;
     }
-
     if (typeof entry === "object") {
       const val = entry.value ?? entry.code ?? entry.text ?? entry.content;
       if (val !== undefined) {
@@ -460,7 +460,6 @@ document.addEventListener("DOMContentLoaded", () => {
         lines[idx] = String(val);
         return;
       }
-
       if (Array.isArray(entry.lines)) {
         entry.lines.forEach((l, i) => {
           lines[i] = String(l ?? "");
@@ -474,18 +473,14 @@ document.addEventListener("DOMContentLoaded", () => {
     const keys = ["HTML", "CSS", "JS", "JSX", "PY"];
     const lineBuffers = { html: [], css: [], js: [], jsx: [], py: [] };
     const limit = Math.min(targetIndex, steps.length - 1);
-
     for (let i = 0; i <= limit; i += 1) {
       const editorsSol = extractEditorsSolutions(steps[i]);
       keys.forEach((key) => {
         const lower = key.toLowerCase();
         const entry = editorsSol[key] ?? editorsSol[lower];
-        if (entry !== undefined && entry !== "") {
-          applyEditorSolutionEntry(lineBuffers[lower], entry);
-        }
+        if (entry !== undefined && entry !== "") applyEditorSolutionEntry(lineBuffers[lower], entry);
       });
     }
-
     return {
       html: lineBuffers.html.join("\n"),
       css: lineBuffers.css.join("\n"),
@@ -497,48 +492,25 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function computeStepDeltaEntries(stepIndex, editorKey, currentCode) {
     const lower = String(editorKey || "js").toLowerCase();
-    const prevState = stepIndex > 0 ? buildCodeStateUpToStep(stepIndex - 1) : {
-      html: "", css: "", js: "", jsx: "", py: ""
-    };
-
+    const prevState = stepIndex > 0 ? buildCodeStateUpToStep(stepIndex - 1) : { html: "", css: "", js: "", jsx: "", py: "" };
     const prevLines = String(prevState[lower] ?? "").replace(/\r\n/g, "\n").split("\n");
     const currLines = String(currentCode ?? "").replace(/\r\n/g, "\n").split("\n");
     const baseLines = prevState[lower].trim().length > 0 ? prevLines : [];
-
     let startIdx = 0;
     const minLen = Math.min(baseLines.length, currLines.length);
-    while (startIdx < minLen && baseLines[startIdx] === currLines[startIdx]) {
-      startIdx += 1;
-    }
-
+    while (startIdx < minLen && baseLines[startIdx] === currLines[startIdx]) startIdx += 1;
     let endIdx = currLines.length - 1;
     let baseEndIdx = baseLines.length - 1;
-    while (
-      endIdx >= startIdx &&
-      baseEndIdx >= startIdx &&
-      currLines[endIdx] === baseLines[baseEndIdx]
-    ) {
+    while (endIdx >= startIdx && baseEndIdx >= startIdx && currLines[endIdx] === baseLines[baseEndIdx]) {
       endIdx -= 1;
       baseEndIdx -= 1;
     }
-
-    if (startIdx > endIdx) {
-      return [{ line: String(Math.max(1, currLines.length)), value: "" }];
-    }
-
+    if (startIdx > endIdx) return [{ line: String(Math.max(1, currLines.length)), value: "" }];
     const entries = [];
-    for (let i = startIdx; i <= endIdx; i += 1) {
-      entries.push({
-        line: String(i + 1),
-        value: currLines[i]
-      });
-    }
+    for (let i = startIdx; i <= endIdx; i += 1) entries.push({ line: String(i + 1), value: currLines[i] });
     return entries;
   }
 
-  // ==========================================================================
-  // 7. GUARDAR SOLUCAO (1 ENTRADA POR LINHA) EM challenge-data.js
-  // ==========================================================================
   function setSaveStatus(message, kind = "") {
     if (!saveSolutionStatusEl) return;
     saveSolutionStatusEl.textContent = message;
@@ -547,42 +519,27 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function escapeJsString(value) {
-    return String(value ?? "")
-      .replace(/\r\n/g, "\n")
-      .replace(/\r/g, "\n")
-      .replace(/\\/g, "\\\\")
-      .replace(/"/g, '\\"')
-      .replace(/\n/g, "\\n");
+    return String(value ?? "").replace(/\r\n/g, "\n").replace(/\r/g, "\n").replace(/\\/g, "\\\\").replace(/"/g, '\\"').replace(/\n/g, "\\n");
   }
 
   function formatEditorSolutionLiteral(entries, indent = "          ") {
-    const safeEntries = Array.isArray(entries) && entries.length
-      ? entries
-      : [{ line: "1", value: "" }];
-
+    const safeEntries = Array.isArray(entries) && entries.length ? entries : [{ line: "1", value: "" }];
     if (safeEntries.length === 1) {
       const e = safeEntries[0];
       return `{ line: "${escapeJsString(e.line)}", value: "${escapeJsString(e.value)}" }`;
     }
-
-    const items = safeEntries.map(
-      (e) => `${indent}  { line: "${escapeJsString(e.line)}", value: "${escapeJsString(e.value)}" }`
-    );
+    const items = safeEntries.map((e) => `${indent}  { line: "${escapeJsString(e.line)}", value: "${escapeJsString(e.value)}" }`);
     return `[\n${items.join(",\n")}\n${indent}]`;
   }
 
   function updateChallengeSourceForStep(source, stepLabel, editorKey, entries) {
     const escapedStep = stepLabel.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
     const literal = formatEditorSolutionLiteral(entries);
-    const replacement = `${editorKey}: ${literal}`;
     const pattern = new RegExp(
       `(Step:\\s*["']${escapedStep}["'][\\s\\S]*?Solutions\\s*:\\s*\\{[\\s\\S]*?Editors\\s*:\\s*\\{[\\s\\S]*?)${editorKey}\\s*:\\s*(?:\\{[\\s\\S]*?\\}|\\[[\\s\\S]*?\\])`
     );
-
-    if (!pattern.test(source)) {
-      throw new Error(`Nao encontrei Solutions.Editors.${editorKey} no Step ${stepLabel}.`);
-    }
-    return source.replace(pattern, `$1${replacement}`);
+    if (!pattern.test(source)) throw new Error(`Nao encontrei Solutions.Editors.${editorKey} no Step ${stepLabel}.`);
+    return source.replace(pattern, `$1${editorKey}: ${literal}`);
   }
 
   function triggerDownload(filename, content) {
@@ -599,49 +556,35 @@ document.addEventListener("DOMContentLoaded", () => {
 
   async function saveCurrentStepSolution() {
     if (!activeStepEditable) return;
-
     syncCodeStateFromEditor();
-
     const stepData = getChallengeStepByIndex(activeStepIndex);
     if (!stepData) {
       setSaveStatus("Sem dados de desafio carregados.", "is-error");
       return;
     }
-
     const stepLabel = String(stepData.Step ?? activeStepIndex + 1);
     const tabKey = (activeEditorTab || "js").toUpperCase();
     const currentCode = codeState[activeEditorTab || "js"] ?? "";
     const entries = computeStepDeltaEntries(activeStepIndex, tabKey, currentCode);
     const projectRel = getCurrentProjectRelPath();
-
     stepData.Solutions = stepData.Solutions || {};
     stepData.Solutions.Editors = stepData.Solutions.Editors || {};
     stepData.Solutions.Editors[tabKey] = entries.length === 1 ? entries[0] : entries;
-
-    const lineSummary =
-      entries.length === 1
-        ? `linha ${entries[0].line}`
-        : `linhas ${entries[0].line}-${entries[entries.length - 1].line}`;
-
+    const lineSummary = entries.length === 1 ? `linha ${entries[0].line}` : `linhas ${entries[0].line}-${entries[entries.length - 1].line}`;
     setSaveStatus(`A guardar Step ${stepLabel} (${tabKey}, ${lineSummary})...`);
 
     try {
       const res = await fetch("/api/save-challenge", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          project: projectRel,
-          step: stepLabel,
-          editor: tabKey,
-          entries
-        })
+        body: JSON.stringify({ project: projectRel, step: stepLabel, editor: tabKey, entries })
       });
       if (res.ok) {
         setSaveStatus(`Guardado no servidor (Step ${stepLabel}, ${lineSummary}).`, "is-ok");
         return;
       }
     } catch {
-      // Sem servidor local; segue para File System Access API
+      // Sem servidor local.
     }
 
     if ("showOpenFilePicker" in window) {
@@ -652,23 +595,12 @@ document.addEventListener("DOMContentLoaded", () => {
           });
           challengeFileHandle = handle;
         }
-
         const file = await challengeFileHandle.getFile();
-        const updatedText = updateChallengeSourceForStep(
-          await file.text(),
-          stepLabel,
-          tabKey,
-          entries
-        );
-
+        const updatedText = updateChallengeSourceForStep(await file.text(), stepLabel, tabKey, entries);
         const writable = await challengeFileHandle.createWritable();
         await writable.write(updatedText);
         await writable.close();
-
-        setSaveStatus(
-          `Guardado em ${challengeFileHandle.name} (Step ${stepLabel}, ${lineSummary}).`,
-          "is-ok"
-        );
+        setSaveStatus(`Guardado em ${challengeFileHandle.name} (Step ${stepLabel}, ${lineSummary}).`, "is-ok");
         return;
       } catch (err) {
         if (err.name === "AbortError") {
@@ -681,30 +613,20 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     if (window.CHALLENGE_RAW_SOURCE) {
-      const updated = updateChallengeSourceForStep(
-        String(window.CHALLENGE_RAW_SOURCE),
-        stepLabel,
-        tabKey,
-        entries
-      );
-      triggerDownload("challenge-data.js", updated);
-      setSaveStatus(`Transferido challenge-data.js (Step ${stepLabel}, ${lineSummary}).`, "is-ok");
+      triggerDownload("project-data.js", updateChallengeSourceForStep(String(window.CHALLENGE_RAW_SOURCE), stepLabel, tabKey, entries));
+      setSaveStatus(`Transferido project-data.js (Step ${stepLabel}, ${lineSummary}).`, "is-ok");
       return;
     }
-
     setSaveStatus("Browser sem escrita direta; use Chrome/Edge ou servidor local.", "is-error");
   }
 
   btnSaveSolution?.addEventListener("click", saveCurrentStepSolution);
 
-  // ==========================================================================
-  // 8. RENDERIZACAO DA COLUNA ESQUERDA (PICKER + ENUNCIADO)
-  // ==========================================================================
+  // ==================== Enunciado e steps ====================
   function renderStepPicker() {
     if (!stepPickerEl) return;
     const steps = getChallengeSteps();
     stepPickerEl.replaceChildren();
-
     steps.forEach((stepItem, idx) => {
       const label = String(stepItem.Step ?? idx + 1);
       const btn = document.createElement("button");
@@ -715,7 +637,7 @@ document.addEventListener("DOMContentLoaded", () => {
       btn.setAttribute("aria-label", `Ir para Step ${label}`);
       btn.setAttribute("aria-selected", String(idx === activeStepIndex));
       btn.classList.toggle("is-active", idx === activeStepIndex);
-      btn.addEventListener("click", () => goToStep(idx));
+      btn.addEventListener("click", () => void goToStep(idx));
       stepPickerEl.appendChild(btn);
     });
   }
@@ -723,9 +645,7 @@ document.addEventListener("DOMContentLoaded", () => {
   function renderDescriptionNodes(description = "") {
     const fragment = document.createDocumentFragment();
     const blocks = String(description).split(/\n\s*\n/).map((b) => b.trim()).filter(Boolean);
-    const codeLineRx =
-      /^(<\/?[a-z0-9]+[^>]*>|Welcome to freeCodeCamp|Full-Stack Curriculum|Learn the skills to become a full-stack developer|Introduction to JavaScript|JavaScript adds interactivity to a webpage)$/i;
-
+    const codeLineRx = /^(<\/?[a-z0-9]+[^>]*>|Welcome to freeCodeCamp|Full-Stack Curriculum|Learn the skills to become a full-stack developer|Introduction to JavaScript|JavaScript adds interactivity to a webpage)$/i;
     blocks.forEach((block) => {
       if (block.split("\n").length === 1 && codeLineRx.test(block)) {
         const pre = document.createElement("pre");
@@ -740,7 +660,6 @@ document.addEventListener("DOMContentLoaded", () => {
         fragment.appendChild(p);
       }
     });
-
     return fragment;
   }
 
@@ -748,15 +667,12 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!stepListEl || !stepData) return;
     const currentStep = String(stepData.Step ?? index + 1);
     stepListEl.replaceChildren();
-
     const heading = document.createElement("h2");
     heading.className = "step-heading";
     heading.dataset.step = currentStep;
     heading.textContent = `Step ${currentStep}`;
-
     const panel = document.createElement("div");
     panel.className = "step-panel active";
-
     if (stepData.Description) {
       panel.appendChild(renderDescriptionNodes(stepData.Description));
     } else {
@@ -765,73 +681,126 @@ document.addEventListener("DOMContentLoaded", () => {
       emptyMsg.textContent = "Enunciado ainda nao preenchido neste passo.";
       panel.appendChild(emptyMsg);
     }
-
     stepListEl.append(heading, panel);
-
     if (stepScrollAreaEl) stepScrollAreaEl.scrollTop = 0;
     requestAnimationFrame(syncStepScrollIndicator);
   }
 
-  // ==========================================================================
-  // 9. ESTADO DO EDITOR (EDICAO POR STEP, LINHAS COM WRAP E SEPARADORES)
-  // ==========================================================================
+  // ==================== Breakpoints (delegados a ./BP.js) ====================
+  function buildCodeBreakpoints() {
+    const bpApi = window.ChallengeBP;
+    if (!bpApi || typeof bpApi.buildCodeBreakpoints !== "function") return [];
+    return bpApi.buildCodeBreakpoints(codeState[activeEditorTab || "js"], activeEditorTab);
+  }
+
+  function updateBreakpointUi() {
+    const onLast = isLastStepActive();
+    const total = breakpointsList.length;
+    const current = onLast && activeBreakpointIdx >= 0 ? activeBreakpointIdx + 1 : 0;
+
+    if (bpStatusEl) {
+      bpStatusEl.hidden = !onLast;
+      if (onLast) bpStatusEl.textContent = `BP ${current}/${total}`;
+    }
+
+    if (btnBpPrev) {
+      const enabled = onLast && activeBreakpointIdx > 0;
+      btnBpPrev.disabled = !enabled;
+      btnBpPrev.classList.toggle("is-disabled-muted", !enabled);
+    }
+
+    if (btnBpNext) {
+      const enabled = onLast && total > 0 && activeBreakpointIdx < total - 1;
+      btnBpNext.disabled = !enabled;
+      btnBpNext.classList.toggle("is-disabled-muted", !enabled);
+    }
+
+    syncConsoleBreakpointHighlight();
+    updateLineNumbers();
+  }
+
+  function refreshBreakpoints({ resetPosition = true } = {}) {
+    if (!isLastStepActive()) {
+      breakpointsList = [];
+      activeBreakpointIdx = -1;
+      updateBreakpointUi();
+      return;
+    }
+    breakpointsList = buildCodeBreakpoints();
+    if (resetPosition) activeBreakpointIdx = -1;
+    else if (activeBreakpointIdx >= breakpointsList.length) activeBreakpointIdx = breakpointsList.length - 1;
+    updateBreakpointUi();
+  }
+
+  function stepBreakpointColorOnly(targetIdx) {
+    if (!isLastStepActive() || !breakpointsList.length) return;
+    activeBreakpointIdx = Math.max(0, Math.min(targetIdx, breakpointsList.length - 1));
+    updateBreakpointUi();
+  }
+
+  // ==================== Editor, linhas e abas ====================
   function ensureLineMeasureElement() {
     if (!editorTextarea || !editorWrapperEl) return null;
     if (!lineMeasureEl) {
       lineMeasureEl = document.createElement("div");
       lineMeasureEl.setAttribute("aria-hidden", "true");
-      lineMeasureEl.style.position = "absolute";
-      lineMeasureEl.style.visibility = "hidden";
-      lineMeasureEl.style.pointerEvents = "none";
-      lineMeasureEl.style.zIndex = "-1";
-      lineMeasureEl.style.whiteSpace = "pre-wrap";
-      lineMeasureEl.style.overflowWrap = "anywhere";
-      lineMeasureEl.style.wordBreak = "break-word";
-      lineMeasureEl.style.boxSizing = "border-box";
+      Object.assign(lineMeasureEl.style, {
+        position: "absolute",
+        visibility: "hidden",
+        pointerEvents: "none",
+        zIndex: "-1",
+        whiteSpace: "pre-wrap",
+        overflowWrap: "anywhere",
+        wordBreak: "break-word",
+        boxSizing: "border-box"
+      });
       editorWrapperEl.appendChild(lineMeasureEl);
     }
-
     const cs = getComputedStyle(editorTextarea);
-    const innerWidth = Math.max(
-      40,
-      editorTextarea.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight)
-    );
-
-    lineMeasureEl.style.width = `${innerWidth}px`;
-    lineMeasureEl.style.fontFamily = cs.fontFamily;
-    lineMeasureEl.style.fontSize = cs.fontSize;
-    lineMeasureEl.style.lineHeight = cs.lineHeight;
-    lineMeasureEl.style.tabSize = cs.tabSize;
+    const innerWidth = Math.max(40, editorTextarea.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight));
+    Object.assign(lineMeasureEl.style, {
+      width: `${innerWidth}px`,
+      fontFamily: cs.fontFamily,
+      fontSize: cs.fontSize,
+      lineHeight: cs.lineHeight,
+      tabSize: cs.tabSize
+    });
     return lineMeasureEl;
   }
 
   function updateLineNumbers() {
     if (!editorTextarea || !lineNumbersEl) return;
-
     const measureEl = ensureLineMeasureElement();
     const cs = getComputedStyle(editorTextarea);
     const fallbackLineHeight = parseFloat(cs.lineHeight) || 19.68;
     const lines = editorTextarea.value.split("\n");
 
+    const showBpColors = isLastStepActive();
+    const activeBp = getActiveBreakpoint();
+    const reachedMaxLine = activeBp ? activeBp.line : -1;
+    const bpLines = new Set(showBpColors ? breakpointsList.map((bp) => bp.line) : []);
+
     lineNumbersEl.style.paddingTop = cs.paddingTop;
     lineNumbersEl.style.paddingBottom = cs.paddingBottom;
 
     const fragment = document.createDocumentFragment();
-
     lines.forEach((lineText, idx) => {
+      const lineNum = idx + 1;
       let rowHeight = fallbackLineHeight;
-
       if (measureEl) {
         measureEl.textContent = lineText.length ? lineText : " ";
         const measured = measureEl.getBoundingClientRect().height;
         if (measured > 0) rowHeight = measured;
       }
-
       const row = document.createElement("div");
       row.className = "line-number-row";
+      if (bpLines.has(lineNum)) row.classList.add("is-breakpoint");
+      if (reachedMaxLine > 0 && lineNum <= reachedMaxLine && bpLines.has(lineNum)) {
+        row.classList.add("is-bp-reached");
+      }
       row.style.height = `${rowHeight}px`;
       row.style.lineHeight = cs.lineHeight;
-      row.textContent = String(idx + 1);
+      row.textContent = String(lineNum);
       fragment.appendChild(row);
     });
 
@@ -841,22 +810,15 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function applySaveBarEditableState(editable) {
     const canSave = Boolean(editable);
-    if (stepSaveBarEl) {
-      stepSaveBarEl.hidden = !canSave;
-    }
-    if (btnSaveSolution) {
-      btnSaveSolution.disabled = !canSave;
-    }
-    if (!canSave) {
-      setSaveStatus("");
-    }
+    if (stepSaveBarEl) stepSaveBarEl.hidden = !canSave;
+    if (btnSaveSolution) btnSaveSolution.disabled = !canSave;
+    if (!canSave) setSaveStatus("");
     requestAnimationFrame(syncStepScrollIndicator);
   }
 
   function applyEditorEditableState(editable) {
     activeStepEditable = Boolean(editable);
     const readOnly = !activeStepEditable;
-
     if (editorTextarea) {
       editorTextarea.readOnly = readOnly;
       editorTextarea.setAttribute("aria-readonly", String(readOnly));
@@ -886,35 +848,24 @@ document.addEventListener("DOMContentLoaded", () => {
     return Boolean(btn && !btn.hidden);
   }
 
-  function syncRunButtonState(editorsCfg = {}) {
-    if (!btnRun) return;
-    const usesExecutableEditor = Boolean(editorsCfg.JS || editorsCfg.JSX || editorsCfg.PY);
-    btnRun.disabled = !usesExecutableEditor;
-    btnRun.classList.toggle("is-disabled-muted", !usesExecutableEditor);
-    btnRun.setAttribute("aria-disabled", String(!usesExecutableEditor));
-  }
-
   function switchEditorTab(tab) {
     const visibleTabs = editorTabs.filter((btn) => !btn.hidden);
     if (!visibleTabs.length) return;
-
     const targetBtn = visibleTabs.find((btn) => btn.dataset.editorTab === tab) || visibleTabs[0];
     const targetTab = targetBtn.dataset.editorTab;
-
     syncCodeStateFromEditor();
     activeEditorTab = targetTab;
-
     editorTabs.forEach((btn) => {
       const isActive = !btn.hidden && btn.dataset.editorTab === targetTab;
       btn.classList.toggle("active", isActive);
       btn.setAttribute("aria-selected", String(isActive));
     });
-
     if (activeEditorLabel) activeEditorLabel.textContent = editorLabels[targetTab] || "Editor";
     if (editorTextarea) {
       editorTextarea.value = codeState[targetTab] ?? "";
       editorTextarea.scrollTop = 0;
     }
+    refreshBreakpoints({ resetPosition: true });
     requestAnimationFrame(updateLineNumbers);
   }
 
@@ -927,16 +878,13 @@ document.addEventListener("DOMContentLoaded", () => {
       if (activeOutputLabel) activeOutputLabel.textContent = "Sem saida";
       return;
     }
-
     const targetBtn = visibleTabs.find((btn) => btn.dataset.outputTab === tab) || visibleTabs[0];
     const targetTab = targetBtn.dataset.outputTab;
-
     outputTabs.forEach((btn) => {
       const isActive = !btn.hidden && btn.dataset.outputTab === targetTab;
       btn.classList.toggle("active", isActive);
       btn.setAttribute("aria-selected", String(isActive));
     });
-
     const isConsole = targetTab === "console";
     consoleView?.classList.toggle("active", isConsole);
     previewView?.classList.toggle("active", !isConsole);
@@ -945,35 +893,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (activeOutputLabel) activeOutputLabel.textContent = isConsole ? "Console" : "Preview";
   }
 
-  function applyStepConfig(index) {
-    const steps = getChallengeSteps();
-    if (!steps.length) {
-      renderCurrentChallengeStep(
-        { Step: "1", Description: "Nao foi possivel carregar o `challenge-data.js`." },
-        0
-      );
-      applyEditorEditableState(false);
-      applyConsoleInputState(false);
-      syncRunButtonState({});
-      return;
-    }
-
-    activeStepIndex = Math.max(0, Math.min(index, steps.length - 1));
-    const stepData = getChallengeStepByIndex(activeStepIndex);
-    const built = buildCodeStateUpToStep(activeStepIndex);
-
-    codeState.html = built.html;
-    codeState.css = built.css;
-    codeState.js = built.js;
-    codeState.jsx = built.jsx;
-    codeState.py = built.py;
-
-    renderStepPicker();
-    renderCurrentChallengeStep(stepData, activeStepIndex);
-    applyEditorEditableState(isStepEditable(stepData));
-    applyConsoleInputState(isConsoleInputEnabled(stepData));
-    setSaveStatus("");
-
+  function configureTabsForStep(stepData) {
     const editorsCfg = stepData?.Editors || {};
     const outputsCfg = stepData?.Outputs || {};
 
@@ -1002,17 +922,9 @@ document.addEventListener("DOMContentLoaded", () => {
     if (firstEnabledEditor) {
       activeEditorTab = null;
       switchEditorTab(firstEnabledEditor.dataset.editorTab);
-    } else if (editorTextarea) {
-      activeEditorTab = null;
-      editorTextarea.value = "";
-      if (activeEditorLabel) activeEditorLabel.textContent = "Sem editor";
-      updateLineNumbers();
     }
 
-    const outputMap = {
-      preview: Boolean(outputsCfg.Preview),
-      console: Boolean(outputsCfg.Console)
-    };
+    const outputMap = { preview: Boolean(outputsCfg.Preview), console: Boolean(outputsCfg.Console) };
     const lockSingleOutputTab = Object.values(outputMap).filter(Boolean).length === 1;
 
     outputTabs.forEach((btn) => {
@@ -1029,68 +941,108 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const firstEnabledOutput = outputTabs.find((btn) => !btn.hidden);
     switchOutputTab(firstEnabledOutput ? firstEnabledOutput.dataset.outputTab : "");
-    syncRunButtonState(editorsCfg);
   }
 
-  function goToStep(index) {
-    applyStepConfig(index);
-    runCode({ shouldFocusOutput: false });
+  // Navega para um step, reconstruindo o código/consola acumulado; BP só ativa no último step.
+  async function goToStep(index) {
+    const steps = getChallengeSteps();
+    if (!steps.length) return;
+
+    activeStepIndex = Math.max(0, Math.min(index, steps.length - 1));
+    const stepData = getChallengeStepByIndex(activeStepIndex);
+    const onLast = isLastStepActive();
+
+    Object.assign(codeState, buildCodeStateUpToStep(activeStepIndex));
+    activeBreakpointIdx = -1;
+
+    renderStepPicker();
+    renderCurrentChallengeStep(stepData, activeStepIndex);
+    applyEditorEditableState(isStepEditable(stepData));
+    applyConsoleInputState(isConsoleInputEnabled(stepData));
+    setSaveStatus("");
+    configureTabsForStep(stepData);
+
+    if (onLast) {
+      refreshBreakpoints({ resetPosition: true });
+    } else {
+      breakpointsList = [];
+      updateBreakpointUi();
+    }
+
+    await executeRunCode();
+    updateBreakpointUi();
   }
 
-  // ==========================================================================
-  // 10. EVENTOS DO EDITOR, CONSOLE E EXECUCAO ISOLADA
-  // ==========================================================================
+  // ==================== Eventos e execucao ====================
   if (editorTextarea && lineNumbersEl) {
     editorTextarea.addEventListener("scroll", () => {
       lineNumbersEl.scrollTop = editorTextarea.scrollTop;
     });
-
     editorTextarea.addEventListener("input", () => {
       if (!activeStepEditable) return;
       syncCodeStateFromEditor();
-      updateLineNumbers();
+      refreshBreakpoints({ resetPosition: true });
     });
-
     editorTextarea.addEventListener("keydown", (event) => {
       if (!activeStepEditable || event.key !== "Tab") return;
       event.preventDefault();
       const start = editorTextarea.selectionStart;
       const end = editorTextarea.selectionEnd;
-      editorTextarea.value =
-        editorTextarea.value.slice(0, start) + "  " + editorTextarea.value.slice(end);
+      editorTextarea.value = editorTextarea.value.slice(0, start) + "  " + editorTextarea.value.slice(end);
       editorTextarea.selectionStart = editorTextarea.selectionEnd = start + 2;
       syncCodeStateFromEditor();
-      updateLineNumbers();
+      refreshBreakpoints({ resetPosition: true });
     });
-
     if (typeof ResizeObserver === "function") {
       const editorRo = new ResizeObserver(() => updateLineNumbers());
       editorRo.observe(editorTextarea);
     }
   }
 
-  editorTabs.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      if (!btn.hidden && !btn.disabled) switchEditorTab(btn.dataset.editorTab);
-    });
+  btnBpPrev?.addEventListener("click", () => {
+    if (!btnBpPrev.disabled) stepBreakpointColorOnly(activeBreakpointIdx - 1);
+  });
+  btnBpNext?.addEventListener("click", () => {
+    if (!btnBpNext.disabled) stepBreakpointColorOnly(activeBreakpointIdx < 0 ? 0 : activeBreakpointIdx + 1);
   });
 
-  outputTabs.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      if (!btn.hidden && !btn.disabled) switchOutputTab(btn.dataset.outputTab);
-    });
-  });
+  editorTabs.forEach((btn) => btn.addEventListener("click", () => {
+    if (!btn.hidden && !btn.disabled) switchEditorTab(btn.dataset.editorTab);
+  }));
+  outputTabs.forEach((btn) => btn.addEventListener("click", () => {
+    if (!btn.hidden && !btn.disabled) switchOutputTab(btn.dataset.outputTab);
+  }));
+
+  function syncConsoleBreakpointHighlight() {
+    const bpApi = window.ChallengeBP;
+    if (bpApi && typeof bpApi.syncConsoleHighlight === "function") {
+      bpApi.syncConsoleHighlight(consoleLogsEl, getActiveBreakpoint(), isLastStepActive());
+    }
+  }
 
   function appendLog(type, text) {
     if (!consoleLogsEl || !consoleView) return;
-    const entry = document.createElement("div");
-    entry.className = `log-entry ${type}`;
-    entry.textContent = text;
+    const bpApi = window.ChallengeBP;
+    const entry =
+      bpApi && typeof bpApi.createLogEntry === "function"
+        ? bpApi.createLogEntry(type, text, {
+            state: bpLogState,
+            activeBp: getActiveBreakpoint(),
+            isLastStep: isLastStepActive()
+          })
+        : (() => {
+            const el = document.createElement("div");
+            el.className = `log-entry ${type}`;
+            el.textContent = text;
+            return el;
+          })();
+
     consoleLogsEl.appendChild(entry);
     consoleView.scrollTop = consoleView.scrollHeight;
   }
 
   function clearConsole() {
+    bpLogState.logCounter = 0;
     if (consoleLogsEl) consoleLogsEl.replaceChildren();
   }
 
@@ -1098,17 +1050,13 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!previewFrame || event.source !== previewFrame.contentWindow) return;
     const data = event.data;
     if (!data || data.source !== "playground-iframe") return;
-
+    if (Number(data.runId) !== Number(previewFrame.dataset.runId || 0)) return;
     appendLog(data.type, data.message);
     if (data.type === "error") {
       if (isOutputTabAvailable("console")) switchOutputTab("console");
       focusOutputPane();
     }
   });
-
-  function jsInteractsWithUser(code) {
-    return /\b(console\.(log|warn|error|info|table|dir)|prompt|confirm|alert|readline)\s*\(/i.test(code);
-  }
 
   function validateActiveCode(tab, code) {
     if (tab === "jsx" || tab === "py") return { ok: false };
@@ -1122,36 +1070,26 @@ document.addEventListener("DOMContentLoaded", () => {
     return { ok: true };
   }
 
-  function runCode({ shouldFocusOutput = false } = {}) {
+  function writeIframeSrcdoc(runId) {
     if (!previewFrame) return;
-    syncCodeStateFromEditor();
     clearConsole();
 
     const currentTab = activeEditorTab || "js";
-    const currentCode = codeState[currentTab] ?? "";
+    const effectiveJs = String(codeState.js || "");
 
     if (currentTab === "jsx" || currentTab === "py") {
-      if (String(currentCode).trim()) {
-        appendLog(
-          "warn",
-          `Nota: o preview executa HTML, CSS e JS puro (${currentTab.toUpperCase()} nao e compilado aqui).`
-        );
-      }
-      if (shouldFocusOutput) {
-        if (isOutputTabAvailable("console")) switchOutputTab("console");
-        focusOutputPane();
-      }
       previewFrame.srcdoc = `<!DOCTYPE html><html lang="pt"><head><meta charset="UTF-8" /></head><body></body></html>`;
       return;
     }
 
-    if (!validateActiveCode(currentTab, currentCode).ok) {
+    if (currentTab === "js" && !validateActiveCode(currentTab, effectiveJs).ok) {
       previewFrame.srcdoc = `<!DOCTYPE html><html lang="pt"><head><meta charset="UTF-8" /></head><body></body></html>`;
       return;
     }
 
     const bridgeScript = `
       (function () {
+        const RUN_ID = ${Number(runId)};
         function formatArg(arg) {
           if (typeof arg === "object" && arg !== null) {
             try { return JSON.stringify(arg, null, 2); } catch { return String(arg); }
@@ -1159,22 +1097,17 @@ document.addEventListener("DOMContentLoaded", () => {
           return String(arg);
         }
         function send(type, args) {
-          const message = Array.from(args).map(formatArg).join(" ");
-          parent.postMessage({ source: "playground-iframe", type, message }, "*");
+          parent.postMessage({ source: "playground-iframe", runId: RUN_ID, type, message: Array.from(args).map(formatArg).join(" ") }, "*");
         }
-        const origLog = console.log;
-        const origWarn = console.warn;
-        const origError = console.error;
-        console.log = function (...args) { send("info", args); origLog.apply(console, args); };
-        console.warn = function (...args) { send("warn", args); origWarn.apply(console, args); };
-        console.error = function (...args) { send("error", args); origError.apply(console, args); };
-        window.addEventListener("error", (e) => { send("error", [e.message || "Erro de execucao"]); });
+        const origLog = console.log, origWarn = console.warn, origError = console.error;
+        console.log = (...a) => { send("info", a); origLog.apply(console, a); };
+        console.warn = (...a) => { send("warn", a); origWarn.apply(console, a); };
+        console.error = (...a) => { send("error", a); origError.apply(console, a); };
+        window.addEventListener("error", (e) => send("error", [e.message || "Erro de execucao"]));
         window.addEventListener("message", (event) => {
-          if (event.source !== window.parent) return;
-          const data = event.data;
-          if (!data || data.target !== "playground-eval") return;
+          if (event.source !== window.parent || !event.data || event.data.target !== "playground-eval") return;
           try {
-            const result = new Function(data.code)();
+            const result = new Function(event.data.code)();
             if (result !== undefined) send("result", ["<- " + formatArg(result)]);
           } catch (err) {
             send("error", [String(err)]);
@@ -1185,12 +1118,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const safeCss = (codeState.css || "").replace(/<\/style>/gi, "<\\/style>");
     const safeHtml = codeState.html || "";
-    const safeJs = (codeState.js || "").replace(/<\/script>/gi, "<\\/script>");
-
+    const safeJs = effectiveJs.replace(/<\/script>/gi, "<\\/script>");
     const styleBlock = safeCss ? `<style>${safeCss}</style>` : "";
-    const userScriptBlock = safeJs
-      ? `<script>try { ${safeJs} } catch (err) { console.error(String(err)); }<\/script>`
-      : "";
+    const userScriptBlock = safeJs ? `<script>try { ${safeJs} } catch (err) { console.error(String(err)); }<\/script>` : "";
 
     previewFrame.srcdoc = [
       `<!DOCTYPE html><html lang="pt"><head><meta charset="UTF-8" />${styleBlock}</head><body>`,
@@ -1199,21 +1129,40 @@ document.addEventListener("DOMContentLoaded", () => {
       userScriptBlock,
       `</body></html>`
     ].join("");
-
-    if (shouldFocusOutput) {
-      if ((currentTab === "html" || currentTab === "css") && isOutputTabAvailable("preview")) {
-        switchOutputTab("preview");
-      } else if (currentTab === "js" && jsInteractsWithUser(currentCode) && isOutputTabAvailable("console")) {
-        switchOutputTab("console");
-      }
-      focusOutputPane();
-    }
   }
 
-  btnRun?.addEventListener("click", () => {
-    if (!btnRun.disabled) runCode({ shouldFocusOutput: false });
+  function executeRunCode() {
+    const runId = ++currentRunId;
+    runQueue = runQueue.then(
+      () =>
+        new Promise((resolve) => {
+          if (runId !== currentRunId || !previewFrame) return resolve();
+          let settled = false;
+          const finish = () => {
+            if (settled) return;
+            settled = true;
+            previewFrame.removeEventListener("load", onLoad);
+            clearTimeout(timer);
+            resolve();
+          };
+          const onLoad = () => {
+            if (runId !== currentRunId) return finish();
+            updateBreakpointUi();
+            finish();
+          };
+          const timer = setTimeout(finish, 1500);
+          previewFrame.addEventListener("load", onLoad, { once: true });
+          previewFrame.dataset.runId = String(runId);
+          writeIframeSrcdoc(runId);
+        })
+    );
+    return runQueue;
+  }
+
+  btnClear?.addEventListener("click", () => {
+    clearConsole();
+    updateBreakpointUi();
   });
-  btnClear?.addEventListener("click", clearConsole);
 
   if (userInputForm && userInputEl) {
     userInputForm.addEventListener("submit", (event) => {
@@ -1227,26 +1176,28 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // ==========================================================================
-  // 11. INICIALIZACAO
-  // ==========================================================================
+  // ==================== Inicializacao ====================
   async function initEditor() {
     setupCustomStepScrollbar();
+    await loadProjectAssets();
 
-    if (window.CHALLENGE_DATA_READY && typeof window.CHALLENGE_DATA_READY.then === "function") {
-      try {
-        await window.CHALLENGE_DATA_READY;
-      } catch {
-        // Continua com fallback
-      }
-    }
-
+    updateHeaderContext();
     updateChallengeTitle();
     renderProjectBadges();
     setupProjectNavigation();
-    applyStepConfig(0);
-    runCode({ shouldFocusOutput: false });
+
+    const steps = getChallengeSteps();
+    if (!steps.length) {
+      renderCurrentChallengeStep({ Step: "1", Description: "Nao foi possivel carregar o `project-data.js`." }, 0);
+      applyEditorEditableState(false);
+      applyConsoleInputState(false);
+      updateBreakpointUi();
+      return;
+    }
+
+    const lastIdx = getLastStepIndex();
+    await goToStep(lastIdx);
   }
 
-  initEditor();
+  void initEditor();
 });
