@@ -8,7 +8,7 @@ window.CHALLENGE = [
     {
     Type: "Lab",
     Step: "1",
-    Description: "You should log \"Hello! I'm your coding fun fact guide!\" to the console.",
+    Description: "step2",
     Editors: { HTML: false, CSS: false, JS: true, JSX: false, PY: false },
     Editable: true,
     Outputs: { Preview: false, Console: true },
@@ -20,7 +20,7 @@ window.CHALLENGE = [
         CSS: "",
         JS: [
             { line: "1", value: "console.log(\"Hello! I'm your coding fun fact guide!\");" },
-            { line: "2", value: "console.log(\"Hello! I'm your coding fun fact guide!\");" }
+            { line: "2", value: "console.log(\"step2\");" }
           ],
         JSX: "",
         PY: ""
