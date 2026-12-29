@@ -1,53 +1,61 @@
-// Fonte única dos projetos: array carregado externamente por `projects-data.js`
+// .js
+// Ficheiro: script.js (menu da certificacao 1_Responsive Web Design)
+// Finalidade: Renderiza os filtros e a arvore de projetos a partir de
+// `window.CERT_PROJECTS_DATA`, encaminhando:
+// - `track === "1_HTML"` para `./1_HTML/index.html?project=<caminho-relativo>`
+// - `track === "2_CSS"` para `./2_CSS/index.html?project=<caminho-relativo>`
+// e mantendo fallback direto `<path>/index.html` para outras faixas.
+
+// Fonte unica dos projetos: array carregado externamente por `projects-data.js`
 const rawProjects = Array.isArray(window.CERT_PROJECTS_DATA)
   ? window.CERT_PROJECTS_DATA
   : [];
 
-// Referências principais do DOM para renderização, estado vazio e alternância de tema
+// Referencias principais do DOM para renderizacao, estado vazio e alternancia de tema
 const sectionsContainer = document.getElementById("sections-container");
 const noResults = document.getElementById("no-results");
 const themeToggle = document.getElementById("theme-toggle");
 
-// Contentor que acolhe os botões de filtro (tabs)
+// Contentor que acolhe os botoes de filtro (tabs)
 const filterTabsContainer = document.querySelector(".filter-tabs");
 
-// Mapeia os botões iniciais do HTML e guarda os rótulos base (sem contadores)
+// Mapeia os botoes iniciais do HTML e guarda os rotulos base (sem contadores)
 const initialTabButtons = Array.from(document.querySelectorAll(".tab-btn"));
 const tabLabelsByFilter = new Map();
 const tabButtonsByFilter = new Map();
 
 initialTabButtons.forEach((btn) => {
-  // Usa "all" como filtro predefinido se `data-filter` não estiver definido
+  // Usa "all" como filtro predefinido se `data-filter` nao estiver definido
   const filter = btn.dataset.filter || "all";
-  // Guarda o rótulo limpo para reconstruir o botão com o contador sem duplicar texto
+  // Guarda o rotulo limpo para reconstruir o botao com o contador sem duplicar texto
   const label = (btn.dataset.label || btn.textContent || "").trim();
   btn.dataset.label = label;
   tabLabelsByFilter.set(filter, label);
   tabButtonsByFilter.set(filter, btn);
 });
 
-// Rótulos de fallback para os filtros dinâmicos de estado (`done` e `wip`)
-if (!tabLabelsByFilter.has("done")) tabLabelsByFilter.set("done", "Concluídos");
+// Rotulos de fallback para os filtros dinamicos de estado (`done` e `wip`)
+if (!tabLabelsByFilter.has("done")) tabLabelsByFilter.set("done", "Concluidos");
 if (!tabLabelsByFilter.has("wip")) tabLabelsByFilter.set("wip", "Em desenvolvimento");
 
-// Valida estritamente o tipo do projeto para evitar inferências implícitas
+// Valida estritamente o tipo do projeto para evitar inferencias implicitas
 const getStrictKind = (item) =>
   item?.kind === "workshop" || item?.kind === "lab" ? item.kind : null;
 
-// Valida estritamente o estado WIP para evitar coerções implícitas
+// Valida estritamente o estado WIP para evitar coercões implicitas
 const getStrictWip = (item) =>
   typeof item?.wip === "boolean" ? item.wip : null;
 
 // Filtro atualmente ativo na interface
 let activeFilter = "all";
 
-// Devolve a lista atual de botões de filtro (priorizando o DOM quando disponível)
+// Devolve a lista atual de botoes de filtro (priorizando o DOM quando disponivel)
 const getCurrentTabButtons = () =>
   filterTabsContainer
     ? Array.from(filterTabsContainer.querySelectorAll(".tab-btn"))
     : Array.from(tabButtonsByFilter.values());
 
-// Associa o listener de clique uma única vez por botão para atualizar o filtro e re-renderizar
+// Associa o listener de clique uma unica vez por botao para atualizar o filtro e re-renderizar
 const bindTabButton = (btn) => {
   if (!btn || btn.dataset.bound === "true") return;
   btn.dataset.bound = "true";
@@ -60,7 +68,7 @@ const bindTabButton = (btn) => {
   });
 };
 
-// Reutiliza ou cria um botão para os filtros dinâmicos de estado (`done` / `wip`)
+// Reutiliza ou cria um botao para os filtros dinamicos de estado (`done` / `wip`)
 const ensureStatusTabButton = (filter) => {
   const existing = tabButtonsByFilter.get(filter);
   if (existing) {
@@ -78,7 +86,7 @@ const ensureStatusTabButton = (filter) => {
   return btn;
 };
 
-// Regista os cliques nos botões já existentes no HTML (`all`, `workshop`, `lab`)
+// Regista os cliques nos botoes ja existentes no HTML (`all`, `workshop`, `lab`)
 tabButtonsByFilter.forEach((btn) => bindTabButton(btn));
 
 // Mostra ou oculta as tabs `done` e `wip` consoante exista mistura real de estados
@@ -103,7 +111,7 @@ const syncStatusTabs = (counts) => {
     }
   });
 
-  // Se os filtros de estado deixarem de ser aplicáveis, regressa ao filtro "all"
+  // Se os filtros de estado deixarem de ser aplicaveis, regressa ao filtro "all"
   if (!showStatusTabs && (activeFilter === "done" || activeFilter === "wip")) {
     activeFilter = "all";
   }
@@ -113,7 +121,7 @@ const syncStatusTabs = (counts) => {
   });
 };
 
-// Recalcula contadores por categoria/estado, sincroniza tabs e atualiza o texto dos botões
+// Recalcula contadores por categoria/estado, sincroniza tabs e atualiza o texto dos botoes
 const updateFilterCounts = () => {
   const counts = {
     all: rawProjects.length,
@@ -142,7 +150,7 @@ const updateFilterCounts = () => {
   });
 };
 
-// Constrói os badges de resumo (em desenvolvimento / concluídos) para o cabeçalho da secção
+// Constroi os badges de resumo (em desenvolvimento / concluidos) para o cabecalho da seccao
 const buildSectionStatsHtml = (wipCount = 0, doneCount = 0) => {
   const badges = [];
   if (wipCount > 0) {
@@ -152,46 +160,72 @@ const buildSectionStatsHtml = (wipCount = 0, doneCount = 0) => {
   }
   if (doneCount > 0) {
     badges.push(
-      `<span class="stat-badge stat-badge--done">${doneCount} concluídos</span>`
+      `<span class="stat-badge stat-badge--done">${doneCount} concluidos</span>`
     );
   }
   return badges.length ? `<span class="section-stats">${badges.join("")}</span>` : "";
 };
 
-// Remove numeração inicial e sufixos entre parênteses para apresentação limpa
+// Remove numeracao inicial e sufixos entre parenteses para apresentacao limpa
 const formatDisplayLabel = (label) =>
   String(label || "")
     .replace(/^\d+[_.-]?\s*/, "")
     .replace(/\s*\([^)]*\)\s*$/i, "")
     .trim();
 
-// Extrai o número inicial de um texto para ordenação natural; sem número vai para o fim
+// Extrai o numero inicial de um texto para ordenacao natural; sem numero vai para o fim
 const leadingOrder = (text) => {
   const match = String(text || "").match(/^\s*(\d+)/);
   return match ? Number(match[1]) : Number.POSITIVE_INFINITY;
 };
 
-// Normaliza nomes de módulos para agrupar variantes com caixa ou espaços diferentes
+// Normaliza nomes de modulos para agrupar variantes com caixa ou espacos diferentes
 const normalizeName = (text) =>
   formatDisplayLabel(text).toLowerCase().replace(/\s+/g, " ").trim();
 
-// Constrói o URL relativo seguro para o `index.html` de cada projeto
-const encodePath = (relPath) => {
-  const clean = String(relPath || "").replace(/^\/+|\/+$/g, "");
+// Constroi o URL de destino do cartao a partir da raiz de `1_Responsive Web Design`:
+// - `1_HTML` -> `./1_HTML/index.html?project=<caminho-relativo>`
+// - `2_CSS`  -> `./2_CSS/index.html?project=<caminho-relativo>`
+// - Outros   -> `<path>/index.html`
+const buildProjectHref = (item) => {
+  const clean = String(item?.path || item?.folder || "").replace(/^\/+|\/+$/g, "");
   if (!clean) return "#";
+
+  const tracksWithHub = [
+    { track: "1_HTML", folder: "1_HTML", hub: "./1_HTML/index.html" },
+    { track: "2_CSS", folder: "2_CSS", hub: "./2_CSS/index.html" }
+  ];
+
+  const matchedHub = tracksWithHub.find(
+    (cfg) =>
+      item?.track === cfg.track ||
+      clean === cfg.folder ||
+      clean.startsWith(`${cfg.folder}/`)
+  );
+
+  if (matchedHub) {
+    const projectRelPath = clean.startsWith(`${matchedHub.folder}/`)
+      ? clean.slice(`${matchedHub.folder}/`.length)
+      : clean;
+    const params = new URLSearchParams();
+    if (projectRelPath) params.set("project", projectRelPath);
+    const query = params.toString();
+    return query ? `${matchedHub.hub}?${query}` : matchedHub.hub;
+  }
+
   return `${clean}/index.html`
     .split("/")
     .map((segment) => encodeURIComponent(segment))
     .join("/");
 };
 
-// Gera o miolo HTML partilhado entre títulos recolhíveis e títulos estáticos
+// Gera o miolo HTML partilhado entre titulos recolhiveis e titulos estaticos
 const buildSectionTitleContent = (title, count, wipCount, doneCount) => `
   <span>${formatDisplayLabel(title)}</span>
   <span class="count-badge">${count}</span>${buildSectionStatsHtml(wipCount, doneCount)}
 `;
 
-// Cria uma secção (recolhível ou fixa) com construção preguiçosa e sem persistência em localStorage
+// Cria uma seccao (recolhivel ou fixa) com construcao preguicosa e sem persistencia em localStorage
 const createCollapsibleSection = ({
   title,
   count,
@@ -203,7 +237,7 @@ const createCollapsibleSection = ({
   bodyClass,
   buildContent
 }) => {
-  // Secções não recolhíveis (ex.: faixas principais HTML/CSS) nascem sempre abertas
+  // Seccoes nao recolhiveis (ex.: faixas principais HTML/CSS) nascem sempre abertas
   const initialCollapsed = collapsible ? Boolean(defaultCollapsed) : false;
 
   const section = document.createElement("section");
@@ -220,7 +254,7 @@ const createCollapsibleSection = ({
 
   let btn = null;
 
-  // Aplica o estado visual e constrói o conteúdo apenas quando a secção está aberta
+  // Aplica o estado visual e constroi o conteudo apenas quando a seccao esta aberta
   const applyState = (collapsed) => {
     const isCollapsed = collapsible ? Boolean(collapsed) : false;
 
@@ -251,7 +285,7 @@ const createCollapsibleSection = ({
 
     heading.appendChild(btn);
   } else {
-    // Cabeçalho estático sem botão para impedir que a faixa principal seja fechada
+    // Cabecalho estatico sem botao para impedir que a faixa principal seja fechada
     heading.classList.add("category-title--static");
     heading.innerHTML = buildSectionTitleContent(title, count, wipCount, doneCount);
   }
@@ -273,7 +307,7 @@ const matchesActiveFilter = (item) => {
   return kind === activeFilter;
 };
 
-// Constrói o cartão clicável de um projeto com os respetivos badges
+// Constroi o cartao clicavel de um projeto com os respetivos badges
 const createProjectCard = (item) => {
   const kind = getStrictKind(item);
   const wip = getStrictWip(item);
@@ -288,12 +322,12 @@ const createProjectCard = (item) => {
   if (wip === true) {
     badges.push(`<span class="project-badge project-badge--wip">Em desenvolvimento</span>`);
   } else if (wip === false) {
-    badges.push(`<span class="project-badge project-badge--done">Concluído</span>`);
+    badges.push(`<span class="project-badge project-badge--done">Concluido</span>`);
   }
 
   const card = document.createElement("a");
   card.className = wip === false ? "project-card project-card--complete" : "project-card";
-  card.href = encodePath(item.path || item.folder || "");
+  card.href = buildProjectHref(item);
   card.innerHTML = `
     <span class="project-title">${formatDisplayLabel(item.title)}</span>
     <span class="project-badges">${badges.join("")}</span>
@@ -301,7 +335,7 @@ const createProjectCard = (item) => {
   return card;
 };
 
-// Conta projetos em desenvolvimento e concluídos num conjunto de itens
+// Conta projetos em desenvolvimento e concluidos num conjunto de itens
 const countStatuses = (items) => {
   let wipCount = 0;
   let doneCount = 0;
@@ -315,7 +349,7 @@ const countStatuses = (items) => {
   return { wipCount, doneCount };
 };
 
-// Ordena itens por ordem numérica do segmento/pasta e, em empate, por título
+// Ordena itens por ordem numerica do segmento/pasta e, em empate, por titulo
 const sortByOrderThenTitle = (items, getOrderTarget) =>
   [...items].sort((a, b) => {
     const orderDiff = leadingOrder(getOrderTarget(a)) - leadingOrder(getOrderTarget(b));
@@ -325,7 +359,7 @@ const sortByOrderThenTitle = (items, getOrderTarget) =>
     });
   });
 
-// Renderiza toda a árvore: faixas fixas, módulos fechados por defeito e cartões
+// Renderiza toda a arvore: faixas fixas, modulos fechados por defeito e cartoes
 const render = () => {
   if (!sectionsContainer) return;
 
@@ -350,7 +384,7 @@ const render = () => {
     if (!items.length) return;
     totalVisible += items.length;
 
-    // Agrupa os projetos da faixa pelos respetivos módulos
+    // Agrupa os projetos da faixa pelos respetivos modulos
     const modMap = new Map();
     items.forEach((item) => {
       const parts = String(item.path || item.folder || "")
@@ -379,7 +413,7 @@ const render = () => {
 
     const trackStats = countStatuses(items);
 
-    // Faixa principal: sempre expandida e impossível de fechar
+    // Faixa principal: sempre expandida e impossivel de fechar
     const trackSection = createCollapsibleSection({
       title: track.title,
       count: items.length,
@@ -393,7 +427,7 @@ const render = () => {
         modules.forEach((mod) => {
           const modStats = countStatuses(mod.items);
 
-          // Subseparador (módulo): recolhível e fechado por defeito a cada abertura
+          // Subseparador (modulo): recolhivel e fechado por defeito a cada abertura
           const modSection = createCollapsibleSection({
             title: mod.title,
             count: mod.items.length,
@@ -423,7 +457,7 @@ const render = () => {
   noResults?.classList.toggle("hidden", totalVisible > 0);
 };
 
-// Atualiza o rótulo do botão de tema conforme o estado atual do `body`
+// Atualiza o rotulo do botao de tema conforme o estado atual do `body`
 const updateThemeButton = () => {
   if (!themeToggle) return;
   themeToggle.textContent = document.body.classList.contains("dark-mode")
@@ -431,7 +465,7 @@ const updateThemeButton = () => {
     : "🌙 Modo Escuro";
 };
 
-// Lê com segurança uma chave do `localStorage` (usado apenas para o tema)
+// Le com seguranca uma chave do `localStorage` (usado apenas para o tema)
 const safeGetStorage = (key) => {
   try {
     return localStorage.getItem(key);
@@ -440,7 +474,7 @@ const safeGetStorage = (key) => {
   }
 };
 
-// Grava com segurança uma chave no `localStorage` (usado apenas para o tema)
+// Grava com seguranca uma chave no `localStorage` (usado apenas para o tema)
 const safeSetStorage = (key, value) => {
   try {
     localStorage.setItem(key, value);
@@ -449,7 +483,7 @@ const safeSetStorage = (key, value) => {
   }
 };
 
-// Restaura o tema guardado (modo escuro por defeito se não houver preferência "light")
+// Restaura o tema guardado (modo escuro por defeito se nao houver preferencia "light")
 const savedTheme = safeGetStorage("fcc-theme");
 document.body.classList.toggle("dark-mode", savedTheme !== "light");
 
@@ -459,7 +493,7 @@ themeToggle?.addEventListener("click", () => {
   updateThemeButton();
 });
 
-// Arranque inicial da interface e da árvore de projetos
+// Arranque inicial da interface e da arvore de projetos
 if (sectionsContainer) {
   updateThemeButton();
   render();

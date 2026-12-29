@@ -1,3 +1,7 @@
+﻿<!-- .html -->
+<!-- Ficheiro: 2_JavaScript/index.html -->
+<!-- Finalidade: Pagina principal (menu) da certificacao JavaScript, exibindo
+     filtros, barra lateral com QR Code e a lista de projetos agrupados por modulo. -->
 <!DOCTYPE html>
 <html lang="pt">
 <head>
@@ -6,10 +10,11 @@
   <title>JavaScript - freeCodeCamp</title>
   <!-- Folha de estilos global do site -->
   <link rel="stylesheet" href="../../Global_theme/Global_theme.css">
-  <!-- Folha de estilos específica do dashboard da certificação -->
-  <link rel="stylesheet" href="./styles.css" />
+  <!-- Folha de estilos especifica do dashboard da certificacao -->
+  <link rel="stylesheet" href="./styles.css">
 </head>
 <body class="dark-mode">
+  <!-- ==================== CABECALHO PRINCIPAL ==================== -->
   <header class="header">
     <div class="header-left">
       <div class="fcc-logo" aria-label="freeCodeCamp">
@@ -22,18 +27,25 @@
     </div>
 
     <div class="header-actions">
-      <a class="back-btn" href="../../index.html">Voltar</a>
+      <!-- Volta para o menu superior de certificacoes -->
+      <a class="back-btn" href="../index.html">Voltar</a>
+      <!-- Alterna entre tema claro e escuro -->
       <button id="theme-toggle" class="theme-btn" type="button" aria-label="Alternar tema">☀️ Modo Claro</button>
     </div>
   </header>
 
+  <!-- ==================== CONTEUDO PRINCIPAL ==================== -->
   <main class="container">
     <div class="dashboard-layout">
+      <!-- Barra lateral com descricao e QR Code do diploma -->
       <div class="cert-sidebar">
         <aside id="cert-left-text" class="cert-left-panel" aria-label="Sobre a certificação">
           <h2 class="cert-left-title">JavaScript</h2>
-          <p class="cert-left-text">Neste curso aprendi conceitos fundamentais de programação em JavaScript, como trabalhar com variáveis, funções, objetos, arrays e fluxo de controlo. Também aprendi a manipular o DOM, a lidar com eventos e a aplicar técnicas como programação assíncrona, programação funcional e boas práticas de acessibilidade.</p>
+          <p class="cert-left-text">
+            Neste curso aprendi conceitos fundamentais de programação em JavaScript, como trabalhar com variáveis, funções, objetos, arrays e fluxo de controlo. Também aprendi a manipular o DOM, a lidar com eventos e a aplicar técnicas como programação assíncrona, programação funcional e boas práticas de acessibilidade.
+          </p>
         </aside>
+
         <aside id="cert-right-qr" class="cert-right-panel" aria-label="Diploma e QR Code">
           <p class="cert-qr-label">Veja o meu diploma.</p>
           <div class="qr-placeholder" aria-label="Espaço reservado para o QR Code do diploma">
@@ -55,18 +67,20 @@
           </div>
         </aside>
       </div>
-      <div class="dashboard-main">
-    <div class="controls">
-      <div class="filter-tabs" role="tablist" aria-label="Filtrar categoria">
-        <button type="button" class="tab-btn active" data-filter="all">Todos</button>
-        <button type="button" class="tab-btn" data-filter="workshop">Workshop</button>
-        <button type="button" class="tab-btn" data-filter="lab">Lab</button>
-        <button type="button" class="tab-btn" data-filter="done">Concluídos</button>
-        <button type="button" class="tab-btn" data-filter="wip">Em desenvolvimento</button>
-      </div>
-    </div>
 
-    <div id="sections-container"></div>
+      <!-- Area principal: filtros e lista dinamica de modulos/projetos -->
+      <div class="dashboard-main">
+        <div class="controls">
+          <div class="filter-tabs" role="tablist" aria-label="Filtrar categoria">
+            <button type="button" class="tab-btn active" data-filter="all">Todos</button>
+            <button type="button" class="tab-btn" data-filter="workshop">Workshop</button>
+            <button type="button" class="tab-btn" data-filter="lab">Lab</button>
+            <button type="button" class="tab-btn" data-filter="done">Concluídos</button>
+            <button type="button" class="tab-btn" data-filter="wip">Em desenvolvimento</button>
+          </div>
+        </div>
+
+        <div id="sections-container"></div>
       </div>
     </div>
 
@@ -75,6 +89,7 @@
     </p>
   </main>
 
+  <!-- ==================== RODAPE ==================== -->
   <footer class="footer">
     <section id="contact">
       <h2>Vamos Conversar?</h2>
@@ -101,6 +116,7 @@
     </section>
   </footer>
 
+  <!-- Dados dos projetos e logica do menu -->
   <script src="projects-data.js"></script>
   <script src="script.js"></script>
 </body>

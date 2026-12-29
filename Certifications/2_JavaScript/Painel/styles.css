@@ -1,0 +1,637 @@
+/* .css */
+/* Ficheiro: 2_JavaScript/Painel/styles.css */
+/* Finalidade: Folha de estilos exclusiva do editor de 2 colunas partilhado
+   pelos projetos da faixa 2_JavaScript. */
+
+/* ==================== BASE E GRELHA ==================== */
+[hidden] {
+  display: none !important;
+}
+
+.container-challenge {
+  display: grid;
+  grid-template-columns: minmax(0, 0.525fr) minmax(0, 2.475fr);
+  gap: 0.9rem;
+  align-items: stretch;
+  width: min(1720px, 100%);
+  height: calc(100dvh - (var(--bar-height) * 2));
+  margin: 0 auto;
+  padding: 0.85rem 1rem;
+  flex: 1 0 auto;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.container-challenge .challenge-test,
+.container-challenge .test-console {
+  min-width: 0;
+  height: 100%;
+  padding: 0.85rem 0.15rem;
+  border: 2px solid var(--accent);
+  border-radius: 16px;
+  background-color: var(--card-bg);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+/* A coluna esquerda bloqueia o scroll próprio para que apenas a descrição faça scroll */
+.container-challenge .challenge-test {
+  overflow: hidden;
+}
+
+.container-challenge .test-console {
+  padding: 1rem;
+  overflow: hidden;
+}
+
+/* ==================== COLUNA ESQUERDA ==================== */
+.step-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding-bottom: 0.65rem;
+  padding-left: 1rem;
+  padding-right: 1rem;
+  border-bottom: 1px solid var(--border-color);
+  flex-shrink: 0;
+}
+
+.step-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  justify-content: center;
+}
+
+.step-chip {
+  min-width: 28px;
+  height: 28px;
+  padding: 0 0.4rem;
+  border-radius: 6px;
+  border: 1px solid var(--header-btn-border);
+  background-color: var(--header-btn-bg);
+  color: var(--header-btn-text);
+  font-family: inherit;
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+.step-chip:hover {
+  border-color: var(--accent);
+}
+
+.step-chip.is-active {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+/* Contentor que junta o indicador customizado à esquerda e a área rolável */
+.step-body-wrap {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  align-items: stretch;
+  gap: 0.45rem;
+}
+
+/* Trilho invisível da barra customizada à esquerda (sem setas nem fundo branco) */
+.step-scroll-track {
+  position: relative;
+  flex: 0 0 6px;
+  width: 6px;
+  background: transparent;
+  border-radius: 999px;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s ease;
+}
+
+.step-scroll-track.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Indicador (thumb) na cor do botão principal */
+.step-scroll-thumb {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  min-height: 28px;
+  border-radius: 999px;
+  background-color: var(--accent);
+  cursor: grab;
+  transition: background-color 0.15s ease;
+}
+
+.step-scroll-thumb:hover,
+.step-scroll-thumb.is-dragging {
+  background-color: var(--accent-hover);
+}
+
+.step-scroll-thumb.is-dragging {
+  cursor: grabbing;
+}
+
+/* Área rolável sem scrollbar nativa (evita setas e fundo branco do sistema operativo) */
+.step-scroll-area {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding-right: 0.15rem;
+  box-sizing: border-box;
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* Edge legado */
+}
+
+.step-scroll-area::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+.step-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  min-height: 100%;
+}
+
+.step-heading {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  margin: 0;
+  padding: 0.15rem 0 0.65rem;
+  border-bottom: 0px solid var(--border-color);
+  background-color: var(--card-bg);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-heading);
+  text-align: center;
+}
+
+.step-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  padding: 0.1rem 0.2rem 0.75rem;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--text-main);
+  overflow-wrap: anywhere;
+}
+
+.step-panel p {
+  margin: 0;
+}
+
+.step-code {
+  padding: 0.45rem 0.6rem;
+  border-radius: 6px;
+  background: var(--bg-color);
+  border: 1px solid var(--border-color);
+  font-family: Consolas, "Fira Code", monospace;
+  font-size: 0.76rem;
+  overflow-x: auto;
+}
+
+.step-empty {
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+/* Rodapé fixo na base da coluna esquerda para o botão de guardar */
+.step-save-bar {
+  flex-shrink: 0;
+  margin-top: auto;
+  padding-top: 0.75rem;
+  padding-left: 1rem;
+  padding-right: 1rem;
+  border-top: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.step-save-btn {
+  width: 100%;
+  text-align: center;
+}
+
+.step-save-status {
+  min-height: 1.05rem;
+  font-size: 0.74rem;
+  line-height: 1.35;
+  color: var(--text-muted);
+  word-break: break-word;
+}
+
+.step-save-status.is-ok {
+  color: #16a34a;
+}
+
+.step-save-status.is-error {
+  color: #ef4444;
+}
+
+/* ==================== CABECALHO, BADGES E BOTOES ==================== */
+.tc-header {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.75rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.tc-title-group {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.tc-title {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-heading);
+  text-align: center;
+}
+
+.project-header-badges {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.project-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.16rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  border: 1px solid var(--border-color);
+  background-color: var(--header-bg);
+  color: var(--text-main);
+}
+
+.project-badge--workshop {
+  border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+  color: var(--accent);
+}
+
+.project-badge--lab {
+  border-color: #0ea5e9;
+  color: #38bdf8;
+}
+
+.project-badge--done {
+  border-color: #16a34a;
+  color: #22c55e;
+}
+
+.project-badge--wip {
+  border-color: #d97706;
+  color: #f59e0b;
+}
+
+.tc-btn {
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 0.4rem 0.75rem;
+  border-radius: 6px;
+  border: 1px solid var(--header-btn-border);
+  background-color: var(--header-btn-bg);
+  color: var(--header-btn-text);
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease, opacity 0.2s ease;
+}
+
+.tc-btn:hover:not(:disabled) {
+  border-color: var(--accent);
+}
+
+.tc-btn--primary {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+.tc-btn--primary:hover:not(:disabled) {
+  background-color: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+.tc-btn.is-disabled-muted,
+.tc-btn:disabled {
+  background-color: #475569;
+  border-color: #64748b;
+  color: #cbd5e1;
+  opacity: 0.7;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.tc-btn--sm {
+  padding: 0.3rem 0.65rem;
+  font-size: 0.78rem;
+}
+
+.tc-nav-btn {
+  white-space: nowrap;
+}
+
+/* ==================== PAINEIS E SEPARADORES ==================== */
+.tc-grid {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.tc-pane {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  background-color: var(--bg-color);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  overflow: hidden;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.tc-pane--output.is-focused {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 35%, transparent);
+  transform: translateY(-1px);
+}
+
+.tc-pane-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.35rem 0.6rem;
+  background-color: var(--header-bg);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.tc-grid .tc-pane:last-child .tc-pane-header {
+  flex-direction: row-reverse;
+}
+
+.tc-pane-label {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.tc-tabs {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.tc-tab {
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0.25rem 0.55rem;
+  border-radius: 5px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.tc-tab:hover:not(:disabled) {
+  color: var(--text-main);
+  border-color: var(--tab-hover-border);
+}
+
+.tc-tab.active {
+  background-color: var(--tab-active-bg);
+  color: var(--tab-active-text);
+  border-color: var(--tab-active-border);
+}
+
+.tc-tab.is-locked-single,
+.tc-tab.is-locked-single.active,
+.tc-tab:disabled {
+  background-color: #475569;
+  color: #cbd5e1;
+  border-color: #64748b;
+  opacity: 0.7;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* ==================== EDITOR E SAIDA ==================== */
+.editor-wrapper {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  overflow: hidden;
+  transition: background-color 0.15s ease;
+}
+
+.editor-wrapper.is-readonly {
+  background-color: color-mix(in srgb, var(--header-bg) 55%, transparent);
+}
+
+.line-numbers {
+  width: 38px;
+  flex-shrink: 0;
+  padding: 0.75rem 0.45rem;
+  text-align: right;
+  font-family: Consolas, "Fira Code", monospace;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+  border-right: 1px solid var(--border-color);
+  user-select: none;
+  overflow: hidden;
+  white-space: pre;
+}
+
+.code-textarea {
+  flex: 1;
+  width: 100%;
+  height: 100%;
+  padding: 0.75rem;
+  border: none;
+  outline: none;
+  resize: none;
+  background: transparent;
+  color: var(--text-main);
+  font-family: Consolas, "Fira Code", monospace;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  tab-size: 2;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.code-textarea:read-only {
+  cursor: default;
+}
+
+.tc-footer-bar.tc-editor-footer,
+.tc-input-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 41px;
+  padding: 0.45rem 0.6rem;
+  background-color: var(--search-bg);
+  border-top: 1px solid var(--border-color);
+  box-sizing: border-box;
+}
+
+.tc-footer-bar.tc-editor-footer {
+  justify-content: flex-end;
+  gap: 0.6rem;
+}
+
+.tc-output-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.tc-view {
+  display: none;
+  flex: 1;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.tc-view.active {
+  display: flex;
+  flex-direction: column;
+}
+
+.console-logs {
+  padding: 0.75rem;
+  font-family: Consolas, "Fira Code", monospace;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.log-entry {
+  padding: 0.25rem 0.4rem;
+  border-bottom: 1px solid var(--border-color);
+  white-space: pre-wrap;
+  word-break: break-word;
+  color: var(--text-main);
+}
+
+.log-entry.warn { color: #d97706; }
+.log-entry.error { color: #ef4444; }
+.log-entry.cmd { color: var(--accent); }
+.log-entry.result { color: #16a34a; }
+
+.preview-frame {
+  width: 100%;
+  height: 100%;
+  border: none;
+  background-color: #ffffff;
+}
+
+.tc-input-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-shrink: 0;
+}
+
+.tc-prompt {
+  font-family: Consolas, "Fira Code", monospace;
+  font-weight: 700;
+  color: var(--accent);
+  user-select: none;
+}
+
+.tc-input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--search-text);
+  font-family: Consolas, "Fira Code", monospace;
+  font-size: 0.8rem;
+}
+
+.tc-input::placeholder {
+  color: var(--search-muted);
+}
+
+/* ==================== RESPONSIVIDADE ==================== */
+@media (max-width: 1180px) {
+  .container-challenge {
+    width: auto;
+    margin: 0;
+    padding: 0.75rem 0.85rem;
+    grid-template-columns: minmax(0, 0.525fr) minmax(0, 2.475fr);
+  }
+
+  .container-challenge .challenge-test,
+  .container-challenge .test-console {
+    height: 100%;
+    min-height: 160px;
+  }
+}
+
+@media (max-width: 768px) {
+  .container-challenge {
+    min-height: auto;
+    height: auto;
+    overflow-y: visible;
+    grid-template-columns: 1fr;
+  }
+
+  .container-challenge .challenge-test,
+  .container-challenge .test-console {
+    height: auto;
+    overflow: visible;
+  }
+
+  .step-body-wrap {
+    max-height: 320px;
+  }
+
+  .tc-grid {
+    grid-template-columns: 1fr;
+    min-height: 520px;
+  }
+}

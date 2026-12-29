@@ -1,13 +1,14 @@
-/* ==========================================================================
-   Dashboard — overrides específicos sobre Global_theme_2.css
-   ========================================================================== */
+/* .css */
+/* Ficheiro: 2_JavaScript/styles.css */
+/* Finalidade: Overrides especificos do dashboard da certificacao JavaScript
+   sobre Global_theme.css. */
 
 :root {
   --tree-offset: 1.15rem;
   --tree-indent: 1.35rem;
 }
 
-/* Árvore: faixas -> módulos -> cartões */
+/* ==================== ARVORE DE SECCOES ==================== */
 .track-section {
   margin-top: 0.35rem;
 }
@@ -41,12 +42,12 @@
   gap: 0.35rem;
 }
 
-/* Colapso scoped para sobrepor `display: flex` sem `!important` global */
+/* Colapso scoped para sobrepor display: flex sem !important global */
 :is(.track-section > .modules-list, .module-section > .projects-grid):is(.collapsed, [hidden]) {
   display: none;
 }
 
-/* Indicadores verdes quando a secção está 100% concluída */
+/* Indicadores verdes quando a seccao esta 100% concluida */
 :is(.track-section, .module-section).all-complete > .category-title {
   border-bottom-color: var(--card-complete-border);
 }
@@ -56,7 +57,7 @@
   border-left-color: var(--card-complete-border);
 }
 
-/* Ajustes de cartões, estatísticas e contadores */
+/* ==================== CARTOES, ESTATISTICAS E CONTADORES ==================== */
 .project-card {
   flex-direction: row;
   flex-wrap: wrap;
@@ -128,7 +129,7 @@
   color: var(--tab-active-text);
 }
 
-/* Cores de filtro (idealmente movidas para Global_theme_2.css se partilhadas) */
+/* ==================== CORES DOS FILTROS ==================== */
 .filter-tabs .tab-btn[data-filter="workshop"] {
   border-color: var(--badge-workshop-border);
   background: var(--badge-workshop-bg);
@@ -153,7 +154,7 @@
   color: var(--badge-wip-text);
 }
 
-/* Layout do dashboard e sidebar */
+/* ==================== LAYOUT E BARRA LATERAL ==================== */
 .dashboard-layout {
   display: grid;
   grid-template-columns: 240px minmax(0, 1fr);
@@ -218,6 +219,14 @@
   background: var(--bg-color);
   display: grid;
   place-items: center;
+  overflow: hidden;
+}
+
+.qr-code-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
 }
 
 .cert-exam-meta {
@@ -246,6 +255,7 @@
   color: var(--text-main);
 }
 
+/* ==================== RESPONSIVIDADE ==================== */
 @media (max-width: 980px) {
   .dashboard-layout {
     grid-template-columns: 1fr;
