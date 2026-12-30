@@ -50,6 +50,8 @@ document.addEventListener("DOMContentLoaded", () => {
   const authorDescriptionInputEl = document.getElementById("author-description-input");
   const authorTotalStepsWrapEl = document.getElementById("author-total-steps-wrap");
   const authorTotalStepsInputEl = document.getElementById("author-total-steps-input");
+  const authorGenerateStepsBtnEl = document.getElementById("author-generate-steps-btn");
+  const authorUpdateStepsBtnEl = document.getElementById("author-update-steps-btn");
 
   const editorWrapperEl = document.querySelector(".editor-wrapper");
   const editorTextarea = document.getElementById("code-editor");
@@ -256,6 +258,7 @@ document.addEventListener("DOMContentLoaded", () => {
     return true;
   }
 
+  // Aplica o estado ativo/inativo do input da consola e do botao Enviar.
   function applyConsoleInputState(enabled) {
     activeConsoleInputEnabled = Boolean(enabled);
     if (userInputEl) {
@@ -547,9 +550,12 @@ document.addEventListener("DOMContentLoaded", () => {
           descriptionInputEl: authorDescriptionInputEl,
           totalStepsWrapEl: authorTotalStepsWrapEl,
           totalStepsInputEl: authorTotalStepsInputEl,
+          generateStepsBtnEl: authorGenerateStepsBtnEl,
+          updateStepsBtnEl: authorUpdateStepsBtnEl,
           saveBarEl: stepSaveBarEl,
           saveBtnEl: btnSaveSolution,
           statusEl: saveSolutionStatusEl,
+          applyConsoleInputState,
           getActiveStepIndex: () => activeStepIndex,
           getChallengeSteps,
           getChallengeStepByIndex,

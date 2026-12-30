@@ -308,7 +308,7 @@
   flex-wrap: wrap;
 }
 
-/* Quadrado verde (esquerda): botoes de linguagens -> stepData.Editors */
+/* Botoes de linguagens -> stepData.Editors */
 .author-lang-btn {
   padding: 0.2rem 0.45rem;
   font-size: 0.7rem;
@@ -327,7 +327,7 @@
   color: #22c55e;
 }
 
-/* Quadrado verde (direita): botoes de saida -> stepData.Outputs */
+/* Botoes de saida -> stepData.Outputs */
 .author-output-btn {
   padding: 0.2rem 0.45rem;
   font-size: 0.7rem;
@@ -344,6 +344,25 @@
   border-color: #0ea5e9;
   background-color: rgba(14, 165, 233, 0.22);
   color: #38bdf8;
+}
+
+/* Botao toggle Input (ON/OFF) ao lado de Console -> stepData.ConsoleInput */
+.author-input-btn {
+  padding: 0.2rem 0.45rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  border-radius: 6px;
+  border: 1px solid var(--header-btn-border);
+  background-color: var(--header-btn-bg);
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+.author-input-btn.is-on {
+  border-color: #f59e0b;
+  background-color: rgba(245, 158, 11, 0.22);
+  color: #fbbf24;
 }
 
 .author-steps-box {

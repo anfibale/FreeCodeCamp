@@ -77,11 +77,17 @@
         <!-- Quadrado verde (direita): toggles ON/OFF de outputs -> stepData.Outputs -->
         <div id="author-outputs-toggles" class="author-outputs-bar" role="group" aria-label="Outputs ativos no step" hidden></div>
 
-        <!-- Total de steps do projeto (visivel quando Editable === true) -->
-        <label id="author-total-steps-wrap" class="author-steps-box" hidden>
-          <span>Steps</span>
+        <!-- Total de steps: Gerar cria ficheiro base novo; Atualizar redimensiona preservando dados -->
+        <div id="author-total-steps-wrap" class="author-steps-box" hidden>
+          <label for="author-total-steps-input">Steps</label>
           <input id="author-total-steps-input" type="number" min="1" step="1" aria-label="Total de steps do projeto" />
-        </label>
+          <button id="author-generate-steps-btn" class="tc-btn tc-btn--sm" type="button" title="Gerar novo challenge-data.js com o numero de steps definido">
+            Gerar
+          </button>
+          <button id="author-update-steps-btn" class="tc-btn tc-btn--sm" type="button" title="Atualizar numero de steps preservando o conteudo existente">
+            Atualizar
+          </button>
+        </div>
 
         <button id="btn-next-project" class="tc-btn tc-nav-btn" type="button">Próximo →</button>
       </header>

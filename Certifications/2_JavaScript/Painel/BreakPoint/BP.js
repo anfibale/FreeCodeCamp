@@ -4,6 +4,7 @@
 (() => {
   const CONSOLE_CALL_RX = /^\s*(?:[\w$.]+\s*=\s*)?console\.(?:log|warn|error)\s*\(/;
 
+  // Extrai breakpoints de codigo (linhas com console.log/warn/error) para o editor ativo.
   function buildCodeBreakpoints(code, activeTab) {
     if ((activeTab || "js") !== "js") return [];
     const lines = String(code || "").replace(/\r\n/g, "\n").split("\n");
@@ -24,6 +25,7 @@
     return list;
   }
 
+  // Sincroniza o destaque visual das entradas da consola com o breakpoint ativo.
   function syncConsoleHighlight(consoleLogsEl, activeBp, isLastStep) {
     if (!consoleLogsEl) return;
     const entries = Array.from(consoleLogsEl.querySelectorAll(".log-entry.is-bp-entry"));
@@ -36,6 +38,7 @@
     });
   }
 
+  // Cria um elemento de log da consola e associa o indice de breakpoint quando aplicavel.
   function createLogEntry(type, text, state) {
     const entry = document.createElement("div");
     entry.className = `log-entry ${type}`;
@@ -57,6 +60,7 @@
     return entry;
   }
 
+  // Cria a ponte de estado e controlos de breakpoints ligada ao painel.
   function createBridge(ctx) {
     const {
       getSteps,
@@ -88,6 +92,7 @@
       return breakpointsList[activeBreakpointIdx] || null;
     }
 
+    // Repoe o indice para -1 (estado 0/N, sem breakpoint ativo).
     function resetActiveBreakpoint() {
       activeBreakpointIdx = -1;
     }
@@ -117,6 +122,7 @@
       syncConsoleHighlight(getLogsEl?.(), getActiveBreakpoint(), isLastStepActive());
     }
 
+    // Atualiza o contador BP x/y e o estado dos botoes Anterior/Proximo.
     function updateBreakpointUi() {
       const onLast = isLastStepActive();
       const total = breakpointsList.length;
@@ -131,7 +137,7 @@
       }
 
       if (prevBtn) {
-        const enabled = onLast && activeBreakpointIdx > 0;
+        const enabled = onLast && total > 0 && activeBreakpointIdx >= 0;
         prevBtn.disabled = !enabled;
         prevBtn.classList.toggle("is-disabled-muted", !enabled);
       }
@@ -146,6 +152,7 @@
       onUpdateLineNumbers?.();
     }
 
+    // Recalcula a lista de breakpoints a partir do codigo atual.
     function refreshBreakpoints({ resetPosition = true } = {}) {
       if (!isLastStepActive()) {
         clearBreakpoints();
@@ -160,9 +167,10 @@
       updateBreakpointUi();
     }
 
+    // Move o indice de breakpoint dentro de [-1, total - 1] para permitir voltar a 0/N.
     function stepBreakpointColorOnly(targetIdx) {
       if (!isLastStepActive() || !breakpointsList.length) return;
-      activeBreakpointIdx = Math.max(0, Math.min(targetIdx, breakpointsList.length - 1));
+      activeBreakpointIdx = Math.max(-1, Math.min(targetIdx, breakpointsList.length - 1));
       updateBreakpointUi();
     }
 

@@ -1,13 +1,12 @@
 // Ficheiro: Painel/Guardar/Guardar.js
-// Finalidade: Controlos de autoria (em todos os steps editaveis) e gravacao/criacao
-// de `challenge-data.js` com `Editors`, `Outputs`, `Description` e `Solutions.Editors`.
+// Finalidade: Controlos de autoria, gravacao do step atual (Guardar Solucao),
+// geracao de ficheiro base (Gerar) e redimensionamento preservando dados (Atualizar).
 
 (() => {
-  // Chaves suportadas para os dois grupos de toggles e para a estrutura `Editors`.
   const EDITOR_KEYS = ["HTML", "CSS", "JS", "JSX", "PY"];
   const OUTPUT_KEYS = ["Preview", "Console"];
 
-  // Atualiza o texto e a classe visual do estado de gravacao.
+  // Atualiza mensagem e classe visual de estado no rodape.
   function setStatus(statusEl, message, kind = "") {
     if (!statusEl) return;
     statusEl.textContent = message;
@@ -15,7 +14,7 @@
     if (kind) statusEl.classList.add(kind);
   }
 
-  // Escapa caracteres especiais para gerar literais JS validos.
+  // Escapa caracteres especiais para literais JS validos.
   function escapeJsString(value) {
     return String(value ?? "")
       .replace(/\r\n/g, "\n")
@@ -25,7 +24,12 @@
       .replace(/\n/g, "\\n");
   }
 
-  // Formata o delta de linhas para `Solutions.Editors.<KEY>`.
+  // Escapa caracteres especiais para uso em Expressao Regular.
+  function escapeRegExp(value) {
+    return String(value).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  }
+
+  // Formata `{ line: "n", value: "..." }` ou array de deltas.
   function formatEditorSolutionLiteral(entries, indent = "          ") {
     const safeEntries = Array.isArray(entries) && entries.length ? entries : [{ line: "1", value: "" }];
     if (safeEntries.length === 1) {
@@ -41,121 +45,163 @@
   // Formata um mapa booleano como `{ HTML: false, CSS: false, ... }`.
   function formatBooleanMapLiteral(keys, mapObj) {
     const source = mapObj && typeof mapObj === "object" ? mapObj : {};
-    const parts = keys.map((key) => `${key}: ${Boolean(source[key])}`);
-    return `{ ${parts.join(", ")} }`;
+    return `{ ${keys.map((key) => `${key}: ${Boolean(source[key])}`).join(", ")} }`;
   }
 
-  // Escapa caracteres especiais para usar em Expressao Regular.
-  function escapeRegExp(value) {
-    return String(value).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  // Incrementa 10 a um numero de linha mantendo fallback seguro.
+  function bumpLineByTen(rawLine, fallbackNum) {
+    const parsed = parseInt(String(rawLine ?? ""), 10);
+    const base = Number.isFinite(parsed) ? parsed : Number(fallbackNum) || 1;
+    return String(base + 10);
   }
 
-  // Gera um objeto step com a estrutura exata pretendida para `challenge-data.js`.
-  function buildStepObject(stepNumber, stepData = {}, activeEditorKey = "JS", activeEntries = null) {
-    const editors = {
-      HTML: Boolean(stepData.Editors?.HTML),
-      CSS: Boolean(stepData.Editors?.CSS),
-      JS: stepData.Editors?.JS !== undefined ? Boolean(stepData.Editors.JS) : true,
-      JSX: Boolean(stepData.Editors?.JSX),
-      PY: Boolean(stepData.Editors?.PY)
-    };
-
-    const outputs = {
-      Preview: Boolean(stepData.Outputs?.Preview),
-      Console: stepData.Outputs?.Console !== undefined ? Boolean(stepData.Outputs.Console) : true
-    };
-
-    const existingSolEditors = stepData.Solutions?.Editors || {};
-    const solEditors = {
-      HTML: existingSolEditors.HTML ?? { line: "1", value: "" },
-      CSS: existingSolEditors.CSS ?? "",
-      JS: existingSolEditors.JS ?? "",
-      JSX: existingSolEditors.JSX ?? "",
-      PY: existingSolEditors.PY ?? ""
-    };
-
-    if (activeEntries && activeEditorKey) {
-      solEditors[activeEditorKey] =
-        activeEntries.length === 1 ? activeEntries[0] : activeEntries;
-    }
-
+  // Cria um step vazio no formato base com ConsoleInput desligado por defeito.
+  function createEmptyStep(stepNumber) {
+    const n = String(stepNumber);
     return {
-      Type: stepData.Type || "Lab",
-      Step: String(stepNumber),
-      Description: String(stepData.Description ?? ""),
-      Editors: editors,
-      Editable: typeof stepData.Editable === "boolean" ? stepData.Editable : true,
-      Outputs: outputs,
-      ConsoleInput: typeof stepData.ConsoleInput === "boolean" ? stepData.ConsoleInput : true,
-      Status: Boolean(stepData.Status),
+      Type: "",
+      Step: n,
+      Description: "",
+      Editors: { HTML: false, CSS: false, JS: true, JSX: false, PY: false },
+      Editable: true,
+      Outputs: { Preview: false, Console: true },
+      ConsoleInput: false,
+      Status: false,
       Solutions: {
-        Editors: solEditors,
-        Outputs: {
-          Preview: stepData.Solutions?.Outputs?.Preview ?? "",
-          Console: stepData.Solutions?.Outputs?.Console ?? ""
+        Editors: {
+          HTML: { line: n, value: "" },
+          CSS: { line: n, value: "" },
+          JS: { line: n, value: "" },
+          JSX: { line: n, value: "" },
+          PY: { line: n, value: "" }
         }
       }
     };
   }
 
-  // Serializa um step individual com indentacao limpa igual ao formato do projeto.
-  function serializeStepLiteral(stepObj) {
-    const sol = stepObj.Solutions?.Editors || {};
-    const formatSolField = (key) => {
-      const val = sol[key];
-      if (Array.isArray(val)) return formatEditorSolutionLiteral(val, "        ");
-      if (val && typeof val === "object") {
-        return `{ line: "${escapeJsString(val.line)}", value: "${escapeJsString(val.value)}" }`;
-      }
-      return `"${escapeJsString(val ?? "")}"`;
-    };
-
+  // Gera o bloco de um step vazio no formato base com ConsoleInput: false.
+  function serializeTemplateStep(stepNumber) {
+    const n = String(stepNumber);
     return [
       "  {",
-      `    Type: "${escapeJsString(stepObj.Type)}",`,
-      `    Step: "${escapeJsString(stepObj.Step)}",`,
-      `    Description: "${escapeJsString(stepObj.Description)}",`,
-      `    Editors: ${formatBooleanMapLiteral(EDITOR_KEYS, stepObj.Editors)},`,
-      `    Editable: ${Boolean(stepObj.Editable)},`,
-      `    Outputs: ${formatBooleanMapLiteral(OUTPUT_KEYS, stepObj.Outputs)},`,
-      `    ConsoleInput: ${Boolean(stepObj.ConsoleInput)},`,
-      `    Status: ${Boolean(stepObj.Status)},`,
+      '    Type: "",',
+      `    Step: "${n}",`,
+      '    Description: "",',
+      "    Editors: { HTML: false, CSS: false, JS: true, JSX: false, PY: false },",
+      "    Editable: true,",
+      "    Outputs: { Preview: false, Console: true },",
+      "    ConsoleInput: false,",
+      "    Status: false,",
       "    Solutions: {",
       "      Editors: {",
-      `        HTML: ${formatSolField("HTML")},`,
-      `        CSS: ${formatSolField("CSS")},`,
-      `        JS: ${formatSolField("JS")},`,
-      `        JSX: ${formatSolField("JSX")},`,
-      `        PY: ${formatSolField("PY")}`,
-      "      },",
-      "      Outputs: {",
-      `        Preview: "${escapeJsString(stepObj.Solutions?.Outputs?.Preview ?? "")}",`,
-      `        Console: "${escapeJsString(stepObj.Solutions?.Outputs?.Console ?? "")}"`,
+      `        HTML: { line: "${n}", value: "" },`,
+      `        CSS: { line: "${n}", value: "" },`,
+      `        JS: { line: "${n}", value: "" },`,
+      `        JSX: { line: "${n}", value: "" },`,
+      `        PY: { line: "${n}", value: "" }`,
       "      }",
       "    }",
       "  }"
     ].join("\n");
   }
 
-  // Gera o conteudo completo de `challenge-data.js` com `totalSteps` steps.
-  function buildChallengeFileSource(stepsInMemory, totalSteps, activeIdx, activeEditorKey, activeEntries) {
-    const count = Math.max(1, Number(totalSteps) || stepsInMemory.length || 1);
-    const serializedSteps = [];
+  // Preserva `Solutions` no Atualizar e soma +10 na linha sempre que `value === ""`.
+  function serializeExistingStep(stepData, stepNumber, bumpEmptyLine = false) {
+    const n = String(stepNumber);
+    const editors = stepData?.Editors || { HTML: false, CSS: false, JS: true, JSX: false, PY: false };
+    const outputs = stepData?.Outputs || { Preview: false, Console: true };
+    const consoleInput = typeof stepData?.ConsoleInput === "boolean" ? stepData.ConsoleInput : false;
+    const editable = typeof stepData?.Editable === "boolean" ? stepData.Editable : true;
+    const sol = stepData?.Solutions?.Editors || {};
 
-    for (let i = 0; i < count; i += 1) {
-      const existing = stepsInMemory[i] || {};
-      const entriesForStep = i === activeIdx ? activeEntries : null;
-      const stepObj = buildStepObject(i + 1, existing, activeEditorKey, entriesForStep);
-      serializedSteps.push(serializeStepLiteral(stepObj));
+    const resolveLine = (rawLine) => {
+      const baseLine = String(rawLine ?? n);
+      if (!bumpEmptyLine || stepData?._lineBumped10) return baseLine;
+      return bumpLineByTen(baseLine, stepNumber);
+    };
+
+    const serializeLang = (langKey) => {
+      const raw = sol[langKey];
+      if (Array.isArray(raw)) {
+        const items = raw.map((e) => {
+          const val = String(e?.value ?? "");
+          const line = val === "" ? resolveLine(e?.line) : String(e?.line ?? n);
+          return `          { line: "${escapeJsString(line)}", value: "${escapeJsString(val)}" }`;
+        });
+        return `[\n${items.join(",\n")}\n        ]`;
+      }
+      if (raw && typeof raw === "object") {
+        const val = String(raw.value ?? "");
+        const line = val === "" ? resolveLine(raw.line) : String(raw.line ?? n);
+        return `{ line: "${escapeJsString(line)}", value: "${escapeJsString(val)}" }`;
+      }
+      const val = String(raw ?? "");
+      const line = val === "" ? resolveLine(n) : n;
+      return `{ line: "${escapeJsString(line)}", value: "${escapeJsString(val)}" }`;
+    };
+
+    return [
+      "  {",
+      `    Type: "${escapeJsString(stepData?.Type ?? "")}",`,
+      `    Step: "${n}",`,
+      `    Description: "${escapeJsString(stepData?.Description ?? "")}",`,
+      `    Editors: ${formatBooleanMapLiteral(EDITOR_KEYS, editors)},`,
+      `    Editable: ${editable},`,
+      `    Outputs: ${formatBooleanMapLiteral(OUTPUT_KEYS, outputs)},`,
+      `    ConsoleInput: ${consoleInput},`,
+      `    Status: ${Boolean(stepData?.Status)},`,
+      "    Solutions: {",
+      "      Editors: {",
+      `        HTML: ${serializeLang("HTML")},`,
+      `        CSS: ${serializeLang("CSS")},`,
+      `        JS: ${serializeLang("JS")},`,
+      `        JSX: ${serializeLang("JSX")},`,
+      `        PY: ${serializeLang("PY")}`,
+      "      }",
+      "    }",
+      "  }"
+    ].join("\n");
+  }
+
+  // Gera o conteudo completo de um novo `challenge-data.js` com `totalSteps` steps vazios.
+  function buildTemplateChallengeSource(totalSteps) {
+    const count = Math.max(1, Number(totalSteps) || 1);
+    const blocks = [];
+    for (let i = 1; i <= count; i += 1) {
+      blocks.push(serializeTemplateStep(i));
     }
 
     return [
       "// .js",
       "// Ficheiro: challenge-data.js",
-      "// Finalidade: Define os passos do workshop/lab em window.CHALLENGE.",
+      "// Finalidade: Define os passos do workshop/lab em window.CHALLENGE (Editors, Outputs, Editable e Solutions).",
       "",
       "window.CHALLENGE = [",
-      serializedSteps.join(",\n"),
+      "  ",
+      blocks.join(",\n"),
+      "];",
+      ""
+    ].join("\n");
+  }
+
+  // Gera o conteudo de `challenge-data.js` preservando os steps existentes ate `totalSteps`.
+  function buildResizedChallengeSource(steps, totalSteps) {
+    const count = Math.max(1, Number(totalSteps) || 1);
+    const blocks = [];
+    for (let i = 0; i < count; i += 1) {
+      const stepNum = i + 1;
+      const existing = steps[i];
+      blocks.push(existing ? serializeExistingStep(existing, stepNum, true) : serializeTemplateStep(stepNum));
+    }
+
+    return [
+      "// .js",
+      "// Ficheiro: challenge-data.js",
+      "// Finalidade: Define os passos do workshop/lab em window.CHALLENGE (Editors, Outputs, Editable e Solutions).",
+      "",
+      "window.CHALLENGE = [",
+      "  ",
+      blocks.join(",\n"),
       "];",
       ""
     ].join("\n");
@@ -167,7 +213,7 @@
     const stepMatch = stepRx.exec(source);
     if (!stepMatch) return null;
 
-    let start = source.lastIndexOf("{", stepMatch.index);
+    const start = source.lastIndexOf("{", stepMatch.index);
     if (start === -1) return null;
 
     let depth = 0;
@@ -265,15 +311,10 @@
     return block.slice(0, i) + newLiteral + block.slice(end);
   }
 
-  // Atualiza o step existente em `source`, ou recria o ficheiro completo se o step nao existir.
-  function updateOrRebuildChallengeSource(source, context) {
-    const { steps, idx, stepLabel, editorKey, entries, meta, totalSteps } = context;
+  // Atualiza apenas o bloco do step atual dentro do ficheiro existente.
+  function updateExistingStepSource(source, stepLabel, editorKey, entries, meta) {
     const range = findStepBlockRange(source, stepLabel);
-
-    // Se o ficheiro em disco ainda nao tem este step (ex.: Step 15), recria com o total de steps.
-    if (!range) {
-      return buildChallengeFileSource(steps, totalSteps, idx, editorKey, entries);
-    }
+    if (!range) return null;
 
     let stepBlock = source.slice(range.start, range.end);
 
@@ -285,30 +326,29 @@
       const updated = replaceObjectKeyLiteral(stepBlock, "Outputs", formatBooleanMapLiteral(OUTPUT_KEYS, meta.outputs));
       if (updated) stepBlock = updated;
     }
+    if (typeof meta.consoleInput === "boolean") {
+      const updated = replaceObjectKeyLiteral(stepBlock, "ConsoleInput", String(meta.consoleInput));
+      if (updated) stepBlock = updated;
+    }
     if (typeof meta.description === "string") {
       const updated = replaceObjectKeyLiteral(stepBlock, "Description", `"${escapeJsString(meta.description)}"`);
       if (updated) stepBlock = updated;
     }
 
     const solMatch = /Solutions\s*:\s*\{[\s\S]*?Editors\s*:\s*\{/.exec(stepBlock);
-    if (!solMatch) {
-      return buildChallengeFileSource(steps, totalSteps, idx, editorKey, entries);
-    }
+    if (!solMatch) return null;
 
     const editorsStart = solMatch.index + solMatch[0].length;
     const beforeEditors = stepBlock.slice(0, editorsStart);
     const fromEditors = stepBlock.slice(editorsStart);
     const updatedEditors = replaceObjectKeyLiteral(fromEditors, editorKey, formatEditorSolutionLiteral(entries));
-
-    if (!updatedEditors) {
-      return buildChallengeFileSource(steps, totalSteps, idx, editorKey, entries);
-    }
+    if (!updatedEditors) return null;
 
     stepBlock = beforeEditors + updatedEditors;
     return source.slice(0, range.start) + stepBlock + source.slice(range.end);
   }
 
-  // Dispara download de fallback para `challenge-data.js`.
+  // Dispara download local de um ficheiro.
   function triggerDownload(filename, content) {
     const blob = new Blob([content], { type: "application/javascript;charset=utf-8" });
     const url = URL.createObjectURL(blob);
@@ -321,7 +361,6 @@
     URL.revokeObjectURL(url);
   }
 
-  // Cria o controlador de autoria e gravacao.
   function createController(ctx) {
     const {
       editorsTogglesEl,
@@ -329,9 +368,12 @@
       descriptionInputEl,
       totalStepsWrapEl,
       totalStepsInputEl,
+      generateStepsBtnEl,
+      updateStepsBtnEl,
       saveBarEl,
       saveBtnEl,
       statusEl,
+      applyConsoleInputState,
       getActiveStepIndex,
       getChallengeSteps,
       getChallengeStepByIndex,
@@ -345,11 +387,10 @@
       goToStep,
       getCurrentProjectRelPath,
       getFileHandle,
-      setFileHandle,
-      getRawSource
+      setFileHandle
     } = ctx;
 
-    // Quadrado verde (esquerda): regista em `stepData.Editors`.
+    // Botoes `Editors` (HTML, CSS, JS, JSX, PY).
     function buildEditorToggleButtons(stepData) {
       if (!editorsTogglesEl) return;
       stepData.Editors = stepData.Editors && typeof stepData.Editors === "object" ? stepData.Editors : {};
@@ -362,23 +403,21 @@
         btn.className = `author-lang-btn${isOn ? " is-on" : ""}`;
         btn.textContent = key;
         btn.setAttribute("aria-pressed", String(isOn));
-        btn.title = `Editors.${key}: ${isOn ? "true" : "false"}`;
-
         btn.addEventListener("click", () => {
           stepData.Editors[key] = !Boolean(stepData.Editors[key]);
           configureTabsForStep?.(stepData);
           buildEditorToggleButtons(stepData);
           setStatus(statusEl, `Editors.${key} = ${stepData.Editors[key]} (por guardar).`);
         });
-
         editorsTogglesEl.appendChild(btn);
       });
     }
 
-    // Quadrado verde (direita): regista em `stepData.Outputs`.
+    // Botoes `Outputs` (Preview, Console) + toggle `Input` (`ConsoleInput`).
     function buildOutputToggleButtons(stepData) {
       if (!outputsTogglesEl) return;
       stepData.Outputs = stepData.Outputs && typeof stepData.Outputs === "object" ? stepData.Outputs : {};
+      if (typeof stepData.ConsoleInput !== "boolean") stepData.ConsoleInput = false;
       outputsTogglesEl.replaceChildren();
 
       OUTPUT_KEYS.forEach((key) => {
@@ -388,20 +427,31 @@
         btn.className = `author-output-btn${isOn ? " is-on" : ""}`;
         btn.textContent = key;
         btn.setAttribute("aria-pressed", String(isOn));
-        btn.title = `Outputs.${key}: ${isOn ? "true" : "false"}`;
-
         btn.addEventListener("click", () => {
           stepData.Outputs[key] = !Boolean(stepData.Outputs[key]);
           configureTabsForStep?.(stepData);
           buildOutputToggleButtons(stepData);
           setStatus(statusEl, `Outputs.${key} = ${stepData.Outputs[key]} (por guardar).`);
         });
-
         outputsTogglesEl.appendChild(btn);
       });
+
+      const inputOn = Boolean(stepData.ConsoleInput);
+      const inputBtn = document.createElement("button");
+      inputBtn.type = "button";
+      inputBtn.className = `author-input-btn${inputOn ? " is-on" : ""}`;
+      inputBtn.textContent = "Input";
+      inputBtn.setAttribute("aria-pressed", String(inputOn));
+      inputBtn.addEventListener("click", () => {
+        stepData.ConsoleInput = !Boolean(stepData.ConsoleInput);
+        applyConsoleInputState?.(stepData.ConsoleInput);
+        buildOutputToggleButtons(stepData);
+        setStatus(statusEl, `ConsoleInput = ${stepData.ConsoleInput} (por guardar).`);
+      });
+      outputsTogglesEl.appendChild(inputBtn);
     }
 
-    // Sincroniza os controlos em QUALQUER step onde `Editable !== false`.
+    // Sincroniza os controlos de autoria com o step ativo.
     function sync(stepData) {
       const editable = Boolean(stepData && isStepEditable?.(stepData));
       const steps = getChallengeSteps?.() || [];
@@ -414,24 +464,88 @@
         editorsTogglesEl.hidden = !editable;
         if (editable) buildEditorToggleButtons(stepData);
       }
-
       if (outputsTogglesEl) {
         outputsTogglesEl.hidden = !editable;
         if (editable) buildOutputToggleButtons(stepData);
       }
-
       if (descriptionInputEl) {
         descriptionInputEl.hidden = !editable;
         descriptionInputEl.value = editable ? String(stepData.Description ?? "") : "";
       }
-
       if (totalStepsWrapEl && totalStepsInputEl) {
         totalStepsWrapEl.hidden = !editable;
         totalStepsInputEl.value = String(Math.max(1, steps.length));
       }
     }
 
-    // Guarda o step atual (ou cria/reconstroi `challenge-data.js` com o numero de steps definido).
+    // Aplica o novo numero de steps em memoria preservando os passos existentes.
+    function resizeStepsInMemory(targetTotal) {
+      const steps = getChallengeSteps?.() || [];
+      while (steps.length < targetTotal) {
+        steps.push(createEmptyStep(steps.length + 1));
+      }
+      if (steps.length > targetTotal) {
+        steps.length = targetTotal;
+      }
+      steps.forEach((step, idx) => {
+        if (step && typeof step === "object") step.Step = String(idx + 1);
+      });
+      return steps;
+    }
+
+    // Botao "Gerar": cria sempre um ficheiro base novo com N steps e ConsoleInput: false.
+    function generateStepsFile() {
+      const totalSteps = Math.max(1, parseInt(totalStepsInputEl?.value, 10) || 1);
+      triggerDownload("challenge-data.js", buildTemplateChallengeSource(totalSteps));
+      setStatus(statusEl, `Gerado novo challenge-data.js com ${totalSteps} steps.`, "is-ok");
+    }
+
+    // Botao "Atualizar": sincroniza o editor ativo, incrementa +10 nas linhas vazias, redimensiona e descarrega.
+    function updateStepsFile() {
+      const idx = getActiveStepIndex?.() ?? 0;
+      const steps = getChallengeSteps?.() || [];
+      const targetTotal = Math.max(1, parseInt(totalStepsInputEl?.value, 10) || 1);
+
+      if (targetTotal < steps.length) {
+        const confirmed = window.confirm(
+          `Reduzir de ${steps.length} para ${targetTotal} steps vai remover os steps ${targetTotal + 1} a ${steps.length}. Continuar?`
+        );
+        if (!confirmed) {
+          if (totalStepsInputEl) totalStepsInputEl.value = String(steps.length);
+          return;
+        }
+      }
+
+      // Garante que o codigo atual do editor nao se perde antes de serializar.
+      syncCodeStateFromEditor?.();
+      const activeStep = steps[idx];
+      if (activeStep && isStepEditable?.(activeStep)) {
+        const tabKey = String(getActiveTab?.() || "js").toUpperCase();
+        const currentCode = codeState?.[tabKey.toLowerCase()] ?? "";
+        const entries =
+          computeStepDeltaEntries?.(idx, tabKey, currentCode, steps) || [{ line: String(idx + 1), value: currentCode }];
+        activeStep.Solutions = activeStep.Solutions && typeof activeStep.Solutions === "object" ? activeStep.Solutions : {};
+        activeStep.Solutions.Editors =
+          activeStep.Solutions.Editors && typeof activeStep.Solutions.Editors === "object"
+            ? activeStep.Solutions.Editors
+            : {};
+        activeStep.Solutions.Editors[tabKey] = entries.length === 1 ? entries[0] : entries;
+      }
+
+      const resized = resizeStepsInMemory(targetTotal);
+      const source = buildResizedChallengeSource(resized, targetTotal);
+
+      // Marca em memoria que o incremento de +10 em linhas vazias ja foi aplicado neste ciclo.
+      resized.forEach((step) => {
+        if (step && typeof step === "object") step._lineBumped10 = true;
+      });
+
+      triggerDownload("challenge-data.js", source);
+      setStatus(statusEl, `Atualizado para ${targetTotal} steps (+10 em linhas vazias).`, "is-ok");
+      void goToStep?.(Math.min(idx, resized.length - 1));
+    }
+
+    // Botao "Guardar Solucao": guarda apenas a informacao do step atual como antes.
     async function saveCurrentStep() {
       const idx = getActiveStepIndex?.() ?? 0;
       const stepData = getChallengeStepByIndex?.(idx);
@@ -440,16 +554,16 @@
       syncCodeStateFromEditor?.();
 
       const steps = getChallengeSteps?.() || [];
-      const totalSteps = Math.max(1, parseInt(totalStepsInputEl?.value, 10) || steps.length || 1);
       const stepLabel = String(stepData.Step ?? idx + 1);
       const tabKey = String(getActiveTab?.() || "js").toUpperCase();
       const currentCode = codeState?.[tabKey.toLowerCase()] ?? "";
       const entries =
-        computeStepDeltaEntries?.(idx, tabKey, currentCode, steps) || [{ line: "1", value: currentCode }];
+        computeStepDeltaEntries?.(idx, tabKey, currentCode, steps) || [{ line: String(idx + 1), value: currentCode }];
       const projectRel = getCurrentProjectRelPath?.() || "";
 
       stepData.Editors = stepData.Editors && typeof stepData.Editors === "object" ? stepData.Editors : {};
       stepData.Outputs = stepData.Outputs && typeof stepData.Outputs === "object" ? stepData.Outputs : {};
+      stepData.ConsoleInput = typeof stepData.ConsoleInput === "boolean" ? stepData.ConsoleInput : false;
       stepData.Solutions = stepData.Solutions && typeof stepData.Solutions === "object" ? stepData.Solutions : {};
       stepData.Solutions.Editors =
         stepData.Solutions.Editors && typeof stepData.Solutions.Editors === "object" ? stepData.Solutions.Editors : {};
@@ -458,36 +572,32 @@
       const meta = {
         editors: stepData.Editors,
         outputs: stepData.Outputs,
+        consoleInput: stepData.ConsoleInput,
         description: stepData.Description ?? ""
       };
 
-      const payload = {
-        project: projectRel,
-        step: stepLabel,
-        editor: tabKey,
-        entries,
-        ...meta,
-        totalSteps
-      };
+      setStatus(statusEl, `A guardar Step ${stepLabel}...`);
 
-      setStatus(statusEl, `A guardar Step ${stepLabel} (${totalSteps} steps)...`);
-
-      // 1) Servidor local (se existir).
       try {
         const res = await fetch("/api/save-challenge", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload)
+          body: JSON.stringify({
+            project: projectRel,
+            step: stepLabel,
+            editor: tabKey,
+            entries,
+            ...meta
+          })
         });
         if (res.ok) {
-          setStatus(statusEl, `Guardado no servidor (Step ${stepLabel}, total ${totalSteps}).`, "is-ok");
+          setStatus(statusEl, `Guardado no servidor (Step ${stepLabel}).`, "is-ok");
           return;
         }
       } catch {
         // Sem servidor local.
       }
 
-      // 2) Gravacao direta via File System Access API.
       if ("showOpenFilePicker" in window) {
         try {
           let handle = getFileHandle?.();
@@ -499,22 +609,18 @@
             setFileHandle?.(handle);
           }
           const file = await handle.getFile();
-          const updatedText = updateOrRebuildChallengeSource(await file.text(), {
-            steps,
-            idx,
-            stepLabel,
-            editorKey: tabKey,
-            entries,
-            meta,
-            totalSteps
-          });
+          const updatedText = updateExistingStepSource(await file.text(), stepLabel, tabKey, entries, meta);
+          if (!updatedText) {
+            setStatus(statusEl, `Step ${stepLabel} nao encontrado no ficheiro escolhido.`, "is-error");
+            return;
+          }
           const writable = await handle.createWritable();
           await writable.write(updatedText);
           await writable.close();
-          setStatus(statusEl, `Guardado em ${handle.name} (Step ${stepLabel}, total ${totalSteps}).`, "is-ok");
+          setStatus(statusEl, `Guardado em ${handle.name} (Step ${stepLabel}).`, "is-ok");
           return;
         } catch (err) {
-          if (err.name === "AbortError") {
+          if (err?.name === "AbortError") {
             setStatus(statusEl, "Selecao de ficheiro cancelada.");
             return;
           }
@@ -523,13 +629,9 @@
         }
       }
 
-      // 3) Criacao/download de `challenge-data.js` com o numero de steps definido.
-      const generatedSource = buildChallengeFileSource(steps, totalSteps, idx, tabKey, entries);
-      triggerDownload("challenge-data.js", generatedSource);
-      setStatus(statusEl, `Criado challenge-data.js com ${totalSteps} steps.`, "is-ok");
+      setStatus(statusEl, "Browser sem escrita direta; use Chrome/Edge ou servidor local.", "is-error");
     }
 
-    // Atualiza `Description` em tempo real no step atual.
     descriptionInputEl?.addEventListener("input", () => {
       const idx = getActiveStepIndex?.() ?? 0;
       const stepData = getChallengeStepByIndex?.(idx);
@@ -538,30 +640,21 @@
       renderCurrentStep?.(stepData, idx);
     });
 
-    // Ajusta o total de steps em `window.CHALLENGE` e navega para um indice valido.
     totalStepsInputEl?.addEventListener("change", () => {
       const idx = getActiveStepIndex?.() ?? 0;
       const stepData = getChallengeStepByIndex?.(idx);
       if (!stepData || !isStepEditable?.(stepData)) return;
 
-      const steps = getChallengeSteps?.() || [];
       const targetTotal = Math.max(1, parseInt(totalStepsInputEl.value, 10) || 1);
-
-      while (steps.length < targetTotal) {
-        steps.push(buildStepObject(steps.length + 1, { Editable: true }));
-      }
-      if (steps.length > targetTotal) {
-        steps.length = targetTotal;
-      }
-
+      const steps = resizeStepsInMemory(targetTotal);
       void goToStep?.(Math.min(idx, steps.length - 1));
     });
 
-    saveBtnEl?.addEventListener("click", () => {
-      void saveCurrentStep();
-    });
+    generateStepsBtnEl?.addEventListener("click", generateStepsFile);
+    updateStepsBtnEl?.addEventListener("click", updateStepsFile);
+    saveBtnEl?.addEventListener("click", () => void saveCurrentStep());
 
-    return { sync, saveCurrentStep };
+    return { sync, saveCurrentStep, generateStepsFile, updateStepsFile };
   }
 
   window.PainelGuardar = { createController };
